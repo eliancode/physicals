@@ -5,7 +5,7 @@
 //! listen = "127.0.0.1:7878"      # never 0.0.0.0
 //! tailscale = false              # true: also bind the address from `tailscale ip -4`
 //! data_dir = "~/.local/share/physical-tools"
-//! roots = ["~/Repos"]            # folders on this machine agents may read and write (absolute paths only)
+//! roots = ["~/Repos", "~/.t3/scratch"]  # folders on this machine agents may read and write (absolute paths only)
 //!
 //! [permissions]
 //! mode = "plan"                  # ask | design | plan: what agents may do without a refusal
@@ -200,7 +200,13 @@ fn default_max_parallel_runs() -> usize {
 }
 
 fn default_roots() -> Vec<PathBuf> {
-    vec![PathBuf::from("~/Repos")]
+    let mut roots = vec![PathBuf::from("~/Repos")];
+    // Where T3 Code keeps the threads that belong to no project.
+    let scratch = PathBuf::from("~/.t3/scratch");
+    if expand_home(&scratch).is_dir() {
+        roots.push(scratch);
+    }
+    roots
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -521,8 +527,11 @@ mod tests {
         assert!(c.data_dir.ends_with(".local/share/physical-tools"));
         assert!(c.data_dir.is_absolute());
         assert!(c.devices.is_empty() && c.plugins.is_empty());
-        assert_eq!(c.roots().len(), 1);
         assert!(c.roots()[0].ends_with("Repos") && c.roots()[0].is_absolute());
+        // T3 Code's scratch threads, only where T3 Code has been used.
+        let scratch = home().join(".t3/scratch");
+        assert_eq!(c.roots().contains(&scratch), scratch.is_dir());
+        assert_eq!(c.roots().len(), 1 + usize::from(scratch.is_dir()));
         assert_eq!(c.permissions().mode, PermissionMode::Plan);
         assert!(c.permissions().extra.is_empty());
         assert_eq!(c.sims_dir(), c.data_dir.join("sims"));

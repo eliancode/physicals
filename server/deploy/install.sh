@@ -134,6 +134,9 @@ run cp -r "$HERE/workers/cad/cad_build.py" "$HERE/workers/cad/pyproject.toml" "$
 run "$CAD_DIR/setup.sh"
 
 # ---- c. config and access code ---------------------------------------------------------------------------------------
+# T3 Code's threads without a project work in ~/.t3/scratch.
+ROOTS="\"$HOME/Repos\""
+if [ -d "$HOME/.t3/scratch" ]; then ROOTS="$ROOTS, \"$HOME/.t3/scratch\""; fi
 render_config() {
   cat <<TOML
 # Written by deploy/install.sh on $TODAY. install.sh never overwrites this file: edit it by hand.
@@ -141,7 +144,7 @@ render_config() {
 
 listen = "$LISTEN"
 data_dir = "$DATA_DIR"
-roots = ["$HOME/Repos"]
+roots = [$ROOTS]
 
 [permissions]
 mode = "plan"

@@ -17,7 +17,7 @@ deploy/install.sh [--enable]   # systemd user service
 
 Config: `~/.config/physical-tools/server.toml` (see `crates/physical-server/src/config.rs`). It listens on `127.0.0.1:7878`
 and, with `tailscale = true`, on the tailnet address. Never `0.0.0.0`. `roots` lists the folders agents may use
-(default `~/Repos`), and `[permissions] mode` (default `plan`) sets what they may do without a refusal.
+(default `~/Repos` and T3 Code's `~/.t3/scratch`), and `[permissions] mode` (default `plan`) sets what they may do without a refusal.
 
 - `[sims] dir` is where simulation engines are installed (default `<data_dir>/sims`). `max_parallel_runs` (default 2,
   1 to 16) limits the runs at once, across agents and the CLI.
