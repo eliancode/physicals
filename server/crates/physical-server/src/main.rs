@@ -7,6 +7,7 @@ mod demo;
 mod desktop;
 mod memory;
 mod notify;
+mod photos;
 mod serve;
 mod sim;
 mod unit;
@@ -48,7 +49,8 @@ enum Command {
         #[arg(long)]
         config: Option<PathBuf>,
     },
-    /// Let the systemd service write in the folders `roots` lists. Run it after changing `roots`, then restart.
+    /// Let the systemd service write in the folders `roots` lists and in the print log's folder. Run it after changing
+    /// either, then restart.
     AllowRoots {
         #[arg(long)]
         config: Option<PathBuf>,

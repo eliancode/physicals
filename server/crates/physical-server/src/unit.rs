@@ -1,12 +1,13 @@
-//! The systemd unit's write access to the project folders.
+//! The systemd unit's write access to the project folders and the print log's folder.
 //!
 //! The unit mounts the home directory read-only and opens `~/Repos`. A folder the person adds to `roots` has to be
 //! opened too, or every tool that writes there fails. `physical-server allow-roots` does that: it writes the
-//! configured roots, and nothing else, into a drop-in of the unit. The server cannot do it for itself, since the
-//! same sandbox keeps it from changing its own unit.
+//! configured roots and an enabled print log's folder, and nothing else, into a drop-in of the unit. The server cannot
+//! do it for itself, since the same sandbox keeps it from changing its own unit.
 
 use crate::config::{self, Config, home};
 use anyhow::Context;
+use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -15,7 +16,17 @@ pub const UNIT: &str = "physical-server.service";
 /// Open the configured roots to the installed service. Takes effect when the service starts next.
 pub fn allow_roots(config_path: Option<&Path>) -> anyhow::Result<bool> {
     let loaded = config::load(config_path)?;
-    let roots = loaded.config.roots();
+    let mut roots = loaded.config.roots();
+    if loaded.config.print_log.enabled {
+        let folder = loaded.config.print_log_folder();
+        // The service can only be given a folder that exists, and cannot make this one itself.
+        std::fs::DirBuilder::new()
+            .recursive(true)
+            .mode(0o700)
+            .create(&folder)
+            .with_context(|| format!("cannot create {}", folder.display()))?;
+        roots.push(folder);
+    }
     let file = config::config_base()
         .join("systemd/user")
         .join(format!("{UNIT}.d"))
@@ -40,7 +51,7 @@ pub fn allow_roots(config_path: Option<&Path>) -> anyhow::Result<bool> {
 
 fn drop_in(roots: &[PathBuf]) -> anyhow::Result<String> {
     let mut out = String::from(
-        "# Written by `physical-server allow-roots` from `roots` in server.toml. Change the roots there and run it again.\n[Service]\n",
+        "# Written by `physical-server allow-roots` from `roots` and `[print_log]` in server.toml. Change them there and run it again.\n[Service]\n",
     );
     for root in roots {
         let path = root
@@ -59,6 +70,11 @@ fn drop_in(roots: &[PathBuf]) -> anyhow::Result<String> {
 
 /// The configured roots the installed service may not write in. Empty without an installed, sandboxed unit.
 pub fn closed_roots(config: &Config) -> Vec<PathBuf> {
+    closed_folders(&config.roots())
+}
+
+/// Those of `folders` the installed service may not write in.
+pub fn closed_folders(folders: &[PathBuf]) -> Vec<PathBuf> {
     let Ok(out) = Command::new("systemctl")
         .args([
             "--user",
@@ -77,7 +93,7 @@ pub fn closed_roots(config: &Config) -> Vec<PathBuf> {
     else {
         return Vec::new();
     };
-    closed(&String::from_utf8_lossy(&out.stdout), &config.roots())
+    closed(&String::from_utf8_lossy(&out.stdout), folders)
 }
 
 /// `show` is what `systemctl show` prints for the unit.

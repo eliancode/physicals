@@ -103,6 +103,7 @@ pub fn tools(config: &Config) -> Vec<Check> {
     tool("python3", None, &["python3"], "Python workers unavailable");
     out.push(roots(config));
     out.push(cad_worker(config));
+    out.push(print_log(config));
     out.push(match (config.tailscale, find_on_path("tailscale")) {
         (true, None) => Check::new(
             Level::Fail,
@@ -213,6 +214,45 @@ fn roots(config: &Config) -> Check {
     }
 }
 
+/// What the server records about prints, so the person can see at a glance what is kept and who sees it.
+fn print_log(config: &Config) -> Check {
+    let log = &config.print_log;
+    if !log.enabled {
+        return Check::new(Level::Ok, "print log", "off: nothing is recorded");
+    }
+    let summary = print_log_summary(config);
+    let folder = config.print_log_folder();
+    if !crate::unit::closed_folders(std::slice::from_ref(&folder)).is_empty() {
+        return Check::new(
+            Level::Warn,
+            "print log",
+            format!(
+                "{summary}. But the service may not write there: run `physical-server allow-roots`, then \
+                 `systemctl --user restart physical-server`"
+            ),
+        );
+    }
+    Check::new(Level::Ok, "print log", summary)
+}
+
+fn print_log_summary(config: &Config) -> String {
+    let log = &config.print_log;
+    let photos = match (log.photos, log.photo_every_s) {
+        (false, _) => "no photos".to_string(),
+        (true, 0) => "a photo after each print".to_string(),
+        (true, s) => format!("a photo every {s} s and after each print"),
+    };
+    let agents = match (log.photos, log.show_photos_to_agent) {
+        (false, _) => "",
+        (true, false) => ", agents are not told about them",
+        (true, true) => ", agents may look at them (they go to the AI provider)",
+    };
+    format!(
+        "on, kept on this computer in {}; {photos}{agents}",
+        config.print_log_folder().display()
+    )
+}
+
 /// The simulation store: its directory and free disk, then one line per installed simulator with its status.
 /// Outdated and broken simulators are warnings: runs of an outdated one still work, a broken one must be reinstalled.
 pub fn sims(config: &Config) -> Vec<Check> {
@@ -320,6 +360,26 @@ mod tests {
                 .any(|w| w.starts_with("cad: cad_build unavailable") && w.contains("setup.sh")),
             "{warnings:?}"
         );
+    }
+
+    #[test]
+    fn the_print_log_line_says_what_is_kept_and_who_sees_it() {
+        let config = |text: &str| parse(&format!("data_dir = \"/srv/physical\"\n{text}")).unwrap();
+        for off in [
+            "",
+            "[print_log]\nphotos = true\nshow_photos_to_agent = true",
+        ] {
+            assert!(print_log(&config(off)).detail.starts_with("off"), "{off}");
+        }
+        let on = |text: &str| {
+            print_log_summary(&config(&format!("[print_log]\nenabled = true\n{text}")))
+        };
+        assert_eq!(
+            on(""),
+            "on, kept on this computer in /srv/physical/print-log; no photos"
+        );
+        assert!(on("photos = true").ends_with("agents are not told about them"));
+        assert!(on("photos = true\nshow_photos_to_agent = true").contains("AI provider"));
     }
 
     #[test]

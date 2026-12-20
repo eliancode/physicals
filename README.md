@@ -35,6 +35,8 @@ the model and scrub through its layers in the chat, and nothing prints until you
 - **A queue that waits for a clear bed.** Line prints up, reorder them or give one a start time. Finishing one print
   never starts the next.
 - **Filament tracking.** Spool balances update when each job ends.
+- **An optional print log.** Keep a [record of each print, with photos](docs/print-log.md), in a folder on your own
+  computer. It's off by default, and nobody else gets it.
 - **Callbacks.** When a print ends, the server messages the thread that started it.
 - **Simulation.** When a question needs it, the agent can install one of
   [17 engines](docs/simulation.md), such as CalculiX, OpenFOAM or MuJoCo.
@@ -156,6 +158,9 @@ call, and the server refuses G-code that fails its checks. Two limits:
   check yours before you turn on print control.
 - The local HTTP API has no authentication. It only listens on `127.0.0.1`.
 
+**Nobody collects your data.** physicals has no telemetry, no analytics and no upload. The optional
+[print log](docs/print-log.md) is only written to your own disk.
+
 The [safety model](docs/safety.md) covers the details and
 [what it does not protect against](docs/safety.md#what-this-does-not-protect-against).
 
@@ -195,6 +200,7 @@ MCP clients other than T3 Code can use the tools, but they don't show the embedd
 | [Install guide](server/docs/install.md) | Configuration, updates, approvals, callbacks and the queue |
 | [Agent workflow](docs/agents.md) | How agents are briefed, how a run goes and how callbacks work |
 | [Safety model](docs/safety.md) | The approval path, the G-code checks and what they don't cover |
+| [Print log](docs/print-log.md) | The optional local record of your prints, its photos and who can see them |
 | [Simulation](docs/simulation.md) | The engines, the runner and the result card |
 | [Architecture](docs/architecture.md) | What the server owns and why it's built this way |
 | [Server](server/README.md) and [HTTP API](server/docs/api-v1.md) | Crates, CLI commands and endpoints |

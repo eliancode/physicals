@@ -9,6 +9,13 @@
 //!
 //! A field the server does not know is `null`; nothing is guessed. The log builds on the memory of the physical world
 //! (`observations.jsonl`) and is read back joined per print by `physical-server print-log`.
+//!
+//! For people there is also a folder (`[print_log] folder`) with one subfolder per print: `print.md` says the same in
+//! Markdown, and `photos/` holds the camera's photos when `photos = true`. `print.md` is only ever appended to, so
+//! what the person writes in it stays.
+//!
+//! **Nothing here leaves this computer.** These files are written to the local disk and no code sends them anywhere.
+//! Keep it that way: see `docs/print-log.md`, which promises it.
 
 use crate::queue::local_time;
 use crate::world::ObservedBy;
@@ -18,7 +25,7 @@ use physical_types::filament::Spool;
 use physical_types::printing::{PrintRequest, PrintRequestState};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use tokio::io::AsyncWriteExt;
 use tokio::sync::Mutex;
 
@@ -215,9 +222,14 @@ pub fn join(entries: &[PrintLogEntry]) -> Vec<JoinedPrint> {
     joined.into_iter().map(|(_, p)| p).collect()
 }
 
-/// The print log file. One line at a time, so writers never interleave.
+/// The photo taken once the print is over, in the print's `photos` folder.
+pub const AFTER_PRINT_PHOTO: &str = "after-print.jpg";
+
+/// The print log file, and the folder with one subfolder per print. One write at a time, so writers never interleave.
 pub struct PrintLog {
     path: PathBuf,
+    /// `None`: only the JSON lines are written.
+    folder: Option<PathBuf>,
     writing: Mutex<()>,
 }
 
@@ -225,22 +237,93 @@ impl PrintLog {
     pub fn new(path: PathBuf) -> Self {
         Self {
             path,
+            folder: None,
             writing: Mutex::new(()),
         }
     }
 
-    /// Append one line. The file is created by the first write.
+    /// Also keep a Markdown record of each print, and its photos, under `folder`.
+    pub fn with_folder(mut self, folder: PathBuf) -> Self {
+        self.folder = Some(folder);
+        self
+    }
+
+    /// Append one line, and the same to the print's `print.md`. The files are created by the first write.
     pub async fn append(&self, entry: &PrintLogEntry) -> std::io::Result<()> {
         let mut line = serde_json::to_vec(entry)?;
         line.push(b'\n');
         let _one_at_a_time = self.writing.lock().await;
-        let mut file = tokio::fs::OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(&self.path)
-            .await?;
-        file.write_all(&line).await?;
-        file.flush().await
+        append_to(&self.path, &line).await?;
+        let Some(folder) = &self.folder else {
+            return Ok(());
+        };
+        let (id, title, text) = match entry {
+            PrintLogEntry::Print(p) => (&p.request_id, p.title.as_str(), print_markdown(p)),
+            PrintLogEntry::Outcome(o) => (&o.request_id, "", outcome_markdown(o)),
+        };
+        let dir = print_folder(folder, id, title).await?;
+        let file = dir.join("print.md");
+        if matches!(entry, PrintLogEntry::Outcome(_)) && !tokio::fs::try_exists(&file).await? {
+            append_to(&file, format!("# Print {id}\n\n").as_bytes()).await?;
+        }
+        append_to(&file, text.as_bytes()).await
+    }
+
+    /// The print's `photos` folder, created if needed. `None` without a record folder.
+    pub async fn create_photos_dir(&self, req: &PrintRequest) -> std::io::Result<Option<PathBuf>> {
+        let Some(folder) = &self.folder else {
+            return Ok(None);
+        };
+        let _one_at_a_time = self.writing.lock().await;
+        let dir = print_folder(folder, req.id.as_str(), &req.title)
+            .await?
+            .join("photos");
+        private_dir(&dir).await?;
+        Ok(Some(dir))
+    }
+
+    /// The print's `photos` folder, if there is one. Creates nothing.
+    pub async fn photos_dir(&self, request_id: &str) -> Option<PathBuf> {
+        let dir = find_print_folder(self.folder.as_ref()?, request_id)
+            .await
+            .ok()??
+            .join("photos");
+        dir.is_dir().then_some(dir)
+    }
+
+    /// Save a photo of a running print, named after `at`.
+    pub async fn save_photo(&self, req: &PrintRequest, at: Ts, jpeg: &[u8]) -> std::io::Result<()> {
+        let time: String = local_time(at).chars().take(19).collect();
+        self.write_photo(req, &format!("{}.jpg", time.replace(':', "-")), jpeg)
+            .await
+    }
+
+    /// Save the photo of a print that is over, and show it in `print.md`.
+    pub async fn save_after_print_photo(
+        &self,
+        req: &PrintRequest,
+        jpeg: &[u8],
+    ) -> std::io::Result<()> {
+        self.write_photo(req, AFTER_PRINT_PHOTO, jpeg).await?;
+        let Some(folder) = &self.folder else {
+            return Ok(());
+        };
+        let _one_at_a_time = self.writing.lock().await;
+        let dir = print_folder(folder, req.id.as_str(), &req.title).await?;
+        let link = format!("![After the print](photos/{AFTER_PRINT_PHOTO})\n\n");
+        append_to(&dir.join("print.md"), link.as_bytes()).await
+    }
+
+    async fn write_photo(
+        &self,
+        req: &PrintRequest,
+        name: &str,
+        jpeg: &[u8],
+    ) -> std::io::Result<()> {
+        match self.create_photos_dir(req).await? {
+            Some(dir) => tokio::fs::write(dir.join(name), jpeg).await,
+            None => Ok(()),
+        }
     }
 
     /// Every line that reads as a record, in file order. A missing file is an empty log; a line that is not a record
@@ -261,6 +344,143 @@ impl PrintLog {
     pub async fn joined(&self) -> std::io::Result<Vec<JoinedPrint>> {
         Ok(join(&self.read().await?))
     }
+}
+
+async fn append_to(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let mut file = tokio::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+        .await?;
+    file.write_all(bytes).await?;
+    file.flush().await
+}
+
+/// Create `dir` so that only this user can open it: photos show the person's room.
+async fn private_dir(dir: &Path) -> std::io::Result<()> {
+    tokio::fs::DirBuilder::new()
+        .recursive(true)
+        .mode(0o700)
+        .create(dir)
+        .await
+}
+
+/// The id as the end of a folder name. An agent may have typed it, so nothing in it can name another folder.
+fn id_part(request_id: &str) -> String {
+    request_id
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
+        .take(64)
+        .collect()
+}
+
+async fn find_print_folder(folder: &Path, request_id: &str) -> std::io::Result<Option<PathBuf>> {
+    let ending = format!("_{}", id_part(request_id));
+    let mut entries = match tokio::fs::read_dir(folder).await {
+        Ok(entries) => entries,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(e),
+    };
+    while let Some(entry) = entries.next_entry().await? {
+        if entry.file_name().to_string_lossy().ends_with(&ending) {
+            return Ok(Some(entry.path()));
+        }
+    }
+    Ok(None)
+}
+
+/// The subfolder of one print, `<date>_<title>_<request id>`, created if it is not there. Its `.gitignore` ignores
+/// everything in it, so a record folder inside a repository is not committed by accident.
+async fn print_folder(folder: &Path, request_id: &str, title: &str) -> std::io::Result<PathBuf> {
+    if let Some(dir) = find_print_folder(folder, request_id).await? {
+        return Ok(dir);
+    }
+    let date: String = local_time(Ts::now()).chars().take(10).collect();
+    let words: String = title
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() {
+                c.to_ascii_lowercase()
+            } else {
+                ' '
+            }
+        })
+        .collect();
+    let mut name = words.split_whitespace().collect::<Vec<_>>().join("-");
+    name.truncate(40);
+    let name = match name.trim_end_matches('-') {
+        "" => "print",
+        name => name,
+    };
+    let dir = folder.join(format!("{date}_{name}_{}", id_part(request_id)));
+    private_dir(&dir).await?;
+    tokio::fs::write(dir.join(".gitignore"), "*\n").await?;
+    Ok(dir)
+}
+
+/// The text on one line, so it cannot break the Markdown around it.
+fn one_line(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// `print.md` for a print that ended. What the server does not know is left out.
+fn print_markdown(p: &PrintRecord) -> String {
+    let outcome = match p.outcome {
+        PrintOutcome::Done => "finished",
+        PrintOutcome::Failed => "failed",
+        PrintOutcome::Cancelled => "stopped",
+    };
+    let mut rows = vec![("Result", outcome.to_string())];
+    if let Some(reason) = &p.reason {
+        rows.push(("Why", reason.clone()));
+    }
+    rows.push(("Ended", p.at.clone()));
+    let printer = p.printer.name.as_ref().unwrap_or(&p.printer.device_id);
+    rows.push((
+        "Printer",
+        match &p.printer.model {
+            Some(model) if model != printer => format!("{printer} ({model})"),
+            _ => printer.clone(),
+        },
+    ));
+    let filament = [
+        Some(p.filament.material.clone()),
+        p.filament.color.clone(),
+        p.filament.brand.clone(),
+    ];
+    let filament: Vec<String> = filament.into_iter().flatten().collect();
+    rows.push(("Filament", filament.join(", ")));
+    rows.push(("Weight", format!("{:.1} g", p.weight_g)));
+    rows.push((
+        "Estimated time",
+        format!("{} min", p.print_time_s.estimated.div_ceil(60)),
+    ));
+    if let Some([x, y, z]) = p.size_mm {
+        rows.push(("Size", format!("{x:.1} x {y:.1} x {z:.1} mm")));
+    }
+    rows.push(("Preset family", p.preset.family.clone()));
+    if !p.settings_changed.is_empty() {
+        let settings: Vec<String> = p
+            .settings_changed
+            .iter()
+            .map(|(k, v)| format!("{k} = {v}"))
+            .collect();
+        rows.push(("Settings", settings.join(", ")));
+    }
+    rows.push(("Request", p.request_id.clone()));
+    let mut out = format!("# {}\n\n", one_line(&p.title));
+    for (name, value) in rows {
+        out += &format!("- **{name}:** {}\n", one_line(&value));
+    }
+    out + "\n"
+}
+
+fn outcome_markdown(o: &OutcomeRecord) -> String {
+    format!(
+        "**How it turned out** ({}): {}\n\n",
+        o.at,
+        one_line(&o.text)
+    )
 }
 
 #[cfg(test)]
@@ -455,5 +675,88 @@ mod tests {
         log.append(&outcome("preq_a", "Still good.")).await.unwrap();
         let back = log.read().await.unwrap();
         assert_eq!(back.len(), 2);
+    }
+
+    fn only_folder(dir: &Path) -> PathBuf {
+        let all: Vec<_> = std::fs::read_dir(dir)
+            .unwrap()
+            .map(|e| e.unwrap().path())
+            .collect();
+        assert_eq!(all.len(), 1, "{all:?}");
+        all[0].clone()
+    }
+
+    #[tokio::test]
+    async fn each_print_gets_a_private_folder_with_markdown_and_photos() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().join("prints");
+        let log = PrintLog::new(dir.path().join("print-log.jsonl")).with_folder(folder.clone());
+        let req = request("preq_a", "Hook v3");
+        assert!(log.photos_dir("preq_a").await.is_none());
+        assert!(!folder.exists(), "looking creates nothing");
+
+        log.save_photo(&req, Ts(1_000), b"one").await.unwrap();
+        log.append(&print("preq_a", PrintOutcome::Done))
+            .await
+            .unwrap();
+        log.save_after_print_photo(&req, b"two").await.unwrap();
+        let print_dir = only_folder(&folder);
+        let file = print_dir.join("print.md");
+        let mut by_hand = std::fs::read_to_string(&file).unwrap();
+        by_hand.push_str("My own note.\n\n");
+        std::fs::write(&file, by_hand).unwrap();
+        log.append(&outcome("preq_a", "Fits,\n# the clip holds."))
+            .await
+            .unwrap();
+
+        assert_eq!(only_folder(&folder), print_dir, "one folder per print");
+        let name = print_dir.file_name().unwrap().to_str().unwrap();
+        assert!(name.ends_with("_hook-v3_preq_a"), "{name}");
+        let text = std::fs::read_to_string(&file).unwrap();
+        assert!(
+            text.starts_with("# Hook v3\n\n- **Result:** finished\n"),
+            "{text}"
+        );
+        assert!(text.contains("- **Size:** 40.0 x 20.0 x 12.5 mm"), "{text}");
+        assert!(
+            text.contains("![After the print](photos/after-print.jpg)"),
+            "{text}"
+        );
+        assert!(text.contains("My own note."), "{text}");
+        assert!(text.ends_with("Fits, # the clip holds.\n\n"), "{text}");
+
+        let photos = log.photos_dir("preq_a").await.unwrap();
+        assert_eq!(std::fs::read_dir(&photos).unwrap().count(), 2);
+        assert_eq!(
+            std::fs::read(photos.join(AFTER_PRINT_PHOTO)).unwrap(),
+            b"two"
+        );
+        assert_eq!(
+            std::fs::read_to_string(print_dir.join(".gitignore")).unwrap(),
+            "*\n"
+        );
+        for d in [&folder, &print_dir, &photos] {
+            let mode = std::fs::metadata(d).unwrap().permissions().mode();
+            assert_eq!(mode & 0o077, 0, "only the user may open {}", d.display());
+        }
+    }
+
+    #[tokio::test]
+    async fn an_id_an_agent_made_up_cannot_leave_the_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().join("prints");
+        let log = PrintLog::new(dir.path().join("print-log.jsonl")).with_folder(folder.clone());
+        log.append(&outcome("preq_/../../../escaped", "Good."))
+            .await
+            .unwrap();
+        let print_dir = only_folder(&folder);
+        assert!(print_dir.join("print.md").exists());
+        let mut top: Vec<_> = std::fs::read_dir(dir.path())
+            .unwrap()
+            .map(|e| e.unwrap().file_name())
+            .collect();
+        top.sort();
+        assert_eq!(top, ["print-log.jsonl", "prints"]);
     }
 }

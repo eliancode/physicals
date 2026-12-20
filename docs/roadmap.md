@@ -24,7 +24,7 @@ can be dropped. If you want to work on something listed, open an issue first so 
   between engines (fluid and structure through preCICE), GPU checks beyond the `gpu` field in the catalog, a binary
   backend for engines on neither conda-forge nor PyPI, source distributions on PyPI, and a backtracking PyPI resolver.
 - **Print log fields.** The actual print time and the slicer preset names are `null` in the
-  [print log](simulation.md#the-print-itself-is-not-simulated) until the server can know them.
+  [print log](print-log.md) until the server can know them.
 - **A project system.** v1 only has the default layout in the briefing. Open question: should a project-init tool
   write the project's chosen layout into its docs once, so later agents read it instead of guessing?
 - **More printers.** The Elegoo Centauri Carbon 2 is the only built-in driver. Support is meant to grow gradually,

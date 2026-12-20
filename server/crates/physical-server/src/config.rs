@@ -22,8 +22,12 @@
 //! dir = "~/.local/share/physical-tools/sims"   # default: <data_dir>/sims; absolute path or ~/
 //! max_parallel_runs = 2          # simulator runs at once, 1..=16
 //!
-//! [print_log]                    # opt-in, off by default: each print's metadata and how it turned out
-//! enabled = false                # true: append to <data_dir>/print-log.jsonl (`physical-server print-log` reads it)
+//! [print_log]                    # opt-in, all off by default, and only ever written to this computer's disk:
+//! enabled = false                # true: keep a record of each print. Off switches off everything below too
+//! folder = "~/Documents/prints"  # default: <data_dir>/print-log. One folder per print, with print.md
+//! photos = false                 # true: photograph each print with the printer's camera, into that folder
+//! photo_every_s = 10             # seconds between photos; 0: only the one after the print
+//! show_photos_to_agent = false   # true: tell the agent where the photos are. What it opens goes to its AI provider
 //!
 //! [[devices]]
 //! id = "dev_cc2"
@@ -240,13 +244,57 @@ pub struct NotifySection {
     pub notify_send: Option<PathBuf>,
 }
 
-/// The opt-in print log. Off unless `enabled` is true.
-#[derive(Clone, Debug, Default, Deserialize)]
+/// The opt-in record of each print, kept on this computer. Everything is off unless `enabled` is true.
+#[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PrintLogSection {
-    /// When true, every print that ends is appended to `<data_dir>/print-log.jsonl`, with how it turned out.
+    /// When true, every print that ends is appended to `<data_dir>/print-log.jsonl` and gets a folder with a
+    /// `print.md`, with how it turned out. When false, nothing below has any effect.
     #[serde(default)]
     pub enabled: bool,
+    /// Where the folders of the prints go. Left out, `<data_dir>/print-log`.
+    pub folder: Option<PathBuf>,
+    /// Photograph each print with the printer's camera while it runs and once after it.
+    #[serde(default)]
+    pub photos: bool,
+    /// Seconds between two photos of a running print. 0: only the photo after the print.
+    #[serde(default = "default_photo_every_s")]
+    pub photo_every_s: u32,
+    /// Tell the agent whose print ended where its photos are. The agent sends what it opens to its AI provider, so this
+    /// is its own choice and `photos` does not imply it.
+    #[serde(default)]
+    pub show_photos_to_agent: bool,
+}
+
+impl Default for PrintLogSection {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            folder: None,
+            photos: false,
+            photo_every_s: default_photo_every_s(),
+            show_photos_to_agent: false,
+        }
+    }
+}
+
+fn default_photo_every_s() -> u32 {
+    10
+}
+
+impl PrintLogSection {
+    pub fn takes_photos(&self) -> bool {
+        self.enabled && self.photos
+    }
+
+    pub fn shows_photos_to_agent(&self) -> bool {
+        self.takes_photos() && self.show_photos_to_agent
+    }
+
+    /// The wait between two photos of a running print. `None`: only the photo after it.
+    pub fn photo_interval(&self) -> Option<std::time::Duration> {
+        (self.photo_every_s > 0).then(|| std::time::Duration::from_secs(self.photo_every_s.into()))
+    }
 }
 
 /// The root of this checkout, from the crate's manifest directory (`crates/physical-server` is two levels down).
@@ -349,6 +397,9 @@ impl Config {
         if let Some(p) = &mut self.sims.dir {
             *p = expand_home(p);
         }
+        if let Some(p) = &mut self.print_log.folder {
+            *p = expand_home(p);
+        }
         if let Some(p) = &mut self.slicer.orca_path {
             *p = expand_home(p);
         }
@@ -425,6 +476,14 @@ impl Config {
         self.data_dir.join("print-log.jsonl")
     }
 
+    /// Where each print's folder goes: `[print_log] folder`, else `<data_dir>/print-log`.
+    pub fn print_log_folder(&self) -> PathBuf {
+        self.print_log
+            .folder
+            .clone()
+            .unwrap_or_else(|| self.data_dir.join("print-log"))
+    }
+
     /// The simulation manager's store: `[sims] dir`, else `<data_dir>/sims`.
     pub fn sims_dir(&self) -> PathBuf {
         self.sims
@@ -453,6 +512,14 @@ impl Config {
             bail!(
                 "data_dir must be an absolute path (or start with ~/), got {}",
                 self.data_dir.display()
+            );
+        }
+        if let Some(dir) = &self.print_log.folder
+            && !dir.is_absolute()
+        {
+            bail!(
+                "[print_log] folder must be an absolute path (or start with ~/), got {}",
+                dir.display()
             );
         }
         if let Some(dir) = &self.sims.dir
@@ -582,6 +649,41 @@ mod tests {
             "typos are refused"
         );
         assert!(parse("[print_log]\nenabled = \"yes\"\n").is_err());
+    }
+
+    #[test]
+    fn photos_and_showing_them_are_each_their_own_choice() {
+        let log = |text: &str| parse(&format!("[print_log]\n{text}")).unwrap().print_log;
+        let off = parse("").unwrap().print_log;
+        assert!(!off.takes_photos() && !off.shows_photos_to_agent());
+        let record = log("enabled = true");
+        assert!(!record.takes_photos() && !record.shows_photos_to_agent());
+        let photos = log("enabled = true\nphotos = true");
+        assert!(photos.takes_photos() && !photos.shows_photos_to_agent());
+        assert_eq!(
+            photos.photo_interval(),
+            Some(std::time::Duration::from_secs(10))
+        );
+        let all = log("enabled = true\nphotos = true\nshow_photos_to_agent = true");
+        assert!(all.shows_photos_to_agent());
+        // `enabled` switches everything off, and no photos means none to show.
+        let closed = log("photos = true\nshow_photos_to_agent = true");
+        assert!(!closed.takes_photos() && !closed.shows_photos_to_agent());
+        assert!(!log("enabled = true\nshow_photos_to_agent = true").shows_photos_to_agent());
+        assert_eq!(log("photo_every_s = 0").photo_interval(), None);
+        assert!(parse("[print_log]\nphoto_every_s = -1\n").is_err());
+    }
+
+    #[test]
+    fn the_print_log_folder_defaults_into_the_data_directory() {
+        let c = parse("data_dir = \"/srv/physical\"").unwrap();
+        assert_eq!(
+            c.print_log_folder(),
+            PathBuf::from("/srv/physical/print-log")
+        );
+        let c = parse("[print_log]\nfolder = \"~/prints\"").unwrap();
+        assert_eq!(c.print_log_folder(), home().join("prints"));
+        assert!(parse("[print_log]\nfolder = \"prints\"\n").is_err());
     }
 
     #[test]

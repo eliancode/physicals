@@ -79,7 +79,7 @@ the rule list T3 Code reads.
 
 ## The camera
 
-`printer_snapshot` returns one JPEG from the printer's built-in camera as an image block; nothing is stored. It is a
+`printer_snapshot` returns one JPEG from the printer's built-in camera as an image block; the server stores nothing. It is a
 permission-needed capability, not a free read, because a camera sees the room and an agent that can look will look
 unasked. It has the same two layers as `start_print`.
 
@@ -89,6 +89,12 @@ every other start tells the printer not to record. (A start on the printer's own
 `export_time_lapse` saves the video of one such print, after it ended, into a project folder, and asks first. An
 installation from before this tool gets that prompt after `deploy/install.sh` runs again; `physical-update` does not change
 hooks.
+
+**Print log photos** are the one case where the camera runs without a prompt: the person switches them on for every print with
+`photos = true` under `[print_log]`. The server takes them, only while a print it started runs and once after it, and
+writes them to the person's disk. It needs no `camera` capability, because no agent takes part: an agent is told where
+the photos are only with the separate `show_photos_to_agent = true`. No code sends them anywhere. Changes must keep that
+true; [print-log.md](print-log.md) promises it.
 
 The time-lapse commands come from Elegoo's own client and community tools. They have been tested against a fake printer, not yet on
 a real one. The printer gives no live "recording" status: whether it recorded shows only in its history afterwards.
@@ -140,4 +146,5 @@ them.
 Remove `start_print` or `camera` from `extra` in `server.toml` and run `systemctl --user restart physical-server`;
 `physical-server doctor` reports the effective permissions. Restarting without `start_print` also stops background
 uploads and calls off scheduled starts. The requests stay queued; restoring the permission does not reschedule them.
+`[print_log] enabled = false` stops the [print log](print-log.md) and its photos.
 `deploy/uninstall.sh` removes the service and keeps your config and data.

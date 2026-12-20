@@ -7,6 +7,7 @@ use crate::config::Config;
 use crate::desktop::{BedPrompts, NotifySend};
 use crate::memory::PrintLogger;
 use crate::notify::{Notifier, T3Cli};
+use crate::photos::PrintPhotos;
 use physical_api::state::AppState;
 use physical_device::{DeviceConfig, DeviceRegistry, PluginConfig};
 use physical_device_cc2::Cc2Driver;
@@ -109,6 +110,23 @@ pub async fn build_app(config: &Config) -> anyhow::Result<App> {
     // Runs until the process exits: the watchers log printer state changes and run the queue.
     std::mem::forget(printing.spawn_watchers());
 
+    // ---- the opt-in print log: each print's metadata, how it turned out and its photos, on this computer's disk.
+    // Off unless `[print_log]` says so ----
+    let print_log = config.print_log.enabled.then(|| {
+        Arc::new(PrintLog::new(config.print_log_file()).with_folder(config.print_log_folder()))
+    });
+    let photos = print_log
+        .clone()
+        .filter(|_| config.print_log.takes_photos())
+        .map(|log| {
+            PrintPhotos::new(
+                log,
+                printing.clone(),
+                registry.clone(),
+                config.print_log.photo_interval(),
+            )
+        });
+
     // ---- calling the agent back when a print ends ----
     let t3_cli = config.t3_cli();
     let notifier = Notifier::open(
@@ -116,21 +134,20 @@ pub async fn build_app(config: &Config) -> anyhow::Result<App> {
         Some(t3_cli.clone()),
         Arc::new(T3Cli { path: t3_cli }),
         printing.clone(),
+        print_log
+            .clone()
+            .filter(|_| config.print_log.shows_photos_to_agent()),
     );
     notifier.spawn(store.events.clone());
 
     // ---- the memory of the physical world: every print that ends ----
     let world = Arc::new(WorldLog::new(data_dir.join("observations.jsonl")));
-    // ---- the opt-in print log: each print's metadata and how it turned out. Off unless `[print_log]` says so ----
-    let print_log = config
-        .print_log
-        .enabled
-        .then(|| Arc::new(PrintLog::new(config.print_log_file())));
     PrintLogger::new(
         world.clone(),
         printing.clone(),
         registry.clone(),
         print_log.clone(),
+        photos,
     )
     .spawn(store.events.clone());
 

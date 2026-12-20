@@ -1,10 +1,12 @@
 //! The server's own lines in the memory of the physical world: every print that ends, so "what has been printed" is
 //! complete even when no agent was there to write it down. Agents add how it turned out (`record_observation`).
 //!
-//! With the opt-in print log on (`[print_log]`), it also writes each print's `print` line there (see `print_log`).
+//! With the opt-in print log on (`[print_log]`), it also writes each print's `print` line there (see `print_log`), and
+//! with `photos = true` it has the print photographed from its start to its end (see `photos`).
 //!
 //! It listens to the live event feed. A print that ends while the server is down is not recorded.
 
+use crate::photos::PrintPhotos;
 use physical_device::DeviceLookup;
 use physical_printing::PrintService;
 use physical_store::EventStore;
@@ -27,6 +29,8 @@ pub struct PrintLogger {
     devices: Arc<dyn DeviceLookup>,
     /// `None` when the print log is off.
     print_log: Option<Arc<PrintLog>>,
+    /// `None` unless the person switched photos on.
+    photos: Option<Arc<PrintPhotos>>,
 }
 
 impl PrintLogger {
@@ -35,12 +39,14 @@ impl PrintLogger {
         printing: Arc<dyn PrintService>,
         devices: Arc<dyn DeviceLookup>,
         print_log: Option<Arc<PrintLog>>,
+        photos: Option<Arc<PrintPhotos>>,
     ) -> Arc<Self> {
         Arc::new(Self {
             world,
             printing,
             devices,
             print_log,
+            photos,
         })
     }
 
@@ -49,6 +55,9 @@ impl PrintLogger {
         let me = self.clone();
         let mut rx = events.subscribe();
         tokio::spawn(async move {
+            if let Some(photos) = &me.photos {
+                photos.resume().await;
+            }
             loop {
                 match rx.recv().await {
                     Ok(row) => {
@@ -78,6 +87,16 @@ impl PrintLogger {
     /// nothing was printed.
     async fn moved(&self, id: &PrintRequestId, to: PrintRequestState, reason: Option<String>) {
         use PrintRequestState::*;
+        if let Some(photos) = &self.photos {
+            if to == Running {
+                match self.printing.get(id).await {
+                    Ok(req) => photos.start(req).await,
+                    Err(e) => warn!(request = %id, "a print started but could not be read: {e}"),
+                }
+            } else if to.is_terminal() {
+                photos.stop(id);
+            }
+        }
         if !(matches!(to, Done | Failed) || (to == Cancelled && reason.is_some())) {
             return;
         }
@@ -99,6 +118,9 @@ impl PrintLogger {
         }
         if let Some(log) = &self.print_log {
             self.log_print(log, &req, to, reason).await;
+        }
+        if let Some(photos) = self.photos.clone() {
+            tokio::spawn(async move { photos.after_print(&req).await });
         }
     }
 
@@ -186,7 +208,7 @@ mod tests {
         let printing = Arc::new(FakePrinting::default());
         let devices = Arc::new(FakeDevices::default());
         (
-            PrintLogger::new(world.clone(), printing.clone(), devices, None),
+            PrintLogger::new(world.clone(), printing.clone(), devices, None, None),
             world,
             printing,
             dir,
@@ -274,7 +296,7 @@ mod tests {
         let devices = Arc::new(FakeDevices::new(vec![printer]));
         let log = Arc::new(PrintLog::new(dir.path().join("print-log.jsonl")));
         (
-            PrintLogger::new(world, printing.clone(), devices, Some(log.clone())),
+            PrintLogger::new(world, printing.clone(), devices, Some(log.clone()), None),
             printing,
             log,
             dir,
@@ -330,5 +352,153 @@ mod tests {
             "the memory still gets it"
         );
         assert!(!dir.path().join("print-log.jsonl").exists());
+    }
+
+    async fn until(what: &str, mut ok: impl AsyncFnMut() -> bool) {
+        for _ in 0..200 {
+            if ok().await {
+                return;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+        }
+        panic!("never happened: {what}");
+    }
+
+    /// The print log with photos every `every`, and one printer `cc2` whose camera works.
+    fn setup_with_photos(
+        every: Option<std::time::Duration>,
+    ) -> (
+        Arc<PrintLogger>,
+        Arc<FakePrinting>,
+        Arc<PrintLog>,
+        tempfile::TempDir,
+    ) {
+        let dir = tempfile::tempdir().unwrap();
+        let world = Arc::new(WorldLog::new(dir.path().join("observations.jsonl")));
+        let printing = Arc::new(FakePrinting::default());
+        let printer = FakePrinter::new("cc2", "Centauri Carbon 2");
+        printer.set_camera(Some("jpeg".into()));
+        let devices = Arc::new(FakeDevices::new(vec![printer]));
+        let log = Arc::new(
+            PrintLog::new(dir.path().join("print-log.jsonl")).with_folder(dir.path().join("log")),
+        );
+        let photos = PrintPhotos::new(log.clone(), printing.clone(), devices.clone(), every);
+        (
+            PrintLogger::new(
+                world,
+                printing.clone(),
+                devices,
+                Some(log.clone()),
+                Some(photos),
+            ),
+            printing,
+            log,
+            dir,
+        )
+    }
+
+    async fn photo_names(log: &PrintLog, id: &PrintRequestId) -> Vec<String> {
+        let Some(dir) = log.photos_dir(id.as_str()).await else {
+            return vec![];
+        };
+        std::fs::read_dir(dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().into_string().unwrap())
+            .collect()
+    }
+
+    #[tokio::test]
+    async fn a_print_is_photographed_while_it_runs_and_once_after_it() {
+        let every = std::time::Duration::from_millis(20);
+        let (logger, printing, log, dir) = setup_with_photos(Some(every));
+        let egg = request(&printing, "Egg");
+        assert!(!dir.path().join("log").exists(), "no photos while it waits");
+        printing
+            .start_request(&egg, true, true, false)
+            .await
+            .unwrap();
+        logger.moved(&egg, PrintRequestState::Running, None).await;
+        until("a photo of the running print", async || {
+            !photo_names(&log, &egg).await.is_empty()
+        })
+        .await;
+        logger.moved(&egg, PrintRequestState::Done, None).await;
+        until("the photo after the print", async || {
+            photo_names(&log, &egg)
+                .await
+                .contains(&physical_tools::AFTER_PRINT_PHOTO.to_string())
+        })
+        .await;
+        // Let a photo that was already being taken land, then nothing more may come.
+        tokio::time::sleep(every * 2).await;
+        for name in photo_names(&log, &egg).await {
+            std::fs::remove_file(log.photos_dir(egg.as_str()).await.unwrap().join(name)).unwrap();
+        }
+        tokio::time::sleep(every * 10).await;
+        assert!(
+            photo_names(&log, &egg).await.is_empty(),
+            "the camera is left alone once the print is over"
+        );
+    }
+
+    #[tokio::test]
+    async fn the_photos_stop_even_when_the_end_of_the_print_is_not_heard() {
+        let every = std::time::Duration::from_millis(20);
+        let (logger, printing, log, _dir) = setup_with_photos(Some(every));
+        let egg = request(&printing, "Egg");
+        printing
+            .start_request(&egg, true, true, false)
+            .await
+            .unwrap();
+        logger.moved(&egg, PrintRequestState::Running, None).await;
+        until("a photo of the running print", async || {
+            !photo_names(&log, &egg).await.is_empty()
+        })
+        .await;
+        printing.cancel(&egg, Actor::Person).await.unwrap();
+        tokio::time::sleep(every * 2).await;
+        for name in photo_names(&log, &egg).await {
+            std::fs::remove_file(log.photos_dir(egg.as_str()).await.unwrap().join(name)).unwrap();
+        }
+        tokio::time::sleep(every * 10).await;
+        assert!(photo_names(&log, &egg).await.is_empty());
+    }
+
+    #[tokio::test]
+    async fn with_no_interval_there_is_only_the_photo_after_the_print() {
+        let (logger, printing, log, _dir) = setup_with_photos(None);
+        let egg = request(&printing, "Egg");
+        printing
+            .start_request(&egg, true, true, false)
+            .await
+            .unwrap();
+        logger.moved(&egg, PrintRequestState::Running, None).await;
+        logger.moved(&egg, PrintRequestState::Done, None).await;
+        until("the photo after the print", async || {
+            !photo_names(&log, &egg).await.is_empty()
+        })
+        .await;
+        assert_eq!(
+            photo_names(&log, &egg).await,
+            [physical_tools::AFTER_PRINT_PHOTO]
+        );
+    }
+
+    #[tokio::test]
+    async fn a_print_that_was_running_before_a_restart_is_picked_up() {
+        let every = std::time::Duration::from_millis(20);
+        let (logger, printing, log, _dir) = setup_with_photos(Some(every));
+        let egg = request(&printing, "Egg");
+        let waiting = request(&printing, "Waiting");
+        printing
+            .start_request(&egg, true, true, false)
+            .await
+            .unwrap();
+        logger.spawn(Arc::new(physical_api::fakes::FakeEventStore::default()));
+        until("a photo of the running print", async || {
+            !photo_names(&log, &egg).await.is_empty()
+        })
+        .await;
+        assert!(log.photos_dir(waiting.as_str()).await.is_none());
     }
 }

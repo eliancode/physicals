@@ -245,19 +245,5 @@ picks the folder. `--cwd` defaults to the current folder, and `--timeout` is in 
 Predicting how the printer prints a part (warping, sagging overhangs, weak layers) is not simulated. The slicer already
 says whether a part can be printed, and no available model predicts the rest well enough to be worth it.
 
-What is built instead is an **opt-in print log**, off by default. Turn it on in `server.toml`:
-
-```toml
-[print_log]
-enabled = false                # true: append to <data_dir>/print-log.jsonl
-```
-
-- The server writes a `print` line when a print ends (done, failed or cancelled), with the printer, filament, preset
-  family, settings changed, weight, estimated time and size from the print request.
-- An agent writes an `outcome` line when the person says how the print turned out (`record_observation` with the
-  print request's id).
-- `physical-server print-log [--json]` shows the two joined per print. A field the server does not know is `null`, not a
-  guess: today that is the actual print time and the names of the slicer presets (only their family is known).
-
-It builds on the [memory of the physical world](agents.md#the-memory-of-the-physical-world) and stays on the machine.
-Later, it could help build a model of how this printer prints.
+What is built instead is an optional [print log](print-log.md): a record of each print and how it turned out, with photos
+if you want them. It is off by default and stays on your computer.
