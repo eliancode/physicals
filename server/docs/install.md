@@ -49,8 +49,8 @@ Logs: `journalctl --user -u physical-server -f`. Remove with `deploy/uninstall.s
 
 ## Project folders
 
-Agents may use the folders that `roots` lists in `server.toml` (default `~/Repos`). The service can write only where its
-unit allows, so after changing `roots` run:
+Agents may use the folders that `roots` lists in `server.toml` (default `~/Repos`, and `~/.t3/scratch` for T3 Code's
+threads without a project, if it exists). The service can write only where its unit allows, so after changing `roots` run:
 
     physical-server allow-roots                  # opens exactly the configured roots to the service
     systemctl --user restart physical-server

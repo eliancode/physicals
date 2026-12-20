@@ -63,20 +63,22 @@ async fn resolve_inside(
             ToolError::Failed(format!("Cannot open `{requested}`: {e}"))
         }
     })?;
-    let mut any_root = false;
+    let mut allowed = Vec::new();
     for root in roots {
         let Ok(root) = tokio::fs::canonicalize(root).await else {
             continue;
         };
-        any_root = true;
         if resolved.starts_with(&root) {
             return Ok(resolved);
         }
+        allowed.push(format!("`{}`", root.display()));
     }
-    Err(ToolError::InvalidInput(if any_root {
+    Err(ToolError::InvalidInput(if !allowed.is_empty() {
         format!(
-            "`{requested}` is outside the folders this server may use. Tools may only use files inside your \
-             project folder; copy the file into it first."
+            "`{requested}` is outside the folders this server may use, which are {}. Put the file in your project \
+             inside one of them. If your project is somewhere else, the person can add its folder to `roots` in \
+             `server.toml`; do not change that yourself.",
+            allowed.join(", ")
         )
     } else {
         "This server has no project folder it can use (`roots` in the server config is empty or missing). \
@@ -209,7 +211,8 @@ mod tests {
         ] {
             let err = resolve_existing(&roots, &bad).await.unwrap_err();
             assert!(
-                matches!(&err, ToolError::InvalidInput(m) if m.contains("outside the folders")),
+                matches!(&err, ToolError::InvalidInput(m) if m.contains("outside the folders")
+                    && m.contains(&format!("`{}`", abs(&ws.canonicalize().unwrap())))),
                 "{bad}: {err:?}"
             );
         }
