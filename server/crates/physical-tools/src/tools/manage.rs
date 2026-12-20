@@ -32,7 +32,7 @@ pub(super) fn print_error(what: &str, e: PrintError) -> ToolError {
     }
 }
 
-async fn request_or_explain(
+pub(super) async fn request_or_explain(
     printing: &dyn PrintService,
     id: &PrintRequestId,
 ) -> Result<PrintRequest, ToolError> {

@@ -1372,3 +1372,25 @@ async fn stale_start_blocked_reason_is_cleared_for_a_new_schedule() {
         "{reasons:?}"
     );
 }
+
+#[tokio::test]
+async fn only_a_print_filed_with_a_time_lapse_is_recorded() {
+    for asked in [false, true] {
+        let rig = Rig::new().await;
+        let new = crate::NewPrintRequest {
+            time_lapse: asked,
+            ..rig.new_request().await
+        };
+        let r = rig.mgr.file_request(new).await.unwrap();
+        assert_eq!(r.time_lapse, asked);
+        assert!(
+            rig.printer().time_lapse_starts.lock().unwrap().is_empty(),
+            "filing records and starts nothing"
+        );
+        rig.mgr
+            .start_next(&rig.printer().id(), true, true, false)
+            .await
+            .unwrap();
+        assert_eq!(*rig.printer().time_lapse_starts.lock().unwrap(), [asked]);
+    }
+}

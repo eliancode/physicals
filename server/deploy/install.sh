@@ -244,12 +244,12 @@ else
 fi
 
 # ---- e. Claude Code ask hook -----------------------------------------------------------------------------------------
-# start_print, cancel_print and printer_snapshot (the camera) always ask the person, through a PreToolUse hook that answers "ask". Not a permissions.ask
+# start_print, cancel_print, printer_snapshot and export_time_lapse (the camera) always ask the person, through a PreToolUse hook that answers "ask". Not a permissions.ask
 # rule: with any `mcp__` ask rule present, T3 Code stops treating read-only MCP App tools as read-only and pops up
 # "Allow physical to run preview_data?" on every layer page of the viewer. The old rules are removed (only ours).
 HOOK_SRC="$HERE/deploy/ask-print.sh"
 HOOK_DST="$HOME/.claude/hooks/physical-ask-print.sh"
-HOOK_MATCHER='mcp__physical__(start_print|cancel_print|printer_snapshot)'
+HOOK_MATCHER='mcp__physical__(start_print|cancel_print|printer_snapshot|export_time_lapse)'
 merge_ask_hook() {
   jq --arg cmd "$HOOK_DST" --arg matcher "$HOOK_MATCHER" '
     .permissions = (.permissions // {})

@@ -15,7 +15,7 @@ def prompt(tool, **args):
 
 class ApprovalTests(unittest.TestCase):
     def test_sensitive_calls_always_ask_even_with_confirmations_supplied(self):
-        for name in ("start_print", "cancel_print", "printer_snapshot"):
+        for name in ("start_print", "cancel_print", "printer_snapshot", "export_time_lapse"):
             with self.subTest(tool=name):
                 response = prompt(name, bed_clear=True, filament_loaded=True)
                 decision = json.loads(response)["hookSpecificOutput"]

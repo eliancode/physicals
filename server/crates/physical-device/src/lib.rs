@@ -43,6 +43,19 @@ pub enum DeviceError {
 pub struct StartOptions {
     /// Run the printer's full bed leveling first. Off by default (per-print choice, never persistent).
     pub level_bed: bool,
+    /// Record a time-lapse with the printer's camera. Off unless the person asked for it on this print.
+    pub time_lapse: bool,
+}
+
+/// The time-lapse a printer holds of one print.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum TimeLapse {
+    /// The printer has no recording of that print.
+    NotRecorded,
+    /// The printer is making the video. Ask again later.
+    Rendering,
+    /// The video file.
+    Ready(Bytes),
 }
 
 /// A connected printer. Every driver (compiled in or a plugin) implements this one standard.
@@ -66,6 +79,13 @@ pub trait PrinterDevice: Send + Sync {
     async fn snapshot(&self) -> Result<Bytes> {
         Err(DeviceError::Unsupported(
             "this printer has no camera the server can read".into(),
+        ))
+    }
+    /// The time-lapse of the latest print of `file_name`, for a printer whose profile says `time_lapse`. May make
+    /// the printer render the video first, so a driver refuses it while a job runs.
+    async fn time_lapse(&self, _file_name: &str) -> Result<TimeLapse> {
+        Err(DeviceError::Unsupported(
+            "the server cannot get time-lapses from this printer".into(),
         ))
     }
 }

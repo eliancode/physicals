@@ -102,7 +102,7 @@ background. The installer:
   `cc2.access_code` (mode 600)
 - installs and starts the `physical-server` systemd user unit
 - adds a `PreToolUse` hook to `~/.claude/settings.json` that makes Claude Code ask the person before each
-  `start_print`, `cancel_print` and `printer_snapshot` call. It backs up the file first.
+  `start_print`, `cancel_print`, `printer_snapshot` and `export_time_lapse` call. It backs up the file first.
 
 Then point updates at what you installed. You built `main`, and `physical-update` follows numbered releases unless it is
 told otherwise:

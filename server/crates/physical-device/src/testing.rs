@@ -147,6 +147,7 @@ impl FakePrinter {
                 nozzle_mm: cfg.nozzle_mm,
                 preset_family: cfg.preset_family.clone(),
                 materials: cfg.materials.clone(),
+                time_lapse: false,
             },
             tx,
             inner: Mutex::new(Inner {
@@ -590,9 +591,15 @@ mod tests {
         assert_eq!(p.uploaded_files(), ["part.gcode"]);
         assert_eq!(p.file_contents("part.gcode").unwrap(), gcode());
 
-        p.start("part.gcode", StartOptions { level_bed: true })
-            .await
-            .unwrap();
+        p.start(
+            "part.gcode",
+            StartOptions {
+                level_bed: true,
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
         let s = p.status().await.unwrap();
         assert_eq!(s.state, PrinterState::Preparing);
         assert_eq!(s.job_file.as_deref(), Some("part.gcode"));

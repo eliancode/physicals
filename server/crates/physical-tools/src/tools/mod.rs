@@ -18,6 +18,7 @@ mod show;
 mod sims;
 mod simulation_card;
 mod slice;
+mod time_lapse;
 
 use crate::{ToolError, ToolRegistry};
 use physical_device::DeviceLookup;
@@ -85,6 +86,7 @@ pub fn standard_registry(deps: ToolDeps) -> ToolRegistry {
         Arc::new(devices::ListDevices::new(&deps)),
         Arc::new(devices::PrinterStatus::new(&deps)),
         Arc::new(devices::PrinterSnapshot::new(&deps)),
+        Arc::new(time_lapse::ExportTimeLapse::new(&deps)),
         Arc::new(print::QueueStatus::new(&deps)),
         Arc::new(show::ShowCard::new(&deps)),
         Arc::new(devices::ListFilament::new(&deps)),
@@ -167,12 +169,13 @@ mod tests {
     use physical_types::permissions::{Capability, PermissionMode};
 
     /// Every standard tool and the capability it must need, in name order. A new tool must be added here on purpose.
-    const EXPECTED: [(&str, Capability); 33] = [
+    const EXPECTED: [(&str, Capability); 34] = [
         ("add_spool", Capability::ManageFilament),
         ("cad_build", Capability::RunCad),
         ("cancel_print", Capability::StartPrint),
         ("cancel_simulation", Capability::Simulate),
         ("clean_simulator_cache", Capability::Simulate),
+        ("export_time_lapse", Capability::Camera),
         ("file_feedback", Capability::Feedback),
         ("file_print_request", Capability::RequestPrint),
         ("install_simulator", Capability::Simulate),

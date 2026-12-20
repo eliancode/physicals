@@ -9,7 +9,7 @@ its own and cannot do the one irreversible thing, starting a print, without a pe
    are not part of any permission mode; only `extra = ["start_print", "camera"]` in `server.toml` grants them. Without that line the server
    refuses the call itself.
 2. **The harness asks the person, every call.** `deploy/install.sh` installs a Claude Code `PreToolUse` hook
-   (`~/.claude/hooks/physical-ask-print.sh`) on `mcp__physical__(start_print|cancel_print|printer_snapshot)` that
+   (`~/.claude/hooks/physical-ask-print.sh`) on `mcp__physical__(start_print|cancel_print|printer_snapshot|export_time_lapse)` that
    answers "ask". The harness then shows its own approval prompt in the thread. This holds in "full access" modes too:
    a hook's decision is enforced even when ordinary permission prompts are skipped.
 3. **The server's own G-code review.** `file_print_request` parses the G-code itself and refuses to file a request that
@@ -82,6 +82,16 @@ the rule list T3 Code reads.
 `printer_snapshot` returns one JPEG from the printer's built-in camera as an image block; nothing is stored. It is a
 permission-needed capability, not a free read, because a camera sees the room and an agent that can look will look
 unasked. It has the same two layers as `start_print`.
+
+**Time-lapses** are recorded only when the person asks for one: the agent files the print with `time_lapse: true`, which
+needs `camera` too. The choice belongs to that request, the confirmation on its card says that the camera records, and
+every other start tells the printer not to record. (A start on the printer's own screen uses the setting there.)
+`export_time_lapse` saves the video of one such print, after it ended, into a project folder, and asks first. An
+installation from before this tool gets that prompt after `deploy/install.sh` runs again; `physical-update` does not change
+hooks.
+
+The time-lapse commands come from Elegoo's own client and community tools. They have been tested against a fake printer, not yet on
+a real one. The printer gives no live "recording" status: whether it recorded shows only in its history afterwards.
 
 ## What this does not protect against
 

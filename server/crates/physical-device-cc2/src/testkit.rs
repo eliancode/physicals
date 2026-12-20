@@ -47,6 +47,8 @@ pub(crate) struct FakeState {
     pub files: HashMap<String, u64>,
     /// Override the file-detail reply to simulate incomplete firmware responses.
     pub file_detail: Option<Value>,
+    /// The print history, answered by method 1036.
+    pub history: Vec<Value>,
     pub register_error: Option<String>,
     /// How many registrations it accepted.
     pub registrations: usize,
@@ -125,6 +127,7 @@ impl FakeCc2 {
         let code = st.errors.get(&method).copied().unwrap_or(0);
         let mut result = match method {
             1002 => st.status.clone(),
+            1036 => json!({"history_task_list": st.history}),
             1046 => match params["filename"].as_str().and_then(|f| st.files.get(f)) {
                 Some(size) => json!({"size": size}),
                 None => json!({}),

@@ -184,7 +184,11 @@ impl BedPrompts {
             next.title,
             next.summary.time_s.div_ceil(60),
             next.summary.material
-        );
+        ) + if next.time_lapse {
+            "\nThe printer's camera records a time-lapse."
+        } else {
+            ""
+        };
         let pressed = self
             .desktop
             .show(

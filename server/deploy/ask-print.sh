@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Claude Code PreToolUse hook for start_print, cancel_print and printer_snapshot: always ask the person,
-# also in Full access.
+# Claude Code PreToolUse hook for start_print, cancel_print, printer_snapshot and export_time_lapse: always ask
+# the person, also in Full access.
 # Installed by install.sh to ~/.claude/hooks/physical-ask-print.sh and wired to the matcher
-# mcp__physical__(start_print|cancel_print|printer_snapshot).
+# mcp__physical__(start_print|cancel_print|printer_snapshot|export_time_lapse).
 #
 # Why a hook and not a `permissions.ask` rule: T3 Code treats every MCP App tool call as needing approval as soon as
 # any `ask` or `deny` rule for an `mcp__` tool exists, because it cannot tell which tool the rule covers. That made the
@@ -20,6 +20,7 @@ case "$tool" in
     fi ;;
   *cancel_print) reason="Cancel this job? This stops a running print or removes a waiting job from the queue." ;;
   *printer_snapshot) reason="Take a photo inside the printer? The camera image will be shared in this chat." ;;
+  *export_time_lapse) reason="Save this print's time-lapse video into the project? It shows the inside of the printer." ;;
   *) exit 0 ;;
 esac
 jq -nc --arg r "$reason" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "ask", permissionDecisionReason: $r}}'

@@ -460,6 +460,7 @@ async fn real_orca_slices_every_printer_and_passes_gcode_checks() {
                         nozzle_mm: fam.nozzle_mm.unwrap(),
                         preset_family: fam.family.clone(),
                         materials: fam.materials.clone(),
+                        time_lapse: false,
                     };
                     let report = physical_gcode::analyze(&gcode, &profile, "PLA");
                     let fails: Vec<String> = report
@@ -640,6 +641,7 @@ async fn real_orca_slices_every_material_and_quality_across_brands() {
                         nozzle_mm: fam.nozzle_mm.unwrap(),
                         preset_family: fam.family.clone(),
                         materials: fam.materials.clone(),
+                        time_lapse: false,
                     };
                     let report = physical_gcode::analyze(&gcode, &profile, mat);
                     let fails: Vec<String> = report

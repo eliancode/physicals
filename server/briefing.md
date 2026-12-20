@@ -161,3 +161,6 @@ printer_snapshot takes one photo with the printer's camera (the inside of the
 printer, from the side). The person is asked to approve every call, so use it
 only when you need to look: the first layer, a part that came off, something
 wrong. Never to poll, and never to decide the bed is clear: a person judges that.
+When the person asks for a time-lapse, file the print with time_lapse: true.
+Nothing is recorded otherwise. After the print, export_time_lapse saves the
+video; it needs an idle printer and a few minutes. Keep it out of git.

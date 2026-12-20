@@ -94,6 +94,9 @@ pub struct PrintRequest {
     pub summary: PrintSummary,
     /// The spool the person is expected to have loaded.
     pub spool_id: Option<SpoolId>,
+    /// The person asked for a time-lapse of this print, recorded by the printer's camera.
+    #[serde(default)]
+    pub time_lapse: bool,
     pub state: PrintRequestState,
     pub created: Ts,
     pub updated: Ts,

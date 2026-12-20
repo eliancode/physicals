@@ -17,7 +17,7 @@ use bytes::Bytes;
 use physical_device::DeviceLookup;
 use physical_printing::{NewPrintRequest, PrintError, PrintService};
 use physical_store::BlobStore;
-use physical_types::permissions::Capability;
+use physical_types::permissions::{Capability, Decision};
 use physical_types::printing::{MAX_FILE_NAME, PrintRequestState, check_file_name};
 use physical_types::{BlobRef, DeviceId, PrintRequestId, SpoolId};
 use serde::Deserialize;
@@ -202,6 +202,8 @@ struct FileInput {
     settings: BTreeMap<String, Value>,
     spool_id: Option<String>,
     notify_thread_id: Option<String>,
+    #[serde(default)]
+    time_lapse: bool,
 }
 
 /// `1 h 5 min`, or `12 min` under an hour.
@@ -234,7 +236,7 @@ impl Tool for FilePrintRequest {
          sliced file as exactly one of `gcode_sha256` (from `slice_model`) or `gcode_path` (the absolute path \
          of the .gcode file in your project). Give `notify_thread_id` (your thread id), so you are told when it moves in the queue and how it ends. Optionally add `model_sha256` or `model_path` (absolute path) so \
          the person gets a 3D preview of the model, `settings` (the key slicer settings you chose, as name to \
-         value, shown to the person), and `spool_id` (from `list_filament`) for the spool you expect. The server \
+         value, shown to the person), and `spool_id` (from `list_filament`) for the spool you expect. Set `time_lapse` only when the person asked for a video of this print. The server \
          reads the G-code itself and refuses to file a request whose file fails its safety checks; the error \
          says what to fix. File one request per distinct print; do not file duplicates. The result has the \
          `request_id`, a `summary`, the `checks`, a `viewer` and a `picture` of the part (a PNG file). After filing, stop and tell the person it is \
@@ -261,7 +263,8 @@ impl Tool for FilePrintRequest {
                     "additionalProperties": {"type": ["string", "number", "boolean"]}
                 },
                 "spool_id": {"type": "string", "description": "Optional: id of the filament spool you expect, from `list_filament`."},
-                "notify_thread_id": {"type": "string", "description": "The id of the thread you run in (`echo $T3CODE_THREAD_ID`). The server messages it when the print moves in the queue or ends (done, failed or cancelled)."}
+                "notify_thread_id": {"type": "string", "description": "The id of the thread you run in (`echo $T3CODE_THREAD_ID`). The server messages it when the print moves in the queue or ends (done, failed or cancelled)."},
+                "time_lapse": {"type": "boolean", "description": "Record a time-lapse with the printer's camera. Only when the person asked for one; never suggest it was recorded otherwise. Needs a printer with `can_record_time_lapse` in `list_devices`. After the print, `export_time_lapse` saves the video. Default false."}
             }
         })
     }
@@ -314,6 +317,14 @@ impl Tool for FilePrintRequest {
                 }
             )));
         };
+        if input.time_lapse && ctx.permissions.decide(Capability::Camera) != Decision::Allow {
+            return Err(ToolError::Denied(
+                "`time_lapse` records with the printer's camera, which needs the `camera` capability. The person \
+                 can add it to `extra` in the server's config. Nothing was filed; leave `time_lapse` out to file \
+                 the print without a video."
+                    .into(),
+            ));
+        }
         let profile = device.profile().clone();
         let printer_name = device.info().name.clone();
 
@@ -362,6 +373,7 @@ impl Tool for FilePrintRequest {
                 preset_family: input.preset_family.trim().to_string(),
                 settings,
                 spool_id: input.spool_id.filter(|s| !s.trim().is_empty()).map(|s| SpoolId::from(s.trim())),
+                time_lapse: input.time_lapse,
             })
             .await
             .map_err(|e| match e {
@@ -415,6 +427,7 @@ impl Tool for FilePrintRequest {
                 "state": req.state,
             },
             "settings": req.summary.settings,
+            "time_lapse": req.time_lapse,
             "checks": checks,
             "viewer": viewer("gcode", &req.gcode.sha256),
             "picture": picture,
@@ -522,6 +535,25 @@ mod tests {
             .unwrap();
         assert!(out["picture"].is_null(), "this G-code has no picture");
         assert!(out["message"].as_str().unwrap().contains("NO card"));
+    }
+
+    #[tokio::test]
+    async fn a_time_lapse_is_off_by_default_and_needs_the_camera_capability() {
+        let f = Fixture::new();
+        let (file, queue) = tools(&f);
+        let mut ctx = f.ctx(PermissionMode::Plan);
+        let out = file.call(&ctx, base(&f)).await.unwrap();
+        assert_eq!(out["time_lapse"], false);
+        let mut input = base(&f);
+        input["time_lapse"] = json!(true);
+        let denied = file.call(&ctx, input.clone()).await.unwrap_err();
+        assert!(matches!(denied, ToolError::Denied(_)), "{denied:?}");
+        assert_eq!(f.printing.filed.lock().unwrap().len(), 1);
+        ctx.permissions.extra.insert(Capability::Camera);
+        let out = file.call(&ctx, input).await.unwrap();
+        assert_eq!(out["time_lapse"], true);
+        let queued = queue.call(&ctx, json!({})).await.unwrap();
+        assert_eq!(queued["queue"][1]["time_lapse"], true);
     }
 
     #[tokio::test]

@@ -19,6 +19,8 @@ use tokio::net::TcpStream;
 
 pub(crate) const CHUNK_BYTES: usize = 1 << 20;
 const MAX_RESPONSE_BODY: usize = 1 << 20;
+/// The largest time-lapse taken from the printer.
+const MAX_VIDEO: usize = 256 << 20;
 const MAX_LINE: u64 = 8192;
 
 /// What a finished upload looked like, for verification.
@@ -31,6 +33,8 @@ pub(crate) struct Receipt {
 #[async_trait]
 pub(crate) trait Uploader: Send + Sync {
     async fn upload(&self, file_name: &str, data: &Bytes) -> Result<Receipt, DeviceError>;
+    /// Fetch a time-lapse video by the address the print history gives for it.
+    async fn download_video(&self, url: &str) -> Result<Bytes, DeviceError>;
 }
 
 /// A file name the printer's storage and an HTTP header can both take: ASCII letters, digits and `._-+() `.
@@ -73,6 +77,8 @@ pub(crate) struct HttpUploader {
     pub connect_timeout: Duration,
     /// Per chunk: sending it and reading the answer.
     pub chunk_timeout: Duration,
+    /// For a whole download.
+    pub download_timeout: Duration,
 }
 
 impl HttpUploader {
@@ -84,8 +90,56 @@ impl HttpUploader {
             chunk_bytes: CHUNK_BYTES,
             connect_timeout: Duration::from_secs(10),
             chunk_timeout: Duration::from_secs(60),
+            download_timeout: Duration::from_secs(300),
         }
     }
+
+    async fn connect(&self) -> Result<TcpStream, DeviceError> {
+        let at = format!("the printer's file port {}:{}", self.host, self.port);
+        let connecting = TcpStream::connect((self.host.as_str(), self.port));
+        match tokio::time::timeout(self.connect_timeout, connecting).await {
+            Err(_) => Err(DeviceError::Unreachable(format!(
+                "could not connect to {at} within {:?}",
+                self.connect_timeout
+            ))),
+            Ok(Err(e)) => Err(DeviceError::Unreachable(format!(
+                "could not connect to {at}: {e}"
+            ))),
+            Ok(Ok(stream)) => Ok(stream),
+        }
+    }
+}
+
+/// The file an address from the print history names: its `file_name` parameter, the path of a full URL, or the
+/// address itself. The host in it is dropped, because the access code only ever goes to the configured printer.
+fn video_file(url: &str) -> &str {
+    let url = url.trim();
+    if let Some((_, rest)) = url.split_once("file_name=") {
+        return rest.split(['&', '#']).next().unwrap_or(rest);
+    }
+    match url.split_once("://") {
+        Some((_, rest)) => rest.find('/').map_or("", |i| &rest[i..]),
+        None => url,
+    }
+}
+
+/// Percent-encode everything but unreserved characters and `/`. `keep_escapes` leaves a `%XX` that is there already.
+fn encode(value: &str, keep_escapes: bool) -> String {
+    let bytes = value.as_bytes();
+    let mut out = String::with_capacity(bytes.len());
+    for (i, &b) in bytes.iter().enumerate() {
+        let encoded = keep_escapes
+            && b == b'%'
+            && bytes
+                .get(i + 1..i + 3)
+                .is_some_and(|h| h.iter().all(u8::is_ascii_hexdigit));
+        if encoded || b.is_ascii_alphanumeric() || b"-._~/".contains(&b) {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
 }
 
 struct Response {
@@ -114,7 +168,10 @@ fn invalid(msg: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, msg.to_string())
 }
 
-async fn read_response<R: AsyncBufRead + Unpin>(r: &mut R) -> io::Result<Response> {
+async fn read_response<R: AsyncBufRead + Unpin>(
+    r: &mut R,
+    max_body: usize,
+) -> io::Result<Response> {
     let status_line = read_line(r).await?;
     let mut parts = status_line.split_whitespace();
     let version = parts.next().unwrap_or("");
@@ -167,11 +224,7 @@ async fn read_response<R: AsyncBufRead + Unpin>(r: &mut R) -> io::Result<Respons
                 while !read_line(r).await?.is_empty() {}
                 break;
             }
-            if body
-                .len()
-                .checked_add(size)
-                .is_none_or(|n| n > MAX_RESPONSE_BODY)
-            {
+            if body.len().checked_add(size).is_none_or(|n| n > max_body) {
                 return Err(invalid("response body too large"));
             }
             let start = body.len();
@@ -182,7 +235,7 @@ async fn read_response<R: AsyncBufRead + Unpin>(r: &mut R) -> io::Result<Respons
             }
         }
     } else if let Some(n) = content_length {
-        if n > MAX_RESPONSE_BODY {
+        if n > max_body {
             return Err(invalid("response body too large"));
         }
         body.resize(n, 0);
@@ -191,10 +244,10 @@ async fn read_response<R: AsyncBufRead + Unpin>(r: &mut R) -> io::Result<Respons
         // Delimited by the connection closing: it cannot carry another request.
         keep_alive = false;
         (&mut *r)
-            .take(MAX_RESPONSE_BODY as u64 + 1)
+            .take(max_body as u64 + 1)
             .read_to_end(&mut body)
             .await?;
-        if body.len() > MAX_RESPONSE_BODY {
+        if body.len() > max_body {
             return Err(invalid("response body too large"));
         }
     }
@@ -218,23 +271,7 @@ impl Uploader for HttpUploader {
         let md5 = md5_hex(data);
         let ranges = chunk_ranges(total, self.chunk_bytes);
 
-        let stream = tokio::time::timeout(
-            self.connect_timeout,
-            TcpStream::connect((self.host.as_str(), self.port)),
-        )
-        .await
-        .map_err(|_| {
-            DeviceError::Unreachable(format!(
-                "could not connect to the printer's upload port {}:{} within {:?}",
-                self.host, self.port, self.connect_timeout
-            ))
-        })?
-        .map_err(|e| {
-            DeviceError::Unreachable(format!(
-                "could not connect to the printer's upload port {}:{}: {e}",
-                self.host, self.port
-            ))
-        })?;
+        let stream = self.connect().await?;
         let _ = stream.set_nodelay(true);
         let (rd, mut wr) = stream.into_split();
         let mut rd = BufReader::new(rd);
@@ -258,7 +295,7 @@ impl Uploader for HttpUploader {
                 wr.write_all(head.as_bytes()).await?;
                 wr.write_all(part).await?;
                 wr.flush().await?;
-                read_response(&mut rd).await
+                read_response(&mut rd, MAX_RESPONSE_BODY).await
             };
             let resp = match tokio::time::timeout(self.chunk_timeout, exchange).await {
                 Err(_) => {
@@ -313,6 +350,59 @@ impl Uploader for HttpUploader {
             md5,
         })
     }
+
+    async fn download_video(&self, url: &str) -> Result<Bytes, DeviceError> {
+        let file = video_file(url);
+        if file.is_empty() {
+            return Err(DeviceError::Other(
+                "the printer gave no address for the time-lapse".into(),
+            ));
+        }
+        // The access code is part of the request line: no error below may quote it.
+        let head = format!(
+            "GET /download?X-Token={token}&file_name={file} HTTP/1.1\r\nHost: {host}:{port}\r\n\
+             User-Agent: physical-tools\r\nConnection: close\r\n\r\n",
+            token = encode(self.token.expose(), false),
+            file = encode(file, true),
+            host = self.host,
+            port = self.port,
+        );
+        let stream = self.connect().await?;
+        let (rd, mut wr) = stream.into_split();
+        let mut rd = BufReader::new(rd);
+        let exchange = async {
+            wr.write_all(head.as_bytes()).await?;
+            wr.flush().await?;
+            read_response(&mut rd, MAX_VIDEO).await
+        };
+        let resp = tokio::time::timeout(self.download_timeout, exchange)
+            .await
+            .map_err(|_| {
+                DeviceError::Unreachable(format!(
+                    "the time-lapse did not arrive within {:?}",
+                    self.download_timeout
+                ))
+            })?
+            .map_err(|e| {
+                DeviceError::Unreachable(format!("fetching the time-lapse failed: {e}"))
+            })?;
+        if resp.status != 200 {
+            return Err(DeviceError::Refused(format!(
+                "the printer answered the time-lapse download with HTTP {}",
+                resp.status
+            )));
+        }
+        // A failure can come as a JSON or HTML page with status 200.
+        if matches!(
+            resp.body.trim_ascii_start().first(),
+            None | Some(b'{' | b'<')
+        ) {
+            return Err(DeviceError::Other(
+                "the printer answered the time-lapse download without a video".into(),
+            ));
+        }
+        Ok(resp.body.into())
+    }
 }
 
 #[cfg(test)]
@@ -321,7 +411,7 @@ pub(crate) mod tests {
     use axum::Router;
     use axum::extract::{ConnectInfo, State};
     use axum::http::{HeaderMap, StatusCode};
-    use axum::routing::put;
+    use axum::routing::{get, put};
     use std::net::SocketAddr;
     use std::sync::{Arc, Mutex};
 
@@ -391,6 +481,48 @@ pub(crate) mod tests {
         )
     }
 
+    /// Answers with the query it got, so a test sees the token and the decoded file name.
+    async fn video(
+        axum::extract::Query(q): axum::extract::Query<std::collections::HashMap<String, String>>,
+    ) -> (StatusCode, String) {
+        match q["file_name"].as_str() {
+            "/gone.mp4" => (StatusCode::NOT_FOUND, String::new()),
+            "/refused.mp4" => (StatusCode::OK, "{\"error_code\":1020}".into()),
+            name => (StatusCode::OK, format!("video {name} {}", q["X-Token"])),
+        }
+    }
+
+    #[tokio::test]
+    async fn downloads_a_video_from_the_configured_printer_only() {
+        let http = fake_http(None, 200, 0).await;
+        let u = uploader(http.port);
+        for (url, file) in [
+            ("/local/aic_tlp/a (1).mp4", "/local/aic_tlp/a (1).mp4"),
+            ("http://203.0.113.9:80/video/a%20b.mp4", "/video/a b.mp4"),
+            (
+                "http://x/download?X-Token=old&file_name=/v/a%2Bb.mp4&y=1",
+                "/v/a+b.mp4",
+            ),
+        ] {
+            let got = u.download_video(url).await.unwrap();
+            assert_eq!(got, format!("video {file} SECRET-TOKEN"), "{url}");
+        }
+    }
+
+    #[tokio::test]
+    async fn a_failed_download_is_an_error_without_the_access_code() {
+        let http = fake_http(None, 200, 0).await;
+        for (port, url) in [
+            (http.port, "/gone.mp4"),
+            (http.port, "/refused.mp4"),
+            (http.port, "http://host-only"),
+            (1, "/a.mp4"),
+        ] {
+            let e = uploader(port).download_video(url).await.unwrap_err();
+            assert!(!e.to_string().contains("SECRET"), "{e}");
+        }
+    }
+
     pub(crate) async fn fake_http(
         fail_at: Option<usize>,
         fail_status: u16,
@@ -410,6 +542,7 @@ pub(crate) mod tests {
         };
         let app = Router::new()
             .route("/upload", put(handler))
+            .route("/download", get(video))
             .layer(axum::extract::DefaultBodyLimit::max(8 << 20))
             .with_state(st);
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();

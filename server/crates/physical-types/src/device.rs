@@ -101,4 +101,7 @@ pub struct PrinterProfile {
     /// Slicer preset family, e.g. `elegoo-cc2`.
     pub preset_family: String,
     pub materials: Vec<String>,
+    /// The printer can record a time-lapse of a print and the server can fetch the clip.
+    #[serde(default)]
+    pub time_lapse: bool,
 }

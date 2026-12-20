@@ -297,6 +297,7 @@ mod tests {
                 size_mm: Some([40.0, 20.0, 12.5]),
             },
             spool_id: None,
+            time_lapse: false,
             state: PrintRequestState::Done,
             created: Ts(0),
             updated: Ts(0),

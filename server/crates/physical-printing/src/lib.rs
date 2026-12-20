@@ -79,6 +79,8 @@ pub struct NewPrintRequest {
     pub preset_family: String,
     pub settings: std::collections::BTreeMap<String, String>,
     pub spool_id: Option<SpoolId>,
+    /// Record a time-lapse with the printer's camera, because the person asked for one.
+    pub time_lapse: bool,
 }
 
 #[async_trait]

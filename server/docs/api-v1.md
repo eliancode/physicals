@@ -113,7 +113,7 @@ One endpoint: `POST http://127.0.0.1:7878/mcp`. The minimal MCP "Streamable HTTP
   and does nothing. Tool errors are readable messages, not transport errors.
 
 Tools (registered in `crates/physical-tools/src/tools/mod.rs`): `physical_briefing`, `list_devices`, `printer_status`,
-`printer_snapshot`, `queue_status`, `show_card`, `list_filament`, `list_presets`, `cad_build`, `slice_model`, `file_print_request`,
+`printer_snapshot`, `export_time_lapse`, `queue_status`, `show_card`, `list_filament`, `list_presets`, `cad_build`, `slice_model`, `file_print_request`,
 `preview_data` (app-only), the print-control and filament tools (`start_print`, `unschedule_print`,
 `cancel_print`, `reorder_queue`, `remove_from_queue`, `add_spool`, `load_spool`,
 `remove_spool`), feedback (`file_feedback`, `list_feedback`), and the memory of the physical world (`record_observation`,

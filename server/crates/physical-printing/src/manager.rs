@@ -631,7 +631,11 @@ impl PrintManager {
             self.back_to_queue(&id, &msg).await?;
             return Err(PrintError::Other(msg));
         }
-        if let Err(e) = device.start(&file_name, StartOptions { level_bed }).await {
+        let options = StartOptions {
+            level_bed,
+            time_lapse: request.time_lapse,
+        };
+        if let Err(e) = device.start(&file_name, options).await {
             let said_no = matches!(e, DeviceError::Refused(_));
             let msg = format!("the printer did not start the job: {}", device_err(e));
             if said_no {
@@ -879,6 +883,11 @@ impl PrintService for PrintManager {
                 new.preset_family, profile.preset_family
             ));
         }
+        if new.time_lapse && !profile.time_lapse {
+            return refused(
+                "the server cannot get time-lapses from this printer; file it without `time_lapse`",
+            );
+        }
         if let Some(model) = &new.model
             && !self.blobs.exists(&model.sha256).await.map_err(store_err)?
         {
@@ -981,6 +990,7 @@ impl PrintService for PrintManager {
             gcode,
             summary,
             spool_id: new.spool_id,
+            time_lapse: new.time_lapse,
             state: PrintRequestState::Drafted,
             created: now,
             updated: now,

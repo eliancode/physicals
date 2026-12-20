@@ -41,6 +41,7 @@ pub(crate) fn request_view(r: &PrintRequest) -> Value {
         "time_s": r.summary.time_s,
         "layers": r.summary.layers,
         "reason": r.reason,
+        "time_lapse": r.time_lapse,
     })
 }
 
