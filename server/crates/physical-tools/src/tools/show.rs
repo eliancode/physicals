@@ -45,7 +45,8 @@ impl Tool for ShowCard {
         "show_card"
     }
     fn description(&self) -> &str {
-        "Show the person a card in the chat. Call it ONLY when they ask to see something, and at most once per \
+        "Show the person a card in the chat (Claude and Codex threads only; in any other agent no card appears, so \
+         answer in words). Call it ONLY when they ask to see something, and at most once per \
          answer. `view`: `queue` (the live print queue, with the buttons to start, reorder and remove), \
          `printers`, `filament`, or `model` (a 3D view they can rotate; give `model_sha256`, the `stl_sha256` \
          from `cad_build`). To read any of this yourself use `queue_status`, `list_devices` or `list_filament`, \

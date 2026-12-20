@@ -11,6 +11,8 @@ use crate::queue::{request_view, snapshot};
 use crate::workspace;
 use crate::{Tool, ToolContext, ToolError};
 use async_trait::async_trait;
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
 use bytes::Bytes;
 use physical_device::DeviceLookup;
 use physical_printing::{NewPrintRequest, PrintError, PrintService};
@@ -21,6 +23,7 @@ use physical_types::{BlobRef, DeviceId, PrintRequestId, SpoolId};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 const MAX_TITLE: usize = 120;
@@ -119,6 +122,7 @@ impl Tool for QueueStatus {
 }
 
 pub struct FilePrintRequest {
+    pictures_dir: PathBuf,
     printing: Arc<dyn PrintService>,
     blobs: Arc<dyn BlobStore>,
     callbacks: Option<Arc<dyn crate::PrintCallbacks>>,
@@ -128,6 +132,7 @@ pub struct FilePrintRequest {
 impl FilePrintRequest {
     pub(super) fn new(deps: &ToolDeps) -> Self {
         Self {
+            pictures_dir: deps.pictures_dir.clone(),
             printing: deps.printing.clone(),
             blobs: deps.blobs.clone(),
             callbacks: deps.callbacks.clone(),
@@ -216,7 +221,8 @@ impl Tool for FilePrintRequest {
     }
     fn description(&self) -> &str {
         "Add a print to the shared print queue. It does NOT start the print. It shows the person one card \
-         with the 3D layers, weight, time, the G-code checks and buttons to print it or remove it. It works while \
+         with the 3D layers, weight, time, the G-code checks and buttons to print it or remove it (cards show in Claude \
+         and Codex threads; in any other agent show the result's `picture` yourself). It works while \
          another print runs: the new one goes to the end of the queue. The print starts only after a person has checked the bed is clear and the right filament \
          is loaded. File once, when the design is ready: every call adds another card to the chat. If you have \
          to change a filed print, `remove_from_queue` the old one first. \
@@ -231,8 +237,8 @@ impl Tool for FilePrintRequest {
          value, shown to the person), and `spool_id` (from `list_filament`) for the spool you expect. The server \
          reads the G-code itself and refuses to file a request whose file fails its safety checks; the error \
          says what to fix. File one request per distinct print; do not file duplicates. The result has the \
-         `request_id`, a `summary`, the `checks` and a `viewer`. After filing, stop and tell the person it is \
-         in the queue and what to check on the card. Call `start_print` only when the person asks you to print it."
+         `request_id`, a `summary`, the `checks`, a `viewer` and a `picture` of the part (a PNG file). After filing, stop and tell the person it is \
+         in the queue and what to check. Call `start_print` only when the person asks you to print it."
     }
     fn input_schema(&self) -> Value {
         json!({
@@ -376,6 +382,7 @@ impl Tool for FilePrintRequest {
             .get(&req.gcode.sha256)
             .await
             .map_err(|e| failed("Could not read the filed G-code back", e))?;
+        let picture = save_picture(&self.pictures_dir, &req.gcode.sha256, &bytes).await;
         let material = req.summary.material.clone();
         let report = tokio::task::spawn_blocking(move || {
             physical_gcode::analyze(&String::from_utf8_lossy(&bytes), &profile, &material)
@@ -410,13 +417,55 @@ impl Tool for FilePrintRequest {
             "settings": req.summary.settings,
             "checks": checks,
             "viewer": viewer("gcode", &req.gcode.sha256),
+            "picture": picture,
             "callback": callback,
             "message": "The print is in the queue. Nothing has been printed. It starts once a person says the bed \
                         is clear: to you, with the button on its card or in the desktop notification, or by \
                         starting `printer_file` on the printer's screen. Say briefly what to check and stop \
                         there. Call `start_print` only if the person asks you to print it. Use \
-                        `queue_status` with this `request_id` later to see what happened to it.",
+                        `queue_status` with this `request_id` later to see what happened to it. The card shows only in \
+                        Claude and Codex threads. If you are another agent (Devin, or any agent T3 Code runs over ACP), \
+                        the person sees NO card and no layer view: embed `picture` as a Markdown image, give the time \
+                        and weight, and do not point at a preview or at buttons.",
         }))
+    }
+}
+
+/// The biggest picture inside the G-code, as a PNG.
+fn embedded_picture(gcode: &[u8]) -> Option<Vec<u8>> {
+    // The pictures are near the start; a long print is tens of megabytes.
+    let head = String::from_utf8_lossy(&gcode[..gcode.len().min(1024 * 1024)]);
+    head.split("; thumbnail begin ")
+        .skip(1)
+        .filter_map(|block| {
+            let (body, _) = block.split_once("; thumbnail end")?;
+            let data: String = body
+                .lines()
+                .skip(1)
+                .map(|l| l.trim_start_matches(';').trim())
+                .collect();
+            STANDARD.decode(data).ok()
+        })
+        .filter(|png| png.starts_with(b"\x89PNG"))
+        .max_by_key(Vec::len)
+}
+
+/// Write the G-code's picture where an agent can embed it from. `None` when there is none; the print is filed either
+/// way, so a failed write is only logged.
+async fn save_picture(dir: &Path, sha256: &str, gcode: &[u8]) -> Option<String> {
+    let png = embedded_picture(gcode)?;
+    let file = dir.join(format!("{sha256}.png"));
+    let written = async {
+        tokio::fs::create_dir_all(dir).await?;
+        tokio::fs::write(&file, png).await
+    }
+    .await;
+    match written {
+        Ok(()) => Some(file.display().to_string()),
+        Err(e) => {
+            tracing::warn!("could not write the picture {}: {e}", file.display());
+            None
+        }
     }
 }
 
@@ -444,6 +493,35 @@ mod tests {
                "gcode_path": f.workspace.join("part.gcode").display().to_string(),
                "model_path": f.workspace.join("part.stl").display().to_string(),
                "settings": {"quality": "standard", "infill": 20}})
+    }
+
+    #[tokio::test]
+    async fn the_picture_in_the_gcode_is_saved_for_agents_without_cards() {
+        let f = Fixture::new();
+        let dir = f.dir.path().join("pictures");
+        let png =
+            b"\x89PNG a picture long enough to be wrapped over several comment lines".to_vec();
+        let small = STANDARD.encode(b"\x89PNG small");
+        let data = STANDARD.encode(&png);
+        let (a, b) = data.split_at(40);
+        let gcode = format!(
+            "; thumbnail begin 16x16 1\n; {small}\n; thumbnail end\n; thumbnail begin 144x144 2\n; {a}\n; {b}\n; thumbnail end\nG28\n"
+        );
+        let path = save_picture(&dir, "abc", gcode.as_bytes()).await.unwrap();
+        assert_eq!(std::fs::read(path).unwrap(), png);
+        for none in [
+            "G28\n",
+            "; thumbnail begin 1x1 4\n; %%%%\n; thumbnail end\n",
+        ] {
+            assert_eq!(save_picture(&dir, "abc", none.as_bytes()).await, None);
+        }
+        let (file, _) = tools(&f);
+        let out = file
+            .call(&f.ctx(PermissionMode::Plan), base(&f))
+            .await
+            .unwrap();
+        assert!(out["picture"].is_null(), "this G-code has no picture");
+        assert!(out["message"].as_str().unwrap().contains("NO card"));
     }
 
     #[tokio::test]

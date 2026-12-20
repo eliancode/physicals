@@ -167,6 +167,7 @@ pub async fn build_app(config: &Config) -> anyhow::Result<App> {
         cad: config.cad_worker(),
         callbacks: Some(notifier.clone()),
         feedback_file: data_dir.join("feedback.jsonl"),
+        pictures_dir: data_dir.join("pictures"),
         world,
         sims: SimsDeps {
             store: sims_store,
