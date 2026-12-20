@@ -443,6 +443,54 @@ async fn failed_start_ends_failed() {
     assert_eq!(rig.printer().uploads.lock().unwrap().len(), 1);
 }
 
+/// The card that asked for the start can disappear (its page is redrawn or closed) while the file is being sent.
+#[tokio::test]
+async fn a_start_outlives_the_caller_that_asked_for_it() {
+    let rig = Rig::new().await;
+    let r = rig.file().await;
+    let p = rig.printer().clone();
+    p.hold_upload.store(true, Ordering::SeqCst);
+    let (mgr, id) = (rig.mgr.clone(), r.id.clone());
+    let caller = tokio::spawn(async move { mgr.start_request(&id, true, true, false).await });
+    p.upload_entered.notified().await;
+    caller.abort();
+    assert!(caller.await.unwrap_err().is_cancelled());
+    assert_eq!(state_of(&rig, &r.id).await, Armed);
+
+    p.release_upload.notify_one();
+    tokio::time::timeout(Duration::from_secs(5), async {
+        while state_of(&rig, &r.id).await != Running {
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+    })
+    .await
+    .expect("the start died with its caller");
+    assert_eq!(p.starts.lock().unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn a_send_that_never_ends_fails_and_frees_the_printer() {
+    let config = crate::PrintConfig {
+        send_timeout: Duration::from_millis(50),
+        ..test_config()
+    };
+    let rig = Rig::with(config, 1).await;
+    let stuck = rig.file().await;
+    let next = rig.file().await;
+    let p = rig.printer();
+    p.hold_upload.store(true, Ordering::SeqCst);
+    let e = rig.mgr.start_request(&stuck.id, true, true, false).await;
+    assert!(matches!(e, Err(PrintError::Other(_))), "{e:?}");
+    let stuck = rig.mgr.get(&stuck.id).await.unwrap();
+    assert_eq!(stuck.state, Failed);
+    assert!(stuck.reason.unwrap().contains("not done within"));
+    assert!(p.starts.lock().unwrap().is_empty());
+
+    p.hold_upload.store(false, Ordering::SeqCst);
+    let started = rig.mgr.start_request(&next.id, true, true, false).await;
+    assert_eq!(started.unwrap().state, Running);
+}
+
 #[tokio::test]
 async fn cancel_during_upload_starts_nothing() {
     let rig = Rig::new().await;
