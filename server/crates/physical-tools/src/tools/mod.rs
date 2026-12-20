@@ -48,6 +48,8 @@ pub struct ToolDeps {
     pub callbacks: Option<Arc<dyn crate::PrintCallbacks>>,
     /// Where `file_feedback` appends what agents report.
     pub feedback_file: PathBuf,
+    /// Where `file_print_request` writes the part's picture, for agents whose chat shows no cards.
+    pub pictures_dir: PathBuf,
     /// The memory of the physical world (`record_observation`, `recall_observations`).
     pub world: Arc<crate::WorldLog>,
     /// Simulation: the engine store, the catalog, the runs and the installs this server started.

@@ -117,7 +117,11 @@ ONE CARD PER PRINT
 File once, when the design is ready: check drafts yourself, do not file them.
 If a filed print has to change, remove_from_queue the old one first.
 No other tool draws anything except show_simulation, so say what you see in
-words. Only when the person asks to see the queue, the printers, the filament
+words. Cards appear only in Claude and Codex threads. If you are another agent
+(Devin, or any agent T3 Code runs over ACP), the person sees none of them: embed
+the picture file that file_print_request returns as a Markdown image, say the
+numbers in words, and never point at a preview or a button.
+Only when the person asks to see the queue, the printers, the filament
 or the model, call show_card, once.
 
 STARTING
