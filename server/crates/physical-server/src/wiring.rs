@@ -6,7 +6,7 @@
 use crate::config::Config;
 use crate::desktop::{BedPrompts, NotifySend};
 use crate::memory::PrintLogger;
-use crate::notify::{Notifier, T3Cli};
+use crate::notify::{Notifier, SummaryNote, T3Cli};
 use crate::photos::PrintPhotos;
 use physical_api::state::AppState;
 use physical_device::{DeviceConfig, DeviceRegistry, PluginConfig};
@@ -137,6 +137,18 @@ pub async fn build_app(config: &Config) -> anyhow::Result<App> {
         print_log
             .clone()
             .filter(|_| config.print_log.shows_photos_to_agent()),
+        print_log
+            .as_ref()
+            .and_then(|log| {
+                Some((
+                    log.folder()?.to_path_buf(),
+                    config.print_log.summary_model()?,
+                ))
+            })
+            .map(|(folder, model)| SummaryNote {
+                model: model.to_string(),
+                folder,
+            }),
     );
     notifier.spawn(store.events.clone());
 
@@ -193,6 +205,7 @@ pub async fn build_app(config: &Config) -> anyhow::Result<App> {
             installs: InstallJobs::default(),
         },
         print_log,
+        agent_summary_model: config.print_log.summary_model().map(String::from),
     }));
     let card_token = if may_start {
         card_token(&data_dir)?

@@ -89,6 +89,13 @@ struct Watch {
     not_started: Option<String>,
 }
 
+/// What the message needs to ask for a print summary: the model the person chose and where the records are.
+#[derive(Clone)]
+pub struct SummaryNote {
+    pub model: String,
+    pub folder: PathBuf,
+}
+
 pub struct Notifier {
     path: PathBuf,
     cli_path: Option<PathBuf>,
@@ -96,6 +103,8 @@ pub struct Notifier {
     printing: Arc<dyn PrintService>,
     /// Where the photos of a print are. `Some` only when the person lets agents see them.
     photos: Option<Arc<PrintLog>>,
+    /// `Some` only when the person turned on summaries by an agent's cheapest model.
+    summaries: Option<SummaryNote>,
     watches: Mutex<BTreeMap<String, Watch>>,
 }
 
@@ -108,6 +117,7 @@ impl Notifier {
         sender: Arc<dyn ThreadSender>,
         printing: Arc<dyn PrintService>,
         photos: Option<Arc<PrintLog>>,
+        summaries: Option<SummaryNote>,
     ) -> Arc<Self> {
         let watches = std::fs::read(&path)
             .ok()
@@ -119,6 +129,7 @@ impl Notifier {
             sender,
             printing,
             photos,
+            summaries,
             watches: Mutex::new(watches),
         })
     }
@@ -220,6 +231,14 @@ impl Notifier {
                     }
                     if req.state.is_terminal() {
                         let mut message = ended_message(&req);
+                        if let Some(note) = &self.summaries
+                            && matches!(
+                                req.state,
+                                PrintRequestState::Done | PrintRequestState::Failed
+                            )
+                        {
+                            message += &summary_note(note, &id);
+                        }
                         if let Some(log) = &self.photos
                             && let Some(dir) = log.photos_dir(&id).await
                         {
@@ -517,6 +536,18 @@ fn ended_message(req: &PrintRequest) -> String {
     )
 }
 
+/// Asks for the print's summary, only when the person turned summaries on. The briefing says how, and when to ask the
+/// person to measure; this only points at it, so the message stays short.
+fn summary_note(note: &SummaryNote, request_id: &str) -> String {
+    format!(
+        " The person has print summaries on: once they have said how the part came out, have a sub-agent on `{}` write \
+         it, as `physical_briefing` says. The print's record is `print.md` in the folder ending in `_{request_id}` \
+         inside {}.",
+        note.model,
+        note.folder.display()
+    )
+}
+
 /// Offers the photos of the print that ended. The agent opens them only if it wants to: every one costs tokens.
 fn photos_note(dir: &std::path::Path) -> String {
     format!(
@@ -569,6 +600,7 @@ mod tests {
             None,
             rec.clone(),
             printing.clone(),
+            None,
             None,
         );
         (n, rec, printing, dir)
@@ -680,6 +712,7 @@ mod tests {
             rec.clone(),
             printing,
             None,
+            None,
         );
         again.pass(None).await;
         assert_eq!(rec.sent.lock().unwrap().len(), 1);
@@ -747,6 +780,7 @@ mod tests {
             Arc::new(Recorder::default()),
             Arc::new(FakePrinting::default()),
             None,
+            None,
         );
         let err = n.register(&PrintRequestId::new(), "thread-1").unwrap_err();
         assert!(err.contains("not there"), "{err}");
@@ -768,6 +802,7 @@ mod tests {
                 rec.clone(),
                 printing.clone(),
                 allowed.then(|| log.clone()),
+                None,
             );
             let id = running(&printing);
             n.register(&id, "thread-1").unwrap();
@@ -780,6 +815,55 @@ mod tests {
             assert_eq!(sent.len(), 1);
             let told = sent[0].1.contains("photo") || sent[0].1.contains("prints");
             assert_eq!(told, allowed && photographed, "{}", sent[0].1);
+        }
+    }
+
+    /// The summary is asked for only when the person turned it on, and only for a print that really ran.
+    #[tokio::test]
+    async fn a_summary_is_asked_for_only_when_on_and_only_after_a_print_ran() {
+        let note = || SummaryNote {
+            model: "haiku".into(),
+            folder: "/srv/prints".into(),
+        };
+        for (on, end, asked) in [
+            (true, PrintRequestState::Done, true),
+            (true, PrintRequestState::Failed, true),
+            (true, PrintRequestState::Cancelled, false),
+            (false, PrintRequestState::Done, false),
+            (false, PrintRequestState::Failed, false),
+        ] {
+            let dir = tempfile::tempdir().unwrap();
+            let rec = Arc::new(Recorder::default());
+            let printing = Arc::new(FakePrinting::default());
+            let n = Notifier::open(
+                dir.path().join("cb.json"),
+                None,
+                rec.clone(),
+                printing.clone(),
+                None,
+                on.then(note),
+            );
+            let id = running(&printing);
+            n.register(&id, "thread-1").unwrap();
+            n.pass(Some((id.clone(), end, None))).await;
+            let sent = rec.sent.lock().unwrap().clone();
+            assert_eq!(sent.len(), 1);
+            let text = &sent[0].1;
+            assert_eq!(
+                text.contains("print summaries on"),
+                asked,
+                "{on} {end:?}: {text}"
+            );
+            if asked {
+                assert!(
+                    text.contains("`haiku`") && text.contains(&format!("_{id}")),
+                    "{text}"
+                );
+                assert!(
+                    !text.to_lowercase().contains("measure"),
+                    "measuring is the briefing's rule, not every message's"
+                );
+            }
         }
     }
 }

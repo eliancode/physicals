@@ -18,6 +18,7 @@ mod show;
 mod sims;
 mod simulation_card;
 mod slice;
+mod summary;
 mod time_lapse;
 
 use crate::{ToolError, ToolRegistry};
@@ -57,6 +58,9 @@ pub struct ToolDeps {
     pub sims: SimsDeps,
     /// The opt-in print log. `None` when it is off: nothing is written.
     pub print_log: Option<Arc<crate::PrintLog>>,
+    /// The model the person chose for print summaries (`[print_log] agent_summary`). `None`: summaries are off, there is
+    /// no `record_print_summary` tool, and the briefing says nothing about them or about asking to measure.
+    pub agent_summary_model: Option<String>,
 }
 
 /// The MCP App for previews, the queue, printers and filament (`apps/viewer.html`).
@@ -82,7 +86,7 @@ pub(crate) fn viewer_meta() -> Value {
 pub fn standard_registry(deps: ToolDeps) -> ToolRegistry {
     let mut r = ToolRegistry::new();
     let tools: Vec<Arc<dyn crate::Tool>> = vec![
-        Arc::new(briefing::PhysicalBriefing),
+        Arc::new(briefing::PhysicalBriefing::new(&deps)),
         Arc::new(devices::ListDevices::new(&deps)),
         Arc::new(devices::PrinterStatus::new(&deps)),
         Arc::new(devices::PrinterSnapshot::new(&deps)),
@@ -119,6 +123,10 @@ pub fn standard_registry(deps: ToolDeps) -> ToolRegistry {
     ];
     for t in tools {
         r.register(t).expect("the standard tool names are unique");
+    }
+    if let Some(t) = summary::RecordPrintSummary::new(&deps) {
+        r.register(Arc::new(t))
+            .expect("the standard tool names are unique");
     }
     r
 }

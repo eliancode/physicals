@@ -187,6 +187,7 @@ The [safety model](docs/safety.md) covers the details and
 | Simulate | `list_simulators`, `simulator_info`, `install_simulator`, `uninstall_simulator`, `run_simulation`, `simulation_status`, `cancel_simulation`, `clean_simulator_cache` |
 | Show a simulation result | `show_simulation` |
 | Remember the physical world | `recall_observations`, `record_observation` |
+| Summarise a print, G-code to the real part (opt-in) | `record_print_summary` |
 | Give feedback | `file_feedback`, `list_feedback` |
 
 MCP clients other than T3 Code can use the tools, but they don't show the embedded viewer.

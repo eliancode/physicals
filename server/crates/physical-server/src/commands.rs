@@ -302,6 +302,23 @@ fn print_table(prints: &[JoinedPrint]) {
         for o in &j.outcomes {
             println!("    outcome  {}  {}", short_time(&o.at), o.text);
         }
+        for m in &j.summaries {
+            println!(
+                "    summary  {}  {}: {}",
+                short_time(&m.at),
+                m.came_out.label(),
+                m.text
+            );
+            for x in &m.measurements {
+                match (x.designed_mm, x.difference_mm) {
+                    (Some(d), Some(diff)) => println!(
+                        "             {}: designed {d:.2} mm, measured {:.2} mm ({diff:+.2} mm)",
+                        x.what, x.measured_mm
+                    ),
+                    _ => println!("             {}: measured {:.2} mm", x.what, x.measured_mm),
+                }
+            }
+        }
     }
 }
 

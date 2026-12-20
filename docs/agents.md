@@ -125,6 +125,24 @@ each, such as how a print turned out, which objects exist and where, how the pri
 jq -r '[.at, .kind, .project // "machine", .text] | @tsv' ~/.local/share/physical-tools/observations.jsonl
 ```
 
+## Summaries and measuring (opt-in)
+
+With `[print_log] agent_summary = true` ([print-log.md](print-log.md#summaries-from-gcode-to-the-real-part)) three
+things change, and only then:
+
+- `physical_briefing` ends with a section ([briefing-summaries.md](../server/briefing-summaries.md)): after a print ended
+  and the person said how it came out, one sub-agent on `summary_model` (default `haiku`) writes the summary and calls
+  `record_print_summary`. The print-end message adds one sentence pointing at it, for prints that ran (done or failed).
+- `record_print_summary` exists. Its fields are structured on purpose: the person's own words, measurements with their
+  designed values (the server works out each difference) and a short factual paragraph. There is no field for advice.
+  It refuses a print that is not in the print log, because a summary without the G-code side has no point.
+- The briefing lets the agent ask the person to measure the part, but only when the request is about how the real part
+  differs from the design, once, after the print, without holding up other work.
+
+Off (the default), none of this is in any agent's context: the briefing is byte for byte `briefing.md`, there is no
+extra tool and no extra sentence in messages. The server never calls a model itself, so it cannot spend quota or send
+anything anywhere; it only tells the agent which model the person chose.
+
 ## Complaints and feature requests
 
 Agents are the main users of these tools, so they can say what is wrong with them: `file_feedback` takes a `kind`
