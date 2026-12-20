@@ -93,6 +93,19 @@ impl GcodeReport {
 /// Analyze G-code against a printer's profile. `material` is the filament the request claims.
 pub fn analyze(gcode: &str, profile: &PrinterProfile, material: &str) -> GcodeReport {
     let scan = parse::scan(gcode);
+    GcodeReport {
+        checks: checks::all(&scan, profile, material),
+        ..report(&scan, material)
+    }
+}
+
+/// The same numbers without the checks, for a file that is not meant for one printer yet. `checks` is empty, which
+/// says nothing about whether the file is safe to print.
+pub fn measure(gcode: &str, material: &str) -> GcodeReport {
+    report(&parse::scan(gcode), material)
+}
+
+fn report(scan: &parse::Scan, material: &str) -> GcodeReport {
     let mat = materials::lookup(material);
     let density = mat.map_or(materials::DEFAULT_DENSITY, |m| m.density);
     let diameter = scan
@@ -146,7 +159,7 @@ pub fn analyze(gcode: &str, profile: &PrinterProfile, material: &str) -> GcodeRe
         max_nozzle_c: nozzle_max as f32,
         max_bed_c: bed_max as f32,
         bounds_mm: bounds,
-        checks: checks::all(&scan, profile, material),
+        checks: Vec::new(),
         material: mat.map_or_else(|| material.to_owned(), |m| m.name.to_owned()),
         layer_height_mm: layer_height.unwrap_or(0.0) as f32,
         first_layer_z_mm: scan.layers.first().map_or(0.0, |l| l.z) as f32,

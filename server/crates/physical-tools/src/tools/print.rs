@@ -200,7 +200,7 @@ struct FileInput {
 }
 
 /// `1 h 5 min`, or `12 min` under an hour.
-fn print_time(seconds: u32) -> String {
+pub(super) fn print_time(seconds: u32) -> String {
     let (h, m) = (seconds / 3600, (seconds % 3600) / 60);
     if h > 0 {
         format!("{h} h {m} min")
@@ -421,7 +421,7 @@ impl Tool for FilePrintRequest {
 }
 
 /// Two decimals, for numbers a person reads in the summary.
-fn round2(v: f64) -> f64 {
+pub(super) fn round2(v: f64) -> f64 {
     (v * 100.0).round() / 100.0
 }
 

@@ -1,7 +1,7 @@
 //! Each check is shown to pass on a realistic OrcaSlicer file for the CC2 and to fail on a copy broken in the one way
 //! it is about.
 
-use physical_gcode::{GcodeReport, analyze, names};
+use physical_gcode::{GcodeReport, analyze, measure, names};
 use physical_types::device::PrinterProfile;
 
 const GOOD: &str = include_str!("fixtures/cube_cc2_pla.gcode");
@@ -111,6 +111,20 @@ fn a_realistic_cc2_file_passes_every_check() {
     assert!(r.slicer_filament_g.is_some());
     // the moves alone push less than the total, which also holds the printer's filament load
     assert!(r.extruded_mm > 100.0 && r.extruded_mm < r.filament_mm);
+}
+
+#[test]
+fn measuring_gives_the_same_numbers_without_checks() {
+    let full = run(GOOD);
+    let measured = measure(GOOD, "PLA");
+    assert!(measured.checks.is_empty());
+    assert_eq!(
+        measured,
+        GcodeReport {
+            checks: Vec::new(),
+            ..full
+        }
+    );
 }
 
 #[test]

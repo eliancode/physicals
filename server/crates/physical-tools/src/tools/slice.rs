@@ -1,5 +1,6 @@
 //! Slicer tools: list the presets, and slice a model from your project into G-code.
 
+use super::print::{print_time, round2};
 use super::{ToolDeps, blob_view, failed, parse_input, stringify_map, viewer};
 use crate::workspace;
 use crate::{Tool, ToolContext, ToolError};
@@ -182,7 +183,8 @@ impl Tool for SliceModel {
          `overrides`, extra slicer settings as name to value (advanced; leave empty unless you know the \
          setting name). On success the G-code is saved next to the model as `<model name>.gcode` in the \
          same folder, and the result gives its absolute `gcode_path` and its `gcode.sha256`, which you pass to `file_print_request`. \
-         `printer_preview` says whether the G-code carries the picture the printer's screen shows. Slicing \
+         `summary` has the estimated print time, the \
+         filament weight and the layer count, so you can compare settings before filing anything. `printer_preview` says whether the G-code carries the picture the printer's screen shows. Slicing \
          does NOT print anything and does not ask the printer for anything. Slicing can take a minute or \
          more. If it fails, the error says why (for example the model is not watertight or does not fit the \
          build volume); fix the model or settings and try again."
@@ -340,6 +342,13 @@ impl Tool for SliceModel {
         let out_path = parent.join(format!("{stem}.gcode"));
         workspace::write_file_no_follow(&out_path, &gcode).await?;
 
+        let (text, named) = (gcode.clone(), material.clone());
+        let measured = tokio::task::spawn_blocking(move || {
+            physical_gcode::measure(&String::from_utf8_lossy(&text), &named)
+        })
+        .await
+        .map_err(|e| failed("Reading the sliced G-code did not finish", e))?;
+
         let mut gcode_blob = result.gcode.clone();
         if gcode_blob.name.is_none() {
             gcode_blob.name = Some(format!("{stem}.gcode"));
@@ -356,6 +365,7 @@ impl Tool for SliceModel {
             "material": material,
             "quality": quality,
             "supports": input.supports,
+            "time_s": measured.time_s,
             "printer_preview": has_preview(&gcode),
             "viewer": viewer("gcode", &gcode_blob.sha256),
             "summary": {
@@ -364,6 +374,9 @@ impl Tool for SliceModel {
                 "quality": quality,
                 "supports": if input.supports { "yes" } else { "no" },
                 "preset_family": family.family,
+                "print_time": print_time(measured.time_s),
+                "weight_g": round2(measured.filament_g as f64),
+                "layers": measured.layers,
                 "gcode_bytes": gcode_blob.size,
             },
             "slicer_log_tail": log_tail.join("\n"),
@@ -423,6 +436,9 @@ mod tests {
         assert_eq!(out["summary"]["material"], "PLA");
         assert_eq!(out["summary"]["supports"], "yes");
         assert_eq!(out["summary"]["file"], "arm.gcode");
+        assert_eq!(out["summary"]["print_time"], "1 h 2 min");
+        assert_eq!(out["summary"]["weight_g"], 4.47);
+        assert_eq!(out["summary"]["layers"], 2);
         let model_sha = out["model"]["sha256"].as_str().unwrap();
         assert!(f.blobs.exists(gcode_sha).await.unwrap());
         assert!(f.blobs.exists(model_sha).await.unwrap());
