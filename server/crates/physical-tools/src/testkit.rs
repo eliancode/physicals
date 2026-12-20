@@ -489,7 +489,9 @@ impl Slicer for FakeSlicer {
             .blobs
             .put(
                 Bytes::from(format!(
-                    "G28\n; sliced {} {}\n",
+                    "G28\n; sliced {} {}\nG1 Z0.2 F1200\nG1 X10 Y0 E0.4\nG1 Z0.4\nG1 X0 Y0 E0.8\n\
+                     ; filament used [mm] = 1500.00\n\
+                     ; estimated printing time (normal mode) = 1h 2m 5s\n",
                     req.material, req.preset_family
                 )),
                 Some("out.gcode".into()),
