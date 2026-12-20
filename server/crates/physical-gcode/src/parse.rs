@@ -41,6 +41,8 @@ pub(crate) struct Thermal {
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Scan {
     pub layers: Vec<Layer>,
+    /// Spiral vase only: the biggest climb between two moves inside one turn. 0 when every layer is flat.
+    pub max_climb: f64,
     pub heat: Vec<Heat>,
     /// State when anything first extruded (purge line included).
     pub at_first_extrusion: Option<Thermal>,
@@ -197,6 +199,14 @@ pub(crate) fn scan(text: &str) -> Scan {
     // With layer markers, everything before the first one is the start sequence. Without them (a slicer that
     // writes none), only `;TYPE:Custom` blocks are.
     let has_markers = text.contains(";LAYER_CHANGE") || text.contains("; CHANGE_LAYER");
+    // In spiral vase mode Z climbs with every move, so one layer is one turn: what follows one marker. The file only
+    // says it is a spiral; the climb within a turn and from turn to turn is still measured and checked.
+    let spiral = has_markers
+        && text
+            .lines()
+            .any(|l| matches!(l.trim(), "; spiral_mode = 1" | "; spiral_vase = 1"));
+    // The marker being read, and the one the last layer began after.
+    let (mut block, mut layer_block) = (0usize, 0usize);
     let (mut x, mut y, mut z, mut e) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
     let (mut abs_xyz, mut abs_e) = (true, true);
     let mut feed = 50.0f64; // mm/s
@@ -217,6 +227,7 @@ pub(crate) fn scan(text: &str) -> Scan {
         if let Some(c) = comment {
             if c == "LAYER_CHANGE" || c == "CHANGE_LAYER" {
                 in_layers = true;
+                block += 1;
             } else if let Some(t) = c
                 .strip_prefix("TYPE:")
                 .or_else(|| c.strip_prefix("FEATURE:"))
@@ -293,7 +304,16 @@ pub(crate) fn scan(text: &str) -> Scan {
                         if path < 1e-4 {
                             s.max_stationary_mm = s.max_stationary_mm.max(de);
                         } else {
-                            if s.layers.last().is_none_or(|l| (l.z - nz).abs() > 1e-4) {
+                            let above = s.layers.last().map(|l| nz - l.z);
+                            if let Some(climb) = above
+                                && spiral
+                                && block == layer_block
+                                && climb > 0.0
+                            {
+                                s.max_climb = s.max_climb.max(climb);
+                                s.layers.last_mut().expect("there is a last layer").z = nz;
+                            } else if above.is_none_or(|d| d.abs() > 1e-4) {
+                                layer_block = block;
                                 s.layers.push(Layer {
                                     z: nz,
                                     ..Default::default()

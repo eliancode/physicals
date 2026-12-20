@@ -5,6 +5,8 @@ use physical_gcode::{GcodeReport, analyze, names};
 use physical_types::device::PrinterProfile;
 
 const GOOD: &str = include_str!("fixtures/cube_cc2_pla.gcode");
+/// A 6 mm vase (spiral mode, 0.3 mm layers) sliced by OrcaSlicer for the CC2, without its picture and settings.
+const VASE: &str = include_str!("fixtures/vase_cc2_pla.gcode");
 
 fn cc2() -> PrinterProfile {
     PrinterProfile {
@@ -303,6 +305,45 @@ fn a_skipped_layer_fails() {
     );
     // dropping the last layer is not a skip
     assert!(run(&without_layer(GOOD, 19)).passed());
+}
+
+#[test]
+fn a_spiral_vase_passes_and_counts_turns_as_layers() {
+    let r = run(VASE);
+    assert!(r.passed(), "{:#?}", r.checks);
+    assert_eq!(r.layers, 20);
+    assert!((r.bounds_mm[5] - 5.9).abs() < 1e-3, "{:?}", r.bounds_mm);
+    // The same moves without the spiral setting are judged as flat layers.
+    let flat = VASE.replace("; spiral_mode = 1", "; spiral_mode = 0");
+    assert!(failed(&run(&flat)).contains(&names::NO_SKIPPED_LAYERS));
+}
+
+#[test]
+fn a_spiral_with_a_missing_turn_or_a_jump_fails() {
+    let r = only_fails(&without_layer(VASE, 9), names::NO_SKIPPED_LAYERS);
+    assert!(
+        detail(&r, names::NO_SKIPPED_LAYERS).contains("0.60"),
+        "{}",
+        detail(&r, names::NO_SKIPPED_LAYERS)
+    );
+    // Everything from the middle of one turn on, 2 mm higher.
+    let (below, above) = VASE.split_at(VASE.find("G1 Z3.25").unwrap());
+    let lifted: Vec<String> = above
+        .lines()
+        .map(|l| match l.strip_prefix("G1 Z") {
+            Some(rest) => {
+                let (z, more) = rest.split_once(' ').unwrap_or((rest, ""));
+                format!("G1 Z{:.3} {more}", z.parse::<f64>().unwrap() + 2.0)
+            }
+            None => l.to_owned(),
+        })
+        .collect();
+    let r = run(&format!("{below}{}", lifted.join("\n")));
+    assert!(
+        failed(&r).contains(&names::NO_SKIPPED_LAYERS),
+        "{:#?}",
+        r.checks
+    );
 }
 
 #[test]
