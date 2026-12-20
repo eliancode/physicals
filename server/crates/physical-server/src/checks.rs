@@ -180,6 +180,19 @@ fn roots(config: &Config) -> Check {
             "roots",
             "no project folders configured; agents cannot use any file",
         )
+    } else if let closed = crate::unit::closed_roots(config)
+        && !closed.is_empty()
+    {
+        let closed: Vec<String> = closed.iter().map(|r| r.display().to_string()).collect();
+        Check::new(
+            Level::Warn,
+            "roots",
+            format!(
+                "the service may not write in {}: run `physical-server allow-roots`, then \
+                 `systemctl --user restart physical-server`",
+                closed.join(", ")
+            ),
+        )
     } else if missing.is_empty() {
         Check::new(
             Level::Ok,

@@ -17,7 +17,8 @@ Environment=PHYSICAL_LOG_JSON=1
 # Hardening. The server runs as the user, but its file access is narrowed to what it needs:
 #  - it reads the home directory (config, the CAD worker, the Orca AppImage) but writes only where listed below;
 #  - it writes .step/.stl/.gcode files into the agents' project folders (roots = ["~/Repos"] by default), so
-#    ~/Repos is writable. A "-" prefix means the path may be absent (no failure at start-up).
+#    ~/Repos is writable. A "-" prefix means the path may be absent (no failure at start-up). Other roots are opened
+#    by `physical-server allow-roots`, which writes physical-server.service.d/roots.conf.
 #  - the data directory holds the event log, blobs and slicer work directories.
 #  - OrcaSlicer keeps its settings under ~/.config/OrcaSlicer; allowed if it exists.
 #  - print callbacks run `t3 thread send`, and T3 Code's CLI refuses to start unless it can secure its own state

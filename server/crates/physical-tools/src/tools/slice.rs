@@ -287,6 +287,9 @@ impl Tool for SliceModel {
 
         // Read the model from an allowed folder (never outside them), then keep it in the blob store.
         let model_path = workspace::resolve_existing(&ctx.roots, &input.model_path).await?;
+        if let Some(folder) = model_path.parent() {
+            workspace::ensure_writable(folder).await?;
+        }
         let data = workspace::read_file(&model_path).await?;
         let file_name = model_path
             .file_name()

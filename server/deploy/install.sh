@@ -220,11 +220,11 @@ done
 say "Update with physical-update; opt into hourly checks with physical-update --auto on"
 if [ "$DRY" -eq 1 ]; then
   say "[dry-run] would install $HERE/deploy/physical-server.service to $UNIT_DIR/$UNIT (mode 644)"
-  say "[dry-run] would run: systemctl --user daemon-reload"
+  say "[dry-run] would run: physical-server allow-roots (the service may write in the config's roots; daemon-reload)"
 else
   install -Dm644 "$HERE/deploy/physical-server.service" "$UNIT_DIR/$UNIT"
   say "installed $UNIT_DIR/$UNIT"
-  systemctl --user daemon-reload
+  "$BIN_DIR/physical-server" allow-roots --config "$CONFIG" | sed 's/^/    /'
 fi
 if [ "$ENABLE" -eq 1 ]; then
   if systemctl --user is-active --quiet "$UNIT" 2>/dev/null; then

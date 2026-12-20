@@ -159,6 +159,7 @@ Tell the person, briefly:
 | `systemctl --user` can't reach the bus | There is no user session (plain SSH or a container). Ask the person. `loginctl enable-linger "$USER"` keeps user services running after logout. |
 | The health check fails | `journalctl --user -u physical-server -n 50`, then `physical-server doctor`. |
 | `doctor` warns about OrcaSlicer | Put the AppImage in `~/Applications` (step 2) or set `[slicer] orca_path` in `server.toml`. |
+| An agent's file can't be written, or `doctor` says the service may not write in a root | `physical-server allow-roots`, then `systemctl --user restart physical-server`. |
 | Printer added after the first install | `server.toml` is never overwritten. Move it aside, write `printer.env` (step 3) and rerun `deploy/install.sh --enable`, then copy back any edits the person made. The `[[devices]]` block it writes is in `render_config` in [install.sh](server/deploy/install.sh). |
 | `another install or update is running` | Wait for it to finish. Don't delete the lock. |
 | Print-end callbacks never arrive | They need `~/.t3/bin/t3` (written by the T3 Code desktop app). See [Calling the agent back](server/docs/install.md#calling-the-agent-back). |

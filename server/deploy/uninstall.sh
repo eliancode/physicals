@@ -32,6 +32,8 @@ if [ -e "$UNIT_FILE" ]; then
   rm -f "$UNIT_FILE"
   echo "    removed $UNIT_FILE"
 fi
+rm -f "$UNIT_FILE.d/roots.conf"
+rmdir "$UNIT_FILE.d" 2>/dev/null || true
 systemctl --user daemon-reload || true
 systemctl --user reset-failed "$UNIT" 2>/dev/null || true
 
