@@ -453,7 +453,9 @@ fn no_skipped_layers(s: &Scan, nozzle: f64) -> Check {
     let max_allowed = (typical * 1.6 + 0.01)
         .min(nozzle * 0.8 + 0.01)
         .max(typical + 0.01);
-    let ok = smallest > 0.0 && biggest <= max_allowed;
+    // A spiral climbs within a turn too. It must not jump there either.
+    let climbs = s.max_climb <= max_allowed;
+    let ok = smallest > 0.0 && biggest <= max_allowed && climbs;
     check(
         names::NO_SKIPPED_LAYERS,
         ok,
@@ -466,6 +468,11 @@ fn no_skipped_layers(s: &Scan, nozzle: f64) -> Check {
             )
         } else if smallest <= 0.0 {
             "The layers do not rise: Z goes back down between layers, so the part would be printed out of order.".to_owned()
+        } else if !climbs {
+            format!(
+                "The spiral jumps up {:.2} mm within one turn (at most {max_allowed:.2} mm), so the wall above would hang in the air.",
+                s.max_climb
+            )
         } else {
             let at = steps
                 .iter()
