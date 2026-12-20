@@ -15,7 +15,7 @@
 use async_trait::async_trait;
 use physical_printing::PrintService;
 use physical_store::EventStore;
-use physical_tools::PrintCallbacks;
+use physical_tools::{AFTER_PRINT_PHOTO, PrintCallbacks, PrintLog};
 use physical_types::event::Event;
 use physical_types::printing::{PrintRequest, PrintRequestState};
 use physical_types::{PrintRequestId, StreamId};
@@ -94,6 +94,8 @@ pub struct Notifier {
     cli_path: Option<PathBuf>,
     sender: Arc<dyn ThreadSender>,
     printing: Arc<dyn PrintService>,
+    /// Where the photos of a print are. `Some` only when the person lets agents see them.
+    photos: Option<Arc<PrintLog>>,
     watches: Mutex<BTreeMap<String, Watch>>,
 }
 
@@ -105,6 +107,7 @@ impl Notifier {
         cli_path: Option<PathBuf>,
         sender: Arc<dyn ThreadSender>,
         printing: Arc<dyn PrintService>,
+        photos: Option<Arc<PrintLog>>,
     ) -> Arc<Self> {
         let watches = std::fs::read(&path)
             .ok()
@@ -115,6 +118,7 @@ impl Notifier {
             cli_path,
             sender,
             printing,
+            photos,
             watches: Mutex::new(watches),
         })
     }
@@ -215,7 +219,12 @@ impl Notifier {
                         }
                     }
                     if req.state.is_terminal() {
-                        let message = ended_message(&req);
+                        let mut message = ended_message(&req);
+                        if let Some(log) = &self.photos
+                            && let Some(dir) = log.photos_dir(&id).await
+                        {
+                            message += &photos_note(&dir);
+                        }
                         let mut w = self.lock();
                         if let Some(watch) = w.get_mut(&id) {
                             watch.message = Some(message);
@@ -508,6 +517,18 @@ fn ended_message(req: &PrintRequest) -> String {
     )
 }
 
+/// Offers the photos of the print that ended. The agent opens them only if it wants to: every one costs tokens.
+fn photos_note(dir: &std::path::Path) -> String {
+    format!(
+        " The person lets you see the camera's photos of this print, if you need them: {}. They are named by time; \
+         `{AFTER_PRINT_PHOTO}` is the one after the print and can take a few seconds to appear. Open only the few \
+         that help. They show the person's printer and room: do not copy them into a project, git, a pull request or \
+         an upload unless the person asks. A photo does not tell you that the bed is clear or the part is good: the \
+         person judges that.",
+        dir.display()
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -548,6 +569,7 @@ mod tests {
             None,
             rec.clone(),
             printing.clone(),
+            None,
         );
         (n, rec, printing, dir)
     }
@@ -652,7 +674,13 @@ mod tests {
 
         // A new server process reads the file and delivers once T3 Code is back.
         *rec.fail.lock().unwrap() = false;
-        let again = Notifier::open(dir.path().join("cb.json"), None, rec.clone(), printing);
+        let again = Notifier::open(
+            dir.path().join("cb.json"),
+            None,
+            rec.clone(),
+            printing,
+            None,
+        );
         again.pass(None).await;
         assert_eq!(rec.sent.lock().unwrap().len(), 1);
         assert!(again.snapshot().is_empty());
@@ -718,8 +746,40 @@ mod tests {
             Some(dir.path().join("no-such-t3")),
             Arc::new(Recorder::default()),
             Arc::new(FakePrinting::default()),
+            None,
         );
         let err = n.register(&PrintRequestId::new(), "thread-1").unwrap_err();
         assert!(err.contains("not there"), "{err}");
+    }
+
+    /// The photos' folder is named to the agent only when the person allows it, and only if there is one.
+    #[tokio::test]
+    async fn the_photos_are_offered_only_when_the_person_lets_agents_see_them() {
+        for (allowed, photographed) in [(true, true), (true, false), (false, true)] {
+            let dir = tempfile::tempdir().unwrap();
+            let rec = Arc::new(Recorder::default());
+            let printing = Arc::new(FakePrinting::default());
+            let log = Arc::new(
+                PrintLog::new(dir.path().join("log.jsonl")).with_folder(dir.path().join("prints")),
+            );
+            let n = Notifier::open(
+                dir.path().join("cb.json"),
+                None,
+                rec.clone(),
+                printing.clone(),
+                allowed.then(|| log.clone()),
+            );
+            let id = running(&printing);
+            n.register(&id, "thread-1").unwrap();
+            if photographed {
+                let req = printing.get(&id).await.unwrap();
+                log.save_after_print_photo(&req, b"jpeg").await.unwrap();
+            }
+            n.pass(Some((id, PrintRequestState::Done, None))).await;
+            let sent = rec.sent.lock().unwrap().clone();
+            assert_eq!(sent.len(), 1);
+            let told = sent[0].1.contains("photo") || sent[0].1.contains("prints");
+            assert_eq!(told, allowed && photographed, "{}", sent[0].1);
+        }
     }
 }

@@ -52,10 +52,22 @@ Logs: `journalctl --user -u physical-server -f`. Remove with `deploy/uninstall.s
 Agents may use the folders that `roots` lists in `server.toml` (default `~/Repos`, and `~/.t3/scratch` for T3 Code's
 threads without a project, if it exists). The service can write only where its unit allows, so after changing `roots` run:
 
-    physical-server allow-roots                  # opens exactly the configured roots to the service
+    physical-server allow-roots                  # opens the configured roots (and the print log's folder) to the service
     systemctl --user restart physical-server
 
 `physical-server doctor` warns when a root is still closed, and tools that write files say so.
+
+## Keep a record of your prints (optional)
+
+Off by default. The [print log](../../docs/print-log.md) keeps a record of each print, and photos if you want them, in a
+folder on your own computer. Nobody collects it: physicals has no telemetry and no upload. In `server.toml`:
+
+    [print_log]
+    enabled = true
+    folder = "~/Documents/prints"     # default: print-log in the data directory
+    photos = true                     # a photo every 10 s and after each print (photo_every_s)
+
+Run `physical-server allow-roots` after choosing a folder, then restart the service.
 
 ## Updates
 

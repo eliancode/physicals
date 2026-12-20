@@ -157,6 +157,7 @@ pub struct FakePrinter {
     profile: PrinterProfile,
     status: Mutex<DeviceStatus>,
     tx: broadcast::Sender<DeviceStatus>,
+    camera: Mutex<Option<Bytes>>,
 }
 
 impl FakePrinter {
@@ -182,7 +183,13 @@ impl FakePrinter {
             },
             status: Mutex::new(status),
             tx: broadcast::channel(64).0,
+            camera: Mutex::new(None),
         })
+    }
+
+    /// What the camera sees. `None`, as it starts: no camera.
+    pub fn set_camera(&self, jpeg: Option<Bytes>) {
+        *lock(&self.camera) = jpeg;
     }
 
     /// Change the state and push it to live subscribers.
@@ -223,6 +230,11 @@ impl PrinterDevice for FakePrinter {
     }
     async fn stop(&self) -> physical_device::Result<()> {
         Ok(())
+    }
+    async fn snapshot(&self) -> physical_device::Result<Bytes> {
+        lock(&self.camera)
+            .clone()
+            .ok_or_else(|| physical_device::DeviceError::Unsupported("no camera".into()))
     }
 }
 
@@ -357,7 +369,17 @@ impl PrintService for FakePrinting {
                 .iter()
                 .filter_map(|id| inner.requests.get(id).cloned())
                 .collect(),
-            active: vec![],
+            active: inner
+                .requests
+                .values()
+                .filter(|r| {
+                    matches!(
+                        r.state,
+                        PrintRequestState::Armed | PrintRequestState::Running
+                    )
+                })
+                .cloned()
+                .collect(),
             scheduled: vec![],
             on_printer: vec![],
         })

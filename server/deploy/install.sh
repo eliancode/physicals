@@ -158,6 +158,12 @@ TOML
 [cad]
 python = "$CAD_DIR/.venv/bin/python"
 script = "$CAD_DIR/cad_build.py"
+
+# A record of each print, with photos if you want them. Off by default, and only ever written to this computer's disk:
+# nobody collects it. See docs/print-log.md.
+# [print_log]
+# enabled = true
+# photos = true
 TOML
   if [ "$HAS_DEVICE" -eq 1 ]; then
     cat <<TOML

@@ -252,8 +252,8 @@ pub async fn print_log(json: bool, config_path: Option<&Path>) -> anyhow::Result
             println!("The print log is on, and no print has been recorded yet.");
         } else {
             println!(
-                "The print log is off, so prints are not recorded. To turn it on, add this to {} and restart \
-                 the server:\n\n[print_log]\nenabled = true",
+                "The print log is off, so prints are not recorded. To keep a record on this computer, and \
+                 nowhere else, add this to {} and restart the server:\n\n[print_log]\nenabled = true",
                 loaded.path.display()
             );
         }
@@ -263,6 +263,10 @@ pub async fn print_log(json: bool, config_path: Option<&Path>) -> anyhow::Result
         println!("The print log is off: new prints are not recorded. What it kept earlier:\n");
     }
     print_table(&prints);
+    let folder = cfg.print_log_folder();
+    if folder.is_dir() {
+        println!("\nA folder for each print: {}", folder.display());
+    }
     Ok(true)
 }
 

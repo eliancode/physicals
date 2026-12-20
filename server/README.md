@@ -10,7 +10,7 @@ PHYSICAL_CONFIG=path/to/server.toml ./target/release/physical-server run     # o
 physical-server health      # one-screen summary of a running server
 physical-server doctor      # config, data dir, project roots, orca/python3/tailscale, the simulation store
 physical-server sim list    # simulation engines: list, info, install, run, runs, status, cancel, result (sim --help)
-physical-server print-log   # the opt-in print log, one line per print (off unless [print_log] enabled = true)
+physical-server print-log   # the opt-in, local-only print log, one line per print (off unless [print_log] enabled = true)
 physical-server print-schema  # JSON Schema of the HTTP API and event types
 deploy/install.sh [--enable]   # systemd user service
 ```
@@ -21,7 +21,8 @@ and, with `tailscale = true`, on the tailnet address. Never `0.0.0.0`. `roots` l
 
 - `[sims] dir` is where simulation engines are installed (default `<data_dir>/sims`). `max_parallel_runs` (default 2,
   1 to 16) limits the runs at once, across agents and the CLI.
-- `[print_log] enabled = false` turns on the print log, which appends to `<data_dir>/print-log.jsonl`.
+- `[print_log] enabled = true` turns on the [print log](../docs/print-log.md): a local record of each print, with photos
+  if `photos = true`. Off by default, and never sent anywhere.
 
 Agents run in T3 Code, which connects to the MCP endpoint at `http://127.0.0.1:7878/mcp` (Streamable HTTP, JSON
 only). Docs: [docs/api-v1.md](docs/api-v1.md), [docs/device-plugin-protocol.md](docs/device-plugin-protocol.md).
