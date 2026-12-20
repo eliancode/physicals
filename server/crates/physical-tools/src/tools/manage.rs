@@ -196,22 +196,28 @@ impl StartPrint {
         }
     }
 
-    /// A refused start leaves the request queued, but a cancellation or failure during upload does not.
+    /// A start that did not happen leaves the request queued. After a cancellation, or when the printer did not
+    /// answer the start, it is not.
     async fn start_error(&self, what: &str, id: &PrintRequestId, error: PrintError) -> ToolError {
-        if let PrintError::Refused(why) = error {
+        let (how, why) = match error {
+            PrintError::Refused(why) => ("was refused", why),
+            PrintError::Other(why) => ("failed", why),
+            missing => return print_error(what, missing),
+        };
+        {
             let queued = self
                 .printing
                 .get(id)
                 .await
                 .is_ok_and(|r| r.state == PrintRequestState::Queued);
             let status = if queued {
-                "The request is still in the queue."
+                "Nothing was started. The request is still in the queue, so do not file it again; starting it again \
+                 needs the person to confirm the bed again."
             } else {
                 "Check its current state with `queue_status`."
             };
-            return ToolError::Failed(format!("{what} was refused: {why}. {status}"));
+            ToolError::Failed(format!("{what} {how}: {why}. {status}"))
         }
-        print_error(what, error)
     }
 }
 

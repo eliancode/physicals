@@ -81,7 +81,9 @@ starts exactly that request, now or at `not_before`, and a person approves the c
 [safety.md](safety.md). The server refuses to start a request whose G-code changed since it was filed.
 
 Once confirmed, a start runs to its end in the server, also when the card or client that asked for it goes away. Sending
-the file may take 3 minutes; after that the request ends `failed` with the reason, and the printer is free again.
+the file may take 3 minutes. If the file cannot be sent, or the printer turns the job down, nothing was started: the
+request goes back to the front of the queue with the reason, and needs a new "the bed is clear". If the printer does not
+answer the start command, the job may be running, so the request ends `failed` and is not offered again.
 
 Until 2026-12-19 a filed request first waited outside the queue for an approval. The event log still has those states:
 `awaiting_review` and `approved` are read as `queued`, and old requests may have ended `declined` or `expired`.

@@ -1307,6 +1307,7 @@ body.full .stage{flex:1;height:auto}
     if (job.time_s) detail.push(minutes(job.time_s) + ' est.');
     what.append(el('div', 'muted', detail.filter(Boolean).join(' \u00b7 ')));
     if (job.on_printer && job.printer_file) what.append(el('div', 'filename', 'On printer: ' + job.printer_file));
+    if (job.state === 'queued' && job.reason) what.append(el('div', 'bad', 'Not started: ' + job.reason));
     if (job.scheduled_for) {
       var schedule = el('div', 'scheduled row', 'Automatic start \u00b7 ' + when(new Date(job.scheduled_for)));
       schedule.prepend(icon('clock'));
@@ -1474,7 +1475,7 @@ body.full .stage{flex:1;height:auto}
 
   function printButton(job, ready) {
     var selected = queue.selected === job.request_id && !queue.removing;
-    var b = button(selected ? 'Close' : ready ? 'Print\u2026' : 'Schedule\u2026', !queue.live || queue.sending,
+    var b = button(selected ? 'Close' : ready ? (job.reason ? 'Try again\u2026' : 'Print\u2026') : 'Schedule\u2026', !queue.live || queue.sending,
       function () { selectJob(selected ? null : job.request_id); });
     b.setAttribute('aria-expanded', selected);
     b.setAttribute('aria-label', b.textContent + ' ' + job.title);
@@ -1506,6 +1507,7 @@ body.full .stage{flex:1;height:auto}
     if (state === 'queued') {
       what.append(el('div', 'muted', job.scheduled_for ? 'Starts ' + when(new Date(job.scheduled_for)) :
         'In the queue' + (job.position ? ', position ' + job.position : '') + '. It waits for you to start it.'));
+      if (job.reason) what.append(el('div', 'bad', 'Not started: ' + job.reason));
       if (QUEUE_TOKEN) {
         var off = !queue.live || queue.sending, actions = el('div', 'row actions');
         if (job.scheduled_for) {

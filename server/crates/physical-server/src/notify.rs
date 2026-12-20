@@ -84,6 +84,9 @@ struct Watch {
     /// Set while a reorder is unreported: the place on its printer (1 = next) the thread last knew.
     #[serde(default)]
     known_place: Option<usize>,
+    /// Set while the thread has not been told that a confirmed start did not happen: why.
+    #[serde(default)]
+    not_started: Option<String>,
 }
 
 pub struct Notifier {
@@ -156,9 +159,14 @@ impl Notifier {
                                 ..
                             } = row.event
                                 && matches!(row.stream, StreamId::PrintRequest(_))
-                                && to.is_terminal()
                             {
-                                me.pass(Some((request_id, to, reason))).await;
+                                if to.is_terminal() {
+                                    me.pass(Some((request_id, to, reason))).await;
+                                } else if to == PrintRequestState::Queued
+                                    && let Some(why) = reason
+                                {
+                                    me.start_did_not_happen(&request_id, why).await;
+                                }
                             }
                         }
                         // Events were missed: look at every watched request.
@@ -224,6 +232,48 @@ impl Notifier {
             }
         }
         self.deliver().await;
+        self.tell_not_started().await;
+    }
+
+    /// The print is back in the queue, so its thread keeps being watched for the real end.
+    async fn start_did_not_happen(&self, id: &PrintRequestId, why: String) {
+        {
+            let mut w = self.lock();
+            let Some(watch) = w.get_mut(id.as_str()) else {
+                return;
+            };
+            watch.not_started = Some(why);
+            self.save(&w);
+        }
+        self.tell_not_started().await;
+    }
+
+    /// A send that fails stays pending, until the print ends and its ending is the news.
+    async fn tell_not_started(&self) {
+        let pending: Vec<(String, Watch)> = self
+            .lock()
+            .iter()
+            .filter(|(_, w)| w.not_started.is_some() && w.message.is_none())
+            .map(|(id, w)| (id.clone(), w.clone()))
+            .collect();
+        for (id, watch) in pending {
+            let why = watch.not_started.unwrap_or_default();
+            let text = format!(
+                "[Automatic message from the physical server, not from the person] The print request {id} was \
+                 confirmed but did NOT start: {why}. Nothing is printing. It is first in the queue again, and starts \
+                 once the person confirms the bed is clear again. Tell them why, and do not file it again."
+            );
+            if let Err(e) = self.sender.send(&watch.thread_id, &text).await {
+                warn!(request = %id, "telling the agent about a start that did not happen failed, will retry: {e}");
+                continue;
+            }
+            info!(request = %id, "told the agent its print did not start");
+            let mut w = self.lock();
+            if let Some(watch) = w.get_mut(&id) {
+                watch.not_started = None;
+            }
+            self.save(&w);
+        }
     }
 
     /// The queue was reordered: remember where each watched print was, unless an earlier move is still unreported.
@@ -556,6 +606,22 @@ mod tests {
         assert_eq!(sent.len(), 1, "{sent:?}");
         assert!(sent[0].1.contains("FAILED") && sent[0].1.contains("filament runout"));
         assert!(n.snapshot().is_empty());
+    }
+
+    #[tokio::test]
+    async fn a_start_that_did_not_happen_is_told_once_and_the_print_stays_watched() {
+        let (n, rec, printing, _d) = setup();
+        let id = running(&printing);
+        n.register(&id, "thread-1").unwrap();
+        *rec.fail.lock().unwrap() = true;
+        n.start_did_not_happen(&id, "connection reset".into()).await;
+        *rec.fail.lock().unwrap() = false;
+        n.pass(None).await;
+        n.pass(None).await;
+        let sent = rec.sent.lock().unwrap().clone();
+        assert_eq!(sent.len(), 1, "{sent:?}");
+        assert!(sent[0].1.contains("did NOT start: connection reset"));
+        assert_eq!(n.snapshot().len(), 1, "still watched until it ends");
     }
 
     #[tokio::test]
