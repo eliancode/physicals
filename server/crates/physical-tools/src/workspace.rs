@@ -108,6 +108,37 @@ pub async fn read_file(path: &Path) -> Result<Vec<u8>, ToolError> {
         .map_err(|e| ToolError::Failed(format!("Cannot read `{}`: {e}", path.display())))
 }
 
+/// Refuse early, and with the remedy, when the server cannot write in `dir` (a folder inside a root). The usual cause
+/// is a root the person added to the config but not to the systemd service, whose home directory is read-only.
+pub async fn ensure_writable(dir: &Path) -> Result<(), ToolError> {
+    let probe = dir.join(format!(".physical-{}.tmp", uuid::Uuid::now_v7().simple()));
+    let made = tokio::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&probe)
+        .await;
+    match made {
+        Ok(_) => {
+            let _ = tokio::fs::remove_file(&probe).await;
+            Ok(())
+        }
+        Err(e) => Err(cannot_write(dir, &e)),
+    }
+}
+
+fn cannot_write(dir: &Path, e: &std::io::Error) -> ToolError {
+    let dir = dir.display();
+    ToolError::Failed(if e.kind() == std::io::ErrorKind::ReadOnlyFilesystem {
+        format!(
+            "The server may read `{dir}` but not write there, because its system service is not allowed to. Your \
+             file is fine. Ask the person to run `physical-server allow-roots` and then `systemctl --user restart \
+             physical-server`, once."
+        )
+    } else {
+        format!("The server cannot write in `{dir}`: {e}. Nothing was made.")
+    })
+}
+
 /// Write `data` to `target` (whose directory is already known to be inside a root) without ever following a
 /// symlink at `target`: write to a fresh sibling file (`create_new` does not follow links) and rename it over the
 /// target (rename replaces a link, it does not write through it).
@@ -188,6 +219,19 @@ mod tests {
                 .await
                 .is_err()
         );
+    }
+
+    #[tokio::test]
+    async fn a_folder_that_cannot_be_written_is_named_with_the_remedy() {
+        let dir = tempfile::tempdir().unwrap();
+        ensure_writable(dir.path()).await.unwrap();
+        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
+
+        let err = ensure_writable(&dir.path().join("gone")).await.unwrap_err();
+        assert!(matches!(&err, ToolError::Failed(m) if m.contains("gone")));
+        let read_only = std::io::Error::from(std::io::ErrorKind::ReadOnlyFilesystem);
+        let err = cannot_write(dir.path(), &read_only);
+        assert!(matches!(&err, ToolError::Failed(m) if m.contains("allow-roots")));
     }
 
     #[tokio::test]

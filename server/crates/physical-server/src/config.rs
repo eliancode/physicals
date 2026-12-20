@@ -59,7 +59,8 @@ pub struct Config {
     #[serde(default = "default_data_dir")]
     pub data_dir: PathBuf,
     /// Folders on this machine that agents may read and write. Agents pass absolute paths; anything outside these
-    /// folders (after resolving `..` and symlinks) is refused.
+    /// folders (after resolving `..` and symlinks) is refused. After a change, `physical-server allow-roots` lets the
+    /// systemd service write there.
     #[serde(default = "default_roots")]
     roots: Vec<PathBuf>,
     #[serde(default)]
@@ -281,11 +282,18 @@ pub fn resolve_path(flag: Option<&Path>) -> (PathBuf, bool) {
     if let Some(p) = std::env::var_os(CONFIG_ENV).filter(|v| !v.is_empty()) {
         return (expand_home(Path::new(&p)), true);
     }
-    let base = std::env::var_os("XDG_CONFIG_HOME")
+    (
+        config_base().join("physical-tools").join("server.toml"),
+        false,
+    )
+}
+
+/// `$XDG_CONFIG_HOME`, else `~/.config`.
+pub fn config_base() -> PathBuf {
+    std::env::var_os("XDG_CONFIG_HOME")
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
-        .unwrap_or_else(|| home().join(".config"));
-    (base.join("physical-tools").join("server.toml"), false)
+        .unwrap_or_else(|| home().join(".config"))
 }
 
 pub fn load(flag: Option<&Path>) -> anyhow::Result<Loaded> {

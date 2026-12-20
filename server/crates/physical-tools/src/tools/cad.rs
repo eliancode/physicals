@@ -178,6 +178,7 @@ impl Tool for CadBuild {
         let out_dir: &Path = source
             .parent()
             .ok_or_else(|| ToolError::Failed("The source file has no folder.".into()))?;
+        workspace::ensure_writable(out_dir).await?;
 
         let mut cmd = tokio::process::Command::new(&self.cad.python);
         cmd.arg(&self.cad.script)

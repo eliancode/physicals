@@ -10,7 +10,7 @@ b. Copies the CAD worker to `~/.local/share/physical-tools/workers/cad/` and bui
 c. Writes `~/.config/physical-tools/server.toml` only if it does not exist. It takes the printer host and serial from
    `~/.config/physical-tools/printer.env` (see below) and copies the access code into `cc2.access_code` (mode 600).
    The code is never printed.
-d. Installs the unit to `~/.config/systemd/user/` and runs `daemon-reload`. `--enable` also enables and starts it.
+d. Installs the unit to `~/.config/systemd/user/`, opens the config's `roots` to it and runs `daemon-reload`. `--enable` also enables and starts it.
 e. Installs `~/.claude/hooks/physical-ask-print.sh` and adds it to `~/.claude/settings.json` as a `PreToolUse` hook on
    `mcp__physical__(start_print|cancel_print|printer_snapshot)` that answers "ask". It also removes our two old `permissions.ask` rules.
    It backs the file up to `settings.json.bak-<date>` first and replaces it atomically.
@@ -46,6 +46,16 @@ mode is on. The file is parsed, not sourced, and the code is copied into its own
     deploy/install.sh --enable     # installs, enables and starts the service
 
 Logs: `journalctl --user -u physical-server -f`. Remove with `deploy/uninstall.sh` (keeps config, data and settings).
+
+## Project folders
+
+Agents may use the folders that `roots` lists in `server.toml` (default `~/Repos`). The service can write only where its
+unit allows, so after changing `roots` run:
+
+    physical-server allow-roots                  # opens exactly the configured roots to the service
+    systemctl --user restart physical-server
+
+`physical-server doctor` warns when a root is still closed, and tools that write files say so.
 
 ## Updates
 

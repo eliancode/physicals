@@ -743,6 +743,7 @@ impl Tool for RunSimulation {
     async fn call(&self, ctx: &ToolContext, input: Value) -> Result<Value, ToolError> {
         let input: RunInput = parse_input("run_simulation", input)?;
         let cwd = workspace::resolve_folder(&ctx.roots, &input.cwd).await?;
+        workspace::ensure_writable(&cwd).await?;
         let timeout = match input.timeout_s {
             None => DEFAULT_TIMEOUT,
             Some(s) => {

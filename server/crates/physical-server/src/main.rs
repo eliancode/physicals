@@ -9,6 +9,7 @@ mod memory;
 mod notify;
 mod serve;
 mod sim;
+mod unit;
 mod wiring;
 
 use clap::{Parser, Subcommand};
@@ -44,6 +45,11 @@ enum Command {
     },
     /// Check the config, the data directory and the tools the server uses. Exits 1 on any FAIL.
     Doctor {
+        #[arg(long)]
+        config: Option<PathBuf>,
+    },
+    /// Let the systemd service write in the folders `roots` lists. Run it after changing `roots`, then restart.
+    AllowRoots {
         #[arg(long)]
         config: Option<PathBuf>,
     },
@@ -86,6 +92,7 @@ async fn main() -> ExitCode {
         }
         Command::Health { url, config } => commands::health(url, config.as_deref()).await,
         Command::Doctor { config } => commands::doctor(config.as_deref()),
+        Command::AllowRoots { config } => unit::allow_roots(config.as_deref()),
         Command::PrintSchema => commands::print_schema().map(|()| true),
         Command::Sim(command) => Ok(sim::run(command).await),
         Command::PrintLog { json, config } => commands::print_log(json, config.as_deref()).await,
