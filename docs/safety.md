@@ -94,7 +94,8 @@ hooks.
 `photos = true` under `[print_log]`. The server takes them, only while a print it started runs and once after it, and
 writes them to the person's disk. It needs no `camera` capability, because no agent takes part: an agent is told where
 the photos are only with the separate `show_photos_to_agent = true`. No code sends them anywhere. Changes must keep that
-true; [print-log.md](print-log.md) promises it.
+true; [print-log.md](print-log.md) promises it. `agent_summary` is the same kind of separate choice: the server never calls
+a model, it only tells the agent which one to use, and the summary tool is not registered while it is off.
 
 The time-lapse commands come from Elegoo's own client and community tools. They have been tested against a fake printer, not yet on
 a real one. The printer gives no live "recording" status: whether it recorded shows only in its history afterwards.

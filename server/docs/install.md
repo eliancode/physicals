@@ -66,6 +66,7 @@ folder on your own computer. Nobody collects it: physicals has no telemetry and 
     enabled = true
     folder = "~/Documents/prints"     # default: print-log in the data directory
     photos = true                     # a photo every 10 s and after each print (photo_every_s)
+    agent_summary = true              # optional: your agent's cheapest model (summary_model, default "haiku") writes a data summary of each print
 
 Run `physical-server allow-roots` after choosing a folder, then restart the service.
 

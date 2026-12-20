@@ -629,6 +629,7 @@ impl Fixture {
             print_log: Some(std::sync::Arc::new(crate::PrintLog::new(
                 self.print_log_file(),
             ))),
+            agent_summary_model: None,
         }
     }
 

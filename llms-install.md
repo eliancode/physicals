@@ -16,7 +16,8 @@ person approves every print. Details for humans: [server/docs/install.md](server
   missing.
 - **Tell the person what changed.** The installer edits `~/.claude/settings.json` (it makes a backup first).
 - **Don't turn on the print log by yourself.** `[print_log]` and its photos are off by default. Turn one on only if the
-  person asks for it, and never set `show_photos_to_agent` without telling them that photos then go to their AI provider.
+  person asks for it, and never set `show_photos_to_agent` or `agent_summary` without telling them that what the agent
+  or its cheap model then reads goes to their AI provider.
 - **Check, don't assume.** Each step below ends with a check. If a check fails, stop and use
   [Troubleshooting](#troubleshooting). Don't skip ahead.
 

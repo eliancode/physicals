@@ -247,8 +247,15 @@ fn print_log_summary(config: &Config) -> String {
         (true, false) => ", agents are not told about them",
         (true, true) => ", agents may look at them (they go to the AI provider)",
     };
+    let summaries = match log.summary_model() {
+        Some(model) => format!(
+            "; the agent's `{model}` writes a summary of each print (what it reads goes to the AI provider) and \
+             the agent may ask you to measure"
+        ),
+        None => String::new(),
+    };
     format!(
-        "on, kept on this computer in {}; {photos}{agents}",
+        "on, kept on this computer in {}; {photos}{agents}{summaries}",
         config.print_log_folder().display()
     )
 }
@@ -380,6 +387,12 @@ mod tests {
         );
         assert!(on("photos = true").ends_with("agents are not told about them"));
         assert!(on("photos = true\nshow_photos_to_agent = true").contains("AI provider"));
+        assert!(!on("agent_summary = false").contains("summary"));
+        let sums = on("agent_summary = true\nsummary_model = \"haiku\"");
+        assert!(
+            sums.contains("`haiku` writes a summary") && sums.contains("AI provider"),
+            "{sums}"
+        );
     }
 
     #[test]

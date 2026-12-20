@@ -33,8 +33,8 @@ pub use callback::PrintCallbacks;
 pub use card::card_router;
 pub use mcp::{McpResource, mcp_router};
 pub use print_log::{
-    AFTER_PRINT_PHOTO, JoinedPrint, OutcomeRecord, PrintLog, PrintLogEntry, PrintOutcome,
-    PrintRecord,
+    AFTER_PRINT_PHOTO, CameOut, JoinedPrint, Measurement, OutcomeRecord, PrintLog, PrintLogEntry,
+    PrintOutcome, PrintRecord, SummaryRecord,
 };
 pub use registry::ToolRegistry;
 pub use tools::{CadConfig, InstallJobs, SimsDeps, ToolDeps, ViewerApp, standard_registry};

@@ -22,7 +22,9 @@ and, with `tailscale = true`, on the tailnet address. Never `0.0.0.0`. `roots` l
 - `[sims] dir` is where simulation engines are installed (default `<data_dir>/sims`). `max_parallel_runs` (default 2,
   1 to 16) limits the runs at once, across agents and the CLI.
 - `[print_log] enabled = true` turns on the [print log](../docs/print-log.md): a local record of each print, with photos
-  if `photos = true`. Off by default, and never sent anywhere.
+  if `photos = true`. Off by default, and never sent anywhere. `agent_summary = true` also has the agent's cheapest
+  model (`summary_model`) write each print's data summary and lets the agent ask you to measure; see the doc for what
+  that sends to the model's provider.
 
 Agents run in T3 Code, which connects to the MCP endpoint at `http://127.0.0.1:7878/mcp` (Streamable HTTP, JSON
 only). Docs: [docs/api-v1.md](docs/api-v1.md), [docs/device-plugin-protocol.md](docs/device-plugin-protocol.md).

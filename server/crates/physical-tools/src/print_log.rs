@@ -6,6 +6,8 @@
 //! - `print`: the server writes it when a print ends, from what the print request knows.
 //! - `outcome`: an agent writes it when the person says how a print turned out (`record_observation` with a
 //!   `print_request_id`).
+//! - `summary`: only with `[print_log] agent_summary = true`: the data of one print from G-code to the real part, written
+//!   by an agent's cheapest model (`record_print_summary`).
 //!
 //! A field the server does not know is `null`; nothing is guessed. The log builds on the memory of the physical world
 //! (`observations.jsonl`) and is read back joined per print by `physical-server print-log`.
@@ -56,6 +58,7 @@ impl PrintOutcome {
 pub enum PrintLogEntry {
     Print(Box<PrintRecord>),
     Outcome(OutcomeRecord),
+    Summary(Box<SummaryRecord>),
 }
 
 /// The server's line for a print that ended.
@@ -77,6 +80,13 @@ pub struct PrintRecord {
     pub print_time_s: PrintTimeRecord,
     /// Bounding box of the part, `[x, y, z]` in mm. Null: a print request does not keep it.
     pub size_mm: Option<[f32; 3]>,
+    /// From the G-code. Null in lines written before they were kept.
+    #[serde(default)]
+    pub layers: Option<u32>,
+    #[serde(default)]
+    pub nozzle_c: Option<f32>,
+    #[serde(default)]
+    pub bed_c: Option<f32>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -165,8 +175,62 @@ impl PrintRecord {
                 actual: None,
             },
             size_mm: req.summary.size_mm,
+            layers: Some(req.summary.layers),
+            nozzle_c: Some(req.summary.nozzle_c),
+            bed_c: Some(req.summary.bed_c),
         }
     }
+}
+
+/// How the person judged the part. Only what they said: the server and the model never decide it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CameOut {
+    Good,
+    Flawed,
+    Unusable,
+    /// The person did not say.
+    NotSaid,
+}
+
+impl CameOut {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Good => "good",
+            Self::Flawed => "flawed",
+            Self::Unusable => "unusable",
+            Self::NotSaid => "not said",
+        }
+    }
+}
+
+/// One real-world measurement of the printed part, next to the value it was designed to have.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Measurement {
+    /// What was measured, e.g. "hole diameter".
+    pub what: String,
+    /// The value in the design (the CAD file), mm. Null when the agent had none.
+    pub designed_mm: Option<f64>,
+    pub measured_mm: f64,
+    /// `measured_mm - designed_mm`, worked out by the server. Null without a designed value.
+    pub difference_mm: Option<f64>,
+    /// The instrument, e.g. "calipers". Null when not said.
+    pub with: Option<String>,
+}
+
+/// An agent's data line for one print: its G-code side is the `print` line, this is the rest, up to the real part.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct SummaryRecord {
+    pub at: String,
+    pub request_id: String,
+    /// The model the person configured for summaries. The server cannot see which model ran.
+    pub model_asked: String,
+    pub came_out: CameOut,
+    /// The person's own words about the part, as they said them. Null when they said nothing.
+    pub person_said: Option<String>,
+    pub measurements: Vec<Measurement>,
+    /// Facts only, in one short paragraph. No advice, and no reasons the design is good.
+    pub text: String,
 }
 
 impl OutcomeRecord {
@@ -188,6 +252,8 @@ pub struct JoinedPrint {
     pub print: Option<PrintRecord>,
     /// How it turned out, as the agents wrote it, oldest first.
     pub outcomes: Vec<OutcomeRecord>,
+    /// The data summaries, oldest first. Empty unless `[print_log] agent_summary` is on.
+    pub summaries: Vec<SummaryRecord>,
 }
 
 /// Group the lines by print request. The result is newest first: by the last line that names each print.
@@ -199,6 +265,7 @@ pub fn join(entries: &[PrintLogEntry]) -> Vec<JoinedPrint> {
         let id = match entry {
             PrintLogEntry::Print(p) => &p.request_id,
             PrintLogEntry::Outcome(o) => &o.request_id,
+            PrintLogEntry::Summary(m) => &m.request_id,
         };
         let slot = *slot_of.entry(id.clone()).or_insert_with(|| {
             joined.push((
@@ -207,6 +274,7 @@ pub fn join(entries: &[PrintLogEntry]) -> Vec<JoinedPrint> {
                     request_id: id.clone(),
                     print: None,
                     outcomes: Vec::new(),
+                    summaries: Vec::new(),
                 },
             ));
             joined.len() - 1
@@ -216,6 +284,7 @@ pub fn join(entries: &[PrintLogEntry]) -> Vec<JoinedPrint> {
         match entry {
             PrintLogEntry::Print(p) => print.print = Some(p.as_ref().clone()),
             PrintLogEntry::Outcome(o) => print.outcomes.push(o.clone()),
+            PrintLogEntry::Summary(m) => print.summaries.push(m.as_ref().clone()),
         }
     }
     joined.sort_by_key(|a| std::cmp::Reverse(a.0));
@@ -242,6 +311,11 @@ impl PrintLog {
         }
     }
 
+    /// Where each print's folder goes. `None`: only the JSON lines are written.
+    pub fn folder(&self) -> Option<&Path> {
+        self.folder.as_deref()
+    }
+
     /// Also keep a Markdown record of each print, and its photos, under `folder`.
     pub fn with_folder(mut self, folder: PathBuf) -> Self {
         self.folder = Some(folder);
@@ -260,10 +334,11 @@ impl PrintLog {
         let (id, title, text) = match entry {
             PrintLogEntry::Print(p) => (&p.request_id, p.title.as_str(), print_markdown(p)),
             PrintLogEntry::Outcome(o) => (&o.request_id, "", outcome_markdown(o)),
+            PrintLogEntry::Summary(m) => (&m.request_id, "", summary_markdown(m)),
         };
         let dir = print_folder(folder, id, title).await?;
         let file = dir.join("print.md");
-        if matches!(entry, PrintLogEntry::Outcome(_)) && !tokio::fs::try_exists(&file).await? {
+        if !matches!(entry, PrintLogEntry::Print(_)) && !tokio::fs::try_exists(&file).await? {
             append_to(&file, format!("# Print {id}\n\n").as_bytes()).await?;
         }
         append_to(&file, text.as_bytes()).await
@@ -458,6 +533,15 @@ fn print_markdown(p: &PrintRecord) -> String {
     if let Some([x, y, z]) = p.size_mm {
         rows.push(("Size", format!("{x:.1} x {y:.1} x {z:.1} mm")));
     }
+    if let Some(layers) = p.layers {
+        rows.push(("Layers", layers.to_string()));
+    }
+    if let (Some(nozzle), Some(bed)) = (p.nozzle_c, p.bed_c) {
+        rows.push((
+            "Temperatures",
+            format!("nozzle {nozzle:.0} °C, bed {bed:.0} °C"),
+        ));
+    }
     rows.push(("Preset family", p.preset.family.clone()));
     if !p.settings_changed.is_empty() {
         let settings: Vec<String> = p
@@ -481,6 +565,35 @@ fn outcome_markdown(o: &OutcomeRecord) -> String {
         o.at,
         one_line(&o.text)
     )
+}
+
+/// `print.md` section for a data summary: the part as it came out, with every measurement next to its design value.
+fn summary_markdown(m: &SummaryRecord) -> String {
+    let mut out = format!(
+        "## Summary ({}, written by `{}`)\n\n- **Came out:** {}\n",
+        m.at,
+        one_line(&m.model_asked),
+        m.came_out.label()
+    );
+    if let Some(said) = &m.person_said {
+        out += &format!("- **The person said:** \"{}\"\n", one_line(said));
+    }
+    for x in &m.measurements {
+        let designed = match (x.designed_mm, x.difference_mm) {
+            (Some(d), Some(diff)) => format!(
+                "designed {d:.2} mm, measured {:.2} mm ({diff:+.2} mm)",
+                x.measured_mm
+            ),
+            _ => format!("measured {:.2} mm", x.measured_mm),
+        };
+        let with = x
+            .with
+            .as_deref()
+            .map(|w| format!(", with {}", one_line(w)))
+            .unwrap_or_default();
+        out += &format!("- **{}:** {designed}{with}\n", one_line(&x.what));
+    }
+    out + &format!("\n{}\n\n", one_line(&m.text))
 }
 
 #[cfg(test)]
@@ -758,5 +871,80 @@ mod tests {
             .collect();
         top.sort();
         assert_eq!(top, ["print-log.jsonl", "prints"]);
+    }
+
+    #[test]
+    fn a_print_line_from_before_the_gcode_fields_still_reads() {
+        let mut json = serde_json::to_value(print("preq_old", PrintOutcome::Done)).unwrap();
+        for k in ["layers", "nozzle_c", "bed_c"] {
+            json.as_object_mut().unwrap().remove(k);
+        }
+        let PrintLogEntry::Print(p) = serde_json::from_value(json).unwrap() else {
+            panic!("a print line");
+        };
+        assert_eq!((p.layers, p.nozzle_c, p.bed_c), (None, None, None));
+        assert!(
+            !print_markdown(&p).contains("Layers"),
+            "unknown is left out, not guessed"
+        );
+    }
+
+    #[tokio::test]
+    async fn a_summary_goes_into_print_md_with_the_gcode_side_above_it() {
+        let dir = tempfile::tempdir().unwrap();
+        let log = PrintLog::new(dir.path().join("print-log.jsonl"))
+            .with_folder(dir.path().join("prints"));
+        log.append(&print("preq_a", PrintOutcome::Done))
+            .await
+            .unwrap();
+        log.append(&PrintLogEntry::Summary(Box::new(SummaryRecord {
+            at: "2026-12-20T15:00:00+01:00".into(),
+            request_id: "preq_a".into(),
+            model_asked: "haiku".into(),
+            came_out: CameOut::Flawed,
+            person_said: Some("Fits, but tight.\nSecond line.".into()),
+            measurements: vec![
+                Measurement {
+                    what: "hole".into(),
+                    designed_mm: Some(6.0),
+                    measured_mm: 5.7,
+                    difference_mm: Some(-0.3),
+                    with: Some("calipers".into()),
+                },
+                Measurement {
+                    what: "height".into(),
+                    designed_mm: None,
+                    measured_mm: 12.4,
+                    difference_mm: None,
+                    with: None,
+                },
+            ],
+            text: "Hole 0.3 mm small.".into(),
+        })))
+        .await
+        .unwrap();
+        let md = std::fs::read_to_string(only_folder(&dir.path().join("prints")).join("print.md"))
+            .unwrap();
+        let (gcode_side, summary) = md.split_once("## Summary").expect("a summary section");
+        assert!(
+            gcode_side.contains("**Layers:** 120")
+                && gcode_side.contains("nozzle 240 °C, bed 80 °C"),
+            "{md}"
+        );
+        assert!(
+            summary.contains("written by `haiku`") && summary.contains("**Came out:** flawed"),
+            "{md}"
+        );
+        assert!(
+            summary.contains("The person said:** \"Fits, but tight. Second line.\""),
+            "{md}"
+        );
+        assert!(
+            summary.contains("designed 6.00 mm, measured 5.70 mm (-0.30 mm), with calipers"),
+            "{md}"
+        );
+        assert!(summary.contains("**height:** measured 12.40 mm\n"), "{md}");
+        let joined = log.joined().await.unwrap();
+        assert_eq!(joined[0].summaries.len(), 1);
     }
 }

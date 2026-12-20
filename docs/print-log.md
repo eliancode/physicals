@@ -7,11 +7,12 @@ for you.
 
 - **It never leaves your computer through physicals.** There is no telemetry, no analytics, no account and no upload.
   The developers get nothing, not even a count. There is no server that could receive it.
-- **Everything is off until you turn it on.** Three separate settings, and none of them turns on another.
+- **Everything is off until you turn it on.** Four separate settings, and none of them turns on another.
 - **It is plain files.** Read them, edit them, copy them or delete them whenever you like.
 
-There is one way photos can leave your computer, and it has its own setting:
-[letting your AI agent see them](#let-your-agent-see-the-photos). It is off unless you set it.
+There are two ways text or photos can reach an AI provider, and each has its own setting: [letting your AI agent see the
+photos](#let-your-agent-see-the-photos) and [summaries written by your agent's cheapest model](#summaries-from-gcode-to-the-real-part).
+Both are off unless you set them.
 
 ## The settings
 
@@ -23,6 +24,8 @@ switches are `false`:
 enabled = true                 # 1. keep a record of each print
 photos = true                  # 2. photograph each print with the printer's camera
 show_photos_to_agent = false   # 3. let your AI agent see those photos
+agent_summary = false          # 4. a cheap model writes a data summary of each print; the agent may ask you to measure
+summary_model = "haiku"        # which model (only used with 4)
 
 folder = "~/Documents/prints"  # where it all goes
 photo_every_s = 10             # seconds between photos
@@ -35,6 +38,8 @@ photo_every_s = 10             # seconds between photos
 | `photos` | `false` | Photographs each print into that folder |
 | `photo_every_s` | `10` | Seconds between photos. `0` takes only the one after the print |
 | `show_photos_to_agent` | `false` | Tells the agent where a print's photos are. What it opens goes to its AI provider |
+| `agent_summary` | `false` | Has your agent's cheapest model write each print's data summary, and lets the agent ask you to measure. What that model reads goes to its AI provider |
+| `summary_model` | `"haiku"` | The model for those summaries, as your agent's tools name it |
 
 Then apply it and check what is on:
 
@@ -91,6 +96,37 @@ the agent sees anything. Their terms apply to it, not ours. Leave this off if yo
 
 While it is off, physicals never mentions the photos to an agent. That is not a lock: an agent runs as your user and can
 read your files, as it can any other file of yours.
+
+## Summaries from G-code to the real part
+
+With `agent_summary = true`, a print's record grows into one chain of data: the G-code side the server writes itself
+(settings, layers, temperatures, weight, time, size), then the real world that only you can tell, **in your words and
+with your numbers**:
+
+```
+## Summary (2026-12-20T15:02:11+01:00, written by `haiku`)
+
+- **Came out:** flawed
+- **The person said:** "Fits, but the hole is tight."
+- **hole diameter:** designed 6.00 mm, measured 5.70 mm (-0.30 mm), with calipers
+
+PETG at 240 °C, 0.2 mm layers. The hole came out 0.3 mm small.
+```
+
+- **Data, not advice.** The summary has no place for tips, lessons or reasons the design is good. The server adds the
+  G-code side itself, takes your words as you said them and works out every difference itself.
+- **The cheapest model writes it.** When a print ends and you have said how it came out, your agent hands the writing to
+  a sub-agent on `summary_model`, so a bigger model is not spent on it. The server never calls a model: it only tells your
+  agent which one you picked. Change `summary_model` to any name your agent's tools accept.
+- **Asking you to measure.** The same setting lets your agent ask you to measure the part, **only** when your request is
+  about how the real part differs from the design (a fit, a tolerance, a calibration). It asks once, after the print,
+  and never holds up other work for the answer. For any other request it does not ask.
+- **Costs nothing while it is off.** Off, the agent's instructions do not mention summaries or measuring, and the tool
+  that records them does not exist.
+- **Where it goes.** The summary is written into the print's `print.md` and `print-log.jsonl`, and `physical-server
+  print-log` lists it. **The sub-agent reads the print's record, your words and your measurements, so that text goes to
+  the company that runs its model**, such as Anthropic for Claude. It never gets photos from this setting. It needs
+  `enabled = true`, and is not on until you set it.
 
 ## Keeping it private
 
