@@ -15,6 +15,7 @@ fn cc2() -> PrinterProfile {
         nozzle_mm: 0.4,
         preset_family: "elegoo-cc2".into(),
         materials: vec!["PLA".into(), "PETG".into(), "ABS".into()],
+        time_lapse: false,
     }
 }
 
@@ -589,6 +590,7 @@ fn center_origin_beds_and_flashforge_firmware_wrapping_are_checked() {
         nozzle_mm: 0.4,
         preset_family: "flashforge-ad5m".into(),
         materials: vec!["PLA".into()],
+        time_lapse: false,
     };
     let gcode = "M190 S55\nM109 S220\nG90\nM83\nM106 S255\n\
         ;LAYER_CHANGE\n;Z:0.2\nG1 Z0.2 F1200\nG1 X-10 Y-10 F18000\n\

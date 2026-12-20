@@ -16,6 +16,12 @@ pub(crate) const M_START: u32 = 1020;
 pub(crate) const M_PAUSE: u32 = 1021;
 pub(crate) const M_STOP: u32 = 1022;
 pub(crate) const M_RESUME: u32 = 1023;
+/// The printer's print history, with the state of each time-lapse.
+pub(crate) const M_HISTORY: u32 = 1036;
+/// Make the video of a recorded time-lapse.
+pub(crate) const M_RENDER_TIME_LAPSE: u32 = 1051;
+/// Machine status while it makes that video.
+pub(crate) const COMPOSING: i64 = 12;
 const STOPPED: i64 = 2504;
 
 /// Machine status (`machine_status.status`): the state and a short label for it.
@@ -34,7 +40,7 @@ pub(crate) fn machine_status(code: i64) -> (PrinterState, &'static str) {
         10 => (Preparing, "homing"),
         // Staging a queued file transfers it without starting a job.
         11 => (Busy, "transferring a file"),
-        12 => (Busy, "composing the timelapse video"),
+        COMPOSING => (Busy, "composing the timelapse video"),
         13 => (Busy, "extruder operating"),
         14 => (Error, "emergency stop"),
         15 => (Busy, "power loss recovery"),
@@ -71,6 +77,8 @@ pub(crate) fn error_text(code: i64) -> &'static str {
         1004 => "file write failed",
         1009 => "printer busy",
         1010 => "not printing",
+        1019 => "could not make the time-lapse video",
+        1020 => "no such time-lapse",
         1021 => "print file not found",
         1026 => "no bed mesh: run auto leveling",
         9000 => "upload offset mismatch",

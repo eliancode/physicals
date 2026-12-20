@@ -1,14 +1,17 @@
 //! [`Cc2Printer`]: the `PrinterDevice` for one Elegoo Centauri Carbon 2.
 
-use crate::codes::{M_FILE_DETAIL, M_PAUSE, M_RESUME, M_START, M_STATUS, M_STOP, map_status};
+use crate::codes::{
+    COMPOSING, M_FILE_DETAIL, M_HISTORY, M_PAUSE, M_RENDER_TIME_LAPSE, M_RESUME, M_START, M_STATUS,
+    M_STOP, as_i64, map_status,
+};
 use crate::core::{self, ActorParams, Core, Link, Timings};
 use crate::mqtt::MqttConnector;
 use crate::upload::{Uploader, validate_file_name};
 use async_trait::async_trait;
 use bytes::Bytes;
-use physical_device::{DeviceError, PrinterDevice, Result, StartOptions};
+use physical_device::{DeviceError, PrinterDevice, Result, StartOptions, TimeLapse};
 use physical_types::DeviceId;
-use physical_types::device::{DeviceInfo, DeviceKind, DeviceStatus, PrinterProfile};
+use physical_types::device::{DeviceInfo, DeviceKind, DeviceStatus, PrinterProfile, PrinterState};
 use serde_json::{Value, json};
 use std::fmt;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -31,6 +34,7 @@ pub(crate) fn profile() -> PrinterProfile {
         .into_iter()
         .map(String::from)
         .collect(),
+        time_lapse: true,
     }
 }
 
@@ -38,13 +42,14 @@ pub(crate) fn profile() -> PrinterProfile {
 ///
 /// `printer_check` is the printer's full auto bed leveling before the print (about 200 s): `true` always
 /// levels, `false` never does. It is always sent, because the firmware remembers a key that was left out. The
-/// G-code's own part-area mesh still runs either way.
+/// G-code's own part-area mesh still runs either way. `delay_video` records a time-lapse, and is always sent for the
+/// same reason.
 pub(crate) fn start_params(file_name: &str, opts: &StartOptions) -> Value {
     json!({
         "storage_media": "local",
         "filename": file_name,
         "config": {
-            "delay_video": false,
+            "delay_video": opts.time_lapse,
             "printer_check": opts.level_bed,
             "print_layout": "A",
             "bedlevel_force": false,
@@ -309,6 +314,59 @@ impl PrinterDevice for Cc2Printer {
         crate::camera::grab_jpeg(&self.camera.0, self.camera.1, SNAPSHOT_TIMEOUT).await
     }
 
+    // Methods and fields from Elegoo's own client and community tools; not yet tried on a real printer.
+    async fn time_lapse(&self, file_name: &str) -> Result<TimeLapse> {
+        validate_file_name(file_name)?;
+        let core = &self.shared.core;
+        let status = core.call(M_STATUS, json!({})).await?;
+        if status
+            .pointer("/machine_status/status")
+            .and_then(as_i64)
+            .is_some_and(|code| code == COMPOSING)
+        {
+            return Ok(TimeLapse::Rendering);
+        }
+        let state = map_status(&self.info.id, &status).state;
+        if !matches!(state, PrinterState::Idle | PrinterState::Finished) {
+            return Err(DeviceError::Refused(
+                "the printer is busy; get the time-lapse when it is idle".into(),
+            ));
+        }
+        let history = core.call(M_HISTORY, json!({})).await?;
+        let Some(job) = history
+            .get("history_task_list")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|job| job.get("task_name").and_then(Value::as_str) == Some(file_name))
+            .max_by_key(|job| job.get("begin_time").and_then(as_i64))
+        else {
+            return Ok(TimeLapse::NotRecorded);
+        };
+        let url = job
+            .get("time_lapse_video_url")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        match job.get("time_lapse_video_status").and_then(as_i64) {
+            None | Some(0) => Ok(TimeLapse::NotRecorded),
+            // Recorded, but not yet made into a video.
+            Some(1) => match core.call(M_RENDER_TIME_LAPSE, json!({"url": url})).await {
+                // It may answer only when the video is done, so no answer means it is working on it.
+                Ok(_) | Err(DeviceError::Unreachable(_)) => Ok(TimeLapse::Rendering),
+                Err(e) => Err(e),
+            },
+            Some(2) => Ok(TimeLapse::Ready(
+                self.shared.uploader.download_video(url).await?,
+            )),
+            Some(3) => Err(DeviceError::Other(
+                "the printer could not make the time-lapse video".into(),
+            )),
+            Some(code) => Err(DeviceError::Other(format!(
+                "the printer reports an unknown time-lapse state {code}"
+            ))),
+        }
+    }
+
     async fn pause(&self) -> Result<()> {
         self.shared.command(M_PAUSE, json!({})).await
     }
@@ -424,16 +482,93 @@ mod tests {
         p.start("part.gcode", StartOptions::default())
             .await
             .unwrap();
-        p.start("part.gcode", StartOptions { level_bed: true })
-            .await
-            .unwrap();
+        p.start(
+            "part.gcode",
+            StartOptions {
+                level_bed: true,
+                time_lapse: true,
+            },
+        )
+        .await
+        .unwrap();
         let sent = fake.requests_for(M_START);
         let want = |level: bool| {
             json!({"storage_media": "local", "filename": "part.gcode",
-                   "config": {"delay_video": false, "printer_check": level, "print_layout": "A",
+                   "config": {"delay_video": level, "printer_check": level, "print_layout": "A",
                               "bedlevel_force": false, "slot_map": []}})
         };
         assert_eq!(sent, vec![want(false), want(true)]);
+    }
+
+    #[tokio::test]
+    async fn a_time_lapse_is_rendered_once_and_then_fetched() {
+        let fake = FakeCc2::new(SN);
+        let http = crate::upload::tests::fake_http(None, 200, 0).await;
+        let p = printer(&FakeConnector::new(fake.clone()), http.port)
+            .await
+            .unwrap();
+        let job = |begin: i64, name: &str, state: i64, url: &str| {
+            json!({"task_name": name, "begin_time": begin, "time_lapse_video_status": state,
+                   "time_lapse_video_url": url})
+        };
+        let history = |jobs: Vec<Value>| fake.state.lock().unwrap().history = jobs;
+        let ask = || p.time_lapse("part.gcode");
+
+        assert_eq!(ask().await.unwrap(), TimeLapse::NotRecorded);
+        history(vec![job(1, "other.gcode", 2, "/other.mp4")]);
+        assert_eq!(ask().await.unwrap(), TimeLapse::NotRecorded);
+        // The latest print of this file counts, and its recording still has to be made into a video.
+        history(vec![
+            job(1, "part.gcode", 2, "/old.mp4"),
+            job(9, "part.gcode", 1, "/new.mp4"),
+            job(5, "part.gcode", 0, ""),
+        ]);
+        assert_eq!(ask().await.unwrap(), TimeLapse::Rendering);
+        assert_eq!(
+            fake.requests_for(M_RENDER_TIME_LAPSE),
+            [json!({"url": "/new.mp4"})]
+        );
+        let composing = json!({"machine_status": {"status": COMPOSING, "sub_status": 3020}});
+        let idle = std::mem::replace(&mut fake.state.lock().unwrap().status, composing);
+        assert_eq!(ask().await.unwrap(), TimeLapse::Rendering);
+        assert_eq!(fake.requests_for(M_RENDER_TIME_LAPSE).len(), 1);
+        fake.state.lock().unwrap().status = idle;
+        history(vec![job(9, "part.gcode", 2, "/new.mp4")]);
+        assert_eq!(
+            ask().await.unwrap(),
+            TimeLapse::Ready(Bytes::from_static(b"video /new.mp4 SECRET-TOKEN"))
+        );
+        history(vec![job(9, "part.gcode", 3, "")]);
+        assert!(ask().await.is_err());
+    }
+
+    #[tokio::test]
+    async fn a_time_lapse_is_not_touched_while_the_printer_works() {
+        let (fake, _conn, p) = setup().await;
+        fake.state.lock().unwrap().status = printing_status("other.gcode", 10.0);
+        assert!(matches!(
+            p.time_lapse("part.gcode").await,
+            Err(DeviceError::Refused(_))
+        ));
+        assert!(fake.requests_for(M_HISTORY).is_empty());
+        assert!(fake.requests_for(M_RENDER_TIME_LAPSE).is_empty());
+    }
+
+    #[tokio::test]
+    async fn no_answer_to_the_render_command_means_it_is_rendering() {
+        let (fake, _conn, p) = setup().await;
+        {
+            let mut st = fake.state.lock().unwrap();
+            st.history = vec![
+                json!({"task_name": "part.gcode", "begin_time": 1, "time_lapse_video_status": 1,
+                       "time_lapse_video_url": "/a.mp4"}),
+            ];
+            st.silent.insert(M_RENDER_TIME_LAPSE);
+        }
+        assert_eq!(
+            p.time_lapse("part.gcode").await.unwrap(),
+            TimeLapse::Rendering
+        );
     }
 
     #[tokio::test]

@@ -359,6 +359,14 @@ class Viewer(unittest.TestCase):
         expect(time).to_have_value("21:05")
         self.assertEqual(self.posts, [])
 
+    def test_a_confirmation_says_when_the_camera_records(self):
+        self.snapshot["queue"][1]["time_lapse"] = True
+        self.result("queue")
+        self.app.locator(".job .action").first.click()
+        expect(self.app.locator(".confirm")).not_to_contain_text("time-lapse")
+        self.app.locator(".job .action").last.click()
+        expect(self.app.locator(".confirm")).to_contain_text("camera records a time-lapse")
+
     def test_scheduling_is_local_to_one_job_and_requires_confirmation(self):
         self.result("queue")
         expect(self.app.locator("#status")).to_have_text("Live")

@@ -2,7 +2,7 @@
 //! unreachable device is registered as `Offline` and connected in the background.
 
 use crate::util::{AbortOnDrop, lock};
-use crate::{DeviceDriver, DeviceError, PrinterDevice, Result, StartOptions};
+use crate::{DeviceDriver, DeviceError, PrinterDevice, Result, StartOptions, TimeLapse};
 use async_trait::async_trait;
 use bytes::Bytes;
 use physical_types::DeviceId;
@@ -58,6 +58,7 @@ impl ReconnectingDevice {
                 nozzle_mm: 0.0,
                 preset_family: driver.id().to_string(),
                 materials: Vec::new(),
+                time_lapse: false,
             }),
             inner: OnceLock::new(),
             last_error: Mutex::new(first_error.to_string()),
@@ -185,5 +186,9 @@ impl PrinterDevice for ReconnectingDevice {
 
     async fn snapshot(&self) -> Result<Bytes> {
         self.inner()?.snapshot().await
+    }
+
+    async fn time_lapse(&self, file_name: &str) -> Result<TimeLapse> {
+        self.inner()?.time_lapse(file_name).await
     }
 }

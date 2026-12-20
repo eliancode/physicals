@@ -113,9 +113,15 @@ async fn full_lifecycle_through_a_plugin() {
 
     // events pushed by the plugin arrive on subscribe()
     let mut rx = dev.subscribe();
-    dev.start("a.gcode", StartOptions { level_bed: true })
-        .await
-        .unwrap();
+    dev.start(
+        "a.gcode",
+        StartOptions {
+            level_bed: true,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
     let event = tokio::time::timeout(Duration::from_secs(5), rx.recv())
         .await
         .expect("event in time")

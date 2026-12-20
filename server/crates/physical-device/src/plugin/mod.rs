@@ -135,8 +135,10 @@ impl DeviceDriver for PluginDriver {
         let profile = conn
             .call("profile", json!({}), self.config.call_timeout())
             .await?;
-        let profile: PrinterProfile = serde_json::from_value(profile)
+        let mut profile: PrinterProfile = serde_json::from_value(profile)
             .map_err(|e| DeviceError::Other(format!("plugin sent a bad profile: {e}")))?;
+        // The protocol has no call to fetch one.
+        profile.time_lapse = false;
 
         let info = DeviceInfo {
             id,

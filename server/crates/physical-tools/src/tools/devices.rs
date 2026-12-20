@@ -33,6 +33,7 @@ async fn device_view(dev: &Arc<dyn PrinterDevice>, spools: &[Spool], full: bool)
         "state": status.get("state").cloned().unwrap_or(Value::Null),
         "preset_family": profile.preset_family,
         "materials": profile.materials,
+        "can_record_time_lapse": profile.time_lapse,
         "build_volume_mm": {"x": profile.bed_mm[0], "y": profile.bed_mm[1], "z": profile.bed_mm[2]},
         "loaded_spool": loaded,
     });

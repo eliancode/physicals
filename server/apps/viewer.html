@@ -1419,6 +1419,7 @@ body.full .stage{flex:1;height:auto}
       at = defer ? nextTime(input.value) : null;
       var material = job.material || 'the correct filament';
       note.textContent = 'Confirm the bed is clear and ' + material + ' is loaded.';
+      if (job.time_lapse) note.textContent += ' The printer\u2019s camera records a time-lapse.';
       if (defer) note.textContent += ' The printer will start automatically. Keep the bed clear until then.';
       confirm.textContent = !defer ? 'Bed clear, print now' : at ? 'Bed clear, schedule for ' + when(at) : 'Choose a time';
       confirm.disabled = defer ? !at : !ready;

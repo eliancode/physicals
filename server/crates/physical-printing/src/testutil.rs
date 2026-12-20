@@ -162,6 +162,7 @@ pub fn profile() -> PrinterProfile {
         nozzle_mm: 0.4,
         preset_family: "elegoo-cc2".into(),
         materials: vec!["PLA".into(), "PETG".into()],
+        time_lapse: true,
     }
 }
 
@@ -184,6 +185,8 @@ pub struct FakePrinter {
     pub fail_stop: AtomicBool,
     pub uploads: Mutex<Vec<(String, usize)>>,
     pub starts: Mutex<Vec<(String, bool)>>,
+    /// For each start, whether it asked for a time-lapse.
+    pub time_lapse_starts: Mutex<Vec<bool>>,
     pub stops: AtomicUsize,
     /// While set, `upload` waits for `release_upload`.
     pub hold_upload: AtomicBool,
@@ -211,6 +214,7 @@ impl FakePrinter {
             fail_stop: AtomicBool::new(false),
             uploads: Mutex::new(Vec::new()),
             starts: Mutex::new(Vec::new()),
+            time_lapse_starts: Mutex::default(),
             stops: AtomicUsize::new(0),
             hold_upload: AtomicBool::new(false),
             upload_entered: Notify::new(),
@@ -268,6 +272,7 @@ impl PrinterDevice for FakePrinter {
             .lock()
             .unwrap()
             .push((file_name.to_string(), opts.level_bed));
+        self.time_lapse_starts.lock().unwrap().push(opts.time_lapse);
         Ok(())
     }
     async fn pause(&self) -> physical_device::Result<()> {
@@ -447,6 +452,7 @@ impl Rig {
             preset_family: "elegoo-cc2".into(),
             settings: [("quality".to_string(), "standard".to_string())].into(),
             spool_id: None,
+            time_lapse: false,
         }
     }
 

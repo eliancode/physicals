@@ -177,7 +177,7 @@ The [safety model](docs/safety.md) covers the details and
 | Design and slice | `cad_build`, `slice_model` |
 | Manage the queue | `file_print_request`, `queue_status`, `reorder_queue`, `remove_from_queue`, `unschedule_print` |
 | Show you something | `show_card` (queue, printers, filament or model) |
-| Control the printer | `start_print`, `cancel_print`, `printer_snapshot` |
+| Control the printer | `start_print`, `cancel_print`, `printer_snapshot`, `export_time_lapse` |
 | Track filament | `list_filament`, `add_spool`, `load_spool`, `remove_spool` |
 | Simulate | `list_simulators`, `simulator_info`, `install_simulator`, `uninstall_simulator`, `run_simulation`, `simulation_status`, `cancel_simulation`, `clean_simulator_cache` |
 | Show a simulation result | `show_simulation` |

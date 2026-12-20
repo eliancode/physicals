@@ -4,7 +4,7 @@
 use crate::ToolContext;
 use async_trait::async_trait;
 use bytes::Bytes;
-use physical_device::{DeviceLookup, PrinterDevice, StartOptions};
+use physical_device::{DeviceLookup, PrinterDevice, StartOptions, TimeLapse};
 use physical_printing::{NewPrintRequest, PrintError, PrintService};
 use physical_sims::{Catalog, Receipt, RunManager, Store};
 use physical_store::{BlobStore, StoreError};
@@ -79,6 +79,9 @@ pub struct FakePrinter {
     info: DeviceInfo,
     profile: PrinterProfile,
     pub state: PrinterState,
+    /// What `time_lapse` answers, and the files it was asked for.
+    pub time_lapse: Mutex<TimeLapse>,
+    pub time_lapses_asked: Mutex<Vec<String>>,
     tx: broadcast::Sender<DeviceStatus>,
 }
 
@@ -98,8 +101,11 @@ impl FakePrinter {
                 nozzle_mm: 0.4,
                 preset_family: "elegoo-cc2".into(),
                 materials: vec!["PLA".into(), "PETG".into()],
+                time_lapse: true,
             },
             state,
+            time_lapse: Mutex::new(TimeLapse::NotRecorded),
+            time_lapses_asked: Mutex::default(),
             tx: broadcast::channel(4).0,
         })
     }
@@ -146,6 +152,13 @@ impl PrinterDevice for FakePrinter {
     }
     async fn snapshot(&self) -> physical_device::Result<Bytes> {
         Ok(Bytes::from_static(&[0xFF, 0xD8, 0xFF, 0xD9]))
+    }
+    async fn time_lapse(&self, file_name: &str) -> physical_device::Result<TimeLapse> {
+        self.time_lapses_asked
+            .lock()
+            .unwrap()
+            .push(file_name.into());
+        Ok(self.time_lapse.lock().unwrap().clone())
     }
 }
 
@@ -251,6 +264,7 @@ impl PrintService for FakePrintService {
                 size_mm: Some([80.0, 80.0, 24.0]),
             },
             spool_id: new.spool_id,
+            time_lapse: new.time_lapse,
             state: PrintRequestState::Queued,
             created: Ts::now(),
             updated: Ts::now(),
@@ -646,6 +660,7 @@ impl Fixture {
                 size_mm: None,
             },
             spool_id: None,
+            time_lapse: false,
             state,
             created: Ts::now(),
             updated: Ts::now(),
@@ -731,6 +746,9 @@ pub fn sample_input(f: &Fixture, tool: &str) -> serde_json::Value {
         "cad_build" => json!({"source": at("part.py")}),
         "start_print" => {
             json!({"request_id": first_request(), "bed_clear": true, "filament_loaded": true})
+        }
+        "export_time_lapse" => {
+            json!({"request_id": first_request(), "folder": f.workspace.display().to_string()})
         }
         "cancel_print" => json!({"request_id": first_request()}),
         "unschedule_print" => json!({"device_id": "dev_one"}),
