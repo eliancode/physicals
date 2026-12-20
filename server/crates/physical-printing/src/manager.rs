@@ -47,8 +47,8 @@ pub struct PrintConfig {
     pub schedule_window: Duration,
     /// How long to wait before trying again to put a file on a printer that did not take it.
     pub stage_retry: Duration,
-    /// How long sending the file of a print being started may take. Past it the request fails, so it cannot
-    /// hold up its printer.
+    /// How long sending the file of a print being started may take. Past it the request goes back to the queue, so
+    /// it cannot hold up its printer.
     pub send_timeout: Duration,
 }
 
@@ -557,7 +557,7 @@ impl PrintManager {
         // What prints is exactly what was filed: read the file again and compare its hash.
         let data = self.fetch_verified(&candidate.gcode).await?;
 
-        let request = {
+        let (request, turn) = {
             let _g = self.cmd.lock().await;
             if let Some(sched) = expected_schedule
                 && self.lock_state().scheduled.get(device_id) != Some(sched)
@@ -582,9 +582,18 @@ impl PrintManager {
             self.drop_schedule(device_id, "another print was started on the printer")
                 .await?;
             self.use_bed(device_id);
-            again
+            (again, self.bed_uses(device_id))
         };
         let id = request.id.clone();
+        // While this one sends, the request may go back to the queue and be confirmed a second time. Each start acts
+        // only on its own confirmation.
+        let still_ours = || {
+            self.bed_uses(device_id) == turn
+                && self
+                    .lock_state()
+                    .active_on(device_id)
+                    .is_some_and(|r| r.id == id && r.state == PrintRequestState::Armed)
+        };
 
         let file_name = request.printer_file();
         let uploading = self.upload_lock(device_id);
@@ -600,7 +609,10 @@ impl PrintManager {
         };
         if let Some(e) = problem {
             let msg = format!("sending the file to the printer failed: {e}");
-            self.fail_armed(&id, msg.clone()).await?;
+            let _g = self.cmd.lock().await;
+            if still_ours() {
+                self.back_to_queue(&id, &msg).await?;
+            }
             return Err(PrintError::Other(msg));
         }
         self.lock_staged().insert(id.clone());
@@ -609,20 +621,24 @@ impl PrintManager {
         let ready = self.check_ready(device.as_ref()).await;
         let _g = self.cmd.lock().await;
         let current = self.get(&id).await?.state;
-        if current != PrintRequestState::Armed {
+        if !still_ours() {
             return refused(format!(
                 "print request {id} became {current:?} while it was being sent; nothing was started"
             ));
         }
-        let started = match ready {
-            Ok(()) => device
-                .start(&file_name, StartOptions { level_bed })
-                .await
-                .map_err(device_err),
-            Err(e) => Err(e),
-        };
-        if let Err(e) = started {
-            let msg = format!("the printer did not start the job: {e}");
+        if let Err(e) = ready {
+            let msg = format!("the printer could not take the job: {e}");
+            self.back_to_queue(&id, &msg).await?;
+            return Err(PrintError::Other(msg));
+        }
+        if let Err(e) = device.start(&file_name, StartOptions { level_bed }).await {
+            let said_no = matches!(e, DeviceError::Refused(_));
+            let msg = format!("the printer did not start the job: {}", device_err(e));
+            if said_no {
+                self.back_to_queue(&id, &msg).await?;
+                return Err(PrintError::Other(msg));
+            }
+            // Without an answer the job may be running, so do not offer to start it a second time.
             self.move_to(
                 &id,
                 PrintRequestState::Failed,
@@ -807,18 +823,23 @@ impl PrintManager {
             .bed_uses += 1;
     }
 
-    async fn fail_armed(&self, id: &PrintRequestId, reason: String) -> Result<()> {
-        let _g = self.cmd.lock().await;
-        let armed = self
-            .lock_state()
-            .requests
-            .get(id)
-            .is_some_and(|r| r.state == PrintRequestState::Armed);
-        if armed {
-            self.move_to(id, PrintRequestState::Failed, Some(reason), Actor::System)
-                .await?;
-        }
-        Ok(())
+    /// A confirmed start that started nothing: the request waits for a person again, first in the queue, with
+    /// `why`. The confirmation is used up. Callers hold `cmd`.
+    pub(crate) async fn back_to_queue(&self, id: &PrintRequestId, why: &str) -> Result<()> {
+        self.stage_after
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(
+                id.clone(),
+                std::time::Instant::now() + self.config.stage_retry,
+            );
+        self.move_to(
+            id,
+            PrintRequestState::Queued,
+            Some(why.to_owned()),
+            Actor::System,
+        )
+        .await
     }
 
     pub(crate) fn reset_run(&self, device_id: &DeviceId) {

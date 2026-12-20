@@ -179,6 +179,8 @@ pub struct FakePrinter {
     tx: broadcast::Sender<DeviceStatus>,
     pub fail_upload: AtomicBool,
     pub fail_start: AtomicBool,
+    /// The start command gets no answer, as when the connection drops.
+    pub lose_start: AtomicBool,
     pub fail_stop: AtomicBool,
     pub uploads: Mutex<Vec<(String, usize)>>,
     pub starts: Mutex<Vec<(String, bool)>>,
@@ -205,6 +207,7 @@ impl FakePrinter {
             tx: broadcast::channel(64).0,
             fail_upload: AtomicBool::new(false),
             fail_start: AtomicBool::new(false),
+            lose_start: AtomicBool::new(false),
             fail_stop: AtomicBool::new(false),
             uploads: Mutex::new(Vec::new()),
             starts: Mutex::new(Vec::new()),
@@ -257,6 +260,9 @@ impl PrinterDevice for FakePrinter {
     async fn start(&self, file_name: &str, opts: StartOptions) -> physical_device::Result<()> {
         if self.fail_start.load(Ordering::SeqCst) {
             return Err(DeviceError::Refused("door open".into()));
+        }
+        if self.lose_start.load(Ordering::SeqCst) {
+            return Err(DeviceError::Unreachable("no answer".into()));
         }
         self.starts
             .lock()

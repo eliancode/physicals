@@ -263,11 +263,9 @@ impl PrintManager {
         if let Some(id) = armed {
             // Armed means we haven't issued start yet. A print seen now used the confirmed bed,
             // even if it has already finished by the time our upload returns.
-            self.move_to(
+            self.back_to_queue(
                 &id,
-                PrintRequestState::Failed,
-                Some("another job used the printer during upload; check the bed".into()),
-                Actor::System,
+                "another job used the printer during upload; check the bed",
             )
             .await?;
         }

@@ -67,11 +67,19 @@ impl State {
                     let from = r.state;
                     r.state = *to;
                     r.updated = row.ts;
-                    // `reason` is why it ended badly, so only an ending sets it.
-                    if to.is_terminal() && *to != PrintRequestState::Done {
+                    // `reason` is why it ended badly, or why a start did not happen; a new start clears it.
+                    let not_started =
+                        from == PrintRequestState::Armed && *to == PrintRequestState::Queued;
+                    if not_started || (to.is_terminal() && *to != PrintRequestState::Done) {
                         r.reason = reason.clone();
+                    } else if *to == PrintRequestState::Armed {
+                        r.reason = None;
                     }
-                    if *to == PrintRequestState::Queued {
+                    if not_started {
+                        // It was about to print, so it is next again.
+                        self.order.retain(|i| i != request_id);
+                        self.order.insert(0, request_id.clone());
+                    } else if *to == PrintRequestState::Queued {
                         if !self.order.contains(request_id) {
                             self.order.push(request_id.clone());
                         }

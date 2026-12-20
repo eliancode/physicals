@@ -46,7 +46,8 @@ impl PrintRequestState {
                 | (Queued, Armed)
                 | (Queued, Cancelled)
                 | (Armed, Running)
-                | (Armed, Failed) // the send failed
+                | (Armed, Queued) // nothing was started; a person has to confirm again
+                | (Armed, Failed) // the printer may or may not have started it
                 | (Armed, Cancelled)
                 | (Running, Done)
                 | (Running, Failed)
@@ -96,7 +97,7 @@ pub struct PrintRequest {
     pub state: PrintRequestState,
     pub created: Ts,
     pub updated: Ts,
-    /// Why it ended badly or was cancelled.
+    /// Why it ended badly or was cancelled. On a queued request: why its last start did not happen.
     pub reason: Option<String>,
 }
 
@@ -184,6 +185,8 @@ mod tests {
         assert!(!Drafted.can_become(Armed));
         assert!(!Drafted.can_become(Running));
         assert!(!Queued.can_become(Running));
+        // A start that did not happen goes back to waiting for a person.
+        assert!(Armed.can_become(Queued) && !Running.can_become(Queued));
         assert!(Queued.can_become(Armed) && Armed.can_become(Running) && Running.can_become(Done));
     }
     #[test]

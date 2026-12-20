@@ -108,6 +108,12 @@ impl BedPrompts {
                 ..
             } => {
                 use PrintRequestState::*;
+                if to == Queued
+                    && let Some(why) = reason
+                {
+                    tokio::spawn(async move { me.not_started(&request_id, &why).await });
+                    return;
+                }
                 // A cancel with a reason stopped a running print; without one it only left the queue.
                 if matches!(to, Done | Failed) || (to == Cancelled && reason.is_some()) {
                     tokio::spawn(async move { me.print_ended(&request_id, to, reason).await });
@@ -126,6 +132,19 @@ impl BedPrompts {
         if let Err(e) = self.desktop.show(summary, &plain(body), None).await {
             warn!("desktop notification failed: {e}");
         }
+    }
+
+    /// A start the person confirmed did not happen. They may have walked away from the printer.
+    async fn not_started(&self, id: &PrintRequestId, why: &str) {
+        let title = match self.printing.get(id).await {
+            Ok(r) => r.title,
+            Err(_) => id.to_string(),
+        };
+        self.tell(
+            "Print not started",
+            &format!("{title} is back in the queue. Start it again when the bed is clear.\n{why}"),
+        )
+        .await;
     }
 
     async fn start_dropped(&self, id: &PrintRequestId, why: &str) {
@@ -190,6 +209,10 @@ impl BedPrompts {
                 .await
             {
                 Ok(r) => info!(request = %r.id, "started from the desktop notification"),
+                // A start that went back to the queue is told by its event.
+                Err(e) if !matches!(e, physical_printing::PrintError::Refused(_)) => {
+                    warn!(request = %next.id, "not started from the notification: {e}");
+                }
                 Err(e) => {
                     self.tell("Not started", &format!("{}: {e}", next.title))
                         .await
@@ -322,6 +345,18 @@ mod tests {
             .print_ended(&ended, PrintRequestState::Done, None)
             .await;
         assert!(desktop.shown.lock().unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn a_start_that_did_not_happen_is_told() {
+        let (prompts, desktop, _printing, _ended, next) = setup().await;
+        prompts.not_started(&next, "no answer").await;
+        let shown = desktop.shown.lock().unwrap().clone();
+        assert_eq!(shown[0].0, "Print not started");
+        assert!(
+            shown[0].1.contains("back in the queue") && shown[0].1.contains("no answer"),
+            "{shown:?}"
+        );
     }
 
     #[tokio::test]

@@ -411,36 +411,89 @@ async fn changed_gcode_is_refused_at_start() {
 }
 
 #[tokio::test]
-async fn failed_upload_ends_failed_not_armed() {
+async fn a_failed_upload_goes_back_to_the_front_of_the_queue() {
     let rig = Rig::new().await;
     let r = rig.file().await;
+    let other = rig.file().await;
     rig.printer().fail_upload.store(true, Ordering::SeqCst);
     let e = rig
         .mgr
         .start_next(&rig.printer().id(), true, true, false)
         .await;
     assert!(matches!(e, Err(PrintError::Other(_))), "{e:?}");
-    let r = rig.mgr.get(&r.id).await.unwrap();
-    assert_eq!(r.state, Failed);
-    assert!(r.reason.unwrap().contains("connection reset"));
+    let back = rig.mgr.get(&r.id).await.unwrap();
+    assert_eq!(back.state, Queued);
+    assert!(back.reason.unwrap().contains("connection reset"));
     assert!(rig.printer().starts.lock().unwrap().is_empty());
+    let order = rig.mgr.queue().await.unwrap().queue;
+    assert_eq!(
+        order.iter().map(|q| &q.id).collect::<Vec<_>>(),
+        [&r.id, &other.id]
+    );
+
+    // The old confirmation is used up. A new one starts it and clears the reason.
+    rig.printer().fail_upload.store(false, Ordering::SeqCst);
+    refused(rig.mgr.start_request(&r.id, false, true, false).await);
+    let again = rig
+        .mgr
+        .start_request(&r.id, true, true, false)
+        .await
+        .unwrap();
+    assert_eq!((again.state, again.reason), (Running, None));
 }
 
 #[tokio::test]
-async fn failed_start_ends_failed() {
+async fn a_start_the_printer_refuses_waits_again_but_an_unanswered_one_does_not() {
+    for (answered, state, why) in [(true, Queued, "door open"), (false, Failed, "no answer")] {
+        let rig = Rig::new().await;
+        let r = rig.file().await;
+        let p = rig.printer();
+        if answered {
+            p.fail_start.store(true, Ordering::SeqCst);
+        } else {
+            p.lose_start.store(true, Ordering::SeqCst);
+        }
+        let e = rig.mgr.start_next(&p.id(), true, true, false).await;
+        assert!(e.is_err());
+        let r = rig.mgr.get(&r.id).await.unwrap();
+        assert_eq!(r.state, state);
+        assert!(r.reason.unwrap().contains(why));
+        assert_eq!(p.uploads.lock().unwrap().len(), 1);
+    }
+}
+
+/// The first send is still running when another job takes the printer and the person confirms the print again.
+#[tokio::test]
+async fn a_send_does_not_use_a_later_confirmation() {
     let rig = Rig::new().await;
     let r = rig.file().await;
-    rig.printer().fail_start.store(true, Ordering::SeqCst);
-    assert!(
-        rig.mgr
-            .start_next(&rig.printer().id(), true, true, false)
-            .await
-            .is_err()
-    );
-    let r = rig.mgr.get(&r.id).await.unwrap();
-    assert_eq!(r.state, Failed);
-    assert!(r.reason.unwrap().contains("door open"));
-    assert_eq!(rig.printer().uploads.lock().unwrap().len(), 1);
+    let p = rig.printer().clone();
+    p.hold_upload.store(true, Ordering::SeqCst);
+    let start = || {
+        let (mgr, id) = (rig.mgr.clone(), r.id.clone());
+        tokio::spawn(async move { mgr.start_request(&id, true, true, false).await })
+    };
+    let first = start();
+    p.upload_entered.notified().await;
+    let status = p.set(PrinterState::Printing, Some(0.1));
+    rig.mgr.observe_status(status, Ts::now()).await.unwrap();
+    assert_eq!(state_of(&rig, &r.id).await, Queued);
+    let status = p.set(PrinterState::Finished, Some(1.0));
+    rig.mgr.observe_status(status, Ts::now()).await.unwrap();
+
+    let second = start();
+    tokio::time::timeout(Duration::from_secs(5), async {
+        while state_of(&rig, &r.id).await != Armed {
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+    })
+    .await
+    .unwrap();
+    p.hold_upload.store(false, Ordering::SeqCst);
+    p.release_upload.notify_one();
+    refused(first.await.unwrap());
+    assert_eq!(second.await.unwrap().unwrap().state, Running);
+    assert_eq!(p.starts.lock().unwrap().len(), 1);
 }
 
 /// The card that asked for the start can disappear (its page is redrawn or closed) while the file is being sent.
@@ -469,7 +522,7 @@ async fn a_start_outlives_the_caller_that_asked_for_it() {
 }
 
 #[tokio::test]
-async fn a_send_that_never_ends_fails_and_frees_the_printer() {
+async fn a_send_that_never_ends_is_given_up_and_frees_the_printer() {
     let config = crate::PrintConfig {
         send_timeout: Duration::from_millis(50),
         ..test_config()
@@ -482,7 +535,7 @@ async fn a_send_that_never_ends_fails_and_frees_the_printer() {
     let e = rig.mgr.start_request(&stuck.id, true, true, false).await;
     assert!(matches!(e, Err(PrintError::Other(_))), "{e:?}");
     let stuck = rig.mgr.get(&stuck.id).await.unwrap();
-    assert_eq!(stuck.state, Failed);
+    assert_eq!(stuck.state, Queued);
     assert!(stuck.reason.unwrap().contains("not done within"));
     assert!(p.starts.lock().unwrap().is_empty());
 
@@ -527,7 +580,7 @@ async fn a_printer_taken_during_upload_is_not_sent_a_start() {
         }
         p.release_upload.notify_one();
         assert!(task.await.unwrap().is_err());
-        assert_eq!(state_of(&rig, &r.id).await, Failed);
+        assert_eq!(state_of(&rig, &r.id).await, Queued);
         assert!(p.starts.lock().unwrap().is_empty());
     }
 }

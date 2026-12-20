@@ -441,6 +441,20 @@ class Viewer(unittest.TestCase):
         self.assertEqual([url.split("/")[-1] for url, _ in self.posts], ["reorder", "unschedule"])
         self.assertEqual(self.posts[1][1]["device_id"], "b")
 
+    def test_a_start_that_did_not_happen_says_why_and_offers_another_try(self):
+        for job in self.snapshot["queue"]:
+            job.pop("scheduled_for", None)
+        self.snapshot["printing"] = []
+        for printer in self.snapshot["printers"]:
+            printer["state"] = "idle"
+        self.snapshot["queue"][0].update(state="queued", reason="connection reset")
+        self.result("queue")
+        row = self.app.locator(".job").filter(has_text="Knob")
+        expect(row).to_contain_text("Not started: connection reset")
+        row.get_by_role("button", name="Try again").click()
+        expect(self.app.locator(".confirm")).to_contain_text("Confirm the bed is clear")
+        self.assertEqual(self.posts, [])
+
     def test_removing_a_queued_job_takes_a_second_press(self):
         self.snapshot["printers"][0]["state"] = "printing"
         self.result("queue")
