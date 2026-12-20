@@ -80,6 +80,9 @@ there until a person starts it or it is taken out. Only `start_print`, which nee
 starts exactly that request, now or at `not_before`, and a person approves the call in their harness; see
 [safety.md](safety.md). The server refuses to start a request whose G-code changed since it was filed.
 
+Once confirmed, a start runs to its end in the server, also when the card or client that asked for it goes away. Sending
+the file may take 3 minutes; after that the request ends `failed` with the reason, and the printer is free again.
+
 Until 2026-12-19 a filed request first waited outside the queue for an approval. The event log still has those states:
 `awaiting_review` and `approved` are read as `queued`, and old requests may have ended `declined` or `expired`.
 

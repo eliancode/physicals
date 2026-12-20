@@ -15,7 +15,7 @@ use physical_types::printing::{PrintRequest, PrintRequestState, PrintSummary, Sc
 use physical_types::*;
 use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, Mutex, MutexGuard, Weak};
 use std::time::Duration;
 
 /// The furthest ahead a start can be scheduled.
@@ -47,6 +47,9 @@ pub struct PrintConfig {
     pub schedule_window: Duration,
     /// How long to wait before trying again to put a file on a printer that did not take it.
     pub stage_retry: Duration,
+    /// How long sending the file of a print being started may take. Past it the request fails, so it cannot
+    /// hold up its printer.
+    pub send_timeout: Duration,
 }
 
 impl Default for PrintConfig {
@@ -61,6 +64,7 @@ impl Default for PrintConfig {
             queue_interval: Duration::from_secs(5),
             schedule_window: Duration::from_secs(15 * 60),
             stage_retry: Duration::from_secs(60),
+            send_timeout: Duration::from_secs(3 * 60),
         }
     }
 }
@@ -83,6 +87,8 @@ pub(crate) struct DeviceRuntime {
 }
 
 pub struct PrintManager {
+    /// Itself, for the task a start runs in.
+    me: Weak<Self>,
     pub(crate) store: Arc<dyn EventStore>,
     pub(crate) blobs: Arc<dyn BlobStore>,
     pub(crate) devices: Arc<dyn DeviceLookup>,
@@ -235,7 +241,8 @@ impl PrintManager {
                 break;
             }
         }
-        let mgr = Arc::new(Self {
+        let mgr = Arc::new_cyclic(|me| Self {
+            me: me.clone(),
             store,
             blobs,
             devices,
@@ -487,7 +494,49 @@ impl PrintManager {
     }
 
     /// Send one queued request to its printer and start it.
+    ///
+    /// This runs in its own task. Callers are often HTTP requests, which are dropped when the client goes away
+    /// (a card that is redrawn or closed). Dropping a start halfway would leave the request `Armed` for good.
     async fn start(
+        &self,
+        device_id: &DeviceId,
+        want: Option<&PrintRequestId>,
+        bed_clear: bool,
+        filament_loaded: bool,
+        level_bed: bool,
+        expected_schedule: Option<&ScheduledStart>,
+    ) -> Result<PrintRequest> {
+        let me = self
+            .me
+            .upgrade()
+            .ok_or_else(|| PrintError::Other("the server is shutting down".into()))?;
+        let device_id = device_id.clone();
+        let want = want.cloned();
+        let schedule = expected_schedule.cloned();
+        tokio::spawn(async move {
+            let started = me
+                .run_start(
+                    &device_id,
+                    want.as_ref(),
+                    bed_clear,
+                    filament_loaded,
+                    level_bed,
+                    schedule.as_ref(),
+                )
+                .await;
+            // Logged here: the caller may be gone. `start_due` logs its own.
+            if schedule.is_none()
+                && let Err(e) = &started
+            {
+                tracing::warn!(device = %device_id, "a print did not start: {e}");
+            }
+            started
+        })
+        .await
+        .map_err(|e| PrintError::Other(format!("starting the print did not finish: {e}")))?
+    }
+
+    async fn run_start(
         &self,
         device_id: &DeviceId,
         want: Option<&PrintRequestId>,
@@ -539,11 +588,17 @@ impl PrintManager {
 
         let file_name = request.printer_file();
         let uploading = self.upload_lock(device_id);
-        let sent = {
+        let sent = tokio::time::timeout(self.config.send_timeout, async {
             let _u = uploading.lock().await;
             device.upload(&file_name, data).await
+        })
+        .await;
+        let problem = match sent {
+            Ok(Ok(())) => None,
+            Ok(Err(e)) => Some(e.to_string()),
+            Err(_) => Some(format!("not done within {:?}", self.config.send_timeout)),
         };
-        if let Err(e) = sent {
+        if let Some(e) = problem {
             let msg = format!("sending the file to the printer failed: {e}");
             self.fail_armed(&id, msg.clone()).await?;
             return Err(PrintError::Other(msg));
