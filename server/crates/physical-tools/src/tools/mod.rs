@@ -81,7 +81,7 @@ pub(crate) fn viewer_meta() -> Value {
     json!({"ui": {"resourceUri": VIEWER_URI}})
 }
 
-/// The tool set: the device and slicer reads, `cad_build`, `slice_model`, the print requests and decisions, the
+/// The tool set: the device and slicer reads, the CAD tools, `slice_model`, the print requests and decisions, the
 /// filament tools, the feedback tools and the memory of the physical world. See the module docs for which capability each one needs.
 pub fn standard_registry(deps: ToolDeps) -> ToolRegistry {
     let mut r = ToolRegistry::new();
@@ -96,6 +96,8 @@ pub fn standard_registry(deps: ToolDeps) -> ToolRegistry {
         Arc::new(devices::ListFilament::new(&deps)),
         Arc::new(slice::ListPresets::new(&deps)),
         Arc::new(cad::CadBuild::new(&deps)),
+        Arc::new(cad::CadInspect::new(&deps)),
+        Arc::new(cad::CadLook::new(&deps)),
         Arc::new(slice::SliceModel::new(&deps)),
         Arc::new(print::FilePrintRequest::new(&deps)),
         Arc::new(manage::StartPrint::new(&deps)),
@@ -177,9 +179,11 @@ mod tests {
     use physical_types::permissions::{Capability, PermissionMode};
 
     /// Every standard tool and the capability it must need, in name order. A new tool must be added here on purpose.
-    const EXPECTED: [(&str, Capability); 34] = [
+    const EXPECTED: [(&str, Capability); 36] = [
         ("add_spool", Capability::ManageFilament),
         ("cad_build", Capability::RunCad),
+        ("cad_inspect", Capability::RunCad),
+        ("cad_look", Capability::RunCad),
         ("cancel_print", Capability::StartPrint),
         ("cancel_simulation", Capability::Simulate),
         ("clean_simulator_cache", Capability::Simulate),
@@ -259,6 +263,8 @@ mod tests {
             "queue_status",
             "list_filament",
             "list_presets",
+            "cad_inspect",
+            "cad_look",
             "show_card",
             "show_simulation",
             "list_simulators",
@@ -326,6 +332,8 @@ mod tests {
             "slice_model",
             "file_print_request",
             "cad_build",
+            "cad_inspect",
+            "cad_look",
             "add_spool",
         ] {
             r.invoke(&ctx, name, sample_input(&f, name))

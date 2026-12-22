@@ -571,6 +571,7 @@ impl Fixture {
         let workspace = dir.path().join("workspace");
         std::fs::create_dir_all(&workspace).unwrap();
         std::fs::write(workspace.join("part.stl"), b"solid part\nendsolid part\n").unwrap();
+        std::fs::write(workspace.join("part.step"), b"ISO-10303-21;\n").unwrap();
         std::fs::write(workspace.join("part.gcode"), b"G28\nG1 X1 Y1 E1\nM104 S0\n").unwrap();
         std::fs::write(workspace.join("part.py"), b"result = None\n").unwrap();
         let blobs = Arc::new(MemoryBlobs::default());
@@ -745,6 +746,8 @@ pub fn sample_input(f: &Fixture, tool: &str) -> serde_json::Value {
             "notify_thread_id": "thread-1"
         }),
         "cad_build" => json!({"source": at("part.py")}),
+        "cad_inspect" => json!({"file": at("part.step")}),
+        "cad_look" => json!({"file": at("part.step"), "views": ["iso"]}),
         "start_print" => {
             json!({"request_id": first_request(), "bed_clear": true, "filament_loaded": true})
         }
