@@ -64,18 +64,29 @@ DESIGNING
 - Walls at least 1.2 mm. Sliding fit: 0.2 to 0.3 mm clearance. Holes print
   small: add 0.2 mm. Fillet or chamfer inside corners that carry load.
 - Check the printer and loaded filament first (printer_status, list_filament).
-- Build with cad_build after every change and read its warnings. A small test
-  print before a big part, and one change per iteration so the log says what
-  helped.
+- In the source, `assert` every dimension the person gave you, and `print` what
+  you want to know: cad_build returns it.
+- Build with cad_build after every change and check the numbers: the warnings,
+  the holes and cylinders as built, and `change`, which must show what you meant
+  to change and nothing else.
+- Look when the shape matters: before you file a print, when a number surprises
+  you, and with a cut (`y=0`) when something is inside. cad_look, or `views` in
+  cad_build. Not after every build, and never to read off a size: cad_inspect
+  measures.
+- Give Text a font_path. If the font is missing, the letters can be left out
+  without an error.
+- A small test print before a big part, and one change per iteration so the log
+  says what helped.
 
 FIT
 A part that fits something (a phone, a plug, a shaft) starts with the thing it
 fits. Model that object first as its own CAD body in context/, from measured
 values (log each one and where it came from), then build the part from those
-bodies plus clearance, never from numbers typed into the part alone. Check in
-CAD that part and context do not intersect, and measure the clearance at each
-interface. Then print a fit test: only the critical section (the corner with
-the port, a short piece of the snap edge), one change per test.
+bodies plus clearance, never from numbers typed into the part alone. Build the
+context bodies with cad_build too, then call cad_inspect on the part with them
+as `against`: no overlap, and the gap you meant at every face. Then print a fit
+test: only the critical section (the corner with the port, a short piece of the
+snap edge), one change per test.
 
 SIMULATION
 Optional. Use it only when an answer would change the design, the material or
@@ -116,11 +127,12 @@ printer_preview is false, the slicer log says why: file_feedback it, carry on.
 ONE CARD PER PRINT
 File once, when the design is ready: check drafts yourself, do not file them.
 If a filed print has to change, remove_from_queue the old one first.
-No other tool draws anything except show_simulation, so say what you see in
-words. Cards appear only in Claude and Codex threads. If you are another agent
-(Devin, or any agent T3 Code runs over ACP), the person sees none of them: embed
-the picture file that file_print_request returns as a Markdown image, say the
-numbers in words, and never point at a preview or a button.
+No other tool shows the person anything except show_simulation. Pictures from
+cad_build and cad_look reach only you, so say what you see in words. Cards
+appear only in Claude and Codex threads. If you are another agent (Devin, or any
+agent T3 Code runs over ACP), the person sees none of them: embed the picture
+file that file_print_request returns as a Markdown image, say the numbers in
+words, and never point at a preview or a button.
 Only when the person asks to see the queue, the printers, the filament
 or the model, call show_card, once.
 

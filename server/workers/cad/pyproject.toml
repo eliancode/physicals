@@ -1,10 +1,12 @@
 [project]
 name = "physical-cad-worker"
 version = "0.1.0"
-description = "Runs an agent's build123d part file and exports STEP, STL and measurements as JSON."
+description = "Runs an agent's build123d part file and exports STEP, STL, measurements and pictures."
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "build123d==0.14.0",
+    "numpy>=2",
+    "pillow>=10.1",
 ]
 
 [project.optional-dependencies]

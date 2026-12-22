@@ -26,8 +26,9 @@ the model and scrub through its layers in the chat, and nothing prints until you
 
 ## What you get
 
-- **CAD in Python.** The agent writes a [build123d](https://github.com/gumyr/build123d) model, and `cad_build` checks
-  the solid and exports STEP and STL. *CAD is in active development.*
+- **CAD the agent can check.** The agent writes a [build123d](https://github.com/gumyr/build123d) model and gets back
+  what it built: every hole, what changed since the last build, walls too thin to print. It can measure the gap to the
+  thing the part has to fit, and look at the part or a cut through it. *CAD is in active development.*
 - **Real slicing.** [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer) slices with 50 bundled printer presets, and
   every layer is on the print card.
 - **Nothing prints without you.** The server reads the G-code itself and runs
@@ -179,7 +180,7 @@ The [safety model](docs/safety.md) covers the details and
 | Task | MCP tools |
 | --- | --- |
 | Get oriented | `physical_briefing`, `list_devices`, `printer_status`, `list_presets` |
-| Design and slice | `cad_build`, `slice_model` |
+| Design and slice | `cad_build`, `cad_inspect`, `cad_look`, `slice_model` |
 | Manage the queue | `file_print_request`, `queue_status`, `reorder_queue`, `remove_from_queue`, `unschedule_print` |
 | Show you something | `show_card` (queue, printers, filament or model) |
 | Control the printer | `start_print`, `cancel_print`, `printer_snapshot`, `export_time_lapse` |
