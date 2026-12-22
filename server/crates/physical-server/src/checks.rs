@@ -3,6 +3,7 @@
 use crate::config::Config;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::time::{Duration, SystemTime};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Level {
@@ -232,7 +233,52 @@ fn print_log(config: &Config) -> Check {
             ),
         );
     }
-    Check::new(Level::Ok, "print log", summary)
+    missing_photos(config).unwrap_or_else(|| Check::new(Level::Ok, "print log", summary))
+}
+
+/// A failure when photos are on and the last print got none.
+fn missing_photos(config: &Config) -> Option<Check> {
+    let log = &config.print_log;
+    if !log.photos {
+        return None;
+    }
+    let print = last_print_without_photos(&config.print_log_folder(), log.photo_every_s > 0)?;
+    Some(Check::new(
+        Level::Fail,
+        "print log",
+        format!(
+            "{}. But the last print has no photos ({}): check that the printer's camera works; \
+             `journalctl --user -u physical-server | grep photo` says why. This clears once a print gets a photo",
+            print_log_summary(config),
+            print.display()
+        ),
+    ))
+}
+
+/// How long a print may go without its first photo before that counts as a failure.
+const FIRST_PHOTO_GRACE: Duration = Duration::from_secs(120);
+
+/// The folder of the latest photographed print, if not one photo of it arrived. The server makes the `photos` folder
+/// when a print starts, so an empty one means the camera gave nothing. A print that still runs counts only when it is
+/// photographed `while_printing`.
+fn last_print_without_photos(folder: &Path, while_printing: bool) -> Option<PathBuf> {
+    let (started, print) = std::fs::read_dir(folder)
+        .ok()?
+        .flatten()
+        .filter_map(|e| {
+            let changed = e.path().join("photos").metadata().ok()?.modified().ok()?;
+            Some((changed, e.path()))
+        })
+        .max()?;
+    let has_photo = std::fs::read_dir(print.join("photos"))
+        .ok()?
+        .flatten()
+        .any(|f| f.path().extension().is_some_and(|x| x == "jpg"));
+    let waited = SystemTime::now()
+        .duration_since(started)
+        .is_ok_and(|t| t >= FIRST_PHOTO_GRACE);
+    let ended = print.join("print.md").exists();
+    (!has_photo && waited && (ended || while_printing)).then_some(print)
 }
 
 fn print_log_summary(config: &Config) -> String {
@@ -393,6 +439,48 @@ mod tests {
             sums.contains("`haiku` writes a summary") && sums.contains("AI provider"),
             "{sums}"
         );
+    }
+
+    #[test]
+    fn a_last_print_without_photos_fails_the_print_log_check() {
+        let dir = tempfile::tempdir().unwrap();
+        let config = |photos: bool| {
+            parse(&format!(
+                "[print_log]\nenabled = true\nphotos = {photos}\nfolder = \"{}\"",
+                dir.path().display()
+            ))
+            .unwrap()
+        };
+        let photos_of = |name: &str, minutes_ago: u64| {
+            let photos = dir.path().join(name).join("photos");
+            std::fs::create_dir_all(&photos).unwrap();
+            let at = SystemTime::now() - Duration::from_secs(minutes_ago * 60);
+            std::fs::File::open(&photos)
+                .unwrap()
+                .set_modified(at)
+                .unwrap();
+            photos
+        };
+        let fails =
+            |photos: bool| missing_photos(&config(photos)).is_some_and(|c| c.level == Level::Fail);
+        assert!(!fails(true), "no print yet");
+        let old = photos_of("old", 60);
+        let check = missing_photos(&config(true)).unwrap();
+        assert_eq!(check.level, Level::Fail);
+        assert!(check.detail.contains("/old"), "{}", check.detail);
+        assert!(!fails(false), "photos are off");
+
+        // Only a photo after the print is wanted, so a running print has none yet.
+        assert!(last_print_without_photos(dir.path(), false).is_none());
+        std::fs::write(old.join("../print.md"), "").unwrap();
+        assert!(last_print_without_photos(dir.path(), false).is_some());
+
+        let new = photos_of("new", 0);
+        assert!(!fails(true), "it just started");
+        photos_of("new", 5);
+        assert!(fails(true));
+        std::fs::write(new.join("after-print.jpg"), "").unwrap();
+        assert!(!fails(true), "only the last print counts");
     }
 
     #[test]

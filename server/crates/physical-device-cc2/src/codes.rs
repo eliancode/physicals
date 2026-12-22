@@ -16,6 +16,8 @@ pub(crate) const M_START: u32 = 1020;
 pub(crate) const M_PAUSE: u32 = 1021;
 pub(crate) const M_STOP: u32 = 1022;
 pub(crate) const M_RESUME: u32 = 1023;
+/// Turn the camera's stream on port 8080 on or off.
+pub(crate) const M_CAMERA_STREAM: u32 = 1042;
 /// The printer's print history, with the state of each time-lapse.
 pub(crate) const M_HISTORY: u32 = 1036;
 /// Make the video of a recorded time-lapse.
