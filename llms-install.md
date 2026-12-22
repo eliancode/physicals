@@ -1,8 +1,7 @@
 # Install physicals: instructions for AI agents
 
 You are an AI agent and the person asked you to install physicals. This file is the whole procedure. Follow it from
-top to bottom. You are installing, not developing: do not branch, commit or open a pull request, and ignore the
-worktree rules in [AGENTS.md](AGENTS.md).
+top to bottom. You are installing, not developing: do not branch, commit or open a pull request.
 
 **What you are installing:** `physical-server`, a Rust MCP server that runs as a systemd user service on
 `127.0.0.1:7878`. It lets agents design parts in CAD, slice them with OrcaSlicer and send them to a 3D printer. A
