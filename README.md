@@ -211,8 +211,7 @@ MCP clients other than T3 Code can use the tools, but they don't show the embedd
 ## Contributing
 
 AI-assisted contributions are welcome. Most changes here are made with agents. Every change goes through a pull
-request; see [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the development setup. Agents working on the
-code follow [AGENTS.md](AGENTS.md).
+request; see [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the development setup.
 
 ## Acknowledgements
 
