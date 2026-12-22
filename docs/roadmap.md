@@ -43,6 +43,8 @@ can be dropped. If you want to work on something listed, open an issue first so 
   then reports that name, which is how the server recognizes the print.
 - Whether the CC2 takes an upload while it still shows the previous print as finished.
 - Whether the CC2 driver's wire format for resume (method 1023) is right; it comes from protocol notes only.
+- Whether method 1042 turns the CC2's camera stream on; it comes from protocol notes only. Until then, print log photos are
+  unproven on the real printer.
 
 ## Open design questions
 

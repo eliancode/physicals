@@ -84,7 +84,11 @@ The server takes the photos itself, so they don't depend on an agent remembering
 - A print that ends while the server is off gets no record and no photo after it. If the server restarts during a print,
   the photos go on.
 
-Taking photos during a print has been tested against a fake camera, not yet through a whole print on a real printer.
+- **If the camera is off.** The server turns on the Centauri Carbon 2's camera stream when it does not answer. If the
+  last print still got no photo at all, `physical-server doctor` fails and says so, from two minutes into the print.
+
+Taking photos during a print, and turning the camera on, have been tested against a fake printer, not yet through a whole
+print on a real one.
 
 ## Let your agent see the photos
 

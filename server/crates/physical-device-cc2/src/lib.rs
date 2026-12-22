@@ -25,7 +25,9 @@
 //!   and `X-Token`, all on one kept-alive connection and never retried (a retried chunk corrupts the file),
 //!   then a size check against method 1046.
 //! - **camera**: the printer's own MJPEG stream on `<ip>:8080` (no login); `snapshot()` reads its first frame and
-//!   closes the connection. Checked on the real printer on 2026-12-07.
+//!   closes the connection. Checked on the real printer on 2026-12-07. While the stream is off the port refuses
+//!   connections (seen on 2026-12-21); `snapshot()` then turns it on with method 1042, which is from the protocol notes
+//!   and not yet checked on the real printer.
 //!
 //! Status is polled (default every 3 s) and each result is sent to `subscribe()`; the printer's own pushes on
 //! `elegoo/<sn>/api_status` are not used.

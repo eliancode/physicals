@@ -1,8 +1,8 @@
 //! [`Cc2Printer`]: the `PrinterDevice` for one Elegoo Centauri Carbon 2.
 
 use crate::codes::{
-    COMPOSING, M_FILE_DETAIL, M_HISTORY, M_PAUSE, M_RENDER_TIME_LAPSE, M_RESUME, M_START, M_STATUS,
-    M_STOP, as_i64, map_status,
+    COMPOSING, M_CAMERA_STREAM, M_FILE_DETAIL, M_HISTORY, M_PAUSE, M_RENDER_TIME_LAPSE, M_RESUME,
+    M_START, M_STATUS, M_STOP, as_i64, map_status,
 };
 use crate::core::{self, ActorParams, Core, Link, Timings};
 use crate::mqtt::MqttConnector;
@@ -21,6 +21,9 @@ use tokio_util::sync::{CancellationToken, DropGuard};
 pub const DRIVER_ID: &str = "elegoo-cc2";
 const MODEL: &str = "Elegoo Centauri Carbon 2";
 const SNAPSHOT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(8);
+/// How long the camera gets to come up after its stream was turned on, and how often it is asked meanwhile.
+const CAMERA_START: std::time::Duration = std::time::Duration::from_secs(8);
+const CAMERA_RETRY: std::time::Duration = std::time::Duration::from_millis(250);
 
 pub(crate) fn profile() -> PrinterProfile {
     PrinterProfile {
@@ -311,7 +314,35 @@ impl PrinterDevice for Cc2Printer {
 
     async fn snapshot(&self) -> Result<Bytes> {
         // The camera is its own HTTP service: it works whether or not the MQTT session is up.
-        crate::camera::grab_jpeg(&self.camera.0, self.camera.1, SNAPSHOT_TIMEOUT).await
+        let (host, port) = (&self.camera.0, self.camera.1);
+        let off = match crate::camera::grab_jpeg(host, port, SNAPSHOT_TIMEOUT).await {
+            Err(DeviceError::Unreachable(why)) => why,
+            other => return other,
+        };
+        // The printer closes the port while its stream is off, as it can be after a restart: turn it on, try again.
+        if let Err(e) = self
+            .shared
+            .core
+            .call(M_CAMERA_STREAM, json!({"enable": true}))
+            .await
+        {
+            return Err(DeviceError::Unreachable(format!(
+                "{off}; turning the camera on failed: {e}"
+            )));
+        }
+        let deadline = tokio::time::Instant::now() + CAMERA_START;
+        loop {
+            let left = deadline.saturating_duration_since(tokio::time::Instant::now());
+            match crate::camera::grab_jpeg(host, port, left).await {
+                Err(DeviceError::Unreachable(why)) if left <= CAMERA_RETRY => {
+                    return Err(DeviceError::Unreachable(format!(
+                        "{why}, also after turning the camera on"
+                    )));
+                }
+                Err(DeviceError::Unreachable(_)) => tokio::time::sleep(CAMERA_RETRY).await,
+                other => return other,
+            }
+        }
     }
 
     // Methods and fields from Elegoo's own client and community tools; not yet tried on a real printer.
@@ -404,13 +435,21 @@ mod tests {
     }
 
     async fn printer(conn: &Arc<FakeConnector>, http_port: u16) -> Result<Cc2Printer> {
+        printer_with_camera(conn, http_port, 1).await
+    }
+
+    async fn printer_with_camera(
+        conn: &Arc<FakeConnector>,
+        http_port: u16,
+        camera_port: u16,
+    ) -> Result<Cc2Printer> {
         Cc2Printer::start(Assembly {
             id: DeviceId::from("dev_cc2"),
             name: "cc2".into(),
             host: "127.0.0.1".into(),
             serial: Some(SN.into()),
             discovery_port: 1,
-            camera_port: 1,
+            camera_port,
             connector: Arc::new(conn.clone()),
             uploader: Arc::new(uploader(http_port)),
             timings: fast(),
@@ -462,6 +501,58 @@ mod tests {
             ]
         );
         assert_eq!(fake.state.lock().unwrap().registrations, 1);
+    }
+
+    const JPEG: [u8; 6] = [0xFF, 0xD8, 0xFF, 0xDB, 0xFF, 0xD9];
+
+    /// A camera on `listener` that answers every request with one frame.
+    async fn serve_camera(listener: tokio::net::TcpListener) {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        while let Ok((mut s, _)) = listener.accept().await {
+            let _ = s.read(&mut [0u8; 512]).await;
+            let _ = s
+                .write_all(b"HTTP/1.1 200 OK\r\n\r\nContent-Length: 6\r\n\r\n")
+                .await;
+            let _ = s.write_all(&JPEG).await;
+        }
+    }
+
+    #[tokio::test]
+    async fn a_snapshot_turns_on_a_camera_that_is_off() {
+        // Port taken from the system and closed again: the camera is off until the printer is told to turn it on.
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        drop(listener);
+        let fake = FakeCc2::new(SN);
+        let conn = FakeConnector::new(fake.clone());
+        let p = printer_with_camera(&conn, 1, addr.port()).await.unwrap();
+        let told = fake.clone();
+        tokio::spawn(async move {
+            while told.requests_for(M_CAMERA_STREAM).is_empty() {
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+            serve_camera(tokio::net::TcpListener::bind(addr).await.unwrap()).await;
+        });
+        assert_eq!(p.snapshot().await.unwrap().as_ref(), JPEG);
+        assert_eq!(
+            fake.requests_for(M_CAMERA_STREAM),
+            [json!({"enable": true})]
+        );
+        // It is on now, so it is not told again.
+        p.snapshot().await.unwrap();
+        assert_eq!(fake.requests_for(M_CAMERA_STREAM).len(), 1);
+    }
+
+    #[tokio::test]
+    async fn a_camera_the_printer_will_not_turn_on_is_an_error_that_says_so() {
+        let (fake, _conn, p) = setup().await;
+        fake.state
+            .lock()
+            .unwrap()
+            .errors
+            .insert(M_CAMERA_STREAM, 1009);
+        let err = p.snapshot().await.unwrap_err().to_string();
+        assert!(err.contains("turning the camera on failed"), "{err}");
     }
 
     #[tokio::test]
