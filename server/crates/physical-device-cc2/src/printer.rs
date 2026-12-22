@@ -335,9 +335,15 @@ impl PrinterDevice for Cc2Printer {
             let left = deadline.saturating_duration_since(tokio::time::Instant::now());
             match crate::camera::grab_jpeg(host, port, left).await {
                 Err(DeviceError::Unreachable(why)) if left <= CAMERA_RETRY => {
-                    return Err(DeviceError::Unreachable(format!(
-                        "{why}, also after turning the camera on"
-                    )));
+                    let status = self.shared.core.call(M_STATUS, json!({})).await;
+                    let connected = status
+                        .ok()
+                        .and_then(|s| s.pointer("/external_device/camera")?.as_bool());
+                    return Err(DeviceError::Unreachable(if connected == Some(false) {
+                        format!("the printer reports that no camera is connected to it ({why})")
+                    } else {
+                        format!("{why}, also after turning the camera on")
+                    }));
                 }
                 Err(DeviceError::Unreachable(_)) => tokio::time::sleep(CAMERA_RETRY).await,
                 other => return other,
@@ -553,6 +559,14 @@ mod tests {
             .insert(M_CAMERA_STREAM, 1009);
         let err = p.snapshot().await.unwrap_err().to_string();
         assert!(err.contains("turning the camera on failed"), "{err}");
+    }
+
+    #[tokio::test]
+    async fn a_camera_the_printer_does_not_see_is_reported_as_not_connected() {
+        let (fake, _conn, p) = setup().await;
+        fake.state.lock().unwrap().status["external_device"] = json!({"camera": false});
+        let err = p.snapshot().await.unwrap_err().to_string();
+        assert!(err.contains("no camera is connected"), "{err}");
     }
 
     #[tokio::test]

@@ -25,9 +25,10 @@
 //!   and `X-Token`, all on one kept-alive connection and never retried (a retried chunk corrupts the file),
 //!   then a size check against method 1046.
 //! - **camera**: the printer's own MJPEG stream on `<ip>:8080` (no login); `snapshot()` reads its first frame and
-//!   closes the connection. Checked on the real printer on 2026-12-07. While the stream is off the port refuses
-//!   connections (seen on 2026-12-21); `snapshot()` then turns it on with method 1042, which is from the protocol notes
-//!   and not yet checked on the real printer.
+//!   closes the connection. Checked on the real printer on 2026-12-07. When the port refuses
+//!   connections, `snapshot()` turns the stream on with method 1042 (from the protocol notes). On 2026-12-22 a real CC2
+//!   (fw 02.02.00.03) accepted 1042 and kept the port closed, because its status said `external_device.camera: false`: it
+//!   saw no camera. That is then the error. Whether 1042 opens the port with a camera connected is not checked.
 //!
 //! Status is polled (default every 3 s) and each result is sent to `subscribe()`; the printer's own pushes on
 //! `elegoo/<sn>/api_status` are not used.

@@ -85,7 +85,8 @@ The server takes the photos itself, so they don't depend on an agent remembering
   the photos go on.
 
 - **If the camera is off.** The server turns on the Centauri Carbon 2's camera stream when it does not answer. If the
-  last print still got no photo at all, `physical-server doctor` fails and says so, from two minutes into the print.
+  last print still got no photo at all, `physical-server doctor` fails and says so, from two minutes into the print. The
+  server's log says when the printer reports that no camera is connected to it.
 
 Taking photos during a print, and turning the camera on, have been tested against a fake printer, not yet through a whole
 print on a real one.
