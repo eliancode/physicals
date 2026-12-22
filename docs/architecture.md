@@ -118,7 +118,11 @@ later, deliberate change, not a setting someone drifts into. The server enforces
 ## Workers
 
 - **CAD:** `cad_build` runs the agent's build123d file in a child process with a hard 180 s limit and writes `.step`
-  and `.stl` next to it, with bounding box, volume, mass (an upper bound, solid PLA), watertightness and warnings.
+  and `.stl` next to it, with bounding box, volume, mass (an upper bound, solid PLA), watertightness and warnings. The
+  result also lists the holes and cylinders as built and what changed since the last build, because an edit that goes
+  wrong usually leaves a valid solid. `cad_inspect` measures a finished STEP file and its fit to others, and `cad_look`
+  draws it for the agent, in software. The tools report measurements and leave the verdict to the agent: a tool cannot
+  know what the part was meant to be.
 - **Slicing:** OrcaSlicer behind one trait so nothing else knows about Orca. It arranges the part on the plate itself
   (a part built at the origin would otherwise hang off the bed's corner).
 - **Simulation:** each run is a child process in its own process group, with a time limit, watched by a supervisor

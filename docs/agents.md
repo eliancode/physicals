@@ -43,7 +43,8 @@ prompt beyond "do not route around it".
 
 1. The person gives requirements for a part.
 2. The agent calls `physical_briefing`, checks the project's conventions, and writes the build123d file.
-3. `cad_build` builds it. The result reports size, volume, mass and warnings.
+3. `cad_build` builds it. The result reports size, volume, mass, warnings, the holes and cylinders as built, and what
+   changed since the last build. `cad_inspect` measures the fit to other parts; `cad_look` draws the part for the agent.
 4. `slice_model` slices it with a material and a quality. The agent never touches raw slicer settings unless it passes
    `overrides` deliberately.
 5. `file_print_request` puts the print in the queue, also while another one runs. The server runs its G-code review and
