@@ -2,11 +2,14 @@
 """The CAD worker: build an agent-written build123d part, measure finished parts and draw them.
 
     python cad_build.py --source /abs/part.py --out-dir /abs/dir [--name part] [--views '["iso"]'] [--timeout-s 120]
+                        [--design /abs/design.json]
     python cad_build.py inspect --file /abs/part.step [--against /abs/phone.step ...] [--compare-to /abs/old.step]
     python cad_build.py look --file /abs/part.step --views '["iso", "x=0"]' [--with /abs/phone.step ...] [--zoom JSON]
 
 The source runs with its directory as cwd. Its result is the module-level variable `result`, else `part`, else the
-single Part/Compound/Solid (or BuildPart) defined at module level. Writes <name>.step and <name>.stl into out-dir.
+single Part/Compound/Solid (or BuildPart) defined at module level. Writes <name>.step and <name>.stl into out-dir. A
+Compound whose children have labels is an assembly: each different part gets its own parts/<part>.stl instead, and the
+source may say how it moves and goes together (see "assemblies" below). `--design` also writes what the design card draws.
 stdout carries exactly one JSON object as its last line. What the script prints comes back as `output`.
 
 One file on purpose: an installed updater copies the worker's files by name, so a second module would be missing after
@@ -14,6 +17,7 @@ the first update to a release that has it.
 """
 
 import argparse
+import ast
 import base64
 import contextlib
 import ctypes
@@ -28,6 +32,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import traceback
 from collections import Counter
 from pathlib import Path
@@ -110,13 +115,13 @@ def find_result(namespace):
 
 
 def run_source(source: Path, printed):
-    """Execute the agent's file and return the result shape. What it prints goes to the file `printed`. Raises
-    BuildError or any exception it raised."""
+    """Execute the agent's file and return the result shape and the file's variables. What it prints goes to the file
+    `printed`. Raises BuildError or any exception it raised."""
     os.chdir(source.parent)
     sys.path.insert(0, str(source.parent))
     with printing_to(printed):
         namespace = runpy.run_path(str(source), run_name="__main__")
-        return find_result(namespace)
+        return find_result(namespace), namespace
 
 
 def printed_text(printed) -> str:
@@ -1005,6 +1010,531 @@ def picture(part, views, others=(), zoom=None):
     return {"mime_type": "image/png", "data": base64.b64encode(data.getvalue()).decode()}
 
 
+# ---- assemblies ------------------------------------------------------------------------------------------------------
+# A design of several parts is what build123d already calls an assembly: a Compound whose children have a label, maybe a
+# color, and a place. The source can also hold these lists, so they use the same dimensions as the geometry:
+#   moves  how it works:       {"name": "Open the lid", "parts": [{"part": "lid", "turn": 110, "at": ..., "axis": ...}]}
+#   steps  how it is put together: {"add": "lid", "from": (0, 0, 40), "text": "Drop the lid on the pins"}
+#   buy    what is not printed: {"name": "M3 x 10 screw", "count": 4}; a part with that label is not printed either
+#   tools  what it takes:      "2 mm hex key"
+# and `print_as`, for parts that do not lie on the bed as they were drawn: {"hinge pin": Rot(0, 90, 0)}. A part's own
+# coordinates are those before any Pos or Rot, so a part that was only turned with Rot counts as drawn unturned.
+
+MAX_MOVES, MAX_STEPS, MAX_BUY, MAX_TOOLS, MAX_INSTANCES = 8, 40, 30, 12, 300
+MAX_NAME_CHARS, MAX_STEP_CHARS = 40, 160
+PARTS_DIR = "parts"
+
+
+class Instance:
+    """One part where it stands. `kind` is the index of its shape: equal parts share one."""
+
+    def __init__(self, shape, place):
+        self.shape, self.place, self.kind = shape, place, None
+
+    @property
+    def name(self):
+        return self.shape.label.strip()
+
+
+class Kind:
+    """One shape in the part's own coordinates, and how often it is used."""
+
+    def __init__(self, name, shape, colour):
+        self.name, self.shape, self.colour, self.count = name, shape, colour, 0
+
+
+def _leaves(shape, place):
+    from build123d import Compound
+
+    place = place * shape.location
+    children = shape.children if isinstance(shape, Compound) else ()
+    return [leaf for child in children for leaf in _leaves(child, place)] if children else [Instance(shape, place)]
+
+
+def _unplaced(shape):
+    """The shape in its own coordinates: as the agent drew it, before it was moved to its place."""
+    from build123d import Compound
+    from OCP.TopAbs import TopAbs_COMPOUND
+    from OCP.TopLoc import TopLoc_Location
+
+    drawn = shape.wrapped.Located(TopLoc_Location())
+    return Compound(drawn) if drawn.ShapeType() == TopAbs_COMPOUND else type(shape).cast(drawn)
+
+
+def _colour(shape):
+    if shape.color is None:
+        return None
+    return "#" + "".join(f"{round(max(0.0, min(1.0, c)) * 255):02x}" for c in tuple(shape.color)[:3])
+
+
+class Assembly:
+    """The parts of a design. A design of one part is an assembly of one."""
+
+    def __init__(self, shape, name):
+        from build123d import Location
+
+        found = _leaves(shape, Location())
+        self.several = len(found) > 1 and all(i.name for i in found)
+        if not self.several:
+            # One part, or bodies without names: drawn as one, where it stands.
+            colour = _colour(found[0].shape) if len(found) == 1 else _colour(shape)
+            self.kinds, self.instances = [Kind(name, shape, colour)], [Instance(shape, Location())]
+            self.instances[0].kind, self.kinds[0].count = 0, 1
+            return
+        if len(found) > MAX_INSTANCES:
+            raise BuildError(f"{len(found)} parts: a design may have {MAX_INSTANCES}")
+        self.kinds, self.instances = [], found
+        for one in found:
+            for i, kind in enumerate(self.kinds):
+                if kind.name == one.name and kind.shape.wrapped.IsPartner(one.shape.wrapped):
+                    one.kind = i
+                    break
+            else:
+                one.kind = len(self.kinds)
+                self.kinds.append(Kind(one.name, _unplaced(one.shape), _colour(one.shape)))
+            self.kinds[one.kind].count += 1
+        for name, kinds in self.by_name().items():
+            if len(name) > MAX_NAME_CHARS:
+                raise BuildError(f"the label {name!r} is over {MAX_NAME_CHARS} characters")
+            volumes = [k.shape.volume for k in kinds]
+            if max(volumes) - min(volumes) > 1e-3 * max(volumes):
+                raise BuildError(
+                    f"two different parts are both labelled {name!r}: give each its own label, or place copies of one "
+                    f"shape (`Pos(x, y, z) * part`)"
+                )
+
+    def by_name(self):
+        """The kinds under each label. Copies that were built again, not placed, are kinds of their own."""
+        names = {}
+        for kind in self.kinds:
+            names.setdefault(kind.name, []).append(kind)
+        return names
+
+    def select(self, wanted, where):
+        """The instances an entry means: a label (every part with it), a part or group from the source, or a list."""
+        if isinstance(wanted, (list, tuple)):
+            return sorted({i for one in wanted for i in self.select(one, where)})
+        if isinstance(wanted, str):
+            found = [i for i, one in enumerate(self.instances) if self.kinds[one.kind].name == wanted.strip()]
+        else:
+            leaves = getattr(wanted, "leaves", None) or [wanted]
+            found = [i for i, one in enumerate(self.instances) if any(one.shape is leaf for leaf in leaves)]
+        if not found:
+            what = repr(wanted) if isinstance(wanted, str) else f"that {type(wanted).__name__}"
+            raise BuildError(
+                f"{where}: {what} is not a part of `result`. Use a label ({', '.join(list(self.by_name())[:12])}) or "
+                f"the object that is a child of `result`"
+            )
+        return found
+
+
+def _entries(namespace, name, limit, text=False):
+    """A list the source may define for its assembly. Another variable of that name (`steps = 12`) is not one."""
+    value = namespace.get(name)
+    if not isinstance(value, (list, tuple)) or not value:
+        return []
+    kinds = (dict, str) if text else (dict,)
+    if not any(isinstance(one, kinds) for one in value):
+        return []
+    for i, one in enumerate(value, 1):
+        if not isinstance(one, kinds):
+            raise BuildError(f"`{name}` entry {i} is {type(one).__name__}: every entry must be a dict")
+    if len(value) > limit:
+        raise BuildError(f"`{name}` has {len(value)} entries: at most {limit}")
+    return value
+
+
+def _fields(entry, where, allowed):
+    if unknown := sorted(set(entry) - set(allowed)):
+        raise BuildError(f"{where}: unknown {', '.join(map(repr, unknown))}; it takes {', '.join(allowed)}")
+
+
+def _line(value, where, limit):
+    text = " ".join(str(value or "").split())
+    if not text or len(text) > limit:
+        raise BuildError(f"{where}: needs one line of 1 to {limit} characters, not {len(text)}")
+    return text
+
+
+def _triple(value, where):
+    try:
+        out = [float(c) for c in value]
+    except (TypeError, ValueError):
+        out = []
+    if len(out) != 3 or not all(map(math.isfinite, out)):
+        raise BuildError(f"{where}: needs three numbers (x, y, z), not {value!r}")
+    return out
+
+
+def _pose(place):
+    """A Location as x, y, z and the quaternion w, x, y, z."""
+    move = place.wrapped.Transformation()
+    q, t = move.GetRotation(), move.TranslationPart()
+    return [round(c, 6) + 0.0 for c in (t.X(), t.Y(), t.Z(), q.W(), q.X(), q.Y(), q.Z())]
+
+
+def _matrix(pose):
+    x, y, z, w, i, j, k = pose
+    out = np.eye(4)
+    out[:3, :3] = [
+        [1 - 2 * (j * j + k * k), 2 * (i * j - k * w), 2 * (i * k + j * w)],
+        [2 * (i * j + k * w), 1 - 2 * (i * i + k * k), 2 * (j * k - i * w)],
+        [2 * (i * k - j * w), 2 * (j * k + i * w), 1 - 2 * (i * i + j * j)],
+    ]
+    out[:3, 3] = x, y, z
+    return out
+
+
+def _motion(entry, assembly, where):
+    from build123d import Location
+
+    _fields(entry, where, ("part", "turn", "at", "axis", "slide", "frames", "during"))
+    if "part" not in entry:
+        raise BuildError(f"{where}: needs `part`")
+    out = {"instances": assembly.select(entry["part"], where)}
+    during = entry.get("during", (0, 1))
+    try:
+        start, end = (float(x) for x in during)
+    except (TypeError, ValueError):
+        start, end = 1.0, 0.0
+    if not 0 <= start < end <= 1:
+        raise BuildError(f"{where}: `during` is the share of the move it takes, such as (0, 0.5), not {during!r}")
+    out["during"] = [start, end]
+    if "frames" in entry:
+        frames = entry["frames"]
+        if {"turn", "slide", "at", "axis"} & set(entry):
+            raise BuildError(f"{where}: `frames` already says where the part goes; leave out turn, slide, at and axis")
+        if len(out["instances"]) != 1:
+            raise BuildError(f"{where}: `frames` places one part; this names {len(out['instances'])}")
+        if not isinstance(frames, (list, tuple)) or not 2 <= len(frames) <= 200:
+            raise BuildError(f"{where}: `frames` needs 2 to 200 build123d Locations")
+        if not all(isinstance(f, Location) for f in frames):
+            raise BuildError(f"{where}: every one of `frames` must be a build123d Location")
+        rest = assembly.instances[out["instances"][0]].place.inverse()
+        out["frames"] = [_pose(f * rest) for f in frames]
+        return out
+    if not {"turn", "slide"} & set(entry):
+        raise BuildError(f"{where}: needs `turn` (degrees, with `at` and `axis`), `slide` (x, y, z) or `frames`")
+    if "turn" in entry:
+        axis = _triple(entry.get("axis"), f"{where} `axis`")
+        length = math.sqrt(sum(c * c for c in axis))
+        if length < 1e-9:
+            raise BuildError(f"{where}: `axis` must not be zero")
+        try:
+            out["turn"] = float(entry["turn"])
+        except (TypeError, ValueError):
+            raise BuildError(f"{where}: `turn` is a number of degrees, not {entry['turn']!r}") from None
+        out["at"], out["axis"] = _triple(entry.get("at"), f"{where} `at`"), [c / length for c in axis]
+    if "slide" in entry:
+        out["slide"] = _triple(entry["slide"], f"{where} `slide`")
+    return out
+
+
+def _motion_at(motion, t):
+    """Where a motion has brought its parts at `t` (0 to 1) of the move, as a matrix in the design's coordinates."""
+    start, end = motion["during"]
+    t = min(1.0, max(0.0, (t - start) / (end - start)))
+    if "frames" in motion:
+        frames = motion["frames"]
+        i = min(int(t * (len(frames) - 1)), len(frames) - 2)
+        f = t * (len(frames) - 1) - i
+        a, b = np.array(frames[i]), np.array(frames[i + 1])
+        if a[3:] @ b[3:] < 0:
+            b[3:] = -b[3:]
+        mixed = a + (b - a) * f
+        mixed[3:] /= np.linalg.norm(mixed[3:])
+        return _matrix(mixed)
+    out = np.eye(4)
+    if "turn" in motion:
+        half = math.radians(motion["turn"] * t) / 2
+        out = _matrix([0, 0, 0, math.cos(half), *(math.sin(half) * np.array(motion["axis"]))])
+        at = np.array(motion["at"])
+        out[:3, 3] = at - out[:3, :3] @ at
+    if "slide" in motion:
+        out[:3, 3] += t * np.array(motion["slide"])
+    return out
+
+
+def moved(move, instance, t):
+    """The matrix that takes an instance from its place to where the move has it at `t`. Entries for the same part
+    apply in the order they are listed, each in the coordinates of the design at rest: elbow first, then shoulder."""
+    out = np.eye(4)
+    for motion in move["parts"]:
+        if instance in motion["instances"]:
+            out = _motion_at(motion, t) @ out
+    return out
+
+
+def read_plans(namespace, assembly):
+    """The moves, steps, things to buy and tools in the source, checked against the parts."""
+    moves = []
+    for i, entry in enumerate(_entries(namespace, "moves", MAX_MOVES), 1):
+        where = f"`moves` entry {i}"
+        _fields(entry, where, ("name", "parts"))
+        parts = entry.get("parts")
+        if not isinstance(parts, (list, tuple)) or not parts or not all(isinstance(m, dict) for m in parts):
+            raise BuildError(f"{where}: `parts` is a list of dicts, one per moving part")
+        name = _line(entry.get("name"), f"{where} `name`", MAX_NAME_CHARS)
+        moves.append({"name": name, "parts": [_motion(m, assembly, f"{where} ({name})") for m in parts]})
+
+    steps, placed = [], {}
+    for i, entry in enumerate(_entries(namespace, "steps", MAX_STEPS), 1):
+        where = f"`steps` entry {i}"
+        _fields(entry, where, ("add", "from", "text"))
+        step = {"text": _line(entry.get("text"), f"{where} `text`", MAX_STEP_CHARS), "instances": []}
+        if "add" in entry:
+            step["instances"] = assembly.select(entry["add"], where)
+            for one in step["instances"]:
+                if one in placed:
+                    name = assembly.kinds[assembly.instances[one].kind].name
+                    raise BuildError(f"{where}: {name!r} was already added in step {placed[one]}")
+                placed[one] = i
+        if "from" in entry:
+            step["from"] = _triple(entry["from"], f"{where} `from`")
+        steps.append(step)
+
+    names, buy = assembly.by_name(), []
+    for i, entry in enumerate(_entries(namespace, "buy", MAX_BUY, text=True), 1):
+        where = f"`buy` entry {i}"
+        entry = {"name": entry} if isinstance(entry, str) else entry
+        _fields(entry, where, ("name", "count", "note"))
+        name = _line(entry.get("name"), f"{where} `name`", 2 * MAX_NAME_CHARS)
+        used = sum(k.count for k in names.get(name, ())) if assembly.several else 0
+        count = entry.get("count", used or 1)
+        if not isinstance(count, int) or count < max(1, used):
+            raise BuildError(f"{where}: `count` is {count!r}, and the design uses {used or 'at least one'}")
+        item = {"name": name, "count": count}
+        if entry.get("note"):
+            item["note"] = _line(entry["note"], f"{where} `note`", 2 * MAX_NAME_CHARS)
+        buy.append(item)
+    tools = [_line(t, "`tools`", 2 * MAX_NAME_CHARS) for t in _entries(namespace, "tools", MAX_TOOLS, text=True)]
+
+    plans, warnings = {"moves": moves, "steps": steps, "buy": buy, "tools": tools}, []
+    left = Counter(assembly.kinds[one.kind].name for i, one in enumerate(assembly.instances) if i not in placed)
+    if steps and left:
+        warnings.append("in no step: " + ", ".join(f"{n} x {name}" for name, n in left.items()))
+    return plans, warnings
+
+
+def named_sizes(source: Path, limit=30):
+    """The dimensions at the top of the source, `WALL = 2.4  # outer wall`: name, value, the comment as a note."""
+    text = source.read_text(encoding="utf-8")
+    lines, out = text.splitlines(), []
+    for node in ast.parse(text).body:
+        if not isinstance(node, ast.Assign) or len(node.targets) != 1 or not isinstance(node.targets[0], ast.Name):
+            continue
+        try:
+            value = ast.literal_eval(node.value)
+        except ValueError:
+            continue
+        name = node.targets[0].id
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or name.startswith("_"):
+            continue
+        size = {"name": name, "value": value}
+        rest = lines[node.end_lineno - 1].encode()[node.end_col_offset :].decode(errors="ignore").strip()
+        if rest.startswith("#"):
+            size["note"] = rest.lstrip("# ").strip()[:80]
+        out.append(size)
+    return out[:limit]
+
+
+# ---- do the parts get in each other's way? ---------------------------------------------------------------------------
+
+CLASH_MM3 = 0.5
+# Unevenly spread, so that a turning gear is not caught with its teeth in the same place each time.
+CLASH_AT = [round((k - 0.5 + 0.618 * k % 1) / 8, 3) for k in range(1, 8)] + [1.0]
+CLASH_BUDGET_S, CLASH_TIMEOUT_S = 25, 40
+
+
+def _placed(shape, matrix):
+    """The shape moved by a rigid 4 x 4 matrix."""
+    from build123d import Location
+    from OCP.gp import gp_Trsf
+
+    move = gp_Trsf()
+    move.SetValues(*matrix[:3].flatten().tolist())
+    return shape.moved(Location(move))
+
+
+def _corners(shape):
+    box = shape.bounding_box()
+    ends = np.array([[*box.min], [*box.max]])
+    return np.array([[*ends[[i >> k & 1 for k in range(3)], range(3)], 1.0] for i in range(8)])
+
+
+def clashes(kinds, instances, moves, budget=CLASH_BUDGET_S):
+    """Where two parts share space, at rest and over each move: {"at_rest": [...], "moves": [...], "unchecked": n}.
+
+    `instances` is [(kind, matrix)]. A move is looked at in the places of CLASH_AT, so a brief clash between two of them
+    can be missed. Overlap a pair already has at rest (a press fit) does not count again in a move."""
+    deadline = time.monotonic() + budget
+    corners, out, rest = [_corners(k) for k in kinds], {"at_rest": [], "moves": []}, {}
+    unchecked = 0
+
+    def overlap(a, b, at):
+        """Shared volume of instances a and b, and its middle; None when there was no time for it."""
+        nonlocal unchecked
+        boxes = [(at[i] @ corners[instances[i][0]].T).T[:, :3] for i in (a, b)]
+        if (np.minimum(*(x.max(axis=0) for x in boxes)) - np.maximum(*(x.min(axis=0) for x in boxes))).min() <= 1e-4:
+            return 0.0, None
+        if time.monotonic() > deadline:
+            unchecked += 1
+            return None
+        # In a's own coordinates, so only one of the two moves.
+        between = np.linalg.inv(at[a]) @ at[b]
+        volume, pieces = _pieces(kinds[instances[a][0]] & _placed(kinds[instances[b][0]], between), limit=1)
+        if not pieces or "min" not in pieces[0]:
+            return 0.0, None
+        middle = (np.array(pieces[0]["min"]) + pieces[0]["max"]) / 2
+        return volume, (at[a] @ [*middle, 1.0])[:3]
+
+    places = [m for _, m in instances]
+    pairs = [(a, b) for a in range(len(instances)) for b in range(a + 1, len(instances))]
+    for a, b in pairs:
+        if (found := overlap(a, b, places)) is None:
+            continue
+        rest[a, b] = found[0]
+        if found[0] > CLASH_MM3:
+            out["at_rest"].append({"parts": [a, b], "mm3": round(found[0], 1), "at": _point(found[1])})
+    for number, move in enumerate(moves):
+        moving = {i for motion in move["parts"] for i in motion["instances"]}
+        worst = {}
+        for t in CLASH_AT:
+            shift = [moved(move, i, t) for i in range(len(instances))]
+            at = [m @ place for m, place in zip(shift, places)]
+            for a, b in pairs:
+                if not {a, b} & moving or np.allclose(shift[a], shift[b], atol=1e-6):
+                    continue
+                if (found := overlap(a, b, at)) is None or found[0] - rest.get((a, b), 0) <= CLASH_MM3:
+                    continue
+                one = worst.setdefault((a, b), {"move": number, "parts": [a, b], "mm3": 0.0, "from": round(float(t), 3)})
+                if found[0] > one["mm3"]:
+                    one.update(mm3=round(found[0], 1), at=_point(found[1]))
+        out["moves"] += worst.values()
+    if unchecked:
+        out["unchecked"] = unchecked
+    return out
+
+
+def _start_clashes(assembly, moves, folder: Path):
+    """Look for clashes in a process of its own, as with the comparison: a boolean can hang inside the kernel."""
+    from build123d import export_brep
+
+    for i, kind in enumerate(assembly.kinds):
+        export_brep(kind.shape, str(folder / f"{i}.brep"))
+    job = {
+        "kinds": len(assembly.kinds),
+        "instances": [[one.kind, _matrix(_pose(one.place)).tolist()] for one in assembly.instances],
+        "moves": moves,
+    }
+    (folder / "job.json").write_text(json.dumps(job))
+    command = [sys.executable, os.path.abspath(__file__), "clashes", "--folder", str(folder)]
+    return subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+
+
+def run_clashes(args) -> dict:
+    from build123d import import_brep
+
+    job = json.loads((args.folder / "job.json").read_text())
+    kinds = [import_brep(str(args.folder / f"{i}.brep")) for i in range(job["kinds"])]
+    instances = [(kind, np.array(matrix)) for kind, matrix in job["instances"]]
+    return {"ok": True, **clashes(kinds, instances, job["moves"])}
+
+
+def clash_lines(found, assembly, moves):
+    """One line per clash, for the agent and the card."""
+
+    def names(one):
+        a, b = (assembly.kinds[assembly.instances[i].kind].name for i in one["parts"])
+        return f"{a} and {b}"
+
+    lines = [f"{names(c)} overlap: {_num(c['mm3'], 1)} mm3 at {_at(c['at'])}" for c in found.get("at_rest", ())]
+    for c in found.get("moves", ()):
+        lines.append(
+            f"{moves[c['move']]['name']}: {names(c)} collide from {round(100 * c['from'])}% of the move, up to "
+            f"{_num(c['mm3'], 1)} mm3 at {_at(c['at'])}"
+        )
+    return lines[:12] + ([f"and {len(lines) - 12} more"] if len(lines) > 12 else [])
+
+
+# ---- the design card -------------------------------------------------------------------------------------------------
+
+MAX_DESIGN_TRIANGLES = 600_000
+
+
+def _drawn(shape, tolerance):
+    """A part's mesh for the card: vertices and triangles face by face, so a clicked triangle names its face, and the
+    outline of the faces as separate line segments."""
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.BRepTools import BRepTools
+    from OCP.TopLoc import TopLoc_Location
+
+    faces = shape.faces()
+    BRepTools.Clean_s(shape.wrapped)  # the STL's mesh is far finer than a screen needs
+    BRepMesh_IncrementalMesh(shape.wrapped, tolerance, False, 0.25, True)
+    points, triangles, starts, names, n = [], [], [], [], 0
+    for face in faces:
+        where = TopLoc_Location()
+        mesh = BRep_Tool.Triangulation_s(face.wrapped, where)
+        if mesh is None:
+            continue
+        move = where.Transformation()
+        nodes = np.array([_xyz(mesh.Node(i).Transformed(move)) for i in range(1, mesh.NbNodes() + 1)])
+        index = np.array([mesh.Triangle(i).Get() for i in range(1, mesh.NbTriangles() + 1)]) - 1
+        if _reversed(face):
+            index = index[:, ::-1]
+        starts.append(sum(map(len, triangles)))
+        points.append(nodes)
+        triangles.append(index + n)
+        names.append(_face_name(face) if len(faces) <= 1500 else "")
+        n += len(nodes)
+    segments = []
+    if len(faces) <= 4000:
+        for line in _edges(shape, max(0.2, 12 * tolerance)):
+            segments.append(np.stack([line[:-1], line[1:]], axis=1).reshape(-1, 3))
+    return {
+        "positions": np.round(np.concatenate(points), 3).flatten().tolist(),
+        "triangles": np.concatenate(triangles).flatten().tolist(),
+        "faces": starts,
+        "face_names": names,
+        "edges": np.round(np.concatenate(segments), 3).flatten().tolist() if segments else [],
+    }
+
+
+def design(assembly, plans, sizes, report) -> dict:
+    """Everything the design card draws, as the JSON the server cuts into pages."""
+    bought = {b["name"] for b in plans["buy"]}
+    kinds = []
+    for kind in assembly.kinds:
+        box = kind.shape.bounding_box()
+        tolerance = max(0.02, box.diagonal / 1500)
+        drawn = _drawn(kind.shape, tolerance)
+        if len(drawn["triangles"]) // 3 > MAX_DESIGN_TRIANGLES // len(assembly.kinds):
+            drawn = _drawn(kind.shape, 5 * tolerance)
+        kinds.append(
+            {
+                "name": kind.name,
+                "count": kind.count,
+                "colour": kind.colour,
+                "size": _point(box.size),
+                "bought": assembly.several and kind.name in bought,
+                **drawn,
+            }
+        )
+    return {
+        "format": "physical-design",
+        "version": 1,
+        "name": report["name"],
+        "size": report["bbox"]["size"],
+        "kinds": kinds,
+        "instances": [{"kind": one.kind, "place": _pose(one.place)} for one in assembly.instances],
+        "sizes": sizes,
+        "warnings": report["warnings"],
+        **plans,
+    }
+
+
 # ---- commands --------------------------------------------------------------------------------------------------------
 
 
@@ -1028,58 +1558,227 @@ def _start_compare(old: Path, new: Path):
     return subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
 
 
-def _finish_compare(process):
+def _finish(process, timeout):
+    """The answer of a child process of this worker, or why there is none."""
     try:
-        out, _ = process.communicate(timeout=COMPARE_TIMEOUT_S)
+        out, _ = process.communicate(timeout=timeout)
         answer = json.loads(out.splitlines()[-1])
-        if answer.pop("ok"):
-            return answer
-        reason = answer["error"]
+        return answer if answer.pop("ok") else answer["error"]
     except subprocess.TimeoutExpired:
         process.kill()
         process.communicate()
-        reason = f"it took over {COMPARE_TIMEOUT_S} s"
+        return f"it took over {timeout} s"
     except (ValueError, IndexError):
-        reason = "the comparison crashed"
-    return {"note": f"not compared with the last build: {reason}"}
+        return "it crashed"
 
 
-def build(source: Path, out_dir: Path, name: str, printed, views=None) -> dict:
+def _finish_compare(process):
+    answer = _finish(process, COMPARE_TIMEOUT_S)
+    return {"note": f"not compared with the last build: {answer}"} if isinstance(answer, str) else answer
+
+
+def _part_file(name):
+    """The file name of a part: its label in lowercase words joined by hyphens."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def read_print_as(namespace, assembly):
+    from build123d import Location
+
+    turned = namespace.get("print_as")
+    if not isinstance(turned, dict):
+        return {}
+    for name, how in turned.items():
+        if name not in assembly.by_name():
+            raise BuildError(f"`print_as`: {name!r} is not a label in `result` ({', '.join(list(assembly.by_name())[:12])})")
+        if not isinstance(how, Location):
+            raise BuildError(f"`print_as` of {name!r} must be a Rot or Location, not {type(how).__name__}")
+    return turned
+
+
+def _export_parts(assembly, bought, print_as, folder: Path):
+    """An STL and the numbers for each different part, as it lies on the bed."""
+    from build123d import export_stl
+
+    report, files = [], {}
+    for name, kinds in assembly.by_name().items():
+        shape = kinds[0].shape
+        if name in print_as:
+            shape = shape.moved(print_as[name])
+        size = shape.bounding_box().size
+        part = {"name": name, "count": sum(k.count for k in kinds), "size": _point(size, 3)}
+        report.append(part)
+        if name in bought:
+            part["bought"] = True
+            continue
+        file = _part_file(name)
+        if not file or file in files:
+            raise BuildError(f"the labels {name!r} and {files.get(file, '')!r} make the same file name; rename one")
+        files[file] = name
+        stl = folder / f"{file}.stl"
+        export_stl(shape, str(stl), tolerance=STL_TOLERANCE_MM, angular_tolerance=STL_ANGULAR_TOLERANCE_RAD)
+        numbers = measure(shape, stl, file, stl)
+        for key in ("volume_mm3", "solid_mass_pla_g"):
+            part[key] = round(numbers[key], 2)
+        part["warnings"] = numbers["warnings"]
+        if size.Z > 8 * min(size.X, size.Y):
+            part["warnings"].append(
+                f"it would print standing up, {_num(size.Z, 1)} mm tall on {_num(size.X, 1)} x {_num(size.Y, 1)} mm; "
+                f"lay it down with `print_as = {{{name!r}: Rot(0, 90, 0)}}`"
+            )
+        try:
+            _describe(shape, part)
+        except Exception as exc:  # as for a single part
+            part["note"] = f"holes and walls could not be read ({type(exc).__name__}: {exc})"
+        for key in ("warnings", "holes", "cylinders"):
+            if not part.get(key):
+                part.pop(key, None)
+        part["stl"] = stl.name
+    return report
+
+
+PLATE_GAP_MM = 6.0
+
+
+def lay_out(sizes, bed=BED_MM - 2 * PLATE_GAP_MM, gap=PLATE_GAP_MM):
+    """Where to put boxes of these (x, y) sizes on one bed, in rows, the deepest first: the corner of each, or None
+    when they do not fit."""
+    corners, x, y, row = [None] * len(sizes), 0.0, 0.0, 0.0
+    for i in sorted(range(len(sizes)), key=lambda i: (-sizes[i][1], -sizes[i][0])):
+        across, deep = sizes[i]
+        if x and x + across > bed:
+            x, y, row = 0.0, y + row + gap, 0.0
+        if x + across > bed or y + deep > bed:
+            return None
+        corners[i] = (x, y)
+        x, row = x + across + gap, max(row, deep)
+    return corners
+
+
+def _export_plate(parts, folder: Path, stl: Path):
+    """All the printed parts side by side in one STL, so that they are one print. Returns its entry in the report."""
+    record = np.dtype([("normal", "<f4", 3), ("corners", "<f4", (3, 3)), ("extra", "<u2")])
+    pieces = [p for p in parts if "stl" in p for _ in range(p["count"])]
+    if len(pieces) < 2:
+        return None
+    corners = lay_out([p["size"][:2] for p in pieces])
+    if corners is None:
+        return {"note": f"{len(pieces)} printed pieces do not fit on one {BED_MM:g} mm bed: print them in groups"}
+    meshes = []
+    for piece, corner in zip(pieces, corners):
+        mesh = np.frombuffer((folder / piece["stl"]).read_bytes(), record, offset=84).copy()
+        low = mesh["corners"].min(axis=(0, 1))
+        mesh["corners"] += np.array([*corner, 0.0], "f4") - low
+        meshes.append(mesh)
+    mesh = np.concatenate(meshes)
+    stl.write_bytes(bytes(80) + struct.pack("<I", len(mesh)) + mesh.tobytes())
+    return {"stl": stl.name, "pieces": len(pieces), "size": _point(np.ptp(mesh["corners"].reshape(-1, 3), axis=0))}
+
+
+def _measure_assembly(shape, assembly, parts, name, step_path):
+    box = shape.bounding_box()
+    printed = [p for p in parts if not p.get("bought")]
+    return {
+        "ok": True,
+        "name": name,
+        "step": str(step_path),
+        "bbox": {"min": _point(box.min, 4), "max": _point(box.max, 4), "size": _point(box.size, 4)},
+        "volume_mm3": round(sum(p["volume_mm3"] * p["count"] for p in printed), 2),
+        "solid_mass_pla_g": round(sum(p["solid_mass_pla_g"] * p["count"] for p in printed), 2),
+        "warnings": [f"{p['name']}: {w}" for p in printed for w in p.pop("warnings", ())],
+    }
+
+
+def build(source: Path, out_dir: Path, name: str, printed, views=None, design_path=None) -> dict:
     from build123d import export_step, export_stl
 
-    shape = run_source(source, printed)
+    shape, namespace = run_source(source, printed)
     if not shape.solids():
         raise BuildError("the result is empty: it contains no solids")
+    assembly = Assembly(shape, name)
+    plans, plan_warnings = read_plans(namespace, assembly)
+    print_as = read_print_as(namespace, assembly)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     step_path = out_dir / f"{name}.step"
     stl_path = out_dir / f"{name}.stl"
+    plate_path = out_dir / f"{name}-plate.stl"
     # Written aside and moved in at the end, so a failed export leaves the last good files alone.
     with tempfile.TemporaryDirectory(dir=out_dir, prefix=".cad-build-") as staging:
-        new_step, new_stl = Path(staging) / step_path.name, Path(staging) / stl_path.name
+        staging = Path(staging)
+        new_step, new_stl = staging / step_path.name, staging / stl_path.name
         export_step(shape, str(new_step))
         comparing = _start_compare(step_path, new_step) if step_path.is_file() else None
+        clashing = None
         try:
-            export_stl(
-                shape,
-                str(new_stl),
-                tolerance=STL_TOLERANCE_MM,
-                angular_tolerance=STL_ANGULAR_TOLERANCE_RAD,
-            )
-            report = measure(shape, new_stl, name, step_path)
-            report["stl"] = str(stl_path)
-            try:
-                _describe(shape, report)
-            except Exception as exc:  # extra detail must not fail a build that worked
-                report["note"] = f"holes and walls could not be read ({type(exc).__name__}: {exc})"
+            if assembly.several:
+                (staging / PARTS_DIR).mkdir()
+                (staging / "clashes").mkdir()
+                clashing = _start_clashes(assembly, plans["moves"], staging / "clashes")
+                parts = _export_parts(assembly, {b["name"] for b in plans["buy"]}, print_as, staging / PARTS_DIR)
+                report = _measure_assembly(shape, assembly, parts, name, step_path)
+                report["parts"] = parts
+                if plate := _export_plate(parts, staging / PARTS_DIR, staging / plate_path.name):
+                    report["plate"] = plate
+                found = _finish(clashing, CLASH_TIMEOUT_S)
+                if isinstance(found, str):
+                    report["clashes"] = [f"not checked: {found}"]
+                else:
+                    report["clashes"] = clash_lines(found, assembly, plans["moves"])
+                    if found.get("unchecked"):
+                        report["clashes"].append(f"{found['unchecked']} checks left out for time: make parts simpler")
+            else:
+                export_stl(
+                    shape,
+                    str(new_stl),
+                    tolerance=STL_TOLERANCE_MM,
+                    angular_tolerance=STL_ANGULAR_TOLERANCE_RAD,
+                )
+                report = measure(shape, new_stl, name, step_path)
+                report["stl"] = str(stl_path)
+                if len(getattr(shape, "children", ())) > 1:
+                    report["warnings"].append("to make this a design of several parts, give every child a `label`")
+                try:
+                    _describe(shape, report)
+                except Exception as exc:  # extra detail must not fail a build that worked
+                    report["note"] = f"holes and walls could not be read ({type(exc).__name__}: {exc})"
+            report["warnings"] += plan_warnings
+            for key in ("moves", "steps"):
+                if plans[key]:
+                    report[key] = [m["name"] for m in plans[key]] if key == "moves" else len(plans[key])
             if comparing:
                 report["change"] = _finish_compare(comparing)
         finally:
-            if comparing and comparing.poll() is None:
-                comparing.kill()
-                comparing.communicate()
+            for process in (comparing, clashing):
+                if process and process.poll() is None:
+                    process.kill()
+                    process.communicate()
         new_step.replace(step_path)
-        new_stl.replace(stl_path)
+        if assembly.several:
+            folder = out_dir / PARTS_DIR
+            folder.mkdir(exist_ok=True)
+            for part in report["parts"]:
+                if file := part.get("stl"):
+                    (staging / PARTS_DIR / file).replace(folder / file)
+                    part["stl"] = str(folder / file)
+            made = {folder / f for f in (Path(p["stl"]).name for p in report["parts"] if "stl" in p)}
+            if "stl" in report.get("plate", {}):
+                (staging / plate_path.name).replace(plate_path)
+                report["plate"]["stl"] = str(plate_path)
+                made.add(plate_path)
+        else:
+            folder = None
+            new_stl.replace(stl_path)
+            made = {stl_path}
+        there = [stl_path, plate_path, *(sorted(folder.glob("*.stl")) if folder else [])]
+        if old := [str(f.relative_to(out_dir)) for f in there if f.is_file() and f not in made]:
+            report["warnings"].append(f"left from an earlier build, not part of this one: {', '.join(old[:8])}")
+        if design_path:
+            shown = {**report, "warnings": report["warnings"] + report.get("clashes", [])}
+            try:
+                design_path.write_text(json.dumps(design(assembly, plans, named_sizes(source), shown), separators=(",", ":")))
+            except Exception as exc:  # the card is extra: the part itself is built
+                report["note"] = f"no design card: it could not be drawn ({type(exc).__name__}: {exc})"
         if views:
             report["image"] = picture(shape, views)
     return report
@@ -1123,6 +1822,7 @@ def parse_args(argv):
     p.add_argument("--out-dir", required=True, type=Path, help="absolute directory for the outputs")
     p.add_argument("--name", help="output base name (default: the source file's stem)")
     p.add_argument("--views", type=parse_views, help="JSON list of views to draw")
+    p.add_argument("--design", type=Path, help="absolute path to write the design card's JSON to")
     p.add_argument("--timeout-s", type=int, default=120)
     return p.parse_args(argv)
 
@@ -1145,6 +1845,9 @@ def parse_command(argv):
     c.add_argument("--old", required=True, type=Path)
     c.add_argument("--new", required=True, type=Path)
     c.set_defaults(run=lambda args: {"ok": True, **compare(load_step(args.old), load_step(args.new))})
+    c = commands.add_parser("clashes")
+    c.add_argument("--folder", required=True, type=Path)
+    c.set_defaults(run=run_clashes)
     for command in commands.choices.values():
         command.add_argument("--timeout-s", type=int, default=120)
     return p.parse_args(argv)
@@ -1175,7 +1878,7 @@ def run_build(args, printed) -> dict:
     name = args.name or source.stem
     if not NAME_RE.match(name):
         raise BuildError(f"invalid --name {name!r}: use letters, digits, '_', '-', '.'")
-    report = build(source, args.out_dir.resolve(), name, printed, args.views)
+    report = build(source, args.out_dir.resolve(), name, printed, args.views, args.design)
     if text := printed_text(printed):
         report["output"] = text
     return report
