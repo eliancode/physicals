@@ -1,4 +1,4 @@
-//! `preview_data`: the pages of a model or G-code that the viewer MCP App (`apps/viewer.html`) draws.
+//! `preview_data`: the pages of a design, model or G-code that the viewer MCP App (`apps/viewer.html`) draws.
 //!
 //! Only the app calls it (`_meta.ui.visibility = ["app"]`): it asks the host to call this tool, one page at a time.
 //! The host refuses once the thread that made the view has stopped, so the app then fetches the same pages from
@@ -26,6 +26,8 @@ use std::sync::{Arc, Mutex};
 
 /// How many parsed files are kept.
 const CACHE_FILES: usize = 4;
+/// A page of a design in bytes; the MCP result limit is ~200 KB, and its quotes are escaped once more.
+const DESIGN_PAGE_BYTES: usize = 120_000;
 
 /// The workbench (`apps/viewer.html`) as this server has it now. It is served to any web page, so it has no card token
 /// in it: the card fills in its own.
@@ -138,6 +140,37 @@ impl Paged {
 
 type Pages = Arc<Paged>;
 
+/// Whether a stored file is the design card's data, as the CAD worker writes it.
+pub(super) fn is_design(data: &[u8]) -> bool {
+    #[derive(Deserialize)]
+    struct Head {
+        format: String,
+        version: u32,
+    }
+    serde_json::from_slice::<Head>(data)
+        .is_ok_and(|h| h.format == "physical-design" && h.version == 1)
+}
+
+/// A design is one JSON document, cut into pieces of text that the app joins again.
+fn design_pages(data: &[u8]) -> Result<Vec<Value>, String> {
+    if !is_design(data) {
+        return Err("the stored file is not a design".into());
+    }
+    let mut rest = std::str::from_utf8(data).map_err(|e| e.to_string())?;
+    let mut pieces = Vec::new();
+    while !rest.is_empty() {
+        let (piece, tail) = rest.split_at(rest.floor_char_boundary(DESIGN_PAGE_BYTES));
+        pieces.push(piece);
+        rest = tail;
+    }
+    let pages = pieces.len();
+    let page = |(n, text)| {
+        let next = (n + 1 < pages).then_some(n + 1);
+        json!({"kind": "design", "page": n, "next_page": next, "page_count": pages, "text": text})
+    };
+    Ok(pieces.into_iter().enumerate().map(page).collect())
+}
+
 pub struct PreviewData {
     blobs: Arc<dyn BlobStore>,
     cache: Mutex<VecDeque<(String, Pages)>>,
@@ -176,6 +209,7 @@ impl PreviewData {
             "gcode" => Ok(Paged::Values(preview::gcode_pages(
                 &String::from_utf8_lossy(&data),
             ))),
+            "design" => design_pages(&data).map(Paged::Values),
             "simulation" => {
                 let r: physical_sim_results::SimResult = serde_json::from_slice(&data)
                     .map_err(|e| format!("the stored file is not a simulation result: {e}"))?;
@@ -214,8 +248,8 @@ impl Tool for PreviewData {
     }
 
     fn description(&self) -> &str {
-        "Used by the 3D viewer app, not by agents: one page of a stored model (`kind: model`, an STL), sliced \
-         print (`kind: gcode`) or simulation result (`kind: simulation`) for drawing. Pages start at 0; follow \
+        "Used by the 3D viewer app, not by agents: one page of a stored model (`kind: model`, an STL), design \
+         (`kind: design`), sliced print (`kind: gcode`) or simulation result (`kind: simulation`) for drawing. Pages start at 0; follow \
          `next_page` until it is null."
     }
 
@@ -223,7 +257,7 @@ impl Tool for PreviewData {
         json!({
             "type": "object",
             "properties": {
-                "kind": {"type": "string", "enum": ["model", "gcode", "simulation"]},
+                "kind": {"type": "string", "enum": ["model", "design", "gcode", "simulation"]},
                 "sha256": {"type": "string", "description": "The stored file's sha256."},
                 "page": {"type": "integer", "minimum": 0, "description": "Page number, from 0."}
             },
@@ -329,6 +363,35 @@ mod tests {
             .await
             .is_err()
         );
+    }
+
+    #[tokio::test]
+    async fn a_design_comes_back_whole_from_its_pages() {
+        let f = Fixture::new();
+        let note = "4 \u{d7} \"M3\" ".repeat(40_000);
+        let design =
+            json!({"format": "physical-design", "version": 1, "name": "box", "note": note});
+        let put = async |v: &Value| {
+            let data = v.to_string().into_bytes().into();
+            f.blobs.put(data, None, None).await.unwrap().sha256
+        };
+        let sha = put(&design).await;
+        let (r, ctx) = (f.registry(), f.ctx(PermissionMode::Ask));
+        let (mut text, mut page, mut pages) = (String::new(), json!(0), 0);
+        while !page.is_null() {
+            let args = json!({"kind": "design", "sha256": sha, "page": page});
+            let got = r.invoke(&ctx, "preview_data", args).await.unwrap();
+            assert!(got.to_string().len() < 200_000);
+            text.push_str(got["text"].as_str().unwrap());
+            page = got["next_page"].clone();
+            pages += 1;
+        }
+        assert!(pages > 2);
+        assert_eq!(serde_json::from_str::<Value>(&text).unwrap(), design);
+
+        let other = put(&json!({"format": "something else", "version": 1})).await;
+        let args = json!({"kind": "design", "sha256": other});
+        assert!(r.invoke(&ctx, "preview_data", args).await.is_err());
     }
 
     #[test]

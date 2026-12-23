@@ -87,7 +87,7 @@ A shutdown closes open streams with `1001`.
 
 ## `/viewer/data`
 
-`GET /viewer/data?kind=model|gcode&sha256=<hash>&page=<n>` returns one page of geometry for the viewer app (the same as
+`GET /viewer/data?kind=model|design|gcode|simulation&sha256=<hash>&page=<n>` returns one page of geometry for the viewer app (the same as
 the `preview_data` tool), with `Access-Control-Allow-Origin: *`; `404` for an unknown file or page.
 
 ## `/viewer/app`
