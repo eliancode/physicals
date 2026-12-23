@@ -15,7 +15,6 @@ use async_trait::async_trait;
 use physical_types::permissions::{AutoPermissions, Capability};
 use std::path::PathBuf;
 
-mod callback;
 mod card;
 mod mcp;
 mod print_log;
@@ -29,7 +28,6 @@ mod world;
 #[cfg(test)]
 mod testkit;
 
-pub use callback::PrintCallbacks;
 pub use card::card_router;
 pub use mcp::{McpResource, mcp_router};
 pub use print_log::{

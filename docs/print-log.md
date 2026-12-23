@@ -92,8 +92,7 @@ print on a real one.
 
 ## Let your agent see the photos
 
-With `show_photos_to_agent = true`, the message an agent gets when its print ends also says where that print's photos
-are. It can open the ones it needs, for example to see why a print failed.
+With `show_photos_to_agent = true`, the agent's instructions also say where the photos of a print are. It can open the ones it needs, for example to see why a print failed.
 
 **An agent that opens a photo sends it to the company that runs its model**, such as Anthropic for Claude. That is how
 the agent sees anything. Their terms apply to it, not ours. Leave this off if you don't want that.

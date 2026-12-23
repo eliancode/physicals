@@ -6,7 +6,6 @@ mod config;
 mod demo;
 mod desktop;
 mod memory;
-mod notify;
 mod photos;
 mod serve;
 mod sim;

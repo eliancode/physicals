@@ -84,7 +84,7 @@ def can_restart():
     if "start_print" in config().get("permissions", {}).get("extra", []) and any(
             r["device_id"] in free and r["id"] not in queue["on_printer"] for r in queue["queue"]):
         return False
-    # CAD, slicer and callback subprocesses share the user service's cgroup.
+    # CAD and slicer subprocesses share the user service's cgroup.
     group = output("systemctl", "--user", "show", SERVER, "-p", "ControlGroup", "--value")
     pid = output("systemctl", "--user", "show", SERVER, "-p", "MainPID", "--value")
     return bool(group) and Path("/sys/fs/cgroup" + group + "/cgroup.procs").read_text().split() == [pid]

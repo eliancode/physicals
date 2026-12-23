@@ -38,7 +38,6 @@ the model and scrub through its layers in the chat, and nothing prints until you
 - **Filament tracking.** Spool balances update when each job ends.
 - **An optional print log.** Keep a [record of each print, with photos](docs/print-log.md), in a folder on your own
   computer. It's off by default, and nobody else gets it.
-- **Callbacks.** When a print ends, the server messages the thread that started it.
 - **Simulation.** When a question needs it, the agent can install one of
   [17 engines](docs/simulation.md), such as CalculiX, OpenFOAM or MuJoCo.
 - **Memory.** Measurements, decisions and test fits are saved next to each part. Observations are shared between
@@ -147,10 +146,8 @@ request that passes joins the print queue, and waits there until you press **Pri
 
 The knob doesn't start when the clips finish. Clear the bed, check the filament and press start on the print's card,
 the queue card or the desktop notification. You can also approve a start in chat, with a start time like *not before
-7 pm*. When the job ends, the server updates the spool and
-[messages the thread](docs/agents.md#calling-the-agent-back-when-a-print-ends):
-
-> **Agent** &nbsp; The knob finished printing. Does it slide on, and does the flat catch when you turn it?
+7 pm*. When the job ends, the server updates the spool. It never messages your chat, so nothing wakes a thread or spends
+your usage. Come back when you like and ask how it went.
 
 <sub>The chat and the queue are made up. The estimates come from slicing [knob.py](docs/knob.py) for an Elegoo Centauri
 Carbon 2. The fit hasn't been tested on hardware.</sub>
@@ -204,8 +201,8 @@ MCP clients other than T3 Code can use the tools, but they don't show the embedd
 
 | Guide | What it covers |
 | --- | --- |
-| [Install guide](server/docs/install.md) | Configuration, updates, approvals, callbacks and the queue |
-| [Agent workflow](docs/agents.md) | How agents are briefed, how a run goes and how callbacks work |
+| [Install guide](server/docs/install.md) | Configuration, updates, approvals and the queue |
+| [Agent workflow](docs/agents.md) | How agents are briefed and how a run goes |
 | [Safety model](docs/safety.md) | The approval path, the G-code checks and what they don't cover |
 | [Print log](docs/print-log.md) | The optional local record of your prints, its photos and who can see them |
 | [Simulation](docs/simulation.md) | The engines, the runner and the result card |

@@ -21,8 +21,6 @@ Environment=PHYSICAL_LOG_JSON=1
 #    by `physical-server allow-roots`, which writes physical-server.service.d/roots.conf.
 #  - the data directory holds the event log, blobs and slicer work directories.
 #  - OrcaSlicer keeps its settings under ~/.config/OrcaSlicer; allowed if it exists.
-#  - print callbacks run `t3 thread send`, and T3 Code's CLI refuses to start unless it can secure its own state
-#    directory, ~/.t3/userdata.
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
@@ -31,7 +29,6 @@ ReadWritePaths=%h/.local/share/physical-tools
 ReadWritePaths=-%h/Repos
 ReadWritePaths=-%h/.t3/scratch
 ReadWritePaths=-%h/.config/OrcaSlicer
-ReadWritePaths=-%h/.t3/userdata
 ProtectKernelTunables=yes
 ProtectKernelModules=yes
 ProtectControlGroups=yes

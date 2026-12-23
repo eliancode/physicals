@@ -45,60 +45,6 @@ pub(super) async fn request_or_explain(
     })
 }
 
-/// `notify_thread_id`, refused here if it is not a thread id so a wrong value cannot surface only at the end of a
-/// print.
-pub(super) fn thread_id(given: Option<&str>) -> Result<Option<String>, ToolError> {
-    match given.map(str::trim) {
-        None | Some("") => Ok(None),
-        Some(t) if crate::callback::valid_thread_id(t) => Ok(Some(t.to_string())),
-        Some(_) => Err(ToolError::InvalidInput(
-            "`notify_thread_id` is not a thread id. Pass your own thread id, which is `$T3CODE_THREAD_ID` in the \
-             shell (a UUID), or leave it out. Nothing was started."
-                .into(),
-        )),
-    }
-}
-
-/// Ask for a message when the request ends. Returns how that went, for the result: it never fails the call.
-pub(super) fn set_callback(
-    callbacks: &Option<Arc<dyn crate::PrintCallbacks>>,
-    id: &PrintRequestId,
-    thread: &Option<String>,
-) -> String {
-    match (thread, callbacks) {
-        (Some(t), Some(cb)) => match cb.register(id, t) {
-            Ok(()) => "set".to_string(),
-            Err(why) => format!("not set: {why}"),
-        },
-        (Some(_), None) => "not set: this server has no callbacks".to_string(),
-        (None, _) => "not set: no `notify_thread_id` was given".to_string(),
-    }
-}
-
-/// Run `end`, which ends the request, without a message to the thread that does it (`None`: to any thread).
-async fn without_callback(
-    callbacks: &Option<Arc<dyn crate::PrintCallbacks>>,
-    id: &PrintRequestId,
-    thread: Option<&str>,
-    end: impl Future<Output = physical_printing::Result<PrintRequest>>,
-) -> physical_printing::Result<PrintRequest> {
-    let forgotten = callbacks.as_ref().and_then(|cb| cb.forget(id, thread));
-    let done = end.await;
-    if done.is_err() && forgotten.is_some() {
-        set_callback(callbacks, id, &forgotten);
-    }
-    done
-}
-
-/// A print left waiting in the queue needs a thread to tell when the person moves it.
-pub(super) fn needs_thread() -> ToolError {
-    ToolError::InvalidInput(
-        "`notify_thread_id` is required for a print that waits in the queue, so you can be told when it moves or \
-         ends. Pass your own thread id (`echo $T3CODE_THREAD_ID` in the shell). Nothing was queued or started."
-            .into(),
-    )
-}
-
 /// The place of a queued request on its printer (1 = next).
 pub(super) async fn place_of(
     printing: &dyn PrintService,
@@ -185,14 +131,12 @@ impl Tool for UnschedulePrint {
 
 pub struct StartPrint {
     printing: Arc<dyn PrintService>,
-    callbacks: Option<Arc<dyn crate::PrintCallbacks>>,
 }
 
 impl StartPrint {
     pub(super) fn new(deps: &ToolDeps) -> Self {
         Self {
             printing: deps.printing.clone(),
-            callbacks: deps.callbacks.clone(),
         }
     }
 
@@ -230,8 +174,6 @@ struct StartInput {
     level_bed: bool,
     #[serde(default)]
     not_before: Option<String>,
-    #[serde(default)]
-    notify_thread_id: Option<String>,
 }
 
 #[async_trait]
@@ -246,9 +188,7 @@ impl Tool for StartPrint {
          `bed_clear` and `filament_loaded` to true only when the person has told you so; both must be true or \
          nothing starts. If the person says the bed is clear but not to print before some time ('start it at 7'), \
          pass `not_before`: the server starts it then, by itself. It starts ahead of anything else queued. `level_bed` makes the printer level its bed first \
-         (default false). Pass `notify_thread_id` (your own thread id, `$T3CODE_THREAD_ID` in the shell) and the \
-         server sends that thread a message when the print ends, so you do not have to poll. It is required with \
-         `not_before`, since that print waits in the queue."
+         (default false). The server sends nothing back when the print ends: do not poll or wait for it."
     }
     fn input_schema(&self) -> Value {
         json!({
@@ -259,8 +199,7 @@ impl Tool for StartPrint {
                 "bed_clear": {"type": "boolean", "description": "Must be true: the person confirmed the print bed is clear."},
                 "filament_loaded": {"type": "boolean", "description": "Must be true: the person confirmed the filament for this print is loaded."},
                 "level_bed": {"type": "boolean", "description": "Optional: level the bed before printing. Default false."},
-                "not_before": {"type": "string", "description": "Optional: do not start before this time, at most 48 h ahead, as RFC 3339 with offset, e.g. `2026-12-11T07:00:00+01:00` (`queue_status` gives `now` in the same form)."},
-                "notify_thread_id": {"type": "string", "description": "The id of the thread you run in (`echo $T3CODE_THREAD_ID`). Required with `not_before`, recommended otherwise. The server messages it when the print moves in the queue or ends (done, failed or stopped by the person)."}
+                "not_before": {"type": "string", "description": "Optional: do not start before this time, at most 48 h ahead, as RFC 3339 with offset, e.g. `2026-12-11T07:00:00+01:00` (`queue_status` gives `now` in the same form)."}
             },
             "additionalProperties": false
         })
@@ -281,7 +220,6 @@ impl Tool for StartPrint {
                     .into(),
             ));
         }
-        let thread = thread_id(input.notify_thread_id.as_deref())?;
         let at = match input.not_before.as_deref().map(str::trim) {
             None => None,
             Some(text) => {
@@ -301,9 +239,6 @@ impl Tool for StartPrint {
                 Some(at)
             }
         };
-        if at.is_some() && thread.is_none() {
-            return Err(needs_thread());
-        }
         let id = PrintRequestId::from(input.request_id.trim());
         let req = request_or_explain(self.printing.as_ref(), &id).await?;
         if req.state != PrintRequestState::Queued {
@@ -337,7 +272,6 @@ impl Tool for StartPrint {
                 "state": PrintRequestState::Queued,
                 "device_id": start.device_id,
                 "scheduled_for": local_time(start.at),
-                "callback": set_callback(&self.callbacks, &id, &thread),
                 "viewer": {"kind": "queue"},
                 "message": "Scheduled, not started. The server starts it at that time by itself. It is dropped if \
                             the printer is used before then or cannot start within 15 minutes of it. Tell the \
@@ -356,25 +290,14 @@ impl Tool for StartPrint {
             }
         };
 
-        // The print is running; a callback that cannot be set must not turn that into an error.
-        let callback = set_callback(&self.callbacks, &started.id, &thread);
-        let message = if callback == "set" {
-            "The print was sent to its printer. It is not finished. When it ends (done, failed or stopped) the \
-             server sends your thread a message with the outcome; do not poll. Tell the person it is running, \
-             then record the outcome in the part's log when the message arrives."
-        } else {
-            "The print was sent to its printer. It is not finished. The thread that filed it gets a message when \
-             it ends. If that is not yours, check `queue_status` later, and record the outcome in the part's log when it is done."
-        };
-
         Ok(json!({
             "ok": true,
             "request_id": started.id,
             "state": started.state,
             "device_id": started.device_id,
-            "callback": callback,
             "viewer": {"kind": "queue"},
-            "message": message,
+            "message": "The print was sent to its printer. It is not finished. Do not poll or wait for it: tell the \
+                        person it is running and end your turn. Check `queue_status` when they next ask.",
         }))
     }
 }
@@ -459,14 +382,12 @@ impl Tool for CancelPrint {
 
 pub struct ReorderQueue {
     printing: Arc<dyn PrintService>,
-    callbacks: Option<Arc<dyn crate::PrintCallbacks>>,
 }
 
 impl ReorderQueue {
     pub(super) fn new(deps: &ToolDeps) -> Self {
         Self {
             printing: deps.printing.clone(),
-            callbacks: deps.callbacks.clone(),
         }
     }
 }
@@ -474,8 +395,6 @@ impl ReorderQueue {
 #[derive(Deserialize)]
 struct OrderInput {
     order: Vec<String>,
-    #[serde(default)]
-    notify_thread_id: Option<String>,
 }
 
 #[async_trait]
@@ -486,8 +405,7 @@ impl Tool for ReorderQueue {
     fn description(&self) -> &str {
         "Change the print order of the queue. Give `order`: the request ids in the order they should print, \
          first to print first, using the ids `queue_status` shows. Only do this when the person asks for a \
-         different order. Threads whose prints move are messaged; pass `notify_thread_id` (your own thread id) so \
-         you are not messaged about your own change. Returns the queue after the change."
+         different order. Returns the queue after the change."
     }
     fn input_schema(&self) -> Value {
         json!({
@@ -499,8 +417,7 @@ impl Tool for ReorderQueue {
                     "minItems": 1,
                     "items": {"type": "string"},
                     "description": "Request ids in print order, first to print first. No repeats."
-                },
-                "notify_thread_id": {"type": "string", "description": "Optional: the id of the thread you run in (`echo $T3CODE_THREAD_ID`)."}
+                }
             },
             "additionalProperties": false
         })
@@ -510,7 +427,6 @@ impl Tool for ReorderQueue {
     }
     async fn call(&self, _ctx: &ToolContext, input: Value) -> Result<Value, ToolError> {
         let input: OrderInput = parse_input(self.name(), input)?;
-        let thread = thread_id(input.notify_thread_id.as_deref())?;
         let ids: Vec<PrintRequestId> = input
             .order
             .iter()
@@ -531,12 +447,6 @@ impl Tool for ReorderQueue {
             .queue()
             .await
             .map_err(|e| print_error("Reading the queue", e))?;
-        if let (Some(t), Some(cb)) = (&thread, &self.callbacks) {
-            let seen: Vec<_> = places(&queue.queue)
-                .map(|(r, n)| (r.id.clone(), n))
-                .collect();
-            cb.order_seen(t, &seen);
-        }
         Ok(json!({
             "ok": true,
             "queue": queue_list(&queue.queue),
@@ -546,14 +456,12 @@ impl Tool for ReorderQueue {
 
 pub struct RemoveFromQueue {
     printing: Arc<dyn PrintService>,
-    callbacks: Option<Arc<dyn crate::PrintCallbacks>>,
 }
 
 impl RemoveFromQueue {
     pub(super) fn new(deps: &ToolDeps) -> Self {
         Self {
             printing: deps.printing.clone(),
-            callbacks: deps.callbacks.clone(),
         }
     }
 }
@@ -561,8 +469,6 @@ impl RemoveFromQueue {
 #[derive(Deserialize)]
 struct RemoveInput {
     request_id: String,
-    #[serde(default)]
-    notify_thread_id: Option<String>,
 }
 
 #[async_trait]
@@ -574,8 +480,7 @@ impl Tool for RemoveFromQueue {
         "Take a print out of the queue, whoever filed it, and call off its scheduled start if it has one. \
          Use it when the person wants a print gone from the queue, or when a queued print of your own is wrong or out of \
          date (then file the corrected one). No approval is asked. It never stops a running print (that is `cancel_print`), and it cannot be \
-         undone: to print it after all, file it again. The thread waiting for that print is messaged; pass \
-         `notify_thread_id` (your own thread id) so you are not messaged about your own change. Returns the queue \
+         undone: to print it after all, file it again. Returns the queue \
          after the change."
     }
     fn input_schema(&self) -> Value {
@@ -583,8 +488,7 @@ impl Tool for RemoveFromQueue {
             "type": "object",
             "required": ["request_id"],
             "properties": {
-                "request_id": {"type": "string", "description": "The `request_id` of the queued print, as `queue_status` shows it."},
-                "notify_thread_id": {"type": "string", "description": "Optional: the id of the thread you run in (`echo $T3CODE_THREAD_ID`)."}
+                "request_id": {"type": "string", "description": "The `request_id` of the queued print, as `queue_status` shows it."}
             },
             "additionalProperties": false
         })
@@ -597,7 +501,6 @@ impl Tool for RemoveFromQueue {
     }
     async fn call(&self, _ctx: &ToolContext, input: Value) -> Result<Value, ToolError> {
         let input: RemoveInput = parse_input(self.name(), input)?;
-        let thread = thread_id(input.notify_thread_id.as_deref())?;
         let id = PrintRequestId::from(input.request_id.trim());
         let req = request_or_explain(self.printing.as_ref(), &id).await?;
         let instead = match req.state {
@@ -610,13 +513,11 @@ impl Tool for RemoveFromQueue {
         if let Some(instead) = instead {
             return Err(ToolError::InvalidInput(format!("`{id}` {instead}.")));
         }
-        // Without a thread id every waiting thread is told, also this one.
-        let remove = self.printing.remove_from_queue(&id, Actor::Agent);
-        let removed = match &thread {
-            Some(t) => without_callback(&self.callbacks, &id, Some(t), remove).await,
-            None => remove.await,
-        }
-        .map_err(|e| print_error("Removing the print from the queue", e))?;
+        let removed = self
+            .printing
+            .remove_from_queue(&id, Actor::Agent)
+            .await
+            .map_err(|e| print_error("Removing the print from the queue", e))?;
         let queue = self
             .printing
             .queue()
@@ -641,7 +542,6 @@ fn queue_list(queue: &[PrintRequest]) -> Vec<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::PrintCallbacks as _;
     use crate::testkit::*;
     use physical_types::permissions::{AutoPermissions, PermissionMode};
 
@@ -659,33 +559,10 @@ mod tests {
         json!({"request_id": id.to_string(), "bed_clear": true, "filament_loaded": true})
     }
 
-    #[derive(Default)]
-    struct Recorder(std::sync::Mutex<Vec<(String, String)>>);
-    impl crate::PrintCallbacks for Recorder {
-        fn register(&self, request_id: &PrintRequestId, thread_id: &str) -> Result<(), String> {
-            self.0
-                .lock()
-                .unwrap()
-                .push((request_id.to_string(), thread_id.to_string()));
-            Ok(())
-        }
-        fn forget(&self, request_id: &PrintRequestId, thread_id: Option<&str>) -> Option<String> {
-            let mut all = self.0.lock().unwrap();
-            let at = all.iter().position(|(id, t)| {
-                id == request_id.as_str() && thread_id.is_none_or(|asked| asked == t)
-            })?;
-            Some(all.remove(at).1)
-        }
-        fn order_seen(&self, _thread_id: &str, _places: &[(PrintRequestId, usize)]) {}
-    }
-
     #[tokio::test]
     async fn any_agent_removes_a_queued_print_but_never_a_running_one() {
         let f = Fixture::new();
-        let rec = Arc::new(Recorder::default());
-        let mut deps = f.deps();
-        deps.callbacks = Some(rec.clone());
-        let tool = RemoveFromQueue::new(&deps);
+        let tool = RemoveFromQueue::new(&f.deps());
         let ctx = f.ctx(PermissionMode::Plan);
         for (state, instead) in [
             (PrintRequestState::Running, "cancel_print"),
@@ -701,82 +578,10 @@ mod tests {
         }
         assert!(f.printing.called().is_empty());
 
-        // The thread that removes its own print is not called back; another one's stays to be told.
-        for (remover, watched) in [("thread-1", 0), ("thread-2", 1)] {
-            let id = f.put_request("dev_one", PrintRequestState::Queued);
-            rec.register(&id, "thread-1").unwrap();
-            let out = tool
-                .call(&ctx, json!({"request_id": id, "notify_thread_id": remover}))
-                .await
-                .unwrap();
-            assert_eq!(out["state"], "cancelled");
-            assert_eq!(out["queue"], json!([]));
-            assert_eq!(rec.0.lock().unwrap().len(), watched, "{remover}");
-        }
-    }
-
-    #[tokio::test]
-    async fn a_refused_end_keeps_the_callback() {
-        let f = Fixture::new();
-        let id = f.put_request("dev_one", PrintRequestState::Running);
-        let rec = Arc::new(Recorder::default());
-        rec.register(&id, "thread-1").unwrap();
-        let callbacks: Option<Arc<dyn crate::PrintCallbacks>> = Some(rec.clone());
-        let remove = f.deps().printing;
-        let end = remove.remove_from_queue(&id, Actor::Agent);
-        assert!(without_callback(&callbacks, &id, None, end).await.is_err());
-        assert_eq!(rec.0.lock().unwrap().len(), 1);
-    }
-
-    #[tokio::test]
-    async fn start_registers_the_callback_for_the_given_thread() {
-        let f = Fixture::new();
         let id = f.put_request("dev_one", PrintRequestState::Queued);
-        let rec = Arc::new(Recorder::default());
-        let mut deps = f.deps();
-        deps.callbacks = Some(rec.clone());
-        let mut input = start_input(&id);
-        input["notify_thread_id"] = json!("c643b838-ced7-4bbf-b6b3-5b9cf4377ec6");
-        let out = StartPrint::new(&deps)
-            .call(&with_start(&f, PermissionMode::Plan), input)
-            .await
-            .unwrap();
-        assert_eq!(out["callback"], "set");
-        assert_eq!(
-            *rec.0.lock().unwrap(),
-            vec![(
-                id.to_string(),
-                "c643b838-ced7-4bbf-b6b3-5b9cf4377ec6".to_string()
-            )]
-        );
-    }
-
-    #[tokio::test]
-    async fn start_without_a_thread_says_where_the_message_goes() {
-        let f = Fixture::new();
-        let id = f.put_request("dev_one", PrintRequestState::Queued);
-        let mut deps = f.deps();
-        deps.callbacks = Some(Arc::new(Recorder::default()));
-        let out = StartPrint::new(&deps)
-            .call(&with_start(&f, PermissionMode::Plan), start_input(&id))
-            .await
-            .unwrap();
-        assert!(out["callback"].as_str().unwrap().starts_with("not set"));
-        assert!(out["message"].as_str().unwrap().contains("queue_status"));
-    }
-
-    #[tokio::test]
-    async fn a_bad_thread_id_stops_the_print_before_it_starts() {
-        let f = Fixture::new();
-        let id = f.put_request("dev_one", PrintRequestState::Queued);
-        let mut input = start_input(&id);
-        input["notify_thread_id"] = json!("--help");
-        let err = StartPrint::new(&f.deps())
-            .call(&with_start(&f, PermissionMode::Plan), input)
-            .await
-            .unwrap_err();
-        assert!(matches!(err, ToolError::InvalidInput(_)), "{err:?}");
-        assert!(f.printing.called().is_empty());
+        let out = tool.call(&ctx, json!({"request_id": id})).await.unwrap();
+        assert_eq!(out["state"], "cancelled");
+        assert_eq!(out["queue"], json!([]));
     }
 
     #[tokio::test]
@@ -855,11 +660,6 @@ mod tests {
         let later = local_time(Ts(Ts::now().0 + 3_600_000));
         input["not_before"] = json!(later);
         let ctx = with_start(&f, PermissionMode::Plan);
-        // A waiting print needs a thread to tell about it.
-        let refused = StartPrint::new(&f.deps()).call(&ctx, input.clone()).await;
-        assert!(matches!(refused, Err(ToolError::InvalidInput(_))));
-        assert!(f.printing.called().is_empty());
-        input["notify_thread_id"] = json!("thread-1");
         let out = StartPrint::new(&f.deps()).call(&ctx, input).await.unwrap();
         assert_eq!(out["scheduled_for"], later);
         assert_eq!(out["state"], "queued");
@@ -890,7 +690,6 @@ mod tests {
         ] {
             let mut input = start_input(&id);
             input["not_before"] = json!(bad);
-            input["notify_thread_id"] = json!("thread-1");
             let err = StartPrint::new(&f.deps())
                 .call(&with_start(&f, PermissionMode::Plan), input)
                 .await

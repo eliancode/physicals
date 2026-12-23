@@ -98,7 +98,7 @@ restart. These defer the update:
 - a printer that is busy or in error, or unreachable during a print the server is following
 - a file being sent to a printer, including a queued one on its way to a free printer
 - a scheduled start
-- worker processes (CAD, slicer, print callbacks)
+- worker processes (CAD, slicer)
 
 Stored queue entries and offline printers without a print do not block it. A stopped or unreachable
 server is not updated. A failed health check restores the previous files and restarts the service.
@@ -140,16 +140,6 @@ the ask hook above gates every call; to turn them off, remove the line and resta
     extra = ["start_print", "camera"]
 
 Then `systemctl --user restart physical-server`. Check with `physical-server doctor`.
-
-## Calling the agent back
-
-`start_print` takes `notify_thread_id`; when that print ends the server runs `t3 thread send <thread> <message>`. It
-needs T3 Code's command line, `~/.t3/bin/t3` (written by the desktop app; change it with `[notify] t3_cli = "..."` in
-`server.toml`). T3 Code has to be running to take the message; if it is not, the server retries every 30 s for a day.
-The CLI must be able to write `~/.t3/userdata`, which the unit allows. Check it under the same restriction (a plain shell
-does not show a sandbox failure):
-`systemd-run --user --wait --pipe -p ProtectHome=read-only -p ReadWritePaths=$HOME/.t3/userdata ~/.t3/bin/t3 thread list <project id>`.
-Pending callbacks are in `print-callbacks.json` in the data dir. Why it works this way: [../../docs/agents.md](../../docs/agents.md#calling-the-agent-back-when-a-print-ends).
 
 ## The print queue
 
