@@ -20,6 +20,7 @@ cad/<part>/
   <part>.py     build123d source: named dimensions at the top, millimetres,
                 the final shape assigned to `result`
   <part>.step   exact shape      <part>.stl   mesh for printing
+                (several parts: parts/<name>.stl each, <part>-plate.stl all)
   README.md     the part's log (see below)
   context/<object>.py   what the part fits around (see FIT)
   sim/<study>/  simulation inputs and results, one folder per question
@@ -78,6 +79,21 @@ DESIGNING
 - A small test print before a big part, and one change per iteration so the log
   says what helped.
 
+SEVERAL PARTS
+A thing made of several parts is one design in one source, not one source per
+part: then cad_build also checks that the parts do not overlap, at rest and
+while they move. Its description says how to write it. Give every part a short
+label the person will understand, and a color.
+- `moves` when something turns, slides or opens. Fix every line in `clashes`
+  before you show or print it; a press fit you mean to have is the exception.
+- `steps` when a person has to put it together: one action per step, in an order
+  that can really be done, with `from` along the way the part goes in.
+- `buy` and `tools`: everything that is not printed, screws and glue included.
+- moves show how it is meant to move, not that it holds or runs by itself. For
+  that, simulate or print a test.
+Print the plate when all parts have the same material and settings: one print,
+one clear bed. Slice single parts from parts/ when they differ.
+
 FIT
 A part that fits something (a phone, a plug, a shaft) starts with the thing it
 fits. Model that object first as its own CAD body in context/, from measured
@@ -134,7 +150,12 @@ agent T3 Code runs over ACP), the person sees none of them: embed the picture
 file that file_print_request returns as a Markdown image, say the numbers in
 words, and never point at a preview or a button.
 Only when the person asks to see the queue, the printers, the filament
-or the model, call show_card, once.
+or the model, call show_card, once. The exception: when a design of several
+parts is ready for the person to judge, show its card once (view `design`), and
+say in one line what to look at. Not after every build.
+On that card the person can click a spot and send you a change. It arrives as
+their message, with the part, the face and the coordinates, or a named size to
+set. Make that change in the source, build, and check `change`.
 
 STARTING
 Only when the person asks, and T3 asks them to approve the call.

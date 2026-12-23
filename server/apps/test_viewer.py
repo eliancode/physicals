@@ -5,6 +5,7 @@ Run with `uv run --with playwright python apps/test_viewer.py` and Chromium.
 
 import base64
 import json
+import re
 import shutil
 import unittest
 from datetime import datetime
@@ -50,7 +51,7 @@ HOST = """
 const frame = document.querySelector('iframe');
 const send = msg => frame.contentWindow.postMessage({jsonrpc:'2.0', ...msg}, '*');
 const notify = (name, params) => send({method:'ui/notifications/' + name, params});
-let pages = [], simPages = {}, initialized = false, loads = 0, opened = 0;
+let pages = [], simPages = {}, initialized = false, loads = 0, opened = 0, messages = [], refusal = null;
 frame.addEventListener('load', () => loads++);
 window.addEventListener('message', ({data:msg}) => {
   const {id, method, params} = msg;
@@ -60,6 +61,10 @@ window.addEventListener('message', ({data:msg}) => {
   }
   if (method === 'ui/notifications/initialized') initialized = true;
   if (method === 'ui/request-display-mode') send({id, result:params});
+  if (method === 'ui/message') {
+    messages.push(params);
+    send(refusal ? {id, error:{code:-32000, message:refusal}} : {id, result:{}});
+  }
   if (method === 'tools/call') {
     const {sha256, page} = params.arguments;
     send({id, result: sha256 ? (simPages[sha256] || [])[page] : pages[page]});
@@ -228,6 +233,74 @@ def sim_content(view, variants, display=None, summary=None):
             **(display or {}),
         },
     }
+
+
+def brick(name, size, **more):
+    """A box around the origin the way cad_build draws a part: per face its own corners, two triangles and a name."""
+    half = [c / 2 for c in size]
+    positions, triangles, names, middles = [], [], [], []
+    for axis in range(3):
+        for sign in (1, -1):
+            u, v = (axis + 1) % 3, (axis + 2) % 3
+            first = len(positions) // 3
+            for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                corner = [0, 0, 0]
+                corner[axis], corner[u], corner[v] = sign * half[axis], a * half[u], b * half[v]
+                positions += corner
+            order = (0, 1, 2, 0, 2, 3) if sign > 0 else (0, 2, 1, 0, 3, 2)
+            triangles += [first + i for i in order]
+            names.append(f"flat {'xyz'[axis]}={sign * half[axis]:g} facing {'+' if sign > 0 else '-'}{'XYZ'[axis]}")
+            middles += [sign * half[axis] if i == axis else 0 for i in range(3)]
+    return {
+        "name": name,
+        "count": 1,
+        "colour": None,
+        "size": list(size),
+        "bought": False,
+        "positions": positions,
+        "triangles": triangles,
+        "faces": [2 * i for i in range(6)],
+        "face_names": names,
+        # Not the box's outline: the middle of each face, so that a click there has something to snap to.
+        "edges": middles,
+        **more,
+    }
+
+
+def design_content(kinds, instances, **more):
+    """What `cad_build` keeps for the card. The person's test design is a base with a peg upside down on it."""
+    return {
+        "format": "physical-design",
+        "version": 1,
+        "name": "peg_board",
+        "size": [40, 20, 20],
+        "kinds": kinds,
+        "instances": instances,
+        "sizes": [{"name": "PEG", "value": 10, "note": "side of the peg"}, {"name": "WALL", "value": 2.4}],
+        "warnings": [],
+        "moves": [],
+        "steps": [],
+        "buy": [],
+        "tools": [],
+        **more,
+    }
+
+
+AT_ORIGIN = [0, 0, 0, 1, 0, 0, 0]
+PEG_BOARD = design_content(
+    [brick("base", (40, 20, 10), colour="#5b8def"), brick("peg", (10, 10, 10))],
+    [{"kind": 0, "place": AT_ORIGIN}, {"kind": 1, "place": [0, 0, 10, 0, 1, 0, 0]}],
+    moves=[
+        {"name": "Lift the peg", "parts": [{"instances": [1], "during": [0, 1], "slide": [0, 0, 30]}]},
+        {"name": "Turn the peg", "parts": [{"instances": [1], "during": [0, 1], "turn": 90, "at": [0, 0, 0], "axis": [0, 0, 1]}]},
+    ],
+    steps=[
+        {"text": "Put the base down.", "instances": [0]},
+        {"text": "Press the peg in.", "instances": [1], "from": [0, 0, 30]},
+    ],
+    buy=[{"name": "Glue", "count": 2, "note": "any"}],
+    tools=["2 mm hex key"],
+)
 
 
 class Viewer(unittest.TestCase):
@@ -769,6 +842,137 @@ class Viewer(unittest.TestCase):
         self.sim(sim_content("field", [variant(SHA_A)], {"field": "S_vm"}), {SHA_A: pages})
         expect(self.app.locator("#error")).to_contain_text("Page 1 is damaged.", timeout=15000)
         expect(self.app.get_by_role("button", name="Retry")).to_be_visible()
+
+    # ---- designs
+
+    def design(self, content, **result):
+        """Show a design, its text cut into pages like the server's."""
+        text = json.dumps(content)
+        cut = [text[i : i + 1500] for i in range(0, len(text), 1500)]
+        pages = [{"text": t, "next_page": i + 1 if i + 1 < len(cut) else None} for i, t in enumerate(cut)]
+        self.result("design", pages, **result)
+        expect(self.app.locator("#title")).to_have_text(content["name"], timeout=15000)
+
+    def click_middle(self, angle):
+        """Look from `angle` and click the middle of the view, which is the middle of the design."""
+        self.app.get_by_role("button", name=angle, exact=True).click()
+        canvas = self.app.locator("canvas")
+        box = canvas.bounding_box()
+        canvas.click(position={"x": box["width"] / 2, "y": box["height"] / 2})
+
+    def sent(self):
+        return [m["content"][0]["text"] for m in self.page.evaluate("messages")]
+
+    def test_a_spot_and_sizes_go_to_the_chat_as_one_request(self):
+        self.design(PEG_BOARD)
+        expect(self.app.get_by_role("button", name="Send")).to_be_disabled(timeout=15000)
+        self.app.get_by_text("Sizes you can change").click()
+        self.app.locator("#size-PEG").fill("12")
+        self.app.locator("#size-WALL").fill("3")
+        self.app.get_by_role("button", name="WALL 3").click()
+        expect(self.app.locator("#size-WALL")).to_have_value("2.4")
+        self.click_middle("Top")
+        expect(self.app.locator("#pick")).to_contain_text("peg \u00b7 flat face")
+        self.app.get_by_label("What should change?").fill("round this off")
+        self.app.get_by_role("button", name="Send").click()
+        expect(self.app.locator("#unsent")).to_have_text("Sent to the chat.")
+        lines = self.sent()[0].split("\n")
+        self.assertEqual(lines[:2], ['Change the design "peg_board":', "- Set `PEG` to 12 (now 10)."])
+        # The peg stands upside down, so its own bottom is the top of the design.
+        self.assertRegex(lines[2], r'^- On the part "peg" \(flat z=-5 facing -Z, at .*: round this off$')
+        own, there = [[float(c) for c in p.split(",")] for p in re.findall(r"at \((.+?)\).*, \((.+?)\) in the design", lines[2])[0]]
+        for got, wanted in zip(own + there, [0, 0, -5, 0, 0, 15]):
+            self.assertAlmostEqual(got, wanted, delta=0.3)
+        self.assertEqual(self.page.evaluate("messages[0].role"), "user")
+        # Sent once: the next request starts empty.
+        expect(self.app.locator("#chips")).to_be_hidden()
+        expect(self.app.locator("#size-PEG")).to_have_value("10")
+        expect(self.app.get_by_role("button", name="Send")).to_be_disabled()
+
+    def test_a_refused_request_stays_and_can_be_copied(self):
+        self.page.evaluate("refusal = 'Declined.'")
+        self.design(PEG_BOARD)
+        self.app.get_by_label("What should change?").fill("make it blue")
+        self.app.get_by_label("What should change?").press("Enter")
+        expect(self.app.locator("#unsent")).to_contain_text("Not sent: Declined.")
+        expect(self.app.locator("#unsent pre")).to_have_text('Change the design "peg_board":\n- make it blue')
+        expect(self.app.get_by_label("What should change?")).to_have_value("make it blue")
+        expect(self.app.get_by_role("button", name="Send")).to_be_enabled()
+
+    def test_measuring_snaps_and_gives_the_distance(self):
+        self.design(design_content([brick("block", (40, 20, 10))], [{"kind": 0, "place": AT_ORIGIN}]))
+        # One part: nothing to choose between, to take apart or to hide.
+        expect(self.app.get_by_role("button", name="Measure")).to_be_visible(timeout=15000)
+        expect(self.app.locator("#tabs")).to_be_hidden()
+        expect(self.app.get_by_role("button", name="Take apart")).to_be_hidden()
+        expect(self.app.locator(".part")).to_have_count(0)
+        self.app.get_by_role("button", name="Measure").click()
+        self.click_middle("Top")
+        expect(self.app.locator("#pick")).to_contain_text("now the second point")
+        self.click_middle("Front")
+        expect(self.app.locator("#pick")).to_have_text("11.18 mm \u00b7 X 0 \u00b7 Y 10 \u00b7 Z 5")
+        expect(self.app.locator(".sim-tag")).to_have_text("11.18 mm")
+
+    def test_a_cut_shows_and_measures_the_inside(self):
+        self.design(PEG_BOARD)
+        self.app.get_by_role("button", name="Cut open").click(timeout=15000)
+        expect(self.app.locator("#cutText")).to_have_text("Y = 0.0 mm")
+        self.click_middle("Front")
+        expect(self.app.locator("#pick")).to_contain_text("peg \u00b7 inside")
+        self.app.get_by_role("button", name="Z", exact=True).click()
+        expect(self.app.locator("#cutText")).to_have_text("Z = 5.0 mm")
+        # Above the base only the peg was left, and that half is gone now.
+        self.click_middle("Top")
+        expect(self.app.locator("#pick")).to_contain_text("base")
+
+    def test_hidden_parts_are_not_in_the_way(self):
+        self.design(PEG_BOARD)
+        self.app.get_by_role("button", name="Hide peg").click(timeout=15000)
+        self.click_middle("Top")
+        expect(self.app.locator("#pick")).to_contain_text("base")
+        self.app.get_by_role("button", name="Show peg").click()
+        self.click_middle("Top")
+        expect(self.app.locator("#pick")).to_contain_text("peg")
+
+    def test_moves_play_and_steps_say_what_to_do(self):
+        self.page.emulate_media(reduced_motion="reduce")
+        self.design(PEG_BOARD, tab="steps")
+        expect(self.app.locator("#layerLabel")).to_have_text("Step 1 of 2", timeout=15000)
+        expect(self.app.locator("#designPanel")).to_contain_text("Put the base down.")
+        expect(self.app.locator("#designPanel")).to_contain_text("2\u00d7Glue \u00b7 any")
+        expect(self.app.locator("#designPanel")).to_contain_text("2 mm hex key")
+        # The peg is not there yet.
+        self.click_middle("Top")
+        expect(self.app.locator("#pick")).to_contain_text("base")
+        self.app.get_by_role("button", name="Next step").click()
+        expect(self.app.locator("#layerLabel")).to_have_text("Step 2 of 2")
+        expect(self.app.locator("#designPanel")).to_contain_text("Press the peg in.")
+        self.click_middle("Top")
+        expect(self.app.locator("#pick")).to_contain_text("peg")
+
+        self.app.get_by_role("button", name="How it works").click()
+        expect(self.app.locator("#layerLabel")).to_have_text("Lift the peg")
+        self.app.get_by_role("slider", name="Position").press("End")
+        self.click_middle("Top")
+        # Where the spot is in the design does not depend on the move: the agent drew it at rest.
+        expect(self.app.locator("#pick")).to_contain_text(re.compile(r"peg .* 15\)$"))
+        self.app.get_by_role("button", name="Turn the peg").click()
+        expect(self.app.locator("#layerLabel")).to_have_text("Turn the peg")
+        self.app.get_by_role("button", name="Play the move").click()
+        expect(self.app.get_by_role("slider", name="Position")).to_have_value("100", timeout=15000)
+        # The next result gets its own controls back.
+        self.result("model", [{"positions": [0, 0, 0, 3, 0, 0, 0, 3, 0]}], name="test")
+        expect(self.app.locator("#change")).to_be_hidden()
+        expect(self.app.locator("#designTools")).to_be_hidden()
+        expect(self.app.get_by_role("button", name="Wireframe")).to_be_visible()
+
+    def test_a_design_is_readable_without_webgl(self):
+        self.page.route("https://cdn.jsdelivr.net/**", lambda r: r.abort())
+        self.design({**PEG_BOARD, "warnings": ["peg and base overlap: 4 mm3 at (0, 0, 5)"]})
+        expect(self.app.locator("#error")).to_contain_text("3D preview unavailable", timeout=15000)
+        expect(self.app.locator("#status")).to_have_text("Check design")
+        expect(self.app.locator("#warnings")).to_contain_text("peg and base overlap")
+        expect(self.app.locator(".part")).to_have_count(2)
 
     def test_summary_legend_and_plot_render_without_webgl(self):
         self.page.route("https://cdn.jsdelivr.net/**", lambda r: r.abort())

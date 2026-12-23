@@ -177,8 +177,9 @@ work:
 - `file_print_request` draws the print's card: 3D layers, numbers and safety checks, with **Print...** and
   **Remove** while it waits in the queue. The card then follows the request (queued, printing, done); a removed one
   shrinks to its title.
-- `show_card` draws what the person asked to see: the live `queue`, `printers`, `filament` or a `model`. Printers and
-  filament are snapshots from the tool result; ask for another reading to refresh them.
+- `show_card` draws what the person asked to see: the live `queue`, `printers`, `filament`, a `model` or a
+  [`design`](#the-design-card). Printers and filament are snapshots from the tool result; ask for another reading to
+  refresh them.
 - `show_simulation` draws one simulation result: the field, flow, motion, plot or compare view, with the run's question,
   decision and assumptions and the agent's verdict. See [simulation.md](simulation.md#the-simulation-card).
 
@@ -189,7 +190,7 @@ Only the final **Bed clear** button starts or schedules the job.
 **Unschedule** keeps the job queued. The cards read the server every 10 s on the server computer; elsewhere their
 buttons are off, so tell the agent instead.
 
-Both carry `_meta.ui.resourceUri = ui://physical/viewer`. The harness
+All three carry `_meta.ui.resourceUri = ui://physical/viewer`. The harness
 renders `server/apps/viewer.html` in a sandboxed frame under the tool call. Drag to orbit, right-drag to pan,
 scroll or pinch to zoom, and press `0` to fit the part. For G-code, the slider and arrow keys use one-based
 layer numbers. Play the stack, isolate one layer, or toggle paths in the legend. Expand the safety checks for
@@ -223,3 +224,26 @@ the workbench:
 Cards from before the shell existed (up to 2026-12-13) do not update; ask to see the queue again to get a new one.
 
 Where the host does not support MCP Apps the tools still return everything as text and structured content.
+
+### The design card
+
+The person asks for it, and an agent also shows it once when a design of several parts is ready to judge.
+
+| Tab or tool | What it does |
+| --- | --- |
+| **Parts** | every part with its size and count; hide one to look behind it |
+| **How it works** | plays the design's `moves`, or drag the slider |
+| **Put together** | plays the `steps` one by one, with what to print, what to buy and the tools |
+| **Take apart** | pulls the parts away from each other, along the way they go in |
+| **Cut open** | cuts across X, Y or Z at any place; the cut material is striped |
+| **Measure** | two clicks give the distance; corners and edges snap |
+
+**Asking for a change.** Click a spot, say what should change and press **Send**. Or type new values under *Sizes you can
+change*, which lists the named dimensions at the top of the source. The card changes nothing itself: it sends one
+message to the chat (`ui/message`), with the part, the CAD face and the coordinates in it, and T3 Code asks before it is
+sent. When the host refuses, the card shows the text to copy.
+
+**What it shows is computed by `cad_build`,** in one JSON document per build (`design_sha256`): meshes, places, moves and
+steps. The card has no physics. `cad_build` looks for overlapping parts at rest and at eight places of each move, so a
+very short collision can be missed, and a move only shows what the agent wrote down. Whether a thing holds, or runs by
+itself, is a question for a [simulation](simulation.md) or a test print.

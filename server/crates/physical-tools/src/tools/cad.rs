@@ -1,8 +1,9 @@
 //! CAD tools: build a build123d part from the agent's project, measure a finished part and look at it.
 //!
 //! All three run the CAD worker, a child process (`workers/cad`) started with `kill_on_drop` and a hard time limit,
-//! which prints one JSON line. A build writes the `.step` and `.stl` next to the source. The STL is kept in the blob
-//! store, so the viewer and the print request can refer to it by hash.
+//! which prints one JSON line. A build writes the `.step` and `.stl` next to the source (a design of several parts: one
+//! `.stl` per part). The STL and the design card's data are kept in the blob store, so the viewer and the print request
+//! can refer to them by hash.
 
 use super::{ToolDeps, failed, parse_input, viewer};
 use crate::workspace;
@@ -55,6 +56,14 @@ impl CadBuild {
         }
     }
 
+    async fn keep(&self, data: Vec<u8>, name: String, media: &str) -> Result<String, ToolError> {
+        self.blobs
+            .put(Bytes::from(data), Some(name), Some(media.into()))
+            .await
+            .map(|blob| blob.sha256)
+            .map_err(|e| failed("Could not store the result", e))
+    }
+
     #[cfg(test)]
     pub(crate) fn with_timeout(mut self, timeout: Duration) -> Self {
         self.worker.timeout = timeout;
@@ -82,7 +91,7 @@ fn num(x: f64) -> String {
     s.trim_end_matches('0').trim_end_matches('.').to_string()
 }
 
-/// The flat summary the viewer shows: label to string or number.
+/// The flat summary the viewer shows: label to string or number. A design of several parts has no mesh of its own.
 fn summary(v: &Value) -> Value {
     let size: Vec<f64> = v["bbox"]["size"]
         .as_array()
@@ -94,16 +103,23 @@ fn summary(v: &Value) -> Value {
         "unknown".into()
     };
     let yes_no = |key: &str| if v[key] == json!(true) { "yes" } else { "no" };
-    json!({
+    let count = |key: &str| v[key].as_array().map_or(0, Vec::len);
+    let mut out = json!({
         "size": size,
         "volume": format!("{} cm3", num(v["volume_mm3"].as_f64().unwrap_or(0.0) / 1000.0)),
         "solid_mass_pla": format!("{} g (upper bound)", num(v["solid_mass_pla_g"].as_f64().unwrap_or(0.0))),
-        "triangles": v["triangles"].clone(),
-        "solids": v["solids"].clone(),
-        "watertight": yes_no("watertight"),
-        "valid": yes_no("valid"),
-        "warnings": v["warnings"].as_array().map(Vec::len).unwrap_or(0),
-    })
+        "warnings": count("warnings"),
+    });
+    if v["parts"].is_array() {
+        out["parts"] = json!(count("parts"));
+        out["clashes"] = json!(count("clashes"));
+    } else {
+        out["triangles"] = v["triangles"].clone();
+        out["solids"] = v["solids"].clone();
+        out["watertight"] = json!(yes_no("watertight"));
+        out["valid"] = json!(yes_no("valid"));
+    }
+    out
 }
 
 /// The worker's JSON line: the last non-empty line of its stdout.
@@ -276,7 +292,7 @@ impl Tool for CadBuild {
         "cad_build"
     }
     fn description(&self) -> &str {
-        "Build a 3D part from a build123d Python file in your project. Use it after every change to the source. \
+        "Build a 3D part, or a design of several parts, from a build123d Python file in your project. Use it after every change to the source. \
          The source is an absolute path to a `.py` file in your project, such as \
          `/home/me/Repos/bracket/cad/bracket/bracket.py`; the script must assign the finished shape to `result` \
          (or define a single Part, Compound or Solid at module level). Dimensions are in millimetres. On success \
@@ -287,7 +303,22 @@ impl Tool for CadBuild {
          script printed, so print the values you want to know, and `assert` the dimensions the person gave you. \
          Pass `views` to get a picture as well. The result also has the bounding box, volume, solid count, \
          `valid` and `watertight` flags and an upper bound of the PLA mass. On failure the error includes the \
-         Python traceback: fix the script and build again. A build is stopped after 180 seconds."
+         Python traceback: fix the script and build again. A build is stopped after 180 seconds.\n\n\
+         SEVERAL PARTS: `result = Compound(children=[...])`, each child with a `label` (and a `color`), drawn \
+         flat on z=0 as it prints and then placed with `Pos`/`Rot`; place one shape several times for copies. You \
+         get `parts` (each with its own numbers and `stl`), `plate` (one `.stl` with every printed part side by \
+         side, so they are one print) and `clashes`: parts that overlap, at rest or during a move. The source can \
+         also hold these lists, in the same named dimensions, for the person's design card:\n\
+         `moves = [{\"name\": \"Open the lid\", \"parts\": [{\"part\": \"lid\", \"turn\": 110, \"at\": (0, 28, 25), \
+         \"axis\": (1, 0, 0)}]}]`: how it works. An entry has `turn` (degrees) with `at` and `axis`, or `slide` \
+         (x, y, z), or `frames` (Locations) for any other path; `during` (0, 0.5) limits it to a share of the move. \
+         A part is a label or the placed object, or a list of them. For a chain, list the far joint first.\n\
+         `steps = [{\"add\": \"lid\", \"from\": (0, 0, 40), \"text\": \"Set the lid on the hinge.\"}]`: how a person puts \
+         it together; `from` is where the part comes from.\n\
+         `buy = [{\"name\": \"M3 x 10 screw\", \"count\": 4}]` and `tools = [\"2 mm hex key\"]`. A part whose label is in \
+         `buy` is not printed.\n\
+         `print_as = {\"pin\": Rot(0, 90, 0)}`: turn a part that is not drawn as it prints.\n\
+         `design_sha256` is for `show_card`."
     }
     fn input_schema(&self) -> Value {
         json!({
@@ -347,6 +378,10 @@ impl Tool for CadBuild {
         if !input.views.is_empty() {
             args.extend(["--views".into(), views_arg(&input.views)?]);
         }
+        // The card's data is for the server, not a file for the project.
+        let aside = tempfile::tempdir().map_err(|e| failed("Could not make a folder", e))?;
+        let design = aside.path().join("design.json");
+        args.extend(["--design".into(), design.clone().into()]);
         let report = self.worker.run(args).await?;
         if report["ok"] != json!(true) {
             return Err(ToolError::Failed(format!(
@@ -355,27 +390,28 @@ impl Tool for CadBuild {
             )));
         }
 
-        let stl_path = report["stl"].as_str().map(PathBuf::from).ok_or_else(|| {
-            ToolError::Failed("The CAD worker reported success without an STL file.".into())
-        })?;
-        let stl = tokio::fs::read(&stl_path)
-            .await
-            .map_err(|e| ToolError::Failed(format!("The CAD worker wrote no readable STL: {e}")))?;
         let stem = report["name"].as_str().unwrap_or("part").to_string();
-        let blob = self
-            .blobs
-            .put(
-                Bytes::from(stl),
-                Some(format!("{stem}.stl")),
-                Some("model/stl".into()),
-            )
-            .await
-            .map_err(|e| failed("Could not store the STL", e))?;
-
         let mut out = report.clone();
-        out["stl_sha256"] = json!(blob.sha256);
-        out["viewer"] = viewer("model", &blob.sha256);
         out["summary"] = summary(&report);
+        if let Some(stl) = report["stl"].as_str() {
+            let stl = tokio::fs::read(stl).await.map_err(|e| {
+                ToolError::Failed(format!("The CAD worker wrote no readable STL: {e}"))
+            })?;
+            let sha = self.keep(stl, format!("{stem}.stl"), "model/stl").await?;
+            out["viewer"] = viewer("model", &sha);
+            out["stl_sha256"] = json!(sha);
+        } else if !report["parts"].is_array() {
+            return Err(ToolError::Failed(
+                "The CAD worker reported success without an STL file.".into(),
+            ));
+        }
+        // Missing when it could not be drawn; the report's `note` says why, and the part itself is fine.
+        if let Ok(data) = tokio::fs::read(&design).await {
+            let sha = self
+                .keep(data, format!("{stem}.design.json"), "application/json")
+                .await?;
+            out["design_sha256"] = json!(sha);
+        }
         Ok(out)
     }
 }
@@ -620,6 +656,39 @@ mod tests {
         assert_eq!(
             &stored[..],
             &std::fs::read(f.workspace.join("part.stl")).unwrap()[..]
+        );
+    }
+
+    #[tokio::test]
+    async fn a_design_of_several_parts_has_no_stl_of_its_own_but_a_design_for_the_card() {
+        let f = Fixture::new();
+        let report = json!({
+            "ok": true, "name": "box", "step": f.workspace.join("box.step"),
+            "bbox": {"min": [0, 0, 0], "max": [40, 20, 30], "size": [40, 20, 30]}, "volume_mm3": 2400.0,
+            "solid_mass_pla_g": 2.97, "warnings": ["one"], "clashes": ["lid and box overlap: 3 mm3 at (0, 0, 9)"],
+            "parts": [{"name": "box", "count": 1}, {"name": "lid", "count": 1}]
+        });
+        let body = format!(
+            "while [ $# -gt 0 ]; do [ \"$1\" = --design ] && printf '{{\"format\":\"physical-design\"}}' > \"$2\"; shift; done\ncat <<'EOF'\n{report}\nEOF"
+        );
+        let out = cad_with(&f, fake_worker(f.dir.path(), &body))
+            .call(
+                &f.ctx(PermissionMode::Design),
+                json!({"source": source(&f)}),
+            )
+            .await
+            .unwrap();
+        let design = f
+            .blobs
+            .get(out["design_sha256"].as_str().unwrap())
+            .await
+            .unwrap();
+        assert_eq!(&design[..], br#"{"format":"physical-design"}"#);
+        assert!(out.get("stl_sha256").is_none() && out.get("viewer").is_none());
+        assert_eq!(
+            out["summary"],
+            json!({"size": "40 x 20 x 30 mm", "volume": "2.4 cm3", "solid_mass_pla": "2.97 g (upper bound)",
+                   "warnings": 1, "parts": 2, "clashes": 1})
         );
     }
 

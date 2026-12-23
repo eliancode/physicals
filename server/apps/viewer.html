@@ -106,7 +106,7 @@ button[aria-pressed=true],button[aria-pressed=true]:enabled:hover{background:var
 .axes{position:absolute;left:6px;bottom:4px;width:56px;height:56px;font-size:12px;font-weight:500;pointer-events:none}
 .hint{position:absolute;bottom:10px;right:var(--pad);pointer-events:none;font-size:11px;color:var(--muted);text-shadow:0 0 4px var(--paper)}
 .no-paths{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:95%;font-size:12px;justify-content:center;padding:8px 10px 8px 14px;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius)}
-.progress,.notice{display:flex;align-items:center;gap:10px;padding:12px var(--pad);font-size:12px}
+.progress,.notice{display:flex;align-items:center;gap:10px;padding:12px var(--pad);font-size:12px;white-space:pre-line}
 .progress{color:var(--muted)}
 .progress:before{content:"";width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--accent-fill);border-radius:50%;animation:spin .8s linear infinite}
 .notice{color:var(--warn);background:var(--warn-tint)}
@@ -205,6 +205,33 @@ body.full .stage{flex:1;height:auto}
 .plot-keys{gap:4px 14px;font-size:12px;color:var(--muted);margin-bottom:6px}
 .plot-keys span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--sw)}
 .readout{min-height:1.45em;font-size:12px;color:var(--muted);margin-top:6px}
+.design-tools{flex-wrap:wrap;justify-content:space-between;border:0;border-bottom:1px solid var(--line)}
+.tool{padding:4px var(--pad);border-bottom:1px solid var(--line);font-size:12px;margin:0}
+.tool output{min-width:76px;text-align:right}
+.dot{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--paper);border:2px solid var(--accent-fill)}
+#pick{padding-block:8px}
+#pick strong{font-weight:500}
+.part{display:flex;align-items:center;gap:10px;padding:6px var(--pad);border-top:1px solid var(--line);font-size:13px}
+.part .swatch{margin:0;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+.part strong{font-weight:500}
+.count{color:var(--muted);margin-right:5px}
+.part.off :is(strong,.muted,.swatch){opacity:.5}
+.sizes{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px 12px;align-items:center;padding:2px var(--pad) 14px;font-size:13px}
+.sizes .muted{display:block}
+.sizes input,#wish{font:inherit;font-size:13px;color:inherit;background:var(--control);border:1px solid var(--input);border-radius:var(--small);padding:4px 8px;min-height:30px;width:100%;min-width:0}
+.sizes input.changed{border-color:var(--accent-fill);color:var(--accent)}
+.step-text{padding:12px var(--pad);font-size:14px;min-height:3.9em}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;padding:12px var(--pad);border-top:1px solid var(--line)}
+.needs ul{margin:4px 0 0;padding:0;list-style:none;font-size:13px}
+.needs li+li{margin-top:2px}
+#change{padding:10px var(--pad) 12px;border-top:1px solid var(--line)}
+#change .row{flex-wrap:nowrap}
+#ask{flex:none;min-height:30px}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#chips button{min-height:24px;padding:2px 8px;color:var(--accent);background:var(--tint);border-color:transparent}
+#chips button:after{content:"\00d7";font-size:14px;line-height:1}
+#unsent{margin-top:8px;font-size:12px}
+#unsent pre{margin:6px 0 0;padding:8px 10px;white-space:pre-wrap;user-select:all;font:12px/1.5 var(--font-mono,monospace);background:var(--panel);border:1px solid var(--line);border-radius:var(--small)}
 @media(max-width:600px){
   .hint{display:none}
   .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -266,6 +293,8 @@ body.full .stage{flex:1;height:auto}
     <path id="pause" d="M8 5v14m8-14v14" stroke-width="4"/>
     <path id="sliders" d="M4 7h4m4 0h8M4 17h8m4 0h4M8 4h4v6H8zm4 10h4v6h-4z"/>
     <path id="printer" d="M3 20V4h18v16H3Zm0-4h18M8 4v5h8V4m-6 5 2 3 2-3m-5 11v1m6-1v1"/>
+    <path id="eye" d="M2 12q4-7 10-7t10 7q-4 7-10 7T2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/>
+    <path id="eyeOff" d="M2 12q4-7 10-7t10 7q-4 7-10 7T2 12ZM4 20 20 4"/>
     <path id="spool" d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-6 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm2 9h5"/>
   </defs>
 </svg>
@@ -301,6 +330,21 @@ body.full .stage{flex:1;height:auto}
       <div class="group zoom"><button class="square" id="out"></button><button class="square" id="reset"></button><button class="square" id="in"></button></div>
     </div>
   </section>
+  <section id="designTools" aria-label="Design tools" hidden>
+    <div class="toolbar design-tools">
+      <div class="group" id="tabs" role="group" aria-label="Show"></div>
+      <div class="group" id="tools" role="group" aria-label="Tools"></div>
+    </div>
+    <div class="row scrub tool" id="explodeRow" hidden>
+      <span>Apart</span><input id="explodeBy" type="range" min="0" max="100" value="0" aria-label="How far apart">
+    </div>
+    <div class="row scrub tool" id="cutRow" hidden>
+      <div class="group" id="cutAxis" role="group" aria-label="Cut across"></div>
+      <input id="cutAt" type="range" min="0" max="1000" value="500" aria-label="Where to cut"><output id="cutText"></output>
+      <button id="cutFlip">Flip</button>
+    </div>
+    <p class="tool muted" id="pick" role="status" hidden></p>
+  </section>
   <section id="controls" class="controls" aria-label="Toolpaths" hidden>
     <div class="row">
       <strong id="layerLabel"></strong><span id="zLabel" class="muted"></span>
@@ -313,6 +357,12 @@ body.full .stage{flex:1;height:auto}
       <button id="next" class="square"></button>
     </div>
     <div class="row legend" id="legend" role="group" aria-label="Visible paths"></div>
+  </section>
+  <section id="designPanel" aria-label="Design" hidden></section>
+  <section id="change" aria-label="Ask for a change" hidden>
+    <div id="chips"></div>
+    <div class="row"><input id="wish" type="text" maxlength="1000" autocomplete="off" aria-label="What should change?"><button id="ask" class="primary">Send</button></div>
+    <div id="unsent" class="muted" role="status" hidden></div>
   </section>
   <section id="scale" class="controls" aria-label="Colour scale" hidden>
     <div class="row">
@@ -528,6 +578,7 @@ body.full .stage{flex:1;height:auto}
     content.children.forEach(function (o) { if (o.isMesh) o.material.color.set(rgb('var(--accent-fill)')); });
     if (groundSpec) setGround(groundSpec);
     if (load && load.sim) simRecolor();
+    if (load && load.design) designRecolor();
     invalidate();
   }
 
@@ -575,12 +626,25 @@ body.full .stage{flex:1;height:auto}
   function ensureScene() {
     if (renderer) return;
     try {
-      renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = new T.WebGLRenderer({ antialias: true, alpha: true, stencil: true });
     } catch {
       throw new Error('3D preview needs WebGL 2. Enable hardware acceleration in your browser and try again.');
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.domElement.setAttribute('aria-label', 'Drag to orbit, right-drag to pan, scroll or pinch to zoom.');
+    // A click is a press that did not turn the view. The controls count every press as a turn, so look first.
+    var press = null;
+    renderer.domElement.addEventListener('pointerdown', function (e) {
+      press = e.isPrimary && e.button === 0 && load && load.design ? { x: e.clientX, y: e.clientY, moved: load.userMoved } : null;
+    }, true);
+    renderer.domElement.addEventListener('pointerup', function (e) {
+      var p = press;
+      press = null;
+      if (!p || !load || !load.design || Math.hypot(e.clientX - p.x, e.clientY - p.y) >= 5) return;
+      load.userMoved = p.moved;
+      if (!p.moved) selectAngle(load.angle);
+      designClick(e);
+    });
     ui.view.appendChild(renderer.domElement);
     scene = new T.Scene();
     camera = new T.PerspectiveCamera(35, 1, 0.1, 100000);
@@ -615,7 +679,7 @@ body.full .stage{flex:1;height:auto}
       controls.update();
       drawAxes();
       renderer.render(scene, camera);
-      if (load && load.sim) drawTags();
+      if (load && load.tags) drawTags();
     });
   }
 
@@ -813,6 +877,7 @@ body.full .stage{flex:1;height:auto}
 
   function updateVisibility() {
     if (load && load.sim) return simStepChanged();
+    if (load && load.design) return designPlace();
     var n = currentLayer(), solo = pressed($('solo'));
     var visible = false;
     // Shade lower layers to show depth, keeping the current paths in their full legend colours.
@@ -1022,8 +1087,12 @@ body.full .stage{flex:1;height:auto}
   iconButton($('out'), 'minus', 'Zoom out');
   iconButton($('reset'), 'fit', 'Fit to view');
   iconButton($('in'), 'plus', 'Zoom in');
-  iconButton(ui.prev, 'left', 'Previous layer');
-  iconButton(ui.next, 'right', 'Next layer');
+  function scrubNoun(one) {
+    iconButton(ui.prev, 'left', 'Previous ' + one);
+    iconButton(ui.next, 'right', 'Next ' + one);
+    ui.slider.setAttribute('aria-label', words(one));
+  }
+  scrubNoun('layer');
   $('wire').onclick = function () {
     toggle(this);
     renderer.shadowMap.enabled = sun.castShadow = !pressed(this);
@@ -1079,7 +1148,10 @@ body.full .stage{flex:1;height:auto}
     paths.wall.focus();
   };
   var playback = null;
-  function noun() { return load && load.sim ? 'steps' : 'layers'; }
+  function noun() {
+    if (load && load.design && load.design.tab === 'moves') return 'the move';
+    return load && (load.sim || load.design) ? 'steps' : 'layers';
+  }
   function pause() {
     clearInterval(playback);
     playback = null;
@@ -1100,19 +1172,24 @@ body.full .stage{flex:1;height:auto}
     updateVisibility();
   }
   ui.slider.addEventListener('input', function () { pause(); updateVisibility(); });
-  ui.prev.onclick = function () { pause(); step(-1); };
-  ui.next.onclick = function () { pause(); step(1); };
+  // One step of the person's: a layer, a time step, a building step, a bit of a move.
+  function nudge(d) {
+    pause();
+    if (load && load.design) d = designStride(d);
+    step(d);
+  }
+  ui.prev.onclick = function () { nudge(-1); };
+  ui.next.onclick = function () { nudge(1); };
   document.addEventListener('keydown', function (e) {
-    if (ui.viewWrap.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (ui.viewWrap.hidden || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input:not([type=range])')) return;
     if (e.key === '0') $('reset').click();
     if (e.key === '+' || e.key === '=') zoom(0.8);
     if (e.key === '-') zoom(1.25);
-    if (ui.controls.hidden || e.target === ui.slider) return;
+    if (ui.controls.hidden || e.target.matches('input')) return;
     var d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
     if (d) {
       e.preventDefault();
-      pause();
-      step(d);
+      nudge(d);
     }
   });
 
@@ -1764,7 +1841,7 @@ body.full .stage{flex:1;height:auto}
     var times = heads[0].times && heads[0].times.length ? heads[0].times : [0];
     var n = times.length, S = {
       view: view, display: display, times: times, n: n, unit: heads[0].time_unit || '', fields: unionFields(heads),
-      field: null, scale: null, scaleSig: 0, muted: null, index: stepIndex(display.step, n), tags: [], series: [],
+      field: null, scale: null, scaleSig: 0, muted: null, index: stepIndex(display.step, n), series: [],
       labels: Array.isArray(display.labels) ? display.labels.slice(0, TAG_LIMIT) : [],
       deformScale: display.deform && isNum(display.deform.scale) ? display.deform.scale : null, deformOn: false,
       hasDisplacement: false, frameMs: 0, plotBox: 0
@@ -1883,7 +1960,7 @@ body.full .stage{flex:1;height:auto}
     var tag = el('div', cls, text);
     $('tags').append(tag);
     $('tags').hidden = false;
-    load.sim.tags.push({ el: tag, point: point });
+    (load.tags = load.tags || []).push({ el: tag, point: point });
   }
 
   // Once per object, when its geometry has arrived. Colours and positions follow in simDraw.
@@ -2180,8 +2257,8 @@ body.full .stage{flex:1;height:auto}
 
   // The tags sit over their points, and hide behind the camera.
   function drawTags() {
-    var S = load.sim, w = ui.view.clientWidth, h = ui.view.clientHeight;
-    S.tags.forEach(function (t) {
+    var w = ui.view.clientWidth, h = ui.view.clientHeight;
+    load.tags.forEach(function (t) {
       var behind = t.point.clone().applyMatrix4(camera.matrixWorldInverse).z >= -camera.near;
       var p = t.point.clone().project(camera), show = !behind && Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1;
       t.el.hidden = !show;
@@ -2220,6 +2297,7 @@ body.full .stage{flex:1;height:auto}
 
   // Playback follows the time scale when it can: 60 frames a second at most, skipping steps when they are closer.
   function playTick() {
+    if (load && load.design) return { every: load.design.tab === 'moves' ? 25 : 60, by: 1 };
     var S = load && load.sim;
     if (!S || !(S.frameMs > 0)) return { every: 120, by: 1 };
     var ms = 1000 / 60;
@@ -2321,6 +2399,662 @@ body.full .stage{flex:1;height:auto}
     }).observe(ui.plot);
   }
 
+  // ---------- designs ----------
+  // What cad_build drew: `kinds` (a shape in the part's own coordinates, with its CAD faces and outline), `instances`
+  // (where each stands), and from the source `moves`, `steps`, `buy`, `tools` and `sizes`. See cad_build.py.
+  var TABS = { parts: 'Parts', moves: 'How it works', steps: 'Put together' };
+  // Slider ticks: a move, a building step, and how long a part of that step takes to fly in.
+  var MOVE_TICKS = 100, STEP_TICKS = 40, FLY_TICKS = 15;
+  var PART_COLOURS = ['--accent-fill', '--teal', '--amber', '--purple', '--rose', '--lime'];
+
+  function up(p) { return new T.Vector3(p[0], p[2], -p[1]); }
+  function down(v) { return [v.x, -v.z, v.y]; }
+  function pose(p) {
+    return new T.Matrix4().compose(up(p), new T.Quaternion(p[4], p[6], -p[5], p[3]), new T.Vector3(1, 1, 1));
+  }
+  function shift(v) { return new T.Matrix4().makeTranslation(v.x, v.y, v.z); }
+  function mm(x) { return String(Number(Number(x).toFixed(2))); }
+  function spot(p) { return '(' + p.map(mm).join(', ') + ')'; }
+  function times(size) { return size.map(mm).join(' \u00d7 ') + ' mm'; }
+
+  // Where a motion has brought its part at `t` (0 to 1) of the move. The same sums as `_motion_at` in cad_build.py.
+  function motionAt(m, t) {
+    t = Math.min(1, Math.max(0, (t - m.during[0]) / (m.during[1] - m.during[0])));
+    if (m.frames) {
+      var f = t * (m.frames.length - 1), i = Math.min(Math.floor(f), m.frames.length - 2);
+      var a = m.frames[i], b = m.frames[i + 1];
+      var turn = new T.Quaternion(a[4], a[6], -a[5], a[3]).slerp(new T.Quaternion(b[4], b[6], -b[5], b[3]), f - i);
+      return new T.Matrix4().compose(up(a).lerp(up(b), f - i), turn, new T.Vector3(1, 1, 1));
+    }
+    var out = new T.Matrix4();
+    if (m.axis) {
+      out.makeRotationAxis(up(m.axis), m.turn * t * Math.PI / 180);
+      out = shift(up(m.at)).multiply(out).multiply(shift(up(m.at).negate()));
+    }
+    return m.slide ? shift(up(m.slide).multiplyScalar(t)).multiply(out) : out;
+  }
+
+  // Where one part is: its place, moved by the state of the card.
+  function whereIs(D, one, i, t, fly) {
+    var at = one.place.clone();
+    if (D.tab === 'moves') D.data.moves[D.move].parts.forEach(function (m) {
+      if (m.instances.includes(i)) at.premultiply(motionAt(m, t));
+    });
+    if (D.tab === 'steps' && one.from && fly) at.premultiply(shift(one.from.clone().multiplyScalar(fly)));
+    if (D.tab === 'parts' && D.apart) at.premultiply(shift(one.away.clone().multiplyScalar(D.apart)));
+    return at;
+  }
+
+  // The box the camera fits: all of a move, so that the view stays still while it plays.
+  function designBox(D) {
+    var box = new T.Box3();
+    (D.tab === 'moves' ? [0, 0.25, 0.5, 0.75, 1] : [0]).forEach(function (t) {
+      D.items.forEach(function (one, i) {
+        box.union(one.kind.geometry.boundingBox.clone().applyMatrix4(whereIs(D, one, i, t, 0)));
+      });
+    });
+    return box;
+  }
+
+  function designPlace() {
+    var D = load.design, tick = currentLayer(), max = Number(ui.slider.max);
+    var now = Math.floor(tick / STEP_TICKS);
+    var fly = Math.pow(1 - Math.min(1, (tick % STEP_TICKS) / FLY_TICKS), 3);
+    D.items.forEach(function (one, i) {
+      var building = D.tab === 'steps' && one.step != null;
+      one.node.matrix.copy(whereIs(D, one, i, tick / MOVE_TICKS, building && one.step === now ? fly : 0));
+      one.node.visible = !D.hidden.has(one.kind.name) && !(building && one.step > now);
+      one.quiet = D.tab === 'steps' && one.step !== now;
+      one.material.color.set(one.quiet ? one.pale : one.colour);
+    });
+    if (D.tab === 'moves') {
+      ui.layerLabel.textContent = D.data.moves[D.move].name;
+      ui.slider.setAttribute('aria-valuetext', Math.round(100 * tick / MOVE_TICKS) + '%');
+    } else if (D.tab === 'steps') {
+      ui.layerLabel.textContent = 'Step ' + (now + 1) + ' of ' + D.data.steps.length;
+      ui.slider.setAttribute('aria-valuetext', ui.layerLabel.textContent);
+      if (D.text && D.text.textContent !== D.data.steps[now].text) D.text.textContent = D.data.steps[now].text;
+    }
+    ui.slider.style.setProperty('--fill', (max ? tick / max * 100 : 100) + '%');
+    ui.prev.disabled = tick === 0 || (D.tab === 'steps' && now === 0);
+    ui.next.disabled = tick === max;
+    $('play').disabled = ui.slider.disabled = false;
+    if (renderer) renderer.shadowMap.needsUpdate = true;
+    if (tick !== D.tick) designUnmark();
+    D.tick = tick;
+    invalidate();
+  }
+
+  // A building step ends with its part in place; a move goes in tenths.
+  function designStride(d) {
+    if (load.design.tab !== 'steps') return d * MOVE_TICKS / 10;
+    var tick = currentLayer(), now = Math.floor(tick / STEP_TICKS);
+    return (now + d + 1) * STEP_TICKS - 1 - tick;
+  }
+
+  // A part without a colour is grey next to coloured ones; when none has one, each gets its own.
+  function partColour(D, kind) {
+    if (kind.colour) return kind.colour;
+    if (D.kinds.some(function (k) { return k.colour; })) return 'color-mix(in oklab,var(--muted) 45%,var(--panel))';
+    return 'var(' + PART_COLOURS[D.kinds.indexOf(kind) % PART_COLOURS.length] + ')';
+  }
+
+  function designRecolor() {
+    var D = load.design;
+    D.kinds.forEach(function (k) { if (k.swatch) k.swatch.style.setProperty('--sw', partColour(D, k)); });
+    if (!D.items) return;
+    var ink = rgb('var(--ink)'), accent = rgb('var(--accent-fill)');
+    D.items.forEach(function (one) {
+      var colour = partColour(D, one.kind);
+      one.colour = rgb(colour);
+      // While putting together, the parts of the current step stand out from the ones already there.
+      one.pale = rgb('color-mix(in oklab,' + colour + ' 30%,var(--panel))');
+      one.material.color.set(one.quiet ? one.pale : one.colour);
+      one.cap.material.uniforms.colour.value.set(one.colour);
+      one.lines.material.color.set(ink);
+    });
+    [D.face, D.line].forEach(function (o) { if (o) o.material.color.set(accent); });
+  }
+
+  // ---------- a design's section ----------
+  // Looking into a cut solid, the first thing behind the cut is the inside of its own surface. So the back faces, in
+  // one flat striped colour, are the cut. They leave a mark in the stencil, to keep outlines off them.
+  function capMaterial(D) {
+    var m = new T.ShaderMaterial({
+      side: T.BackSide, clipping: true,
+      stencilWrite: true, stencilRef: 1, stencilZPass: T.ReplaceStencilOp,
+      uniforms: { colour: { value: new T.Color() }, pixel: { value: renderer.getPixelRatio() } },
+      vertexShader: '#include <clipping_planes_pars_vertex>\nvoid main(){\n#include <begin_vertex>\n' +
+        '#include <project_vertex>\n#include <clipping_planes_vertex>\n}',
+      fragmentShader: 'uniform vec3 colour;uniform float pixel;\n#include <clipping_planes_pars_fragment>\nvoid main(){\n' +
+        '#include <clipping_planes_fragment>\nfloat stripe=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)/(9.*pixel)));' +
+        'gl_FragColor=vec4(colour*mix(.42,.6,stripe),1.);\n#include <colorspace_fragment>\n}'
+    });
+    m.clippingPlanes = [D.plane];
+    return m;
+  }
+
+  function designCut() {
+    var D = load.design, cut = D.cut, n = 'XYZ'.indexOf(cut && cut.axis);
+    $('cutRow').hidden = !cut;
+    if (cut) {
+      var box = designBox(D), a = down(box.min), b = down(box.max);
+      var lo = Math.min(a[n], b[n]), hi = Math.max(a[n], b[n]), at = lo + (hi - lo) * Number($('cutAt').value) / 1000;
+      var normal = [0, 0, 0];
+      normal[n] = cut.flip ? 1 : -1;
+      D.plane.set(up(normal), cut.flip ? -at : at);
+      $('cutText').textContent = cut.axis + ' = ' + at.toFixed(1) + ' mm';
+      $('cutAt').style.setProperty('--fill', $('cutAt').value / 10 + '%');
+      for (var b2 of $('cutAxis').children) b2.setAttribute('aria-pressed', b2.textContent === cut.axis);
+    }
+    D.items.forEach(function (one) {
+      one.cap.visible = !!cut;
+      one.material.clippingPlanes = one.lines.material.clippingPlanes = cut ? [D.plane] : null;
+    });
+    if (renderer) renderer.shadowMap.needsUpdate = true;
+    designUnmark();
+    invalidate();
+  }
+
+  // ---------- pointing at a design ----------
+  function designUnpick() {
+    load.design.spot = null;
+    designUnmark();
+  }
+
+  // Take the marks off the drawing, because it moves. The spot itself stays in the question.
+  function designUnmark() {
+    var D = load.design;
+    [D.face, D.line].forEach(function (o) {
+      if (!o) return;
+      o.removeFromParent();
+      o.geometry.dispose();
+      o.material.dispose();
+    });
+    D.face = D.line = null;
+    D.points = [];
+    load.tags = [];
+    $('tags').replaceChildren();
+    $('pick').hidden = !D.measuring;
+    if (D.measuring) $('pick').textContent = 'Click two points. Corners and edges snap.';
+    designChips();
+    invalidate();
+  }
+
+  // What is under the pointer: the part, the face as CAD knows it, and the point.
+  function designHit(e) {
+    var D = load.design, r = renderer.domElement.getBoundingClientRect(), ray = new T.Raycaster();
+    ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera);
+    scene.updateMatrixWorld();
+    var seen = [];
+    D.items.forEach(function (one) {
+      if (!one.node.visible) return;
+      seen.push(one.mesh);
+      if (D.cut) seen.push(one.cap);
+    });
+    var hit = ray.intersectObjects(seen, false).find(function (h) {
+      return !D.cut || D.plane.distanceToPoint(h.point) > -1e-6;
+    });
+    if (!hit) return null;
+    var one = hit.object.userData.item, inside = hit.object === one.cap;
+    var point = inside ? ray.ray.intersectPlane(D.plane, new T.Vector3()) : hit.point;
+    var starts = one.kind.data.faces, face = -1;
+    if (!inside) while (face + 1 < starts.length && starts[face + 1] <= hit.faceIndex) face++;
+    return { one: one, point: point, face: face, name: inside ? 'inside, on the cut' : one.kind.data.face_names[face] || '' };
+  }
+
+  // The corner or edge point of the part within a few pixels of the pointer, else the point itself.
+  function snapped(e, hit) {
+    var r = renderer.domElement.getBoundingClientRect(), best = 11, out = hit.point;
+    var pos = hit.one.kind.edges.attributes.position, v = new T.Vector3();
+    for (var i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(hit.one.node.matrixWorld);
+      if (load.design.cut && load.design.plane.distanceToPoint(v) < 0) continue;
+      var s = v.clone().project(camera);
+      var d = Math.hypot((s.x + 1) / 2 * r.width + r.left - e.clientX, (1 - s.y) / 2 * r.height + r.top - e.clientY);
+      // A corner behind the face the pointer is on is not the one meant.
+      if (d < best && v.distanceTo(camera.position) < hit.point.distanceTo(camera.position) * 1.02) {
+        best = d;
+        out = v.clone();
+      }
+    }
+    return out;
+  }
+
+  function shortFace(name) {
+    var round = /^round ([\d.]+) mm/.exec(name);
+    if (round) return 'round, ' + round[1] + ' mm';
+    return name.startsWith('flat') ? 'flat face' : name.startsWith('inside') ? 'inside' : name ? 'curved face' : '';
+  }
+
+  function designClick(e) {
+    var D = load.design, hit = designHit(e);
+    pause();
+    if (!hit) return D.measuring ? designUnmark() : designUnpick();
+    var name = hit.one.kind.name;
+    if (D.measuring) {
+      if (D.points.length === 2) designUnmark();
+      D.points.push(snapped(e, hit));
+      addTag('dot', '', D.points[D.points.length - 1]);
+      if (D.points.length === 2) {
+        var a = D.points[0], b = D.points[1], d = down(b.clone().sub(a)).map(Math.abs);
+        D.line = new T.Line(new T.BufferGeometry().setFromPoints([a, b]),
+          new T.LineBasicMaterial({ color: rgb('var(--accent-fill)'), depthTest: false }));
+        D.line.renderOrder = 2;
+        content.add(D.line);
+        addTag('sim-tag variant', mm(a.distanceTo(b)) + ' mm', a.clone().lerp(b, 0.5));
+        $('pick').textContent = mm(a.distanceTo(b)) + ' mm \u00b7 X ' + mm(d[0]) + ' \u00b7 Y ' + mm(d[1]) + ' \u00b7 Z ' + mm(d[2]);
+      } else $('pick').textContent = [name, shortFace(hit.name), 'now the second point'].filter(Boolean).join(' \u00b7 ');
+      invalidate();
+      return;
+    }
+    designUnpick();
+    D.spot = { part: name, face: hit.name,
+      own: down(hit.point.clone().applyMatrix4(hit.one.node.matrixWorld.clone().invert())),
+      design: down(hit.point.clone().applyMatrix4(hit.one.place.clone().multiply(hit.one.node.matrixWorld.clone().invert()))) };
+    if (hit.face >= 0) {
+      var data = hit.one.kind.data, last = data.faces[hit.face + 1] == null ? data.triangles.length / 3 : data.faces[hit.face + 1];
+      var g = new T.BufferGeometry();
+      g.setAttribute('position', hit.one.kind.geometry.attributes.position);
+      g.setIndex(data.triangles.slice(3 * data.faces[hit.face], 3 * last));
+      D.face = new T.Mesh(g, new T.MeshBasicMaterial({ color: rgb('var(--accent-fill)'), transparent: true, opacity: 0.7,
+        depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, clippingPlanes: D.cut ? [D.plane] : null }));
+      hit.one.node.add(D.face);
+    }
+    addTag('dot', '', hit.point);
+    $('pick').replaceChildren(el('strong', '', name), ' \u00b7 ' + (shortFace(hit.name) || hit.name) + ' \u00b7 ' + spot(D.spot.design));
+    $('pick').hidden = false;
+    designChips();
+    if (e.pointerType === 'mouse') $('wish').focus({ preventScroll: true });
+  }
+
+  // ---------- asking for a change ----------
+  // The card changes nothing itself. It sends the agent a message, as if the person had typed it, and the host asks
+  // the person first.
+  function designChips() {
+    var D = load.design, box = $('chips');
+    box.replaceChildren();
+    if (D.spot) {
+      var here = button(D.spot.part + (shortFace(D.spot.face) ? ', ' + shortFace(D.spot.face) : ''), false, designUnpick);
+      here.title = 'Forget this spot';
+      box.append(here);
+    }
+    Object.keys(D.sizes).forEach(function (name) {
+      var chip = button(name + ' ' + D.sizes[name], false, function () {
+        delete D.sizes[name];
+        designSizes(D);
+        designChips();
+      });
+      chip.title = 'Undo';
+      box.append(chip);
+    });
+    box.hidden = !box.childElementCount;
+    $('wish').placeholder = D.spot ? 'What should change here?' : 'Click a spot, or say what should change';
+    $('ask').disabled = D.asking || !(Object.keys(D.sizes).length || $('wish').value.trim());
+  }
+
+  function changeText(D) {
+    var lines = Object.keys(D.sizes).map(function (name) {
+      var old = D.data.sizes.find(function (s) { return s.name === name; });
+      return '- Set `' + name + '` to ' + D.sizes[name] + ' (now ' + old.value + ').';
+    });
+    var wish = $('wish').value.trim(), s = D.spot;
+    if (wish && s) {
+      var where = 'at ' + spot(s.own) + ' in the part\'s own coordinates';
+      if (s.own.some(function (c, i) { return Math.abs(c - s.design[i]) > 0.005; })) where += ', ' + spot(s.design) + ' in the design';
+      lines.push('- On the part "' + s.part + '" (' + [s.face, where].filter(Boolean).join(', ') + '): ' + wish);
+    } else if (wish) lines.push('- ' + wish);
+    return 'Change the design "' + D.data.name + '":\n' + lines.join('\n');
+  }
+
+  $('wish').addEventListener('input', function () { if (load && load.design) designChips(); });
+  // Not a form: the host's sandbox does not let one be submitted.
+  $('ask').onclick = sendChange;
+  $('wish').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) sendChange();
+  });
+  async function sendChange() {
+    var D = load && load.design;
+    if (!D || $('ask').disabled) return;
+    var text = changeText(D), refused = '';
+    D.asking = true;
+    $('unsent').hidden = true;
+    designChips();
+    try {
+      var res = await request('ui/message', { role: 'user', content: [{ type: 'text', text: text }] });
+      if (res && res.isError) refused = 'The chat did not take it.';
+    } catch (err) { refused = err.message; }
+    if (!load || load.design !== D) return;
+    D.asking = false;
+    if (refused) {
+      $('unsent').replaceChildren('Not sent: ' + refused + ' You can copy it into the chat:', el('pre', '', text));
+    } else {
+      D.sizes = {};
+      $('wish').value = '';
+      designUnpick();
+      designSizes(D);
+      $('unsent').textContent = 'Sent to the chat.';
+    }
+    $('unsent').hidden = false;
+    designChips();
+  }
+
+  // ---------- a design's panels ----------
+  function designSizes(D) {
+    D.inputs.forEach(function (input) {
+      var changed = Object.hasOwn(D.sizes, input.name);
+      input.classList.toggle('changed', changed);
+      if (!changed) input.value = input.defaultValue;
+    });
+  }
+
+  function partsPanel(D, panel) {
+    var names = new Map();
+    D.kinds.forEach(function (k) {
+      if (names.has(k.name)) names.get(k.name).count += k.data.count;
+      else names.set(k.name, { kind: k, count: k.data.count });
+    });
+    var pieces = { print: 0, buy: 0 };
+    names.forEach(function (p) { pieces[p.kind.data.bought ? 'buy' : 'print'] += p.count; });
+    var metrics = el('dl', 'metrics');
+    metric(metrics, 'Dimensions', times(D.data.size), 'wide');
+    if (names.size > 1) metric(metrics, 'To print', pieces.print + (pieces.print === 1 ? ' part' : ' parts'));
+    if (pieces.buy) metric(metrics, 'To buy', pieces.buy + (pieces.buy === 1 ? ' part' : ' parts'));
+    panel.append(metrics);
+    if (names.size > 1) names.forEach(function (p, name) {
+      var row = el('div', 'part'), what = el('div', 'grow'), eye = button('', false, function () {
+        if (D.hidden.has(name)) D.hidden.delete(name);
+        else D.hidden.add(name);
+        show();
+        designUnmark();
+        if (D.items) designPlace();
+      });
+      function show() {
+        var off = D.hidden.has(name);
+        row.classList.toggle('off', off);
+        iconButton(eye, off ? 'eyeOff' : 'eye', (off ? 'Show ' : 'Hide ') + name);
+      }
+      p.kind.swatch = el('span', 'swatch');
+      p.kind.swatch.style.setProperty('--sw', partColour(D, p.kind));
+      if (p.count > 1) what.append(el('span', 'count', p.count + '\u00d7'));
+      what.append(el('strong', '', name),
+        el('div', 'muted', times(p.kind.data.size) + (p.kind.data.bought ? ' \u00b7 bought' : '')));
+      eye.className = 'square';
+      show();
+      row.append(p.kind.swatch, what, eye);
+      panel.append(row);
+    });
+    if (!D.data.sizes.length) return;
+    var detail = disclosure('Sizes you can change', 'sliders'), grid = el('div', 'sizes');
+    D.inputs = D.data.sizes.map(function (s) {
+      var label = el('label', '', s.name), input = el('input');
+      label.htmlFor = input.id = 'size-' + s.name;
+      if (s.note) label.append(el('span', 'muted', s.note));
+      input.type = 'number';
+      input.step = 'any';
+      input.name = s.name;
+      input.defaultValue = s.value;
+      if (Object.hasOwn(D.sizes, s.name)) input.value = D.sizes[s.name];
+      input.addEventListener('input', function () {
+        var value = Number(input.value);
+        if (input.value === '' || !isFinite(value) || value === s.value) delete D.sizes[s.name];
+        else D.sizes[s.name] = value;
+        input.classList.toggle('changed', Object.hasOwn(D.sizes, s.name));
+        designChips();
+      });
+      grid.append(label, input);
+      return input;
+    });
+    designSizes(D);
+    detail.append(grid);
+    detail.open = D.sizesOpen;
+    detail.addEventListener('toggle', function () { D.sizesOpen = detail.open; });
+    panel.append(detail);
+  }
+
+  function movesPanel(D, panel) {
+    if (D.data.moves.length < 2) return;
+    var row = el('div', 'row group tool');
+    D.data.moves.forEach(function (m, i) {
+      var b = button(m.name, false, function () {
+        D.move = i;
+        designTab('moves');
+      });
+      b.setAttribute('aria-pressed', i === D.move);
+      row.append(b);
+    });
+    panel.append(row);
+  }
+
+  function stepsPanel(D, panel) {
+    panel.append(D.text = el('p', 'step-text'));
+    D.text.setAttribute('aria-live', 'polite');
+    var needs = el('div', 'needs');
+    function list(title, entries) {
+      if (!entries.length) return;
+      var box = el('div'), items = el('ul');
+      entries.forEach(function (e) {
+        var item = el('li');
+        if (e.count > 1) item.append(el('span', 'count', e.count + '\u00d7'));
+        item.append(e.name);
+        if (e.note) item.append(el('span', 'muted', ' \u00b7 ' + e.note));
+        items.append(item);
+      });
+      box.append(el('strong', '', title), items);
+      needs.append(box);
+    }
+    list('Print', D.data.kinds.filter(function (k) { return !k.bought; }));
+    list('Buy', D.data.buy);
+    list('Tools', D.data.tools.map(function (t) { return { name: t }; }));
+    panel.append(needs);
+  }
+
+  function designTab(tab) {
+    var D = load.design, panel = $('designPanel');
+    pause();
+    D.tab = tab;
+    D.text = null;
+    D.inputs = [];
+    for (var b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.tab === tab);
+    panel.replaceChildren();
+    ({ parts: partsPanel, moves: movesPanel, steps: stepsPanel })[tab](D, panel);
+    panel.hidden = !panel.childElementCount;
+    if (tab !== 'parts') designApart(false);
+    if (tab === 'steps') D.hidden.clear();
+    $('explode').hidden = tab !== 'parts' || D.data.instances.length < 2;
+    ui.controls.hidden = tab === 'parts' || !D.items;
+    scrubNoun(tab === 'steps' ? 'step' : 'position');
+    ui.slider.max = String(tab === 'moves' ? MOVE_TICKS : tab === 'steps' ? D.data.steps.length * STEP_TICKS - 1 : 0);
+    ui.slider.value = String(tab === 'steps' ? STEP_TICKS - 1 : 0);
+    if (!D.items) {
+      if (D.text) D.text.textContent = D.data.steps.map(function (s, i) { return (i + 1) + '. ' + s.text; }).join(' ');
+      return;
+    }
+    designPlace();
+    designUnmark();
+    load.box = designBox(D);
+    if (!load.userMoved) frame(load.box);
+    if (D.cut) designCut();
+    if (tab === 'moves' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) $('play').click();
+  }
+
+  function designApart(on) {
+    var D = load.design;
+    $('explode').setAttribute('aria-pressed', on);
+    $('explodeRow').hidden = !on;
+    $('explodeBy').value = on ? 60 : 0;
+    apart(D);
+  }
+  function apart(D) {
+    D.apart = Number($('explodeBy').value) / 100;
+    $('explodeBy').style.setProperty('--fill', $('explodeBy').value + '%');
+    if (!D.items) return;
+    designPlace();
+    designUnmark();
+    load.box = designBox(D);
+    if (!load.userMoved) frame(load.box);
+    if (D.cut) designCut();
+  }
+
+  [['explode', 'Take apart', function () { designApart(!pressed(this)); }],
+    ['section', 'Cut open', function () {
+      toggle(this);
+      var D = load.design;
+      D.cut = pressed(this) ? { axis: 'Y', flip: true } : null;
+      $('cutAt').value = 500;
+      designCut();
+    }],
+    ['measure', 'Measure', function () {
+      toggle(this);
+      load.design.measuring = pressed(this);
+      designUnmark();
+    }]].forEach(function ([id, text, click]) {
+    var b = button(text, false, click);
+    b.id = id;
+    $('tools').append(b);
+  });
+  ['X', 'Y', 'Z'].forEach(function (axis) {
+    $('cutAxis').append(button(axis, false, function () {
+      // The half that comes off is the one towards the camera of the first view.
+      load.design.cut = { axis: axis, flip: axis === 'Y' };
+      designCut();
+    }));
+  });
+  $('explodeBy').addEventListener('input', function () { apart(load.design); });
+  $('cutAt').addEventListener('input', function () { designCut(); });
+  $('cutFlip').onclick = function () {
+    load.design.cut.flip = !load.design.cut.flip;
+    designCut();
+  };
+
+  function designBuild(D) {
+    ui.viewWrap.hidden = false;
+    ui.full.hidden = !canExpand;
+    $('wire').hidden = true;
+    renderer.localClippingEnabled = true;
+    D.plane = new T.Plane();
+    D.kinds.forEach(function (k) {
+      var at = new Float32Array(k.data.positions), lines = new Float32Array(k.data.edges);
+      toYUp(at);
+      toYUp(lines);
+      k.geometry = geometryFromArray(at);
+      k.geometry.setIndex(k.data.triangles);
+      k.geometry.computeVertexNormals();
+      k.edges = geometryFromArray(lines);
+    });
+    var centre = new T.Vector3(), flies = D.data.steps.some(function (s) { return s.from; });
+    D.items = D.data.instances.map(function (one) {
+      var kind = D.kinds[one.kind], node = new T.Group();
+      var item = { kind: kind, node: node, place: pose(one.place), step: null, from: null, away: new T.Vector3() };
+      item.material = new T.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05, clipShadows: true,
+        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, stencilWrite: true, stencilZPass: T.ReplaceStencilOp });
+      item.mesh = new T.Mesh(kind.geometry, item.material);
+      item.mesh.castShadow = item.mesh.receiveShadow = true;
+      item.cap = new T.Mesh(kind.geometry, capMaterial(D));
+      item.cap.visible = false;
+      // Not over the cut: there the outline of the far side would show.
+      item.lines = new T.LineSegments(kind.edges, new T.LineBasicMaterial({ transparent: true, opacity: 0.55,
+        stencilWrite: true, stencilWriteMask: 0, stencilRef: 1, stencilFunc: T.NotEqualStencilFunc }));
+      item.mesh.userData.item = item.cap.userData.item = item;
+      node.matrixAutoUpdate = false;
+      node.add(item.mesh, item.cap, item.lines);
+      content.add(node);
+      return item;
+    });
+    D.data.steps.forEach(function (s, n) {
+      s.instances.forEach(function (i) {
+        D.items[i].step = n;
+        if (s.from) D.items[i].from = up(s.from);
+      });
+    });
+    load.box = designBox(D);
+    load.box.getCenter(centre);
+    // Apart along the way the parts go in, when the design says so. Else what stands on something goes up, and parts
+    // that all stand on the ground go away from the middle.
+    var boxes = D.items.map(function (one) { return one.kind.geometry.boundingBox.clone().applyMatrix4(one.place); });
+    var raised = boxes.map(function (b) { return b.min.y - load.box.min.y; });
+    var stacked = raised.some(function (h) { return h > 0.01; });
+    D.items.forEach(function (one, i) {
+      if (one.from) one.away.copy(one.from);
+      else if (!flies && stacked) one.away.y = 1.5 * raised[i];
+      else if (!flies) boxes[i].getCenter(one.away).sub(centre).setY(0);
+    });
+    var span = load.box.getSize(new T.Vector3()).length();
+    sun.target.position.copy(centre);
+    sun.position.set(-0.42, 1.6, 0.5).multiplyScalar(span).add(centre);
+    Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, far: span * 4 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.radius = 5;
+    sun.shadow.normalBias = span / 800;
+    renderer.shadowMap.enabled = sun.castShadow = true;
+    setGround(groundSpecFor(null, load.box));
+    designRecolor();
+  }
+
+  async function designData(ld) {
+    var text = '', page = 0;
+    while (typeof page === 'number') {
+      var res = await getPage(ld, Object.assign({}, ld.viewer.args, { page: page }));
+      if (ld !== load) return null;
+      if (!res || res.isError || !res.structuredContent) throw new Error(textOf(res));
+      text += res.structuredContent.text;
+      page = res.structuredContent.next_page > page ? res.structuredContent.next_page : null;
+    }
+    return JSON.parse(text);
+  }
+
+  async function showDesign(p) {
+    var sc = p.structuredContent, ld = load = { viewer: sc.viewer, angle: 'iso', box: null, userMoved: false, tags: [] };
+    function failed(err) {
+      if (ld !== load) return;
+      pause();
+      ui.viewWrap.hidden = ui.controls.hidden = $('designTools').hidden = true;
+      showError(err, function () { showResult(p); });
+    }
+    progress('Loading the design\u2026');
+    try {
+      var data = await designData(ld);
+      if (!data) return;
+    } catch (err) { return failed(err); }
+    var D = ld.design = { data: data, tab: 'parts', move: 0, hidden: new Set(), apart: 0, cut: null, measuring: false, points: [],
+      spot: null, face: null, line: null, sizes: {}, inputs: [], tick: 0, items: null,
+      kinds: data.kinds.map(function (k) { return { data: k, name: k.name, colour: k.colour }; }) };
+    heading('mesh', data.name, 'Design');
+    if (data.warnings.length) {
+      var more = data.warnings.length - 4;
+      warn(data.warnings.slice(0, 4).concat(more > 0 ? 'And ' + more + ' more: ask your agent.' : []).join('\n').replace(/mm3/g, 'mm\u00b3'));
+      status('Check design', 'warn', 'alert');
+    }
+    var tabs = Object.keys(TABS).filter(function (t) { return t === 'parts' || data[t].length; });
+    $('tabs').replaceChildren(...tabs.map(function (t) {
+      var b = button(TABS[t], false, function () { designTab(t); });
+      b.dataset.tab = t;
+      return b;
+    }));
+    $('tabs').hidden = tabs.length < 2;
+    ['explode', 'section', 'measure'].forEach(function (id) { $(id).setAttribute('aria-pressed', false); });
+    $('explodeRow').hidden = $('cutRow').hidden = $('pick').hidden = $('unsent').hidden = true;
+    $('explodeBy').value = 0;
+    $('wish').value = '';
+    $('change').hidden = false;
+    $('legend').hidden = $('solo').hidden = $('zLabel').hidden = true;
+    var first = tabs.includes(sc.tab) ? sc.tab : 'parts';
+    designTab('parts');
+    designChips();
+    progress('Preparing 3D preview\u2026');
+    try {
+      await loadRenderer();
+      if (ld !== load) return;
+      ensureScene();
+      selectAngle('iso');
+      designBuild(D);
+      $('designTools').hidden = false;
+      designTab(first);
+      resize();
+      progress('');
+    } catch (err) { failed(err); }
+  }
+
   // ---------- result handling ----------
   async function showResult(p) {
     var gen = ++loadGen;
@@ -2339,7 +3073,9 @@ body.full .stage{flex:1;height:auto}
     // Gcode and models use the path controls; a simulation hides them and uses its own.
     $('legend').hidden = $('solo').hidden = $('zLabel').hidden = false;
     for (var item of [document.querySelector('header'), ui.summary, ui.checks, ui.full, ui.viewWrap,
-                      ui.controls, ui.queue, $('noPaths'), $('warnings'), $('cards'), $('scale'), ui.plot]) item.hidden = true;
+                      ui.controls, ui.queue, $('noPaths'), $('warnings'), $('cards'), $('scale'), ui.plot,
+                      $('designTools'), $('designPanel'), $('change')]) item.hidden = true;
+    scrubNoun('layer');
     if (p.isError) {
       heading('alert', 'Could not complete the request', 'Physical tools');
       showError(textOf(p));
@@ -2351,6 +3087,7 @@ body.full .stage{flex:1;height:auto}
     if (viewer.kind === 'printer') return showDevices(sc);
     if (viewer.kind === 'filament') return showFilament(sc);
     if (viewer.kind === 'simulation' && viewer.data_tool) return showSimulation(p);
+    if (viewer.kind === 'design' && viewer.data_tool) return showDesign(p);
     if (!['model', 'gcode'].includes(viewer.kind) || !viewer.data_tool) {
       showError('No preview is available for this result.');
       return;

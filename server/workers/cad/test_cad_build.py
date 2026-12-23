@@ -291,3 +291,153 @@ def test_only_step_files_are_read(tmp_path):
     stl = built(tmp_path, "box", "result = Box(5, 5, 5)\n")["stl"]
     code, data, _ = run_worker("inspect", "--file", stl)
     assert code == 1 and "not a STEP file" in data["error"]
+
+
+# ---- designs of several parts ----------------------------------------------------------------------------------------
+
+ARM = """
+post = Box(10, 10, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))
+post.label = "post"
+arm = Box(30, 6, 6, align=(Align.MIN, Align.CENTER, Align.MIN))
+arm.label = "arm"
+placed = Pos(0, 0, 40) * arm
+"""
+
+
+def test_an_assembly_exports_each_part_as_it_is_printed(tmp_path):
+    source = write(tmp_path, "hinged_box.py", (HERE / "examples" / "hinged_box.py").read_text())
+    drawing = tmp_path / "design.json"
+    code, data, proc = run_cli(source, tmp_path, "--design", str(drawing))
+    assert code == 0, (data, proc.stderr[-2000:])
+    assert data["warnings"] == [] and data["clashes"] == [] and "stl" not in data
+    assert {p["name"]: p["count"] for p in data["parts"]} == {
+        "box": 1, "lid": 1, "hinge pin": 1, "6 x 2 mm magnet": 2
+    }
+    files = {Path(p["stl"]) for p in data["parts"] if "stl" in p}
+    assert files == {tmp_path / "parts" / f"{n}.stl" for n in ("box", "lid", "hinge-pin")}
+    assert all(f.stat().st_size for f in files)
+    assert data["plate"]["pieces"] == 3 and max(data["plate"]["size"][:2]) < 244
+    # `print_as` lays the pin down, in the numbers and in the file.
+    pin = next(p for p in data["parts"] if p["name"] == "hinge pin")
+    assert pin["size"] == pytest.approx([64, 3, 3], abs=1e-3)
+
+    shown = json.loads(drawing.read_text())
+    assert [len(shown[k]) for k in ("kinds", "instances", "moves", "steps", "buy")] == [4, 5, 1, 4, 2]
+    assert shown["buy"][0] == {"name": "6 x 2 mm magnet", "count": 2}
+    assert {"name": "WALL", "value": 2.4, "note": "outer walls"} in shown["sizes"]
+    magnets = [i for i in shown["instances"] if shown["kinds"][i["kind"]]["bought"]]
+    assert len(magnets) == 2 and magnets[0]["kind"] == magnets[1]["kind"]
+    for kind in shown["kinds"]:
+        assert max(kind["triangles"]) == len(kind["positions"]) // 3 - 1
+        assert len(kind["faces"]) == len(kind["face_names"]) and kind["faces"][0] == 0
+
+
+def test_a_single_part_has_a_design_too(tmp_path):
+    drawing = tmp_path / "design.json"
+    built(tmp_path, "plate", "SIDE = 20\nresult = Box(SIDE, SIDE, 2)", "--design", str(drawing))
+    shown = json.loads(drawing.read_text())
+    assert [k["name"] for k in shown["kinds"]] == ["plate"]
+    assert shown["sizes"] == [{"name": "SIDE", "value": 20}]
+    assert len(shown["kinds"][0]["edges"]) == 12 * 6
+
+
+def test_a_move_that_hits_something_is_reported(tmp_path):
+    wall = 'wall = Pos(0, 25, 20) * Box(40, 4, 60)\nwall.label = "wall"\n'
+    move = 'moves = [{"name": "Swing", "parts": [{"part": "arm", "turn": 90, "at": (0, 0, 0), "axis": (0, 0, 1)}]}]\n'
+    data = built(tmp_path, "arm", ARM + wall + move + "result = Compound(children=[post, placed, wall])")
+    assert len(data["clashes"]) == 1 and data["clashes"][0].startswith("Swing: arm and wall collide from ")
+    # The other way round there is nothing in the way.
+    data = built(tmp_path, "arm", ARM + wall + move.replace("90", "-90") + "result = Compound(children=[post, placed, wall])")
+    assert data["clashes"] == []
+
+
+def test_parts_that_overlap_at_rest_are_reported(tmp_path):
+    data = built(tmp_path, "arm", ARM + "result = Compound(children=[post, Pos(0, 0, 38) * arm])")
+    assert data["clashes"] == ["post and arm overlap: 60 mm3 at (2.5, 0, 39)"]
+
+
+def test_motions_of_one_part_apply_in_order():
+    sys.path.insert(0, str(HERE))
+    from cad_build import moved
+
+    turn = {"instances": [0], "during": [0, 1], "turn": 90, "axis": [0, 0, 1]}
+    # The elbow at x=10 bends, then the whole arm swings about the shoulder at the origin.
+    move = {"parts": [{**turn, "at": [10, 0, 0]}, {**turn, "at": [0, 0, 0]}]}
+    hand = [20, 0, 0, 1]
+    assert moved(move, 0, 1) @ hand == pytest.approx([-10, 10, 0, 1])
+    assert moved(move, 0, 0) @ hand == pytest.approx(hand)
+    late = {"parts": [{"instances": [0], "during": [0.5, 1], "slide": [0, 0, 8]}]}
+    assert [float((moved(late, 0, t) @ hand)[2]) for t in (0.5, 0.75, 1)] == pytest.approx([0, 4, 8])
+    frames = {"instances": [0], "during": [0, 1], "frames": [[0, 0, 0, 1, 0, 0, 0], [0, 0, 6, 0, 0, 0, 1]]}
+    assert moved({"parts": [frames]}, 0, 1) @ hand == pytest.approx([-20, 0, 6, 1])
+
+
+@pytest.mark.parametrize(
+    "plan, says",
+    [
+        ('moves = [{"name": "Go", "parts": [{"part": "leg", "slide": (1, 0, 0)}]}]', "'leg' is not a part of `result`"),
+        ('moves = [{"name": "Go", "parts": [{"part": "arm"}]}]', "needs `turn`"),
+        ('moves = [{"name": "Go", "parts": [{"part": "arm", "turn": 9, "at": (0, 0, 0)}]}]', "`axis`: needs three numbers"),
+        ('moves = [{"name": "Go", "parts": [{"part": "arm", "slid": (1, 0, 0)}]}]', "unknown 'slid'"),
+        ('steps = [{"add": arm, "text": "Put it on"}]', "that Box is not a part of `result`"),
+        ('steps = [{"add": "arm", "text": "a"}, {"add": "arm", "text": "b"}]', "already added in step 1"),
+        ('steps = [{"add": "arm", "text": "' + "x" * 161 + '"}]', "1 to 160 characters"),
+        ('buy = [{"name": "arm", "count": 0}]', "the design uses 1"),
+        ('print_as = {"leg": Rot(0, 90, 0)}', "`print_as`: 'leg' is not a label"),
+        ('post.label = "arm"', "two different parts are both labelled 'arm'"),
+    ],
+)
+def test_a_wrong_plan_says_what_is_wrong(tmp_path, plan, says):
+    text = "from build123d import *\n" + ARM + plan + "\nresult = Compound(children=[post, placed])"
+    code, data, _ = run_cli(write(tmp_path, "arm.py", text), tmp_path)
+    assert code == 1 and says in data["error"], data
+    assert not (tmp_path / "parts").exists()
+
+
+def test_variables_that_only_share_a_name_are_left_alone(tmp_path):
+    data = built(tmp_path, "arm", "steps = 12\nmoves = [1, 2]\n" + ARM + "result = Compound(children=[post, placed])")
+    assert "steps" not in data and "moves" not in data
+
+
+def test_parts_left_out_or_left_over_are_warned_about(tmp_path):
+    (tmp_path / "parts").mkdir()
+    (tmp_path / "parts" / "old.stl").write_text("")
+    rod = 'rod = Pos(0, 0, 60) * Cylinder(1, 40)\nrod.label = "rod"\nsteps = [{"add": post, "text": "Stand it up."}]\n'
+    data = built(tmp_path, "arm", ARM + rod + "result = Compound(children=[post, placed, rod])")
+    text = "\n".join(data["warnings"])
+    assert "in no step: 1 x arm, 1 x rod" in text
+    assert "rod: it would print standing up, 40 mm tall" in text
+    assert "left from an earlier build, not part of this one: parts/old.stl" in text
+
+
+def test_the_printed_parts_come_as_one_plate_too(tmp_path):
+    source = ARM + "result = Compound(children=[post, placed, Pos(0, 20, 0) * arm])"
+    data = built(tmp_path, "arm", source)
+    plate = data["plate"]
+    assert plate["pieces"] == 3 and Path(plate["stl"]) == tmp_path / "arm-plate.stl"
+    sys.path.insert(0, str(HERE))
+    from cad_build import lay_out, mesh_is_watertight, mesh_volume, read_stl_triangles
+
+    triangles = read_stl_triangles(Path(plate["stl"]))
+    # Side by side on z=0: touching pieces would share edges and pieces inside each other would not add up.
+    assert mesh_is_watertight(triangles)
+    assert mesh_volume(triangles) == pytest.approx(4000 + 2 * 1080, rel=1e-4)
+    assert min(c[2] for t in triangles for c in t) == 0
+
+    boxes = [(100, 50), (100, 40), (100, 90), (30, 30)]
+    corners = lay_out(boxes)
+    for i, (a, p) in enumerate(zip(boxes, corners)):
+        assert max(p[0] + a[0], p[1] + a[1]) <= 244
+        for b, q in list(zip(boxes, corners))[:i]:
+            assert p[0] >= q[0] + b[0] or q[0] >= p[0] + a[0] or p[1] >= q[1] + b[1] or q[1] >= p[1] + a[1]
+    assert lay_out([(200, 200), (100, 100)]) is None
+
+    # A design that becomes one part again leaves the old plate behind, and says so.
+    data = built(tmp_path, "arm", ARM + "result = post")
+    assert any("arm-plate.stl" in w for w in data["warnings"])
+
+
+def test_unlabelled_bodies_are_still_one_part(tmp_path):
+    data = built(tmp_path, "two", "result = Compound(children=[Box(5, 5, 5), Pos(20, 0, 0) * Box(5, 5, 5)])")
+    assert Path(data["stl"]).name == "two.stl" and "parts" not in data
+    assert any("give every child a `label`" in w for w in data["warnings"])

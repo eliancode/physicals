@@ -29,10 +29,10 @@ chrono.workspace = true
 hex.workspace = true
 libc.workspace = true
 sha2.workspace = true
+tempfile.workspace = true
 tokio-util.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]
-tempfile.workspace = true
 tower = { workspace = true, features = ["util"] }
 tokio = { workspace = true, features = ["full", "test-util"] }

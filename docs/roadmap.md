@@ -23,6 +23,13 @@ can be dropped. If you want to work on something listed, open an issue first so 
 - **Simulation follow-ups.** The runner and the card are built ([simulation.md](simulation.md)). Open: coupling
   between engines (fluid and structure through preCICE), GPU checks beyond the `gpu` field in the catalog, a binary
   backend for engines on neither conda-forge nor PyPI, source distributions on PyPI, and a backtracking PyPI resolver.
+- **More for the design card.** Left out on purpose when it was built (December 2026), after looking at what chat-based
+  3D design products offer. Each can still come if it turns out to be missed:
+  - *Physics in the card* (push it, drop it). Cards may not run WebAssembly, and physicals already has real engines in
+    `run_simulation`. `moves` cover "does it open, and does anything collide".
+  - *Editing the shape by hand.* The source is the truth, so changes go through the agent.
+  - *A version history.* The project's git has it, and `cad_build` reports what each build changed.
+  - *Paper and laser-cut templates,* *importing STL, 3MF or OBJ to edit,* and *a parts shop search.*
 - **Print log fields.** The actual print time and the slicer preset names are `null` in the
   [print log](print-log.md) until the server can know them.
 - **A project system.** v1 only has the default layout in the briefing. Open question: should a project-init tool

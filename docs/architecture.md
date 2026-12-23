@@ -123,6 +123,9 @@ later, deliberate change, not a setting someone drifts into. The server enforces
   wrong usually leaves a valid solid. `cad_inspect` measures a finished STEP file and its fit to others, and `cad_look`
   draws it for the agent, in software. The tools report measurements and leave the verdict to the agent: a tool cannot
   know what the part was meant to be.
+  A design of several parts is what build123d calls an assembly: a compound of labelled, placed children. The same source
+  says how it moves and goes together, in the same named dimensions, so nothing has to be kept in step by hand. The
+  worker exports each part as it prints, all of them on one plate, and looks for collisions.
 - **Slicing:** OrcaSlicer behind one trait so nothing else knows about Orca. It arranges the part on the plate itself
   (a part built at the origin would otherwise hang off the bed's corner).
 - **Simulation:** each run is a child process in its own process group, with a time limit, watched by a supervisor
