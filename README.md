@@ -112,6 +112,11 @@ turns out too tight, the next revision is a one-line change:
 + CLEARANCE = 0.2
 ```
 
+A design can also have several parts, like a [box with a hinged lid](server/workers/cad/examples/hinged_box.py). The
+server looks for collisions, also while the parts move. Its card in the chat plays how it works and how to put it
+together, cuts it open and measures it. Click a spot to ask for a change there. All printed parts fit on one plate if
+the bed is big enough, so that is one print to start.
+
 ### 2. You check the layers
 
 <p>
@@ -182,7 +187,7 @@ The [safety model](docs/safety.md) covers the details and
 | Get oriented | `physical_briefing`, `list_devices`, `printer_status`, `list_presets` |
 | Design and slice | `cad_build`, `cad_inspect`, `cad_look`, `slice_model` |
 | Manage the queue | `file_print_request`, `queue_status`, `reorder_queue`, `remove_from_queue`, `unschedule_print` |
-| Show you something | `show_card` (queue, printers, filament or model) |
+| Show you something | `show_card` (queue, printers, filament, model or design) |
 | Control the printer | `start_print`, `cancel_print`, `printer_snapshot`, `export_time_lapse` |
 | Track filament | `list_filament`, `add_spool`, `load_spool`, `remove_spool` |
 | Simulate | `list_simulators`, `simulator_info`, `install_simulator`, `uninstall_simulator`, `run_simulation`, `simulation_status`, `cancel_simulation`, `clean_simulator_cache` |
