@@ -232,18 +232,18 @@ pub struct CadSection {
     pub script: Option<PathBuf>,
 }
 
-/// How the server calls an agent back when its print ends, and how it reaches the person's desktop.
+/// How the server reaches the person's desktop. It never messages an agent's thread.
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct NotifySection {
-    /// T3 Code's command line, used as `t3 thread send <thread> <message>`. Default: `~/.t3/bin/t3`, the one the
-    /// T3 Code desktop app writes.
-    pub t3_cli: Option<PathBuf>,
     /// Ask "bed clear? print next" in a desktop notification when a print ends and another is queued. Default true;
     /// only when `start_print` is granted.
     pub desktop: Option<bool>,
     /// The `notify-send` program for those notifications. Default: `notify-send` from `PATH`.
     pub notify_send: Option<PathBuf>,
+    /// Set by older configs for the removed thread messages. Accepted and ignored, so the server still starts.
+    #[serde(rename = "t3_cli")]
+    _t3_cli: Option<serde::de::IgnoredAny>,
 }
 
 /// The opt-in record of each print, kept on this computer. Everything is off unless `enabled` is true.
@@ -419,10 +419,7 @@ impl Config {
         for r in &mut self.roots {
             *r = expand_home(r);
         }
-        for p in [&mut self.notify.t3_cli, &mut self.notify.notify_send]
-            .into_iter()
-            .flatten()
-        {
+        for p in [&mut self.notify.notify_send].into_iter().flatten() {
             *p = expand_home(p);
         }
         if let Some(p) = &mut self.sims.dir {
@@ -475,14 +472,6 @@ impl Config {
                 .clone()
                 .unwrap_or_else(|| PathBuf::from("notify-send"))
         })
-    }
-
-    /// T3 Code's command line: `[notify] t3_cli`, else `~/.t3/bin/t3`.
-    pub fn t3_cli(&self) -> PathBuf {
-        self.notify
-            .t3_cli
-            .clone()
-            .unwrap_or_else(|| home().join(".t3/bin/t3"))
     }
 
     /// Where the CAD worker is: `[cad]`, else the copy in this checkout.
@@ -836,13 +825,6 @@ mod tests {
         assert_eq!(c.devices[0].config["host"], "192.168.1.50");
         assert!(c.devices[1].config.is_null());
         assert_eq!(c.plugins[0].call_timeout_ms, 5000);
-    }
-
-    #[test]
-    fn t3_cli_defaults_to_the_one_the_desktop_app_writes_and_takes_an_override() {
-        assert!(parse("").unwrap().t3_cli().ends_with(".t3/bin/t3"));
-        let c = parse("[notify]\nt3_cli = \"/opt/t3\"").unwrap();
-        assert_eq!(c.t3_cli(), PathBuf::from("/opt/t3"));
     }
 
     #[test]

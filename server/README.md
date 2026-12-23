@@ -42,10 +42,6 @@ only). Docs: [docs/api-v1.md](docs/api-v1.md), [docs/device-plugin-protocol.md](
 | `physical-tools` | agent tools, permission check at each call, the MCP endpoint (`/mcp`) |
 | `physical-api`, `physical-server` | HTTP + WebSocket API; the binary, config, health, systemd unit |
 
-Calling the agent back when its print moves in the queue or ends: `file_print_request` and `start_print` take `notify_thread_id`; `crates/physical-server/src/notify.rs`
-sends that thread a message through `t3 thread send` (config `[notify] t3_cli`, default `~/.t3/bin/t3`; the pending
-watches are `print-callbacks.json` in the data dir). Why: [../docs/agents.md](../docs/agents.md#calling-the-agent-back-when-a-print-ends).
-
 Agents report complaints and feature requests with `file_feedback` (and read them with `list_feedback`); they are appended to `feedback.jsonl` in the data
 dir (default `~/.local/share/physical-tools/`), one JSON object per line. Why:
 [../docs/agents.md](../docs/agents.md#complaints-and-feature-requests).

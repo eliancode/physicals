@@ -622,7 +622,6 @@ impl Fixture {
             slicer: self.slicer.clone(),
             devices: self.devices.clone(),
             cad: self.cad.clone(),
-            callbacks: None,
             feedback_file: self.feedback_file(),
             pictures_dir: self.dir.path().join("pictures"),
             world: std::sync::Arc::new(crate::WorldLog::new(self.observations_file())),
@@ -630,6 +629,7 @@ impl Fixture {
             print_log: Some(std::sync::Arc::new(crate::PrintLog::new(
                 self.print_log_file(),
             ))),
+            show_photos_to_agent: false,
             agent_summary_model: None,
         }
     }
@@ -742,8 +742,7 @@ pub fn sample_input(f: &Fixture, tool: &str) -> serde_json::Value {
         }),
         "file_print_request" => json!({
             "device_id": "dev_one", "title": "Part", "file_name": "bracket", "note": "A test part",
-            "gcode_path": at("part.gcode"), "material": "PLA", "preset_family": "elegoo-cc2",
-            "notify_thread_id": "thread-1"
+            "gcode_path": at("part.gcode"), "material": "PLA", "preset_family": "elegoo-cc2"
         }),
         "cad_build" => json!({"source": at("part.py")}),
         "cad_inspect" => json!({"file": at("part.step")}),

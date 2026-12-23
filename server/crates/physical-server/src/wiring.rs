@@ -6,7 +6,6 @@
 use crate::config::Config;
 use crate::desktop::{BedPrompts, NotifySend};
 use crate::memory::PrintLogger;
-use crate::notify::{Notifier, SummaryNote, T3Cli};
 use crate::photos::PrintPhotos;
 use physical_api::state::AppState;
 use physical_device::{DeviceConfig, DeviceRegistry, PluginConfig};
@@ -127,31 +126,6 @@ pub async fn build_app(config: &Config) -> anyhow::Result<App> {
             )
         });
 
-    // ---- calling the agent back when a print ends ----
-    let t3_cli = config.t3_cli();
-    let notifier = Notifier::open(
-        data_dir.join("print-callbacks.json"),
-        Some(t3_cli.clone()),
-        Arc::new(T3Cli { path: t3_cli }),
-        printing.clone(),
-        print_log
-            .clone()
-            .filter(|_| config.print_log.shows_photos_to_agent()),
-        print_log
-            .as_ref()
-            .and_then(|log| {
-                Some((
-                    log.folder()?.to_path_buf(),
-                    config.print_log.summary_model()?,
-                ))
-            })
-            .map(|(folder, model)| SummaryNote {
-                model: model.to_string(),
-                folder,
-            }),
-    );
-    notifier.spawn(store.events.clone());
-
     // ---- the memory of the physical world: every print that ends ----
     let world = Arc::new(WorldLog::new(data_dir.join("observations.jsonl")));
     PrintLogger::new(
@@ -194,7 +168,6 @@ pub async fn build_app(config: &Config) -> anyhow::Result<App> {
         slicer,
         devices: registry.clone(),
         cad: config.cad_worker(),
-        callbacks: Some(notifier.clone()),
         feedback_file: data_dir.join("feedback.jsonl"),
         pictures_dir: data_dir.join("pictures"),
         world,
@@ -204,6 +177,7 @@ pub async fn build_app(config: &Config) -> anyhow::Result<App> {
             runs,
             installs: InstallJobs::default(),
         },
+        show_photos_to_agent: config.print_log.shows_photos_to_agent(),
         print_log,
         agent_summary_model: config.print_log.summary_model().map(String::from),
     }));

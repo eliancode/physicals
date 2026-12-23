@@ -50,41 +50,9 @@ prompt beyond "do not route around it".
 5. `file_print_request` puts the print in the queue, also while another one runs. The server runs its G-code review and
    the viewer shows the checks and the layers. The agent tells the person what to look at, and stops.
 6. If the person asks for the print, the agent calls `start_print`; the harness prompts the person.
-7. When the print ends, the agent is called back. If more is queued, the person starts the next one once the bed is
+7. The server never messages the agent's thread, so no chat is woken and no usage is spent unasked. The agent reads
+   `queue_status` when the person comes back. If more is queued, the person starts the next one once the bed is
    clear, without the agent: see [safety.md](safety.md#starting-a-queued-print-without-the-agent).
-
-## Calling the agent back when a print ends
-
-An MCP server cannot push to a client that only POSTs to it (`/mcp` has no event stream, and a T3 Code agent session
-has no inbound channel), so the callback goes through the harness's own command line:
-
-1. `file_print_request` and `start_print` take `notify_thread_id`. The agent passes its own thread id (T3 Code sets
-   `$T3CODE_THREAD_ID` in the agent's shell, and the briefing tells it to). The tool refuses anything that is not a
-   plain id, and refuses to leave a print waiting in the queue (`file_print_request`, or `start_print` with
-   `not_before`) without one.
-2. The server writes `request id → thread id` to `print-callbacks.json` in its data directory.
-3. It listens to its own event feed. When a watched request ends it runs `t3 thread send <thread> <message>` (config
-   `[notify] t3_cli`, default `~/.t3/bin/t3`). An idle thread starts a turn with the message; a busy thread gets it as
-   its next turn; nothing is interrupted.
-4. The message says it is automatic, names the print and its outcome (done: grams deducted; failed: the printer's
-   reason; stopped: why), and tells the agent to tell the person and update the part's log.
-5. When the queue is reordered (on the queue card, by `reorder_queue` or over HTTP), each thread whose print changed
-   place on its printer gets one message with the new place and that printer's queue. The server waits until the order
-   has been left alone for 30 s, so a series of moves is one message, and moving a print back sends none. A thread that
-   passes `notify_thread_id` to `reorder_queue` is not told about its own change.
-
-Decisions:
-
-- **Through the harness CLI, not an MCP notification.** It is the only way into a running thread today, and it works
-  after the agent's turn has ended, which is the normal case: the agent ends its turn after starting the print rather
-  than polling.
-- **The agent passes its thread id; the server cannot find it.** T3 Code sends no thread header to MCP servers. If the
-  agent leaves it out of an immediate start, the thread that filed the print keeps the callback.
-- **Retried, not fire-and-forget.** If the harness is closed when the print ends, undelivered messages stay in the file
-  and are retried every 30 s for a day. A print that ended while the server was down is found on the next start.
-- **A cancel sends one too**, including a `cancel_print` call: the person approved it, and the thread that is waiting
-  may not be the one that cancelled. So does a removal from the queue, unless the waiting thread did it itself and
-  passed `notify_thread_id` to `remove_from_queue`.
 
 ## Simulation runs
 
@@ -133,7 +101,7 @@ things change, and only then:
 
 - `physical_briefing` ends with a section ([briefing-summaries.md](../server/briefing-summaries.md)): after a print ended
   and the person said how it came out, one sub-agent on `summary_model` (default `haiku`) writes the summary and calls
-  `record_print_summary`. The print-end message adds one sentence pointing at it, for prints that ran (done or failed).
+  `record_print_summary`.
 - `record_print_summary` exists. Its fields are structured on purpose: the person's own words, measurements with their
   designed values (the server works out each difference) and a short factual paragraph. There is no field for advice.
   It refuses a print that is not in the print log, because a summary without the G-code side has no point.

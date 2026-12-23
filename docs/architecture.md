@@ -89,7 +89,7 @@ Until 2026-12-19 a filed request first waited outside the queue for an approval.
 `awaiting_review` and `approved` are read as `queued`, and old requests may have ended `declined` or `expired`.
 
 The person reorders the queue on the queue card, or asks an agent to (`reorder_queue`). Both can also take a waiting
-print out (`remove_from_queue`): it ends `cancelled`. Threads whose prints moved or were removed are told: see [agents.md](agents.md#calling-the-agent-back-when-a-print-ends).
+print out (`remove_from_queue`): it ends `cancelled`. No agent thread is messaged about it, or about anything else.
 
 Nothing in the queue starts on "the printer finished": the bed still holds the part. It starts when a person says the
 bed is clear, and the server owns the ways to say it, so none of them needs an agent to be running:

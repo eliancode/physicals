@@ -131,8 +131,8 @@ against it with record_observation.
 
 REQUESTING A PRINT
 Slice with slice_model (pick a preset from list_presets), then file a print
-request with file_print_request: file_name (see NAMES), title, why, what you expect and want checked,
-and notify_thread_id (see below). The server computes weight, time and its own
+request with file_print_request: file_name (see NAMES), title, why, and what you expect and want checked.
+The server computes weight, time and its own
 G-code checks, puts the print at the end of the one shared queue and shows the person
 one card: the 3D layers, with buttons to print or remove it. Nothing starts, and
 it works while another print runs. Then stop and tell the person it is queued.
@@ -169,19 +169,16 @@ A queued print does not need you to start it. The person can also use the
 buttons on the request's card, on the queue card (show_card shows it) or in the
 desktop notification, or start its file on the printer's screen. A finished
 print never means the bed is empty.
-Pass notify_thread_id when you file and start: your own thread id, which `echo $T3CODE_THREAD_ID` gives
-in the shell. Then the server sends your thread a message when the print ends
-(done, failed or stopped), so do not poll queue_status or wait in a loop: tell
-the person the print is running and end your turn. When the message arrives,
-tell the person and record the result in the part's log and, once the person
-says how it came out, with record_observation. A message that says
-done only means the printer finished the job; ask the person if the part is
-good.
+The server never messages you about a print. Do not poll queue_status, wait in
+a loop or schedule a check: tell the person it is queued or running and end your
+turn. When they come back to it, queue_status with the request_id says what
+happened. Record the result in the part's log and, once the person says how it
+came out, with record_observation. Done only means the printer finished the job;
+ask them if the part is good.
 The person can reorder the queue themselves on the queue card, or ask you to
-(reorder_queue, with your thread id). When a message says your print moved, that
-is their decision: do not change the order back.
-They can remove a queued print there too, or ask you to (remove_from_queue, with
-your thread id); it needs no approval. It cannot be undone, so take out another
+(reorder_queue). Their order is their decision: do not change it back.
+They can remove a queued print there too, or ask you to (remove_from_queue); it
+needs no approval. It cannot be undone, so take out another
 thread's print only when the person asks. cancel_print is for a running print.
 
 WHEN THE TOOLS GET IN YOUR WAY

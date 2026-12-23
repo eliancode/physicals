@@ -3,7 +3,7 @@
 //! Filing a request is the agent's usual end of the road: the request waits in the queue for a person to start it. Starting
 //! a print is a different tool (`start_print`, in `manage.rs`), which needs its own capability.
 
-use super::manage::{needs_thread, place_of, set_callback, thread_id};
+use super::manage::place_of;
 use super::{
     ToolDeps, blob_view, failed, is_sha256, parse_input, stringify_map, viewer, viewer_meta,
 };
@@ -125,7 +125,6 @@ pub struct FilePrintRequest {
     pictures_dir: PathBuf,
     printing: Arc<dyn PrintService>,
     blobs: Arc<dyn BlobStore>,
-    callbacks: Option<Arc<dyn crate::PrintCallbacks>>,
     devices: Arc<dyn DeviceLookup>,
 }
 
@@ -135,7 +134,6 @@ impl FilePrintRequest {
             pictures_dir: deps.pictures_dir.clone(),
             printing: deps.printing.clone(),
             blobs: deps.blobs.clone(),
-            callbacks: deps.callbacks.clone(),
             devices: deps.devices.clone(),
         }
     }
@@ -201,7 +199,6 @@ struct FileInput {
     #[serde(default)]
     settings: BTreeMap<String, Value>,
     spool_id: Option<String>,
-    notify_thread_id: Option<String>,
     #[serde(default)]
     time_lapse: bool,
 }
@@ -234,7 +231,7 @@ impl Tool for FilePrintRequest {
          `note` that tells the person what the print is for and anything they should know or check (for \
          example 'test fit of the bracket, PETG spool must be loaded'), `material`, `preset_family`, and the \
          sliced file as exactly one of `gcode_sha256` (from `slice_model`) or `gcode_path` (the absolute path \
-         of the .gcode file in your project). Give `notify_thread_id` (your thread id), so you are told when it moves in the queue and how it ends. Optionally add `model_sha256` or `model_path` (absolute path) so \
+         of the .gcode file in your project). Optionally add `model_sha256` or `model_path` (absolute path) so \
          the person gets a 3D preview of the model, `settings` (the key slicer settings you chose, as name to \
          value, shown to the person), and `spool_id` (from `list_filament`) for the spool you expect. Set `time_lapse` only when the person asked for a video of this print. The server \
          reads the G-code itself and refuses to file a request whose file fails its safety checks; the error \
@@ -245,7 +242,7 @@ impl Tool for FilePrintRequest {
     fn input_schema(&self) -> Value {
         json!({
             "type": "object",
-            "required": ["device_id", "title", "file_name", "note", "material", "preset_family", "notify_thread_id"],
+            "required": ["device_id", "title", "file_name", "note", "material", "preset_family"],
             "properties": {
                 "device_id": {"type": "string", "description": "The printer's id from `list_devices`."},
                 "title": {"type": "string", "description": "Short name of the print, shown in the queue. At most 120 characters."},
@@ -263,7 +260,6 @@ impl Tool for FilePrintRequest {
                     "additionalProperties": {"type": ["string", "number", "boolean"]}
                 },
                 "spool_id": {"type": "string", "description": "Optional: id of the filament spool you expect, from `list_filament`."},
-                "notify_thread_id": {"type": "string", "description": "The id of the thread you run in (`echo $T3CODE_THREAD_ID`). The server messages it when the print moves in the queue or ends (done, failed or cancelled)."},
                 "time_lapse": {"type": "boolean", "description": "Record a time-lapse with the printer's camera. Only when the person asked for one; never suggest it was recorded otherwise. Needs a printer with `can_record_time_lapse` in `list_devices`. After the print, `export_time_lapse` saves the video. Default false."}
             }
         })
@@ -276,11 +272,6 @@ impl Tool for FilePrintRequest {
     }
     async fn call(&self, ctx: &ToolContext, input: Value) -> Result<Value, ToolError> {
         let input: FileInput = parse_input(self.name(), input)?;
-        let thread = thread_id(input.notify_thread_id.as_deref())?;
-        if thread.is_none() {
-            return Err(needs_thread());
-        }
-
         let title = input.title.trim().to_string();
         let note = input.note.trim().to_string();
         if title.is_empty() || title.chars().count() > MAX_TITLE {
@@ -385,8 +376,6 @@ impl Tool for FilePrintRequest {
                 PrintError::Other(msg) => ToolError::Failed(format!("Could not file the request: {msg}")),
             })?;
 
-        let callback = set_callback(&self.callbacks, &req.id, &thread);
-
         // The G-code checks the person sees. The server's own analysis, run again on the stored file so the \
         // result shows the checks in full (the request keeps only its summary).
         let bytes = self
@@ -431,7 +420,6 @@ impl Tool for FilePrintRequest {
             "checks": checks,
             "viewer": viewer("gcode", &req.gcode.sha256),
             "picture": picture,
-            "callback": callback,
             "message": "The print is in the queue. Nothing has been printed. It starts once a person says the bed \
                         is clear: to you, with the button on its card or in the desktop notification, or by \
                         starting `printer_file` on the printer's screen. Say briefly what to check and stop \
@@ -502,7 +490,7 @@ mod tests {
 
     fn base(f: &Fixture) -> Value {
         json!({"device_id": "dev_one", "title": "Bracket v2", "file_name": "bracket", "note": "Test fit; PETG please",
-               "material": "PETG", "preset_family": "elegoo-cc2", "notify_thread_id": "thread-1",
+               "material": "PETG", "preset_family": "elegoo-cc2",
                "gcode_path": f.workspace.join("part.gcode").display().to_string(),
                "model_path": f.workspace.join("part.stl").display().to_string(),
                "settings": {"quality": "standard", "infill": 20}})
@@ -685,12 +673,6 @@ mod tests {
         let mut unnamed = base(&f);
         unnamed.as_object_mut().unwrap().remove("file_name");
         cases.push(unnamed);
-        let mut threadless = base(&f);
-        threadless
-            .as_object_mut()
-            .unwrap()
-            .remove("notify_thread_id");
-        cases.push(threadless);
         let mut note = base(&f);
         note["note"] = json!("   ");
         cases.push(note);

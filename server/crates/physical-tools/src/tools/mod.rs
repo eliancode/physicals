@@ -46,8 +46,6 @@ pub struct ToolDeps {
     pub devices: Arc<dyn DeviceLookup>,
     /// Where the CAD worker is (python and script).
     pub cad: CadConfig,
-    /// Where `start_print` asks for a message back when the print ends. `None`: the callback is not offered.
-    pub callbacks: Option<Arc<dyn crate::PrintCallbacks>>,
     /// Where `file_feedback` appends what agents report.
     pub feedback_file: PathBuf,
     /// Where `file_print_request` writes the part's picture, for agents whose chat shows no cards.
@@ -58,6 +56,8 @@ pub struct ToolDeps {
     pub sims: SimsDeps,
     /// The opt-in print log. `None` when it is off: nothing is written.
     pub print_log: Option<Arc<crate::PrintLog>>,
+    /// The person lets agents see the print photos (`[print_log] show_photos_to_agent`).
+    pub show_photos_to_agent: bool,
     /// The model the person chose for print summaries (`[print_log] agent_summary`). `None`: summaries are off, there is
     /// no `record_print_summary` tool, and the briefing says nothing about them or about asking to measure.
     pub agent_summary_model: Option<String>,

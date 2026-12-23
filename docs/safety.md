@@ -113,7 +113,7 @@ a real one. The printer gives no live "recording" status: whether it recorded sh
 - **Other harnesses.** The ask-every-time guarantee is verified for Claude Code (including through T3 Code). Other
   providers enforce permissions differently; check each before trusting it.
 - **"Done" does not mean "good".** The server knows the printer finished the job. Whether the part is any good is the
-  person's call, and the callback message says so.
+  person's call, and the agent's instructions say so.
 - **Pause, resume and stop** have not been verified against real hardware (see [roadmap.md](roadmap.md)).
 
 ## The simulation runner

@@ -164,7 +164,6 @@ Tell the person, briefly:
 | An agent's file can't be written, or `doctor` says the service may not write in a root | `physical-server allow-roots`, then `systemctl --user restart physical-server`. |
 | Printer added after the first install | `server.toml` is never overwritten. Move it aside, write `printer.env` (step 3) and rerun `deploy/install.sh --enable`, then copy back any edits the person made. The `[[devices]]` block it writes is in `render_config` in [install.sh](server/deploy/install.sh). |
 | `another install or update is running` | Wait for it to finish. Don't delete the lock. |
-| Print-end callbacks never arrive | They need `~/.t3/bin/t3` (written by the T3 Code desktop app). See [Calling the agent back](server/docs/install.md#calling-the-agent-back). |
 
 To remove it: `server/deploy/uninstall.sh`. It keeps the config, the data, the CAD venv and the approval hook in
 `~/.claude/settings.json`. Remove the hook by hand if the person wants it gone.
