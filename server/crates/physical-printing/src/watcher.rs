@@ -1,11 +1,13 @@
 //! Watching printers: logs state changes, and settles a running request from what its printer reports.
 //!
 //! The rules for a `Running` request, from the printer's [`PrinterState`]:
-//! - `Finished` -> `Done` and deduct the reviewed weight, or `Cancelled` without a deduction for a reported stop.
+//! - `Finished` -> `Done`, or `Cancelled` for a reported stop.
 //! - `Error` -> `Failed`, with the printer's message.
 //! - `Idle` without a `Finished` first -> `Done` only if the last progress seen was about 100%, else `Failed`.
 //! - `Offline` -> nothing. The request stays `Running`; after [`crate::PrintConfig::offline_grace`] the printer is flagged
 //!   in its availability. A blip must not fail a print that is still going.
+//!
+//! However it ends, what it used is deducted from the spool (see [`crate::usage`]).
 //!
 //! A printer that starts a job the server did not send is looked at too: if the file is a queued request's, a person
 //! started it on the printer and that request is now `Running`. Anything else only means the bed is in use, so a
@@ -201,7 +203,12 @@ impl PrintManager {
         let settled = saw_active || since_start >= self.config.start_grace.as_millis() as i128;
 
         match status.state {
+            PrinterState::Printing | PrinterState::Paused => {
+                self.note_reach(&request, &status);
+                self.checkpoint(&request).await
+            }
             PrinterState::Error => {
+                self.note_reach(&request, &status);
                 let why = status
                     .message
                     .clone()
@@ -210,8 +217,9 @@ impl PrintManager {
                     .await
             }
             PrinterState::Finished if settled && status.job_cancelled => {
-                self.move_to(
-                    &request.id,
+                self.note_reach(&request, &status);
+                self.end_run(
+                    &request,
                     PrintRequestState::Cancelled,
                     Some("stopped on the printer".into()),
                     Actor::System,
@@ -301,8 +309,8 @@ impl PrintManager {
     }
 
     async fn fail_running(&self, request: &PrintRequest, reason: String) -> Result<()> {
-        self.move_to(
-            &request.id,
+        self.end_run(
+            request,
             PrintRequestState::Failed,
             Some(reason),
             Actor::System,
@@ -310,33 +318,8 @@ impl PrintManager {
         .await
     }
 
-    /// Running -> Done, and take the grams off the spool in the printer, in one append so a crash cannot log
-    /// one without the other.
     async fn finish_running(&self, request: &PrintRequest) -> Result<()> {
-        if !request.state.can_become(PrintRequestState::Done) {
-            return Err(PrintError::Refused(format!(
-                "print request {} is {:?}",
-                request.id, request.state
-            )));
-        }
-        let mut events = vec![Event::PrintRequestMoved {
-            request_id: request.id.clone(),
-            to: PrintRequestState::Done,
-            reason: None,
-            by: Actor::System,
-        }];
-        match self.lock_state().spool_in(&request.device_id) {
-            Some(spool) => events.push(Event::FilamentUsed {
-                spool_id: spool.id.clone(),
-                grams: request.summary.weight_g.max(0.0),
-                request_id: Some(request.id.clone()),
-            }),
-            None => tracing::info!(
-                request = %request.id,
-                "no spool is recorded in the printer, so no filament was deducted"
-            ),
-        }
-        self.commit(StreamId::PrintRequest(request.id.clone()), events)
+        self.end_run(request, PrintRequestState::Done, None, Actor::System)
             .await
     }
 

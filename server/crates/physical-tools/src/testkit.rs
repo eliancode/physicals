@@ -11,7 +11,7 @@ use physical_store::{BlobStore, StoreError};
 use physical_types::api::v1::{AddSpool, QueueView};
 use physical_types::device::{DeviceInfo, DeviceKind, DeviceStatus, PrinterProfile, PrinterState};
 use physical_types::event::Actor;
-use physical_types::filament::Spool;
+use physical_types::filament::{Spool, SpoolHistory};
 use physical_types::permissions::{AutoPermissions, PermissionMode};
 use physical_types::printing::{PrintRequest, PrintRequestState, PrintSummary, ScheduledStart};
 use physical_types::*;
@@ -194,7 +194,8 @@ pub struct FakePrintService {
     /// Queue order (ids not listed follow in filing order).
     pub order: Mutex<Vec<PrintRequestId>>,
     /// Names of the person-side calls made, in order: `cancel:<actor>`, `reorder`,
-    /// `start_next:<device>`, `add_spool`, `load_spool`, `remove_spool`.
+    /// `start_next:<device>`, `add_spool`, `load_spool`, `set_spool_weight`,
+    /// `remove_spool`.
     pub calls: Mutex<Vec<String>>,
     pub refuse_with: Mutex<Option<String>>,
     pub refuse_schedule_with: Mutex<Option<String>>,
@@ -461,6 +462,38 @@ impl PrintService for FakePrintService {
             .expect("spool existence checked above");
         spool.loaded_in = device;
         Ok(())
+    }
+    async fn set_spool_weight(
+        &self,
+        id: &SpoolId,
+        remaining_g: f32,
+        _note: Option<String>,
+        _by: Actor,
+    ) -> physical_printing::Result<Spool> {
+        self.record("set_spool_weight");
+        let mut spools = self.spools.lock().unwrap();
+        let spool = spools
+            .iter_mut()
+            .find(|s| &s.id == id)
+            .ok_or_else(|| PrintError::NotFound(format!("spool {id}")))?;
+        if !(0.0..=spool.initial_g).contains(&remaining_g) {
+            return Err(PrintError::Refused("more than was on it when new".into()));
+        }
+        spool.remaining_g = remaining_g;
+        Ok(spool.clone())
+    }
+    async fn spool_history(&self, id: &SpoolId) -> physical_printing::Result<SpoolHistory> {
+        let spools = self.spools().await?;
+        let spool = spools
+            .into_iter()
+            .find(|s| &s.id == id)
+            .ok_or_else(|| PrintError::NotFound(format!("spool {id}")))?;
+        Ok(SpoolHistory {
+            recalculated_g: spool.remaining_g,
+            spool,
+            entries: Vec::new(),
+            unknown_prints: 0,
+        })
     }
     async fn remove_spool(&self, id: &SpoolId) -> physical_printing::Result<()> {
         self.record("remove_spool");
@@ -760,7 +793,8 @@ pub fn sample_input(f: &Fixture, tool: &str) -> serde_json::Value {
             json!({"request_id": f.put_request("dev_one", PrintRequestState::Queued)})
         }
         "add_spool" => json!({"material": "PETG", "color": "black", "initial_g": 1000}),
-        "load_spool" | "remove_spool" => json!({"spool_id": first_spool()}),
+        "set_spool_weight" => json!({"spool_id": first_spool(), "remaining_g": 640}),
+        "load_spool" | "remove_spool" | "spool_history" => json!({"spool_id": first_spool()}),
         "physical_briefing" => json!({}),
         "file_feedback" => json!({"kind": "complaint", "title": "Slow", "details": "It was slow."}),
         "record_observation" => json!({"kind": "printer", "text": "The bed runs 5 C cold."}),

@@ -3,7 +3,7 @@
 //! [`PrintManager`] implements [`PrintService`] as a **projection over the event log**. `PrintManager::open`
 //! replays the log to rebuild the requests, the queue order and the spools; every change after that is first
 //! appended as an event (`PrintRequestFiled`, `PrintRequestMoved` with its `Actor`, `PrintQueueReordered`,
-//! `SpoolAdded/Loaded/Removed`, `FilamentUsed`, `DeviceStateChanged`) and then applied, so a replay always gives
+//! `SpoolAdded/Loaded/Weighed/Removed`, `PrintFilamentUsed`, `DeviceStateChanged`) and then applied, so a replay always gives
 //! the same state. The one function that applies events is `State::apply`.
 //!
 //! Rules this crate enforces (and tests):
@@ -23,7 +23,8 @@
 //!   printer's screen is recognized by the file name, and the request runs like any other.
 //! - Filing a request runs the G-code analysis on the file itself and refuses a failing report. The summary comes
 //!   from the report, never from the agent.
-//! - When a running job finishes, deduct the grams from the loaded spool and log `FilamentUsed`.
+//! - When a running job ends, however it ends, deduct what it used from the loaded spool and log
+//!   `PrintFilamentUsed` with the facts behind the figure. `spool_history` works a balance out again from the log.
 //!
 //! The G-code analysis is injected as a [`GcodeAnalyzer`] ([`StockAnalyzer`] calls `physical_gcode::analyze`).
 //!
@@ -35,6 +36,7 @@ mod agent;
 mod analyzer;
 mod manager;
 mod state;
+mod usage;
 mod watcher;
 
 #[cfg(test)]
@@ -49,7 +51,7 @@ pub use watcher::Watchers;
 
 use async_trait::async_trait;
 use physical_types::api::v1::{AddSpool, QueueView};
-use physical_types::filament::Spool;
+use physical_types::filament::{Spool, SpoolHistory};
 use physical_types::printing::{PrintRequest, ScheduledStart};
 use physical_types::*;
 
@@ -145,5 +147,15 @@ pub trait PrintService: Send + Sync {
     async fn spools(&self) -> Result<Vec<Spool>>;
     async fn add_spool(&self, new: AddSpool) -> Result<Spool>;
     async fn load_spool(&self, spool_id: &SpoolId, device_id: Option<DeviceId>) -> Result<()>;
+    /// Set the grams left on a spool by hand. Refused while a print runs from it.
+    async fn set_spool_weight(
+        &self,
+        spool_id: &SpoolId,
+        remaining_g: f32,
+        note: Option<String>,
+        by: physical_types::event::Actor,
+    ) -> Result<Spool>;
+    /// Everything logged about a spool, also a removed one, with its balance worked out again. Changes nothing.
+    async fn spool_history(&self, spool_id: &SpoolId) -> Result<SpoolHistory>;
     async fn remove_spool(&self, spool_id: &SpoolId) -> Result<()>;
 }

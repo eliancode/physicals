@@ -105,6 +105,48 @@ pub fn measure(gcode: &str, material: &str) -> GcodeReport {
     report(&parse::scan(gcode), material)
 }
 
+/// How a print's filament is spread over its layers, to say what a print that ended early has used.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct FilamentByLayer {
+    /// The share of all the filament (0.0..=1.0) that is off the spool once that many layers are printed. The first
+    /// entry is what the start takes: loading and the purge line.
+    shares: Vec<f64>,
+}
+
+impl FilamentByLayer {
+    /// The share used by a print that ended on `layer` (1 is the first), counting that layer as printed. `None` when
+    /// the file has no layers, or the printer counts them differently (`total_layers`).
+    pub fn through(&self, layer: u32, total_layers: Option<u32>) -> Option<f32> {
+        let layers = self.shares.len().checked_sub(1).filter(|n| *n > 0)?;
+        // Slicers disagree by one on whether the first layer is number 0.
+        if total_layers.is_some_and(|t| (t as usize).abs_diff(layers) > 1) {
+            return None;
+        }
+        Some(self.shares[(layer as usize).min(layers)] as f32)
+    }
+}
+
+/// Measure how the filament is spread over the layers.
+pub fn filament_by_layer(gcode: &str) -> FilamentByLayer {
+    let scan = parse::scan(gcode);
+    let part: f64 = scan.marked_filament_mm.iter().sum();
+    if part <= 0.0 {
+        return FilamentByLayer::default();
+    }
+    // The slicer's total has filament that no move shows: the printer loads it before the first layer.
+    let start = match scan.meta.filament_mm.filter(|v| *v > 0.0) {
+        Some(total) => (total - part).max(0.0),
+        None => scan.prime_filament_mm,
+    };
+    let mut used = start;
+    let mut shares = vec![used / (start + part)];
+    for layer in &scan.marked_filament_mm {
+        used += layer;
+        shares.push((used / (start + part)).min(1.0));
+    }
+    FilamentByLayer { shares }
+}
+
 fn report(scan: &parse::Scan, material: &str) -> GcodeReport {
     let mat = materials::lookup(material);
     let density = mat.map_or(materials::DEFAULT_DENSITY, |m| m.density);

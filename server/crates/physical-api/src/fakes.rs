@@ -9,7 +9,7 @@ use physical_store::{BlobStore, EventStore, StoreError};
 use physical_types::api::v1::{AddSpool, QueueView};
 use physical_types::device::{DeviceInfo, DeviceKind, DeviceStatus, PrinterProfile, PrinterState};
 use physical_types::event::{Actor, Event, StoredEvent};
-use physical_types::filament::Spool;
+use physical_types::filament::{Spool, SpoolHistory};
 use physical_types::printing::{PrintRequest, PrintRequestState, PrintSummary, ScheduledStart};
 use physical_types::*;
 use sha2::{Digest, Sha256};
@@ -525,6 +525,38 @@ impl PrintService for FakePrinting {
             .expect("spool existence checked above");
         spool.loaded_in = device_id;
         Ok(())
+    }
+    async fn set_spool_weight(
+        &self,
+        id: &SpoolId,
+        remaining_g: f32,
+        _note: Option<String>,
+        _by: Actor,
+    ) -> physical_printing::Result<Spool> {
+        let mut inner = lock(&self.inner);
+        let spools = &mut inner.spools;
+        let spool = spools
+            .iter_mut()
+            .find(|s| &s.id == id)
+            .ok_or_else(|| PrintError::NotFound(format!("spool {id}")))?;
+        if !(0.0..=spool.initial_g).contains(&remaining_g) {
+            return Err(PrintError::Refused("more than was on it when new".into()));
+        }
+        spool.remaining_g = remaining_g;
+        Ok(spool.clone())
+    }
+    async fn spool_history(&self, id: &SpoolId) -> physical_printing::Result<SpoolHistory> {
+        let spools = self.spools().await?;
+        let spool = spools
+            .into_iter()
+            .find(|s| &s.id == id)
+            .ok_or_else(|| PrintError::NotFound(format!("spool {id}")))?;
+        Ok(SpoolHistory {
+            recalculated_g: spool.remaining_g,
+            spool,
+            entries: Vec::new(),
+            unknown_prints: 0,
+        })
     }
     async fn remove_spool(&self, spool_id: &SpoolId) -> physical_printing::Result<()> {
         let mut inner = lock(&self.inner);

@@ -102,6 +102,26 @@ bed is clear, and the server owns the ways to say it, so none of them needs an a
   `file_name` the agent gave (`a8-front.gcode`; `a8-front-2.gcode` when that printer already got an `a8-front`). A
   job whose file name is a queued request's is that request: it goes `armed` (by the person) and `running`.
 
+## Filament
+
+A finished print takes its sliced weight off the spool in its printer. One that ends early takes what its G-code uses up
+to the layer it reached, that layer included. If the printer reports only a percentage, it is that share of the sliced
+weight, which is rough: slicers count progress by time. If it reported nothing, nothing is deducted and the log says so.
+
+A spool's balance is never stored on its own. The event log holds what it is worked out from, and rows are only added:
+
+| Row | Holds |
+|---|---|
+| `spool_added`, `spool_loaded`, `spool_removed` | the spool, and which printer it was in |
+| `print_progressed` | layer and percentage of a running print, about every 5%, so a restart does not lose them |
+| `print_filament_used` | for every print that ran: how far it got, the grams, what they came from, and the spool (or none) |
+| `spool_weighed` | a balance set by hand (`set_spool_weight`), the one it replaced, who set it and how it was found |
+
+The print request and its G-code stay too. `spool_history` replays all of it, works the grams of every print out again
+and starts from the last weighing. It changes nothing: recording its figure is a `set_spool_weight` like any other.
+Prints that ended early before 2026-12-24 have no `print_filament_used` row. The history lists them, and works them out
+if the printer's last logged status says how far they got.
+
 ## Permissions: capabilities, not roles
 
 An agent's reach is a set of capabilities (`read_workspace`, `write_workspace`, `run_cad`, `slice`, `simulate`,

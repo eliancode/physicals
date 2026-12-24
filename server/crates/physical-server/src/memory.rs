@@ -17,6 +17,7 @@ use physical_tools::{
 use physical_types::PrintRequestId;
 use physical_types::Ts;
 use physical_types::event::Event;
+use physical_types::filament::PrintUse;
 use physical_types::printing::{PrintRequest, PrintRequestState};
 use std::sync::Arc;
 use tokio::sync::broadcast::error::RecvError;
@@ -58,19 +59,25 @@ impl PrintLogger {
             if let Some(photos) = &me.photos {
                 photos.resume().await;
             }
+            // What a print used is logged just before it ends.
+            let mut used: Option<PrintUse> = None;
             loop {
                 match rx.recv().await {
-                    Ok(row) => {
-                        if let Event::PrintRequestMoved {
+                    Ok(row) => match row.event {
+                        Event::PrintFilamentUsed { usage } => used = Some(usage),
+                        Event::PrintRequestMoved {
                             request_id,
                             to,
                             reason,
                             ..
-                        } = row.event
-                        {
-                            me.moved(&request_id, to, reason).await;
+                        } => {
+                            let used_g = used
+                                .take_if(|u| u.request_id == request_id)
+                                .and_then(|u| u.grams);
+                            me.moved(&request_id, to, reason, used_g).await;
                         }
-                    }
+                        _ => {}
+                    },
                     Err(RecvError::Lagged(n)) => {
                         warn!(
                             "missed {n} events; prints that ended among them are not in the memory"
@@ -85,7 +92,13 @@ impl PrintLogger {
     /// `to` and `reason` come from the event: the log is heard a moment before the print manager shows the new
     /// state. A cancel with a reason stopped a running print; without one, the request only left the queue and
     /// nothing was printed.
-    async fn moved(&self, id: &PrintRequestId, to: PrintRequestState, reason: Option<String>) {
+    async fn moved(
+        &self,
+        id: &PrintRequestId,
+        to: PrintRequestState,
+        reason: Option<String>,
+        used_g: Option<f32>,
+    ) {
         use PrintRequestState::*;
         if let Some(photos) = &self.photos {
             if to == Running {
@@ -117,7 +130,7 @@ impl PrintLogger {
             warn!(request = %id, "recording the print in the memory failed: {e}");
         }
         if let Some(log) = &self.print_log {
-            self.log_print(log, &req, to, reason).await;
+            self.log_print(log, &req, to, reason, used_g).await;
         }
         if let Some(photos) = self.photos.clone() {
             tokio::spawn(async move { photos.after_print(&req).await });
@@ -131,6 +144,7 @@ impl PrintLogger {
         req: &PrintRequest,
         to: PrintRequestState,
         reason: Option<String>,
+        used_g: Option<f32>,
     ) {
         let Some(outcome) = PrintOutcome::of(to) else {
             return;
@@ -146,7 +160,7 @@ impl PrintLogger {
                 }
             },
         };
-        let record = PrintRecord::new(
+        let mut record = PrintRecord::new(
             req,
             outcome,
             reason,
@@ -154,6 +168,7 @@ impl PrintLogger {
             spool.as_ref(),
             Ts::now(),
         );
+        record.used_g = used_g;
         if let Err(e) = log.append(&PrintLogEntry::Print(Box::new(record))).await {
             warn!(request = %req.id, "recording the print in the print log failed: {e}");
         }
@@ -235,14 +250,23 @@ mod tests {
         let dropped = request(&printing, "Dropped");
         printing.cancel(&dropped, Actor::Person).await.unwrap();
 
-        logger.moved(&egg, PrintRequestState::Done, None).await;
         logger
-            .moved(&hook, PrintRequestState::Failed, Some("nozzle clog".into()))
+            .moved(&egg, PrintRequestState::Done, None, None)
             .await;
         logger
-            .moved(&dropped, PrintRequestState::Cancelled, None)
+            .moved(
+                &hook,
+                PrintRequestState::Failed,
+                Some("nozzle clog".into()),
+                Some(3.2),
+            )
             .await;
-        logger.moved(&egg, PrintRequestState::Queued, None).await;
+        logger
+            .moved(&dropped, PrintRequestState::Cancelled, None, None)
+            .await;
+        logger
+            .moved(&egg, PrintRequestState::Queued, None, None)
+            .await;
 
         let all = world.read().await.unwrap();
         assert_eq!(all.len(), 2, "{all:?}");
@@ -272,6 +296,7 @@ mod tests {
                 &egg,
                 PrintRequestState::Cancelled,
                 Some("stopped by the person".into()),
+                None,
             )
             .await;
         let all = world.read().await.unwrap();
@@ -308,9 +333,16 @@ mod tests {
         let (logger, printing, log, _dir) = setup_with_print_log();
         let egg = request(&printing, "Egg");
         let hook = request(&printing, "Hook");
-        logger.moved(&egg, PrintRequestState::Done, None).await;
         logger
-            .moved(&hook, PrintRequestState::Failed, Some("nozzle clog".into()))
+            .moved(&egg, PrintRequestState::Done, None, None)
+            .await;
+        logger
+            .moved(
+                &hook,
+                PrintRequestState::Failed,
+                Some("nozzle clog".into()),
+                Some(3.2),
+            )
             .await;
 
         let lines = log.read().await.unwrap();
@@ -339,13 +371,64 @@ mod tests {
         };
         assert_eq!(failed.outcome, PrintOutcome::Failed);
         assert_eq!(failed.reason.as_deref(), Some("nozzle clog"));
+        assert_eq!((failed.weight_g, failed.used_g), (12.5, Some(3.2)));
+    }
+
+    #[tokio::test]
+    async fn the_filament_a_stopped_print_used_reaches_its_line() {
+        use physical_types::StreamId;
+        use physical_types::filament::{PrintReach, UseBasis};
+        let (logger, printing, log, _dir) = setup_with_print_log();
+        let events = Arc::new(physical_api::fakes::FakeEventStore::default());
+        logger.spawn(events.clone());
+        let hook = request(&printing, "Hook");
+        let egg = request(&printing, "Egg");
+        let moved = |id: &PrintRequestId| Event::PrintRequestMoved {
+            request_id: id.clone(),
+            to: PrintRequestState::Cancelled,
+            reason: Some("stopped on the printer".into()),
+            by: Actor::System,
+        };
+        let usage = PrintUse {
+            request_id: hook.clone(),
+            device_id: DeviceId::from("cc2"),
+            spool_id: None,
+            reach: PrintReach::default(),
+            basis: UseBasis::Layer,
+            grams: Some(4.5),
+        };
+        events
+            .append(
+                &StreamId::PrintRequest(hook.clone()),
+                vec![
+                    Event::PrintFilamentUsed { usage },
+                    moved(&hook),
+                    moved(&egg),
+                ],
+            )
+            .await
+            .unwrap();
+        until("both lines", async || log.read().await.unwrap().len() == 2).await;
+        let used: Vec<_> = log
+            .read()
+            .await
+            .unwrap()
+            .into_iter()
+            .map(|e| match e {
+                PrintLogEntry::Print(p) => p.used_g,
+                other => panic!("a print line, got {other:?}"),
+            })
+            .collect();
+        assert_eq!(used, [Some(4.5), None], "one print's use is not another's");
     }
 
     #[tokio::test]
     async fn nothing_is_written_to_the_print_log_when_it_is_off() {
         let (logger, world, printing, dir) = setup();
         let egg = request(&printing, "Egg");
-        logger.moved(&egg, PrintRequestState::Done, None).await;
+        logger
+            .moved(&egg, PrintRequestState::Done, None, None)
+            .await;
         assert_eq!(
             world.read().await.unwrap().len(),
             1,
@@ -417,12 +500,16 @@ mod tests {
             .start_request(&egg, true, true, false)
             .await
             .unwrap();
-        logger.moved(&egg, PrintRequestState::Running, None).await;
+        logger
+            .moved(&egg, PrintRequestState::Running, None, None)
+            .await;
         until("a photo of the running print", async || {
             !photo_names(&log, &egg).await.is_empty()
         })
         .await;
-        logger.moved(&egg, PrintRequestState::Done, None).await;
+        logger
+            .moved(&egg, PrintRequestState::Done, None, None)
+            .await;
         until("the photo after the print", async || {
             photo_names(&log, &egg)
                 .await
@@ -450,7 +537,9 @@ mod tests {
             .start_request(&egg, true, true, false)
             .await
             .unwrap();
-        logger.moved(&egg, PrintRequestState::Running, None).await;
+        logger
+            .moved(&egg, PrintRequestState::Running, None, None)
+            .await;
         until("a photo of the running print", async || {
             !photo_names(&log, &egg).await.is_empty()
         })
@@ -472,8 +561,12 @@ mod tests {
             .start_request(&egg, true, true, false)
             .await
             .unwrap();
-        logger.moved(&egg, PrintRequestState::Running, None).await;
-        logger.moved(&egg, PrintRequestState::Done, None).await;
+        logger
+            .moved(&egg, PrintRequestState::Running, None, None)
+            .await;
+        logger
+            .moved(&egg, PrintRequestState::Done, None, None)
+            .await;
         until("the photo after the print", async || {
             !photo_names(&log, &egg).await.is_empty()
         })

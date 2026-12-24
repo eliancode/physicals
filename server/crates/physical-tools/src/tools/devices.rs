@@ -304,7 +304,8 @@ impl Tool for ListFilament {
          `color`, `brand`, `remaining_g` (estimated grams left), and `loaded_in` (the printer it is in now, or \
          null if it is on the shelf). Use this to choose a `material` that is actually available, and to check \
          that enough filament is left for the print (the sliced weight is in the slice result). Use `add_spool`, \
-         `load_spool` and `remove_spool` to update the records when the person changes spools."
+         `load_spool` and `remove_spool` to update the records when the person changes spools, `spool_history` \
+         for how a balance came about, and `set_spool_weight` when the person says what is really left."
     }
     fn input_schema(&self) -> Value {
         json!({"type": "object", "properties": {}, "additionalProperties": false})

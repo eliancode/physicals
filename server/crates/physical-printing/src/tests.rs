@@ -5,6 +5,7 @@ use crate::{AgentPrintPort, PrintError, PrintService};
 use physical_gcode::Check;
 use physical_types::device::PrinterState;
 use physical_types::event::{Actor, Event};
+use physical_types::filament::{PrintReach, PrintUse, Spool, SpoolChange, UseBasis};
 use physical_types::printing::PrintRequestState::{self, *};
 use physical_types::*;
 use std::sync::atomic::Ordering;
@@ -595,7 +596,7 @@ async fn cancelling_a_running_print_stops_the_printer() {
 }
 
 #[tokio::test]
-async fn a_stop_reported_by_the_printer_does_not_charge_the_full_print() {
+async fn a_stop_reported_by_the_printer_charges_only_what_was_printed() {
     let rig = Rig::new().await;
     let p = rig.printer();
     let spool = rig.spool("PLA", 100.0).await;
@@ -606,7 +607,8 @@ async fn a_stop_reported_by_the_printer_does_not_charge_the_full_print() {
     rig.mgr.observe_status(stopped, Ts::now()).await.unwrap();
     let restored = rig.reopen().await;
     assert_eq!(restored.get(&r.id).await.unwrap().state, Cancelled);
-    assert_eq!(restored.spools().await.unwrap()[0].remaining_g, 100.0);
+    // Only a percentage is known: 40% of 42.5 g.
+    assert!((restored.spools().await.unwrap()[0].remaining_g - 83.0).abs() < 0.01);
     assert_eq!(p.stops.load(Ordering::SeqCst), 0);
 }
 
@@ -926,7 +928,7 @@ async fn spawned_watcher_settles_a_running_print() {
         .store
         .events()
         .into_iter()
-        .filter(|e| matches!(e, Event::FilamentUsed { .. }))
+        .filter(|e| matches!(e, Event::PrintFilamentUsed { .. }))
         .collect();
     assert_eq!(used.len(), 1);
 }
@@ -947,8 +949,288 @@ async fn filament_deduction_never_goes_below_zero() {
     assert_eq!(rig.mgr.spools().await.unwrap()[0].remaining_g, 0.0);
     assert!(rig.store.events().iter().any(|e| matches!(
         e,
-        Event::FilamentUsed { grams, request_id: Some(_), .. } if *grams == 42.5
+        Event::PrintFilamentUsed { usage } if usage.grams == Some(42.5)
     )));
+}
+
+/// Four layers that use 10, 20, 30 and 40 mm of filament. The sliced weight of the rig's requests is 42.5 g.
+const LAYERED: &str = "G28\nM83\n\
+    ;LAYER_CHANGE\nG1 Z0.2\nG1 X10 E10\n;LAYER_CHANGE\nG1 Z0.4\nG1 X20 E20\n\
+    ;LAYER_CHANGE\nG1 Z0.6\nG1 X30 E30\n;LAYER_CHANGE\nG1 Z0.8\nG1 X40 E40\n";
+
+/// A 1000 g spool in the first printer, and a print of `LAYERED` running from it.
+async fn layered_run(rig: &Rig) -> (Spool, PrintRequestId) {
+    let spool = rig.spool("PLA", 1000.0).await;
+    let p = rig.printer().id();
+    rig.mgr.load_spool(&spool.id, Some(p)).await.unwrap();
+    let id = start_layered(rig).await;
+    (spool, id)
+}
+
+async fn start_layered(rig: &Rig) -> PrintRequestId {
+    use physical_store::BlobStore;
+    let mut new = rig.new_request().await;
+    new.gcode = rig.blobs.put(LAYERED.into(), None, None).await.unwrap();
+    let r = rig.mgr.file_request(new).await.unwrap();
+    rig.mgr
+        .start_request(&r.id, true, true, false)
+        .await
+        .unwrap();
+    r.id
+}
+
+/// What the printer reports on `layer` of 4, at a percentage that says something else.
+fn on_layer(rig: &Rig, state: PrinterState, layer: u32) -> physical_types::device::DeviceStatus {
+    let mut s = rig.printer().set(state, Some(0.9));
+    s.layer = Some(layer);
+    s.total_layers = Some(4);
+    s
+}
+
+async fn observe(rig: &Rig, s: physical_types::device::DeviceStatus) {
+    rig.mgr.observe_status(s, Ts::now()).await.unwrap();
+}
+
+async fn left(mgr: &crate::PrintManager, id: &SpoolId) -> f32 {
+    let spools = mgr.spools().await.unwrap();
+    spools.iter().find(|s| &s.id == id).unwrap().remaining_g
+}
+
+fn uses(rig: &Rig) -> Vec<PrintUse> {
+    let events = rig.store.events().into_iter();
+    events
+        .filter_map(|e| match e {
+            Event::PrintFilamentUsed { usage } => Some(usage),
+            _ => None,
+        })
+        .collect()
+}
+
+#[track_caller]
+fn close(got: f32, want: f32) {
+    assert!((got - want).abs() < 0.01, "{got} is not {want}");
+}
+
+#[tokio::test]
+async fn a_print_that_ends_early_is_charged_up_to_its_layer() {
+    // Layers 1 and 2 are 30 of the 100 mm.
+    let used = 42.5 * 0.3;
+    for how in ["stopped on the printer", "cancelled", "error", "idle"] {
+        let rig = Rig::new().await;
+        let (spool, id) = layered_run(&rig).await;
+        observe(&rig, on_layer(&rig, PrinterState::Printing, 2)).await;
+        match how {
+            "stopped on the printer" => {
+                // The counters may be reset by the stop.
+                let mut s = on_layer(&rig, PrinterState::Finished, 0);
+                s.job_cancelled = true;
+                observe(&rig, s).await;
+            }
+            "cancelled" => {
+                rig.mgr.cancel(&id, Actor::Person).await.unwrap();
+            }
+            "error" => observe(&rig, on_layer(&rig, PrinterState::Error, 2)).await,
+            // The last progress seen was 90%, so this did not finish.
+            _ => observe(&rig, rig.printer().set(PrinterState::Idle, None)).await,
+        }
+        assert!(matches!(state_of(&rig, &id).await, Cancelled | Failed));
+        close(left(&rig.mgr, &spool.id).await, 1000.0 - used);
+        let logged = uses(&rig);
+        assert_eq!(logged.len(), 1, "{how}");
+        assert_eq!(logged[0].basis, UseBasis::Layer, "{how}");
+        assert_eq!(logged[0].reach.layer, Some(2), "{how}");
+        assert_eq!(logged[0].spool_id.as_ref(), Some(&spool.id), "{how}");
+        // A replay of the log gives the same balance.
+        close(left(&*rig.reopen().await, &spool.id).await, 1000.0 - used);
+    }
+}
+
+#[tokio::test]
+async fn how_far_a_print_got_survives_a_restart() {
+    let rig = Rig::new().await;
+    let (spool, id) = layered_run(&rig).await;
+    observe(&rig, on_layer(&rig, PrinterState::Printing, 3)).await;
+    // The same layer again is no new row.
+    observe(&rig, on_layer(&rig, PrinterState::Printing, 3)).await;
+    let rows = rig.store.events();
+    let rows = rows
+        .iter()
+        .filter(|e| matches!(e, Event::PrintProgressed { .. }));
+    assert_eq!(rows.count(), 1);
+
+    // The print is gone when the server is back, and the printer says nothing about it.
+    let mgr = rig.reopen().await;
+    mgr.observe_status(rig.printer().set(PrinterState::Idle, None), Ts::now())
+        .await
+        .unwrap();
+    assert_eq!(mgr.get(&id).await.unwrap().state, Failed);
+    close(left(&mgr, &spool.id).await, 1000.0 - 42.5 * 0.6);
+}
+
+#[tokio::test]
+async fn a_status_about_another_file_says_nothing_about_this_print() {
+    let rig = Rig::new().await;
+    let (spool, id) = layered_run(&rig).await;
+    let mut old = on_layer(&rig, PrinterState::Printing, 4);
+    old.job_file = Some("something-else.gcode".into());
+    observe(&rig, old).await;
+    rig.printer().set(PrinterState::Idle, None);
+    rig.mgr.cancel(&id, Actor::Person).await.unwrap();
+    // Unknown is logged as unknown, not as zero, and nothing is guessed.
+    assert_eq!(left(&rig.mgr, &spool.id).await, 1000.0);
+    assert_eq!(uses(&rig)[0].basis, UseBasis::Unknown);
+    assert_eq!(uses(&rig)[0].grams, None);
+    let h = rig.mgr.spool_history(&spool.id).await.unwrap();
+    assert_eq!(h.unknown_prints, 1);
+}
+
+#[tokio::test]
+async fn use_is_logged_without_a_spool_and_a_queued_print_uses_nothing() {
+    let rig = Rig::new().await;
+    start_layered(&rig).await;
+    observe(&rig, on_layer(&rig, PrinterState::Finished, 4)).await;
+    assert_eq!(uses(&rig).len(), 1);
+    assert_eq!(uses(&rig)[0].spool_id, None);
+    assert_eq!(uses(&rig)[0].grams, Some(42.5));
+
+    let waiting = rig.file().await;
+    rig.mgr.cancel(&waiting.id, Actor::Agent).await.unwrap();
+    assert_eq!(uses(&rig).len(), 1);
+}
+
+#[tokio::test]
+async fn a_weight_set_by_hand_replaces_the_estimate() {
+    let rig = Rig::new().await;
+    let (spool, id) = layered_run(&rig).await;
+    let set = |g: f32| {
+        rig.mgr
+            .set_spool_weight(&spool.id, g, Some(" scale ".into()), Actor::Person)
+    };
+    let why = refused(set(500.0).await);
+    assert!(why.contains("after the print ends"), "{why}");
+    observe(&rig, on_layer(&rig, PrinterState::Finished, 4)).await;
+    assert_eq!(state_of(&rig, &id).await, Done);
+
+    for bad in [-1.0, 1000.5, f32::NAN, f32::INFINITY] {
+        refused(set(bad).await);
+    }
+    assert_eq!(set(640.0).await.unwrap().remaining_g, 640.0);
+    not_found(
+        rig.mgr
+            .set_spool_weight(&SpoolId::new(), 1.0, None, Actor::Person)
+            .await,
+    );
+    assert_eq!(left(&*rig.reopen().await, &spool.id).await, 640.0);
+
+    // The next print counts from the new figure.
+    start_layered(&rig).await;
+    observe(&rig, on_layer(&rig, PrinterState::Printing, 1)).await;
+    let mut stopped = on_layer(&rig, PrinterState::Finished, 1);
+    stopped.job_cancelled = true;
+    observe(&rig, stopped).await;
+    rig.mgr.load_spool(&spool.id, None).await.unwrap();
+    rig.mgr.remove_spool(&spool.id).await.unwrap();
+
+    // The log tells the whole story, also of a removed spool.
+    let h = rig.mgr.spool_history(&spool.id).await.unwrap();
+    let balances: Vec<f32> = h.entries.iter().map(|e| e.remaining_g).collect();
+    for (got, want) in balances
+        .iter()
+        .zip([1000.0, 1000.0, 957.5, 640.0, 635.75, 635.75, 635.75])
+    {
+        close(*got, want);
+    }
+    assert_eq!(balances.len(), 7);
+    assert_eq!(
+        h.entries[3].change,
+        SpoolChange::Weighed {
+            previous_g: 957.5,
+            note: Some("scale".into()),
+            by: Actor::Person
+        }
+    );
+    assert_eq!(h.entries[6].change, SpoolChange::Removed);
+    close(h.recalculated_g, 635.75);
+    assert_eq!(h.unknown_prints, 0);
+    not_found(rig.mgr.spool_history(&SpoolId::new()).await);
+}
+
+#[tokio::test]
+async fn a_history_recalculates_wrong_grams_and_keeps_them_when_the_file_is_gone() {
+    use physical_store::EventStore;
+    let rig = Rig::new().await;
+    let (spool, id) = layered_run(&rig).await;
+    rig.mgr.cancel(&id, Actor::Person).await.unwrap();
+    // A row whose grams were worked out badly, with the right facts next to them.
+    let request_id = start_layered(&rig).await;
+    let usage = PrintUse {
+        request_id: request_id.clone(),
+        device_id: rig.printer().id(),
+        spool_id: Some(spool.id.clone()),
+        reach: PrintReach {
+            layer: Some(2),
+            total_layers: Some(4),
+            progress: Some(0.9),
+        },
+        basis: UseBasis::Layer,
+        grams: Some(40.0),
+    };
+    rig.store
+        .append(
+            &StreamId::PrintRequest(request_id),
+            vec![Event::PrintFilamentUsed { usage }],
+        )
+        .await
+        .unwrap();
+    let h = rig.mgr.spool_history(&spool.id).await.unwrap();
+    close(h.spool.remaining_g, 960.0);
+    close(h.recalculated_g, 1000.0 - 42.5 * 0.3);
+
+    let sha = rig.mgr.get(&id).await.unwrap().gcode.sha256;
+    rig.blobs.tamper(&sha, b"damaged");
+    let h = rig.mgr.spool_history(&spool.id).await.unwrap();
+    close(h.recalculated_g, 960.0);
+}
+
+#[tokio::test]
+async fn stopped_prints_of_an_old_log_are_worked_out_from_the_printers_last_status() {
+    use physical_store::EventStore;
+    for told in [true, false] {
+        let rig = Rig::new().await;
+        let (spool, id) = layered_run(&rig).await;
+        // What an older server wrote: the printer stopped, and the print moved on without a word about filament.
+        let mut status = on_layer(&rig, PrinterState::Finished, 2);
+        status.job_cancelled = true;
+        status.job_file = told.then(|| "bracket.gcode".into());
+        rig.store
+            .append(
+                &StreamId::PrintRequest(id.clone()),
+                vec![
+                    Event::DeviceStateChanged { status },
+                    Event::PrintRequestMoved {
+                        request_id: id,
+                        to: Cancelled,
+                        reason: Some("stopped on the printer".into()),
+                        by: Actor::System,
+                    },
+                    Event::FilamentUsed {
+                        spool_id: spool.id.clone(),
+                        grams: 10.0,
+                        request_id: None,
+                    },
+                ],
+            )
+            .await
+            .unwrap();
+        let mgr = rig.reopen().await;
+        close(left(&mgr, &spool.id).await, 990.0);
+        let h = mgr.spool_history(&spool.id).await.unwrap();
+        close(
+            h.recalculated_g,
+            if told { 990.0 - 42.5 * 0.3 } else { 990.0 },
+        );
+        assert_eq!(h.unknown_prints, if told { 0 } else { 1 });
+    }
 }
 
 #[tokio::test]

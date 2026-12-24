@@ -62,7 +62,8 @@ prints/
       after-print.jpg            once it was over
 ```
 
-`print.md` has the result, printer, filament, weight, estimated time, size and settings. When you tell an agent how the
+`print.md` has the result, printer, filament, weight, estimated time, size and settings, and for a print that ended
+early about how much filament it used. When you tell an agent how the
 part came out, it adds that too (`record_observation` with the print's id). The server only ever adds to the end of the
 file, so your own notes stay.
 

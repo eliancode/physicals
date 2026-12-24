@@ -13,7 +13,7 @@
 //! changes shape additively and wants to say so) next to the JSON body.
 
 use crate::device::{DeviceInfo, DeviceStatus};
-use crate::filament::Spool;
+use crate::filament::{PrintReach, PrintUse, Spool};
 use crate::ids::*;
 use crate::printing::{PrintRequest, PrintRequestState, ScheduledStart};
 use schemars::JsonSchema;
@@ -71,6 +71,12 @@ pub enum Event {
         reason: String,
     },
 
+    /// How far a running print is, logged every few percent, so that a restart of the server does not lose it.
+    PrintProgressed {
+        request_id: PrintRequestId,
+        reach: PrintReach,
+    },
+
     // ---- filament -----------------------------------------------------------------------------------------
     SpoolAdded {
         spool: Spool,
@@ -79,11 +85,26 @@ pub enum Event {
         spool_id: SpoolId,
         device_id: Option<DeviceId>,
     },
-    /// Grams used, deducted from the spool. `request_id` ties it to a print.
+    /// Only in logs from before 2026-12-24: the sliced weight of a finished print, deducted from the spool.
     FilamentUsed {
         spool_id: SpoolId,
         grams: f32,
         request_id: Option<PrintRequestId>,
+    },
+    /// What a print used, however it ended. Written just before the print moves to its last state, also when no spool
+    /// is recorded in the printer. The grams are deducted from the spool.
+    PrintFilamentUsed {
+        usage: PrintUse,
+    },
+    /// The grams left on a spool were set by hand, replacing the estimate.
+    SpoolWeighed {
+        spool_id: SpoolId,
+        remaining_g: f32,
+        /// The balance it replaced.
+        previous_g: f32,
+        /// How it was found, in the person's words.
+        note: Option<String>,
+        by: Actor,
     },
     SpoolRemoved {
         spool_id: SpoolId,

@@ -25,6 +25,8 @@ pub fn router() -> Router<AppState> {
         // filament
         .route("/spools", get(printing::spools).post(printing::add_spool))
         .route("/spools/{id}/load", post(printing::load_spool))
+        .route("/spools/{id}/weight", post(printing::set_spool_weight))
+        .route("/spools/{id}/history", get(printing::spool_history))
         .route("/spools/{id}", delete(printing::remove_spool))
         // files and live updates
         .route("/blobs/{sha256}", get(blobs::get))

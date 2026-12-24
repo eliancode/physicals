@@ -76,7 +76,12 @@ pub struct PrintRecord {
     pub preset: PresetRecord,
     /// The slicer settings the requester gave, name → value. Not a diff against the preset.
     pub settings_changed: BTreeMap<String, String>,
+    /// The sliced weight of the whole print.
     pub weight_g: f32,
+    /// What it used, an estimate when it ended early. Null when that is not known, and in lines written before it was
+    /// kept.
+    #[serde(default)]
+    pub used_g: Option<f32>,
     pub print_time_s: PrintTimeRecord,
     /// Bounding box of the part, `[x, y, z]` in mm. Null: a print request does not keep it.
     pub size_mm: Option<[f32; 3]>,
@@ -170,6 +175,7 @@ impl PrintRecord {
             },
             settings_changed: req.summary.settings.clone(),
             weight_g: req.summary.weight_g,
+            used_g: None,
             print_time_s: PrintTimeRecord {
                 estimated: req.summary.time_s,
                 actual: None,
@@ -526,6 +532,9 @@ fn print_markdown(p: &PrintRecord) -> String {
     let filament: Vec<String> = filament.into_iter().flatten().collect();
     rows.push(("Filament", filament.join(", ")));
     rows.push(("Weight", format!("{:.1} g", p.weight_g)));
+    if let Some(used) = p.used_g.filter(|_| p.outcome != PrintOutcome::Done) {
+        rows.push(("Filament used", format!("about {used:.1} g")));
+    }
     rows.push((
         "Estimated time",
         format!("{} min", p.print_time_s.estimated.div_ceil(60)),
