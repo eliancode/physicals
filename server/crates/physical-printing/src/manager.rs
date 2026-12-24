@@ -10,7 +10,7 @@ use physical_store::{BlobStore, EventStore, StoreError};
 use physical_types::api::v1::{AddSpool, DeviceAvailability, QueueView};
 use physical_types::device::PrinterState;
 use physical_types::event::{Actor, Event};
-use physical_types::filament::Spool;
+use physical_types::filament::{PrintReach, Spool, SpoolHistory};
 use physical_types::printing::{PrintRequest, PrintRequestState, PrintSummary, ScheduledStart};
 use physical_types::*;
 use sha2::{Digest, Sha256};
@@ -76,6 +76,8 @@ pub(crate) struct DeviceRuntime {
     pub offline_since: Option<Ts>,
     pub offline_warned: bool,
     pub last_progress: Option<f32>,
+    /// The furthest the current print was seen.
+    pub reach: PrintReach,
     /// Seen preparing/printing/paused/busy since the current job started.
     pub saw_active: bool,
     /// The last report showed a job on the printer (preparing, printing or paused).
@@ -341,7 +343,11 @@ impl PrintManager {
         .await
     }
 
-    fn request_for_move(&self, id: &PrintRequestId, to: PrintRequestState) -> Result<PrintRequest> {
+    pub(crate) fn request_for_move(
+        &self,
+        id: &PrintRequestId,
+        to: PrintRequestState,
+    ) -> Result<PrintRequest> {
         let st = self.lock_state();
         let r = st
             .requests
@@ -357,7 +363,7 @@ impl PrintManager {
     }
 
     /// Fetch a blob and check it is byte for byte what its reference says.
-    async fn fetch_verified(&self, blob: &BlobRef) -> Result<Bytes> {
+    pub(crate) async fn fetch_verified(&self, blob: &BlobRef) -> Result<Bytes> {
         let data = self.blobs.get(&blob.sha256).await.map_err(store_err)?;
         if !sha256_hex(&data).eq_ignore_ascii_case(&blob.sha256) {
             return refused(format!(
@@ -850,6 +856,7 @@ impl PrintManager {
         let mut rt = self.lock_runtime();
         let r = rt.entry(device_id.clone()).or_default();
         r.last_progress = None;
+        r.reach = PrintReach::default();
         r.saw_active = false;
     }
 }
@@ -1067,29 +1074,33 @@ impl PrintService for PrintManager {
                 r.state
             ));
         }
-        let mut reason = None;
         if r.state == PrintRequestState::Running {
-            reason = Some("stopped while running".to_string());
+            let mut reason = "stopped while running".to_string();
             match self.devices.get(&r.device_id) {
                 Some(device) => {
+                    // Before the stop, which may reset what the printer counts.
+                    if let Ok(status) = device.status().await {
+                        self.note_reach(&r, &status);
+                    }
                     if let Err(e) = device.stop().await {
                         tracing::warn!(request = %id, "printer did not confirm stop: {e}");
-                        reason = Some(format!(
+                        reason = format!(
                             "cancelled on the server, but the printer did not confirm the stop \
                              ({e}); check the printer"
-                        ));
+                        );
                     }
                 }
                 None => {
-                    reason = Some(
-                        "cancelled on the server, but the printer is no longer registered; check the printer"
-                            .into(),
-                    );
+                    reason = "cancelled on the server, but the printer is no longer registered; check the printer"
+                        .into();
                 }
             }
+            self.end_run(&r, PrintRequestState::Cancelled, Some(reason), by)
+                .await?;
+        } else {
+            self.move_to(id, PrintRequestState::Cancelled, None, by)
+                .await?;
         }
-        self.move_to(id, PrintRequestState::Cancelled, reason, by)
-            .await?;
         self.get(id).await
     }
 
@@ -1327,6 +1338,60 @@ impl PrintService for PrintManager {
             self.commit(StreamId::Spool(id), vec![event]).await?;
         }
         Ok(())
+    }
+
+    async fn set_spool_weight(
+        &self,
+        spool_id: &SpoolId,
+        remaining_g: f32,
+        note: Option<String>,
+        by: Actor,
+    ) -> Result<Spool> {
+        let _g = self.cmd.lock().await;
+        let previous_g = {
+            let st = self.lock_state();
+            let spool = st
+                .spools
+                .get(spool_id)
+                .ok_or_else(|| PrintError::NotFound(format!("spool {spool_id}")))?;
+            if !(0.0..=spool.initial_g).contains(&remaining_g) {
+                return refused(format!(
+                    "{remaining_g} g cannot be left on a spool that had {} g when new; give the filament alone, \
+                     without the weight of the empty spool",
+                    spool.initial_g
+                ));
+            }
+            // The whole print is deducted when it ends, also the part that was already off the scale.
+            if let Some(d) = &spool.loaded_in
+                && let Some(active) = st.active_on(d)
+            {
+                return refused(format!(
+                    "print request {} is {:?} with this spool; set its weight after the print ends",
+                    active.id, active.state
+                ));
+            }
+            spool.remaining_g
+        };
+        self.commit(
+            StreamId::Spool(spool_id.clone()),
+            vec![Event::SpoolWeighed {
+                spool_id: spool_id.clone(),
+                remaining_g,
+                previous_g,
+                note: note.map(|n| n.trim().to_string()).filter(|n| !n.is_empty()),
+                by,
+            }],
+        )
+        .await?;
+        self.lock_state()
+            .spools
+            .get(spool_id)
+            .cloned()
+            .ok_or_else(|| PrintError::NotFound(format!("spool {spool_id}")))
+    }
+
+    async fn spool_history(&self, spool_id: &SpoolId) -> Result<SpoolHistory> {
+        self.history_of(spool_id).await
     }
 
     async fn remove_spool(&self, spool_id: &SpoolId) -> Result<()> {

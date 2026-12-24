@@ -4,7 +4,7 @@
 use physical_types::api::v1::*;
 use physical_types::api::{Health, VersionsResponse};
 use physical_types::event::{Event, StoredEvent};
-use physical_types::filament::Spool;
+use physical_types::filament::{Spool, SpoolHistory};
 use physical_types::printing::PrintRequest;
 use physical_types::{BlobRef, StreamId};
 use schemars::JsonSchema;
@@ -26,6 +26,8 @@ struct ApiSchema {
     device_view: DeviceView,
     start_print: StartPrint,
     add_spool: AddSpool,
+    set_spool_weight: SetSpoolWeight,
+    spool_history: SpoolHistory,
     queue_view: QueueView,
     spool_list: SpoolList,
     device_list: crate::v1::types::DeviceList,

@@ -10,9 +10,9 @@ use crate::state::AppState;
 use axum::Json;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
-use physical_types::api::v1::{AddSpool, QueueView, SpoolList, StartPrint};
+use physical_types::api::v1::{AddSpool, QueueView, SetSpoolWeight, SpoolList, StartPrint};
 use physical_types::event::Actor;
-use physical_types::filament::Spool;
+use physical_types::filament::{Spool, SpoolHistory};
 use physical_types::printing::PrintRequest;
 use physical_types::{DeviceId, PrintRequestId, SpoolId};
 use std::collections::HashSet;
@@ -127,6 +127,30 @@ pub async fn load_spool(
     }
     s.printing.load_spool(&SpoolId::from(id), device_id).await?;
     Ok(StatusCode::NO_CONTENT)
+}
+
+pub async fn set_spool_weight(
+    State(s): State<AppState>,
+    Path(id): Path<String>,
+    ApiJson(body): ApiJson<SetSpoolWeight>,
+) -> ApiResult<Json<Spool>> {
+    let spool = s
+        .printing
+        .set_spool_weight(
+            &SpoolId::from(id),
+            body.remaining_g,
+            body.note,
+            Actor::Person,
+        )
+        .await?;
+    Ok(Json(spool))
+}
+
+pub async fn spool_history(
+    State(s): State<AppState>,
+    Path(id): Path<String>,
+) -> ApiResult<Json<SpoolHistory>> {
+    Ok(Json(s.printing.spool_history(&SpoolId::from(id)).await?))
 }
 
 pub async fn remove_spool(

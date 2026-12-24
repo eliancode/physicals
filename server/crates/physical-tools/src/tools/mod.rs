@@ -107,6 +107,8 @@ pub fn standard_registry(deps: ToolDeps) -> ToolRegistry {
         Arc::new(manage::RemoveFromQueue::new(&deps)),
         Arc::new(filament::AddSpoolTool::new(&deps)),
         Arc::new(filament::LoadSpool::new(&deps)),
+        Arc::new(filament::SetSpoolWeight::new(&deps)),
+        Arc::new(filament::SpoolHistoryTool::new(&deps)),
         Arc::new(filament::RemoveSpool::new(&deps)),
         Arc::new(preview::PreviewData::new(&deps)),
         Arc::new(feedback::FileFeedback::new(&deps)),
@@ -179,7 +181,7 @@ mod tests {
     use physical_types::permissions::{Capability, PermissionMode};
 
     /// Every standard tool and the capability it must need, in name order. A new tool must be added here on purpose.
-    const EXPECTED: [(&str, Capability); 36] = [
+    const EXPECTED: [(&str, Capability); 38] = [
         ("add_spool", Capability::ManageFilament),
         ("cad_build", Capability::RunCad),
         ("cad_inspect", Capability::RunCad),
@@ -208,11 +210,13 @@ mod tests {
         ("remove_spool", Capability::ManageFilament),
         ("reorder_queue", Capability::RequestPrint),
         ("run_simulation", Capability::Simulate),
+        ("set_spool_weight", Capability::ManageFilament),
         ("show_card", Capability::ReadDevices),
         ("show_simulation", Capability::ReadWorkspace),
         ("simulation_status", Capability::ReadWorkspace),
         ("simulator_info", Capability::ReadWorkspace),
         ("slice_model", Capability::Slice),
+        ("spool_history", Capability::ReadDevices),
         ("start_print", Capability::StartPrint),
         ("uninstall_simulator", Capability::Simulate),
         ("unschedule_print", Capability::RequestPrint),
@@ -262,6 +266,7 @@ mod tests {
             "printer_status",
             "queue_status",
             "list_filament",
+            "spool_history",
             "list_presets",
             "cad_inspect",
             "cad_look",

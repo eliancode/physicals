@@ -123,7 +123,8 @@ The printer's current status. An unreachable printer is a normal answer, `"state
 
 Use `busy` for a file transfer that does not start a print. For a job stopped on the printer, send `state: "finished"`
 with `job_cancelled: true`. Without that flag the server treats `finished` as success and deducts the full estimated
-weight from the loaded spool.
+weight from the loaded spool. For a print that ends early it deducts what the G-code uses up to the furthest `layer` you
+reported, so send `layer` and `total_layers` if the printer has them. With only `progress` the figure is rough.
 
 ### `upload`
 

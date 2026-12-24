@@ -35,7 +35,8 @@ the model and scrub through its layers in the chat, and nothing prints until you
   [13 safety checks](docs/safety.md#the-layers). Every start, cancel and camera call asks you first.
 - **A queue that waits for a clear bed.** Line prints up, reorder them or give one a start time. Finishing one print
   never starts the next.
-- **Filament tracking.** Spool balances update when each job ends.
+- **Filament tracking.** Spool balances update when each job ends, also when it is stopped part-way. Everything behind a
+  balance is logged, so it can be worked out again.
 - **An optional print log.** Keep a [record of each print, with photos](docs/print-log.md), in a folder on your own
   computer. It's off by default, and nobody else gets it.
 - **Simulation.** When a question needs it, the agent can install one of
@@ -186,7 +187,7 @@ The [safety model](docs/safety.md) covers the details and
 | Manage the queue | `file_print_request`, `queue_status`, `reorder_queue`, `remove_from_queue`, `unschedule_print` |
 | Show you something | `show_card` (queue, printers, filament, model or design) |
 | Control the printer | `start_print`, `cancel_print`, `printer_snapshot`, `export_time_lapse` |
-| Track filament | `list_filament`, `add_spool`, `load_spool`, `remove_spool` |
+| Track filament | `list_filament`, `add_spool`, `load_spool`, `set_spool_weight`, `spool_history`, `remove_spool` |
 | Simulate | `list_simulators`, `simulator_info`, `install_simulator`, `uninstall_simulator`, `run_simulation`, `simulation_status`, `cancel_simulation`, `clean_simulator_cache` |
 | Show a simulation result | `show_simulation` |
 | Remember the physical world | `recall_observations`, `record_observation` |

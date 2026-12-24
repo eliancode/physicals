@@ -419,6 +419,19 @@ async fn spools_add_load_delete() {
     );
     assert!(h.get("/v1/spools").await.json()["spools"][0]["loaded_in"].is_null());
 
+    let weight = format!("/v1/spools/{id}/weight");
+    let r = h.post(&weight, json!({"remaining_g": 640.0})).await;
+    assert_eq!(r.status, StatusCode::OK);
+    assert_eq!(r.json()["remaining_g"], 640.0);
+    h.post(&weight, json!({"remaining_g": 1200.0}))
+        .await
+        .assert_error(StatusCode::CONFLICT, "refused");
+    let r = h.get(&format!("/v1/spools/{id}/history")).await;
+    assert_eq!(r.json()["recalculated_g"], 640.0);
+    h.get("/v1/spools/nope/history")
+        .await
+        .assert_error(StatusCode::NOT_FOUND, "not_found");
+
     assert_eq!(
         h.call(Method::DELETE, &format!("/v1/spools/{id}"), None)
             .await

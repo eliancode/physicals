@@ -65,6 +65,8 @@ app); see [safety.md](../../docs/safety.md).
 | GET | `/v1/spools` | | `{spools: [Spool]}` |
 | POST | `/v1/spools` | `{material, color, brand?, diameter_mm?, initial_g}` | `201` `Spool`; `422 invalid_spool` |
 | POST | `/v1/spools/{id}/load` | `{device_id?}` (optional) | `204`; omit `device_id` to unload |
+| POST | `/v1/spools/{id}/weight` | `{remaining_g, note?}` | `200` `Spool`; `409 refused` while a print runs from it, or for more than it had when new |
+| GET | `/v1/spools/{id}/history` | | `SpoolHistory`: every logged change and the balance worked out again; also for a removed spool |
 | DELETE | `/v1/spools/{id}` | | `204` |
 
 ### Blobs
@@ -117,7 +119,7 @@ Tools (registered in `crates/physical-tools/src/tools/mod.rs`): `physical_briefi
 `cad_inspect`, `cad_look`, `slice_model`, `file_print_request`,
 `preview_data` (app-only), the print-control and filament tools (`start_print`, `unschedule_print`,
 `cancel_print`, `reorder_queue`, `remove_from_queue`, `add_spool`, `load_spool`,
-`remove_spool`), feedback (`file_feedback`, `list_feedback`), and the memory of the physical world (`record_observation`,
+`set_spool_weight`, `spool_history`, `remove_spool`), feedback (`file_feedback`, `list_feedback`), and the memory of the physical world (`record_observation`,
 `recall_observations`). Each call is checked against `[permissions]` before it
 runs. Tools take absolute paths inside the `roots` folders only.
 

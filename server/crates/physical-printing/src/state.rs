@@ -7,7 +7,7 @@
 
 use physical_types::device::PrinterState;
 use physical_types::event::{Event, StoredEvent};
-use physical_types::filament::Spool;
+use physical_types::filament::{PrintReach, Spool};
 use physical_types::printing::{PrintRequest, PrintRequestState, ScheduledStart};
 use physical_types::*;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -20,6 +20,8 @@ pub(crate) struct State {
     pub spools: BTreeMap<SpoolId, Spool>,
     /// Confirmed later starts, one per printer. Only ever for a request that is `Queued`.
     pub scheduled: BTreeMap<DeviceId, ScheduledStart>,
+    /// How far each running print was when that was last logged.
+    pub reached: BTreeMap<PrintRequestId, PrintReach>,
     /// The last printer state that was logged per device (changes only, never progress ticks).
     pub device_states: HashMap<DeviceId, PrinterState>,
     /// Highest `seq` applied; makes `apply` idempotent.
@@ -67,6 +69,9 @@ impl State {
                     let from = r.state;
                     r.state = *to;
                     r.updated = row.ts;
+                    if to.is_terminal() {
+                        self.reached.remove(request_id);
+                    }
                     // `reason` is why it ended badly, or why a start did not happen; a new start clears it.
                     let not_started =
                         from == PrintRequestState::Armed && *to == PrintRequestState::Queued;
@@ -113,6 +118,9 @@ impl State {
             Event::PrintStartUnscheduled { device_id, .. } => {
                 self.scheduled.remove(device_id);
             }
+            Event::PrintProgressed { request_id, reach } => {
+                self.reached.insert(request_id.clone(), *reach);
+            }
             Event::SpoolAdded { spool } => {
                 self.spools.insert(spool.id.clone(), spool.clone());
             }
@@ -134,9 +142,19 @@ impl State {
             }
             Event::FilamentUsed {
                 spool_id, grams, ..
+            } => self.deduct(spool_id, *grams),
+            Event::PrintFilamentUsed { usage } => {
+                if let (Some(spool_id), Some(grams)) = (&usage.spool_id, usage.grams) {
+                    self.deduct(spool_id, grams);
+                }
+            }
+            Event::SpoolWeighed {
+                spool_id,
+                remaining_g,
+                ..
             } => {
                 if let Some(s) = self.spools.get_mut(spool_id) {
-                    s.remaining_g = (s.remaining_g - grams.max(0.0)).max(0.0);
+                    s.remaining_g = *remaining_g;
                 }
             }
             Event::SpoolRemoved { spool_id } => {
@@ -147,6 +165,12 @@ impl State {
                     .insert(status.device_id.clone(), status.state);
             }
             _ => {}
+        }
+    }
+
+    fn deduct(&mut self, spool_id: &SpoolId, grams: f32) {
+        if let Some(s) = self.spools.get_mut(spool_id) {
+            s.remaining_g = (s.remaining_g - grams.max(0.0)).max(0.0);
         }
     }
 
