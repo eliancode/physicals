@@ -1,7 +1,7 @@
 //! Each check is shown to pass on a realistic OrcaSlicer file for the CC2 and to fail on a copy broken in the one way
 //! it is about.
 
-use physical_gcode::{GcodeReport, analyze, measure, names};
+use physical_gcode::{GcodeReport, analyze, filament_by_layer, measure, names};
 use physical_types::device::PrinterProfile;
 
 const GOOD: &str = include_str!("fixtures/cube_cc2_pla.gcode");
@@ -613,4 +613,29 @@ fn center_origin_beds_and_flashforge_firmware_wrapping_are_checked() {
         failed(&analyze(&no_nozzle_off, &ad5m, "PLA")),
         vec![names::HEATERS_OFF_AT_END]
     );
+}
+
+#[test]
+fn filament_is_spread_over_the_layers_the_printer_counts() {
+    let cube = filament_by_layer(GOOD);
+    let at = |l| cube.through(l, Some(20)).unwrap();
+    // What no layer explains (loading and the purge line) is used before the first one.
+    assert!(at(0) > 0.0 && at(0) < at(1), "{} {}", at(0), at(1));
+    assert!((1..=20).all(|l| at(l) > at(l - 1)));
+    assert!((at(20) - 1.0).abs() < 1e-6);
+    assert_eq!(at(99), at(20));
+    // Every layer of the cube is the same, so the layers in between are a straight line.
+    let half = (at(1) + at(20)) / 2.0;
+    assert!((at(10) + at(11) - 2.0 * half).abs() < 0.02);
+
+    // The slicer tells the printer 20 layers but marks 21. The solid floor takes most of the filament: neither the layer
+    // number nor the slicer's own progress (57% before the first layer) says so. Counted by hand from the file.
+    let vase = filament_by_layer(VASE);
+    for (layer, share) in [(0, 0.21), (3, 0.72), (10, 0.83), (20, 0.99)] {
+        let got = vase.through(layer, Some(20)).unwrap();
+        assert!((got - share).abs() < 0.01, "{layer}: {got}");
+    }
+    // A printer that counts something else is not believed.
+    assert_eq!(vase.through(10, Some(300)), None);
+    assert_eq!(filament_by_layer("G28\n").through(1, None), None);
 }

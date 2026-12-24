@@ -41,6 +41,9 @@ pub(crate) struct Thermal {
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Scan {
     pub layers: Vec<Layer>,
+    /// Filament of the part after each layer marker, which is how printers count layers. By `layers` when the file has
+    /// no markers.
+    pub marked_filament_mm: Vec<f64>,
     /// Spiral vase only: the biggest climb between two moves inside one turn. 0 when every layer is flat.
     pub max_climb: f64,
     pub heat: Vec<Heat>,
@@ -323,6 +326,11 @@ pub(crate) fn scan(text: &str) -> Scan {
                                 1 => nz,
                                 k => nz - s.layers[k - 2].z,
                             };
+                            let layer = if has_markers { block } else { s.layers.len() };
+                            if s.marked_filament_mm.len() < layer {
+                                s.marked_filament_mm.resize(layer, 0.0);
+                            }
+                            s.marked_filament_mm[layer - 1] += de;
                             let l = s.layers.last_mut().expect("a layer was just pushed");
                             l.path_mm += path;
                             l.filament_mm += de;

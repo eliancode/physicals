@@ -71,6 +71,16 @@ pub mod v1 {
         pub initial_g: f32,
     }
 
+    /// The person says how much filament is left on a spool.
+    #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
+    pub struct SetSpoolWeight {
+        /// Grams of filament, without the spool itself.
+        pub remaining_g: f32,
+        /// How it was found, e.g. "weighed".
+        #[serde(default)]
+        pub note: Option<String>,
+    }
+
     #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
     pub struct QueueView {
         /// Requests waiting to print, in print order.
