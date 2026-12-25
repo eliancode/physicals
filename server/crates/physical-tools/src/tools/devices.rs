@@ -172,7 +172,7 @@ impl Tool for PrinterStatus {
 }
 
 /// The printer a tool call means: the one named by `device_id`, or the only one when it is left out.
-fn pick_device(
+pub(super) fn pick_device(
     devices: &dyn DeviceLookup,
     device_id: Option<String>,
     purpose: &str,

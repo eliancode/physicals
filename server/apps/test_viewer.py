@@ -415,6 +415,61 @@ class Viewer(unittest.TestCase):
         )
         self.assertEqual(self.posts, [])
 
+    def print_now(self, **more):
+        return {
+            "device_id": "a", "printer": "Printer", "state": "printing", "file": "knob.gcode", "title": "Knob",
+            "request_id": "1", "request_state": "running", "percent": 40, "layer": 2, "total_layers": 5,
+            "remaining_s": 720, "at": "2026-12-24T21:00:00+01:00",
+            "viewer": {"kind": "print", "data_tool": "preview_data"}, **more,
+        }  # fmt: skip
+
+    def poll(self, **more):
+        self.snapshot = self.print_now(**more)
+        self.app.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+
+    def test_a_running_print_is_live_and_ends_as_its_request_did(self):
+        layers = [
+            {"index": i, "z": (i + 1) / 5, "paths": [{"t": "wall", "pts": [0, 0, 1, 0, 1, 1]}]} for i in range(5)
+        ]
+        self.snapshot = self.print_now()
+        self.result("print", [{"layer_count": 5, "layers": layers}], **self.print_now())
+        card = self.app.locator("#cards")
+        expect(card).to_contain_text("40%")
+        expect(card).to_contain_text("12 min left")
+        expect(card).to_contain_text("Layer 2 / 5")
+        expect(card).not_to_contain_text("As of")
+        expect(self.app.locator("#view canvas")).to_be_visible(timeout=15000)
+        expect(self.app.locator("#progress")).to_be_hidden(timeout=15000)
+        expect(self.app.locator("#controls")).to_be_hidden()
+
+        self.poll(percent=97, layer=5, remaining_s=0)
+        expect(card).to_contain_text("Almost done")
+        self.poll(state="offline", file=None, percent=None)
+        expect(self.app.locator("#status")).to_have_text("Offline")
+        expect(card).to_contain_text("97%")
+        # The printer is idle a moment before the server has settled the request.
+        idle = {"state": "idle", "file": None, "percent": None, "layer": None}
+        self.poll(**idle)
+        expect(card).to_contain_text("97%")
+        self.poll(**idle, request_state="done")
+        expect(self.app.locator("#status")).to_have_text("Finished")
+        expect(card).to_contain_text("100%")
+        self.assertEqual(self.posts, [])
+
+    def test_a_print_the_server_did_not_start_shows_numbers_and_just_ends(self):
+        self.snapshot = None
+        sc = self.print_now(request_id=None, request_state=None, viewer={"kind": "print"})
+        self.page.evaluate(
+            "structuredContent => notify('tool-result', {structuredContent})", sc
+        )
+        card = self.app.locator("#cards")
+        expect(card).to_contain_text("As of")
+        expect(card).to_contain_text("No layers to show")
+        expect(self.app.locator("#viewWrap")).to_be_hidden()
+        self.poll(state="idle", file=None, viewer={"kind": "print"})
+        expect(self.app.locator("#status")).to_have_text("Ended")
+        expect(card).to_contain_text("40%")
+
     def test_live_host_appearance_preserves_the_open_schedule(self):
         self.result("queue")
         expect(self.app.locator("#status")).to_have_text("Live")

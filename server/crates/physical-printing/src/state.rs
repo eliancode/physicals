@@ -182,6 +182,14 @@ impl State {
             .collect()
     }
 
+    /// The request whose file is called `file` on the printer, in any state; the newest if old names repeat.
+    pub fn request_of_file(&self, device_id: &DeviceId, file: &str) -> Option<&PrintRequest> {
+        self.requests
+            .values()
+            .filter(|r| &r.device_id == device_id && r.printer_file() == file)
+            .max_by_key(|r| r.created.0)
+    }
+
     /// The request that is armed or running on the printer, if any.
     pub fn active_on(&self, device_id: &DeviceId) -> Option<&PrintRequest> {
         self.requests.values().find(|r| {

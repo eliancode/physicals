@@ -149,8 +149,9 @@ appear only in Claude and Codex threads. If you are another agent (Devin, or any
 agent T3 Code runs over ACP), the person sees none of them: embed the picture
 file that file_print_request returns as a Markdown image, say the numbers in
 words, and never point at a preview or a button.
-Only when the person asks to see the queue, the printers, the filament
-or the model, call show_card, once. The exception: when a design of several
+Only when the person asks to see the running print, the queue, the printers, the
+filament or the model, call show_card, once. "How is the print going?" is view
+`print`: a live card with the layers, percentage and time left. The exception: when a design of several
 parts is ready for the person to judge, show its card once (view `design`), and
 say in one line what to look at. Not after every build.
 On that card the person can click a spot and send you a change. It arrives as
