@@ -361,6 +361,17 @@ impl PrintService for FakePrinting {
             .cloned()
             .ok_or_else(|| PrintError::NotFound(format!("print request {id}")))
     }
+    async fn request_of_file(
+        &self,
+        device_id: &DeviceId,
+        file: &str,
+    ) -> physical_printing::Result<Option<PrintRequest>> {
+        Ok(lock(&self.inner)
+            .requests
+            .values()
+            .find(|r| &r.device_id == device_id && r.printer_file() == file)
+            .cloned())
+    }
     async fn queue(&self) -> physical_printing::Result<QueueView> {
         let inner = lock(&self.inner);
         Ok(QueueView {

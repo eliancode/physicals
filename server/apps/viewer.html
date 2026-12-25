@@ -142,6 +142,9 @@ details[open]>summary:after{transform:rotate(225deg);margin-top:3px}
 .legend button[aria-pressed=false]:before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
 #zLabel{margin-right:auto}
 .device-head,.job,.spool,.device-info,.empty,.footnote{padding:11px var(--pad);border-top:1px solid var(--line)}
+.print-now{padding:12px var(--pad);display:grid;gap:7px}
+.print-now .percent{font-size:22px;line-height:26px}
+.print-now .left{font-size:14px;font-weight:500}
 .device-head{background:color-mix(in srgb,var(--subtle) 20%,transparent);gap:8px;padding-block:8px;font-size:13px}
 .device-head .icon{color:var(--muted)}
 .device-head .badge{margin-left:auto}
@@ -623,6 +626,16 @@ body.full .stage{flex:1;height:auto}
     m.color.set(rgb(typeColor[m.userData.type])).multiplyScalar(0.42 + 0.58 * m.userData.shade);
   }
 
+  // Layers that are not printed yet. Many lie behind each other, so each one is faint.
+  function ghostMat() {
+    if (!mats.ghost) {
+      mats.ghost = new T.LineBasicMaterial({ transparent: true, opacity: 0.16, depthWrite: false });
+      mats.ghost.userData = { shared: true, type: 'other', shade: 1 };
+      tintLine(mats.ghost);
+    }
+    return mats.ghost;
+  }
+
   function ensureScene() {
     if (renderer) return;
     try {
@@ -878,6 +891,7 @@ body.full .stage{flex:1;height:auto}
   function updateVisibility() {
     if (load && load.sim) return simStepChanged();
     if (load && load.design) return designPlace();
+    if (load && load.viewer.kind === 'print') return printPlace();
     var n = currentLayer(), solo = pressed($('solo'));
     var visible = false;
     // Shade lower layers to show depth, keeping the current paths in their full legend colours.
@@ -924,7 +938,7 @@ body.full .stage{flex:1;height:auto}
     curTotal = page.layer_count || layerObjs.size;
     ui.slider.max = String(max);
     if (follow) ui.slider.value = String(max);
-    ui.controls.hidden = !layerObjs.size;
+    ui.controls.hidden = !layerObjs.size || ld.viewer.kind === 'print';
     updateVisibility();
   }
 
@@ -1278,6 +1292,101 @@ body.full .stage{flex:1;height:auto}
       box.append(detail);
     });
     box.hidden = false;
+  }
+
+  // ---------- the live print card ----------
+  // What the printer's own screen shows: the part in layers, how far it is and how long it takes. `running.data` is
+  // the last reading; once the print is over it stays as it was.
+  var running = null;
+  var PRINT_TONE = { printing: 'good', finished: 'good', failed: 'bad', error: 'bad', paused: 'warn' };
+
+  // Printed layers in their path colours, the one being printed brightest, the rest a ghost.
+  function printPlace() {
+    // Printers count layers from 1. Without a layer nothing is known to be printed.
+    var now = (running && running.data.layer || 0) - 1;
+    // A tall part has hundreds of layers behind each other; a few dozen contours show its shape.
+    var every = Math.ceil(curTotal / 45);
+    layerObjs.forEach(function (lo, idx) {
+      var printed = idx <= now, contour = idx % every === 0 || idx === curTotal - 1;
+      var shade = idx === now ? 1 : Math.round(16 * idx / Math.max(now, 1)) / 20;
+      lo.group.children.forEach(function (o) {
+        o.visible = o.name !== 'travel' && (printed || (contour && o.name === 'wall'));
+        o.material = printed ? lineMat(o.name, shade) : ghostMat();
+      });
+    });
+    invalidate();
+  }
+
+  function renderPrint() {
+    var s = running.data, box = $('cards'), info = el('div', 'print-now');
+    heading('stack', s.title || s.file, s.printer);
+    var state = running.over || s.state;
+    status(words(state), PRINT_TONE[state], state === 'finished' ? 'tick' : null);
+    var head = el('div', 'row');
+    head.append(el('strong', 'grow percent', s.percent != null ? s.percent + '%' : '\u2013'));
+    // Printers count down to 0 a little before the end.
+    var left = running.over || state === 'finished' || state === 'stopped' ? '' :
+      s.remaining_s > 0 ? minutes(s.remaining_s) + ' left' : s.percent > 90 ? 'Almost done' : '';
+    if (left) head.append(el('span', 'left', left));
+    info.append(head, meter((s.percent || 0) / 100));
+    var notes = [];
+    if (s.layer != null) notes.push('Layer ' + s.layer + (s.total_layers ? ' / ' + s.total_layers : ''));
+    if (state === 'printing' && s.remaining_s > 0) {
+      notes.push('Done ' + when(new Date(Date.parse(s.at) + 1000 * s.remaining_s)).replace(/^Today, /, 'at '));
+    }
+    if (!running.over && !running.live) notes.push('As of ' + when(new Date(s.at)));
+    info.append(el('p', 'muted', notes.join(' \u00b7 ')));
+    if (!s.viewer.data_tool) info.append(el('p', 'muted', 'No layers to show: this file did not come from the queue.'));
+    box.replaceChildren(info);
+    box.hidden = false;
+  }
+
+  function takePrint(next) {
+    var old = running.data, request = next.request_state;
+    running.live = next.state !== 'offline';
+    if (next.file === old.file) {
+      running.data = next;
+    } else if (next.state === 'idle' || next.file) {
+      // The printer has let go of this job. If its request was the one running, the server knows how it ended, or
+      // will in a moment; a file started again on the printer's screen has no such record.
+      var tracked = ['armed', 'running'].includes(running.request);
+      if (tracked && ['armed', 'running'].includes(request)) return;
+      running.over = !tracked ? 'ended' : request === 'done' ? 'finished' : request;
+      if (running.over === 'finished') Object.assign(old, { percent: 100, layer: old.total_layers });
+      clearInterval(running.timer);
+    } else {
+      // Offline, or busy for a moment: keep the last numbers.
+      old.state = next.state;
+    }
+  }
+
+  async function refreshPrint() {
+    var r = running;
+    if (!r || r.over || r.reading || !QUEUE_TOKEN || document.hidden) return;
+    r.reading = true;
+    try {
+      var query = { token: QUEUE_TOKEN, device_id: r.data.device_id };
+      if (r.data.request_id) query.request_id = r.data.request_id;
+      var next = await readJson(await fetch(QUEUE_URL + '/print?' + new URLSearchParams(query)));
+      if (r !== running) return;
+      takePrint(next);
+    } catch {
+      if (r !== running) return;
+      r.live = false;
+    } finally {
+      r.reading = false;
+    }
+    renderPrint();
+    if (load && load.viewer.kind === 'print') printPlace();
+  }
+
+  function showPrint(sc) {
+    running = { data: sc, request: sc.request_state, live: false, over: '' };
+    renderPrint();
+    if (QUEUE_TOKEN) {
+      running.timer = setInterval(refreshPrint, 10000);
+      refreshPrint();
+    }
   }
 
   // ---------- the print queue card ----------
@@ -1748,7 +1857,10 @@ body.full .stage{flex:1;height:auto}
         queue.selected = null;
         renderQueue();
       }
-    } else refreshQueue();
+    } else {
+      refreshQueue();
+      refreshPrint();
+    }
   });
 
   // ---------- simulation ----------
@@ -3062,6 +3174,8 @@ body.full .stage{flex:1;height:auto}
     pause();
     clearInterval(queue.timer);
     queue = {};
+    if (running) clearInterval(running.timer);
+    running = null;
     disposeContent();
     document.body.classList.remove('gone');
     showError('');
@@ -3088,13 +3202,17 @@ body.full .stage{flex:1;height:auto}
     if (viewer.kind === 'filament') return showFilament(sc);
     if (viewer.kind === 'simulation' && viewer.data_tool) return showSimulation(p);
     if (viewer.kind === 'design' && viewer.data_tool) return showDesign(p);
-    if (!['model', 'gcode'].includes(viewer.kind) || !viewer.data_tool) {
+    if (viewer.kind === 'print') {
+      showPrint(sc);
+      if (!viewer.data_tool) return;
+    } else if (!['model', 'gcode'].includes(viewer.kind) || !viewer.data_tool) {
       showError('No preview is available for this result.');
       return;
+    } else {
+      renderSummary(sc);
+      renderChecks(sc.checks);
+      if (sc.request_id) showRequest(sc.request_id);
     }
-    renderSummary(sc);
-    renderChecks(sc.checks);
-    if (sc.request_id) showRequest(sc.request_id);
     progress('Preparing 3D preview\u2026');
     try {
       await loadRenderer();

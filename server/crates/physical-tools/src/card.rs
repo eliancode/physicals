@@ -8,7 +8,7 @@
 //! the model does not see it. As with the rest of the HTTP API, this guards against mistakes and other web pages,
 //! not against a program on this machine that goes looking.
 
-use crate::queue::{parse_time, request_view, snapshot};
+use crate::queue::{parse_time, print_now, request_view, snapshot};
 use axum::Router;
 use axum::body::Bytes;
 use axum::extract::{Query, State};
@@ -40,6 +40,7 @@ pub fn card_router(
 ) -> Router {
     Router::new()
         .route("/viewer/queue", get(read))
+        .route("/viewer/queue/print", get(running))
         .route("/viewer/queue/start", post(start).options(preflight))
         .route("/viewer/queue/reorder", post(reorder).options(preflight))
         .route("/viewer/queue/remove", post(remove).options(preflight))
@@ -156,6 +157,37 @@ async fn read(State(card): State<Card>, Query(q): Query<Token>) -> Response {
         return refuse(StatusCode::FORBIDDEN, "this card is out of date");
     }
     card.queue(q.request_id.as_deref()).await
+}
+
+#[derive(Deserialize)]
+struct Running {
+    #[serde(default)]
+    token: String,
+    device_id: String,
+    /// The request the card shows: the answer then says where it stands, also after the printer has let go of it.
+    #[serde(default)]
+    request_id: Option<String>,
+}
+
+/// What a printer is printing, for the live print card.
+async fn running(State(card): State<Card>, Query(q): Query<Running>) -> Response {
+    if q.token != *card.token {
+        return refuse(StatusCode::FORBIDDEN, "this card is out of date");
+    }
+    let Some(device) = card.devices.get(&DeviceId::from(q.device_id.as_str())) else {
+        return refuse(StatusCode::NOT_FOUND, "no such printer");
+    };
+    let mut v = match print_now(card.printing.as_ref(), device.as_ref()).await {
+        Ok(v) => v,
+        Err(e) => return print_refusal(e),
+    };
+    if let Some(id) = q.request_id {
+        match card.printing.get(&PrintRequestId::from(id.as_str())).await {
+            Ok(r) => v["request_state"] = json!(r.state),
+            Err(e) => return print_refusal(e),
+        }
+    }
+    reply(StatusCode::OK, v)
 }
 
 #[derive(Deserialize)]
@@ -365,6 +397,33 @@ mod tests {
         let state = |id| f.printing.state_of(id);
         assert_eq!(state(&queued), Some(PrintRequestState::Cancelled));
         assert_eq!(state(&running), Some(PrintRequestState::Running));
+    }
+
+    #[tokio::test]
+    async fn the_live_print_card_reads_one_printer_only_with_the_token() {
+        let f = Fixture::new();
+        let id = f.put_request("dev_one", PrintRequestState::Done);
+        for (query, status) in [
+            ("token=no&device_id=dev_one", StatusCode::FORBIDDEN),
+            ("token=secret&device_id=dev_two", StatusCode::NOT_FOUND),
+            ("token=secret&device_id=dev_one", StatusCode::OK),
+        ] {
+            let uri = format!("/viewer/queue/print?{query}&request_id={id}");
+            let resp = router(&f)
+                .oneshot(Request::get(uri).body(Body::empty()).unwrap())
+                .await
+                .unwrap();
+            assert_eq!(resp.status(), status);
+            if status == StatusCode::OK {
+                let body = axum::body::to_bytes(resp.into_body(), 1 << 20)
+                    .await
+                    .unwrap();
+                let v: Value = serde_json::from_slice(&body).unwrap();
+                assert_eq!(v["state"], "idle");
+                assert_eq!(v["file"], Value::Null);
+                assert_eq!(v["request_state"], "done");
+            }
+        }
     }
 
     #[tokio::test]

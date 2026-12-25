@@ -1064,6 +1064,14 @@ impl PrintService for PrintManager {
         })
     }
 
+    async fn request_of_file(
+        &self,
+        device_id: &DeviceId,
+        file: &str,
+    ) -> Result<Option<PrintRequest>> {
+        Ok(self.lock_state().request_of_file(device_id, file).cloned())
+    }
+
     async fn cancel(&self, id: &PrintRequestId, by: Actor) -> Result<PrintRequest> {
         let _g = self.cmd.lock().await;
         let r = self.request_for_move(id, PrintRequestState::Cancelled)?;

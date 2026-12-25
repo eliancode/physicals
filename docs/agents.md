@@ -145,11 +145,26 @@ work:
 - `file_print_request` draws the print's card: 3D layers, numbers and safety checks, with **Print...** and
   **Remove** while it waits in the queue. The card then follows the request (queued, printing, done); a removed one
   shrinks to its title.
-- `show_card` draws what the person asked to see: the live `queue`, `printers`, `filament`, a `model` or a
+- `show_card` draws what the person asked to see: the live [`print`](#the-live-print-card), the live `queue`, `printers`, `filament`, a `model` or a
   [`design`](#the-design-card). Printers and filament are snapshots from the tool result; ask for another reading to
   refresh them.
 - `show_simulation` draws one simulation result: the field, flow, motion, plot or compare view, with the run's question,
   decision and assumptions and the agent's verdict. See [simulation.md](simulation.md#the-simulation-card).
+
+### The live print card
+
+`show_card` with `view: print` shows what the printer's own screen shows: the percentage, the time left and the part in
+layers. Printed layers are solid, the current one is brightest, and the rest is a ghost. It reads the printer every 10 s
+until the print ends, then keeps the last picture.
+
+- The layers come from the stored G-code, found by the file name the printer reports. So the card also works for a file
+  a person started again on the printer's screen. For a file the server does not have, it shows the numbers only.
+- If the printer reports no layer, the whole part stays a ghost. The percentage is mostly time, so a layer guessed from
+  it would be wrong.
+- Like the queue card, it is live only on the server computer, and only if the config lets the server start prints.
+  Elsewhere it is a snapshot and says when it was taken.
+
+### Using the cards
 
 In the queue, drag a print or use its arrows to change its position. The bin takes it out of the queue, after a second
 press; the print's own card has **Remove** for the same. **Print...** opens the timing and confirmation

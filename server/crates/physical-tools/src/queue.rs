@@ -1,9 +1,10 @@
-//! What the queue looks like right now, as `queue_status` and the queue card show it.
+//! What the queue and a running print look like right now, as `queue_status` and the cards show them.
 
 use chrono::{DateTime, Local, SecondsFormat};
-use physical_device::DeviceLookup;
+use physical_device::{DeviceLookup, PrinterDevice};
 use physical_printing::{PrintError, PrintService};
 use physical_types::Ts;
+use physical_types::device::PrinterState;
 use physical_types::printing::PrintRequest;
 use serde_json::{Value, json};
 use std::collections::HashMap;
@@ -88,6 +89,61 @@ pub(crate) async fn snapshot(
         "printing": view.active.iter().map(request_view).collect::<Vec<_>>(),
         "queue": queue,
     }))
+}
+
+/// The job on a printer as its own screen shows it: percentage, layer, time left. `file` is null when there is none.
+/// `request` facts and the `viewer`'s layers are there when the server has the file, also for one a person started
+/// again on the printer's screen.
+pub(crate) async fn print_now(
+    printing: &dyn PrintService,
+    device: &dyn PrinterDevice,
+) -> Result<Value, PrintError> {
+    let info = device.info();
+    let mut out = json!({
+        "viewer": {"kind": "print"},
+        "device_id": info.id,
+        "printer": info.name,
+        "state": "offline",
+        "file": null,
+        "at": local_time(Ts::now()),
+    });
+    let Ok(Ok(status)) = tokio::time::timeout(STATUS_WAIT, device.status()).await else {
+        return Ok(out);
+    };
+    let stopped = status.state == PrinterState::Finished && status.job_cancelled;
+    out["state"] = if stopped {
+        json!("stopped")
+    } else {
+        json!(status.state)
+    };
+    let Some(file) = status.job_file.as_deref() else {
+        return Ok(out);
+    };
+    let file = file.rsplit('/').next().unwrap_or(file);
+    let request = printing.request_of_file(&info.id, file).await?;
+    // Not every printer says how many layers there are; the G-code does.
+    let total = status
+        .total_layers
+        .filter(|t| *t > 0)
+        .or_else(|| request.as_ref().map(|r| r.summary.layers));
+    let done = status.state == PrinterState::Finished && !stopped;
+    let percent = status.progress.map(|p| (p * 100.0).round() as u32);
+    out["file"] = json!(file);
+    out["percent"] = json!(if done { Some(100) } else { percent });
+    out["layer"] = json!(if done { total } else { status.layer });
+    out["total_layers"] = json!(total);
+    out["remaining_s"] = json!(if done { Some(0) } else { status.remaining_s });
+    if let Some(r) = request {
+        out["title"] = json!(r.title);
+        out["request_id"] = json!(r.id);
+        out["request_state"] = json!(r.state);
+        out["viewer"] = json!({
+            "kind": "print",
+            "data_tool": "preview_data",
+            "args": {"kind": "gcode", "sha256": r.gcode.sha256},
+        });
+    }
+    Ok(out)
 }
 
 #[cfg(test)]

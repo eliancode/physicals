@@ -92,6 +92,13 @@ pub trait PrintService: Send + Sync {
     async fn file_request(&self, new: NewPrintRequest) -> Result<PrintRequest>;
     async fn get(&self, id: &PrintRequestId) -> Result<PrintRequest>;
     async fn queue(&self) -> Result<QueueView>;
+    /// The request whose sliced file is called `file` on `device_id`, whatever its state: a person can start an old
+    /// file again on the printer's screen, and that run belongs to no active request.
+    async fn request_of_file(
+        &self,
+        device_id: &DeviceId,
+        file: &str,
+    ) -> Result<Option<PrintRequest>>;
 
     // ---- person-only; the API calls these, no agent tool does ----
     async fn cancel(
