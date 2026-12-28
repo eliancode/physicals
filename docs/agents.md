@@ -21,9 +21,10 @@ It is short on purpose: only what an agent needs.
   directly. Its checks are rules, not obstacles.
 - **The project comes first.** Read the project's own docs and follow its layout and naming before making anything,
   stay in scope, and touch nothing unrelated. Only where the project says nothing, use the default layout.
-- **Default layout.** `cad/<part>/<part>.py` (build123d source, named dimensions at the top, millimetres, the final
-  shape assigned to `result`), the exported `.step` and `.stl`, and a `README.md` that is the part's log. G-code is not
-  committed; the log references a print by its request id.
+- **Default layout.** `cad/<part>/<part>.c` (C with `cad.h`, named dimensions at the top, millimetres,
+  `Shape part(void)` returns the finished shape), the exported `.step` and `.stl`, and a `README.md` that is the part's log. G-code is not
+  committed; the log references a print by its request id. A part that is
+  still a build123d `.py` file is not built any more; its `.step` and `.stl` work in every tool.
 - **Clean names.** A part is named by what it is, in few words (`a8-front`), because the person reads the name on the
   printer's screen. `file_print_request` takes it as `file_name` and refuses a long, vague or untidy one.
 - **Leave traces.** The next agent has none of your context, so each part's log records requirements, every
@@ -42,7 +43,8 @@ prompt beyond "do not route around it".
 ## A run
 
 1. The person gives requirements for a part.
-2. The agent calls `physical_briefing`, checks the project's conventions, and writes the build123d file.
+2. The agent calls `physical_briefing`, checks the project's conventions, reads `cad_guide` (the reference of `cad.h`)
+   and writes the part.
 3. `cad_build` builds it. The result reports size, volume, mass, warnings, the holes and cylinders as built, and what
    changed since the last build. `cad_inspect` measures the fit to other parts; `cad_look` draws the part for the agent.
 4. `slice_model` slices it with a material and a quality. The agent never touches raw slicer settings unless it passes

@@ -110,52 +110,35 @@ def replace(source, dest):
         staged.replace(dest)
 
 
-def install(server, binary, tmp):
+def install(server, tmp):
     deploy = server / "deploy"
-    files = {BIN / "physical-server": binary, UNITS / SERVER: deploy / SERVER}
-    # Old releases have no updater. Keep the installed one across downgrades.
-    if (deploy / "physical-update").exists():
-        files[BIN / "physical-update"] = deploy / "physical-update"
-        for name in (TIMER, "physical-update.service"):
-            files[UNITS / name] = deploy / name
-    cad = DATA / "workers/cad"
-    worker = server / "workers/cad"
-    for name in ("setup.sh", "cad_build.py", "README.md", "pyproject.toml"):
-        files[cad / name] = worker / name
-    deps = any(files[cad / n].read_bytes() != (cad / n).read_bytes()
-               for n in ("setup.sh", "pyproject.toml"))
-    with tempfile.TemporaryDirectory(dir=cad) as staging:
-        env = Path(staging)
-        if deps:
-            for name in ("setup.sh", "pyproject.toml"):
-                shutil.copy2(worker / name, env / name)
-            subprocess.run([env / "setup.sh"], check=True,
-                           env={**os.environ, "UV_VENV_RELOCATABLE": "true"})
-        return activate(files, tmp, cad, env)
+    built = server / "build/release"
+    files = {BIN / "physical-cad": built / "physical-cad", BIN / "physical-server": built / "physical-server",
+             UNITS / SERVER: deploy / SERVER, BIN / "physical-update": deploy / "physical-update"}
+    for name in (TIMER, "physical-update.service"):
+        files[UNITS / name] = deploy / name
+    return activate(files, tmp)
 
 
-def activate(files, tmp, cad, env):
+def activate(files, tmp):
+    # A file that is not there yet (physical-cad, the first time) is removed again if the update is undone.
     for dest in files:
-        shutil.copy2(dest, tmp / dest.name)
+        if dest.exists():
+            shutil.copy2(dest, tmp / dest.name)
     if not can_restart():
         return False
 
-    old_env = env / "previous"
     systemctl("stop", SERVER)
     try:
-        if (env / ".venv").exists():
-            (cad / ".venv").rename(old_env)
-            (env / ".venv").rename(cad / ".venv")
         for dest, source in files.items():
             replace(source, dest)
         restart()
     except BaseException:
         for dest in files:
-            replace(tmp / dest.name, dest)
-        if old_env.exists():
-            if (cad / ".venv").exists():
-                (cad / ".venv").rename(env / ".venv")
-            old_env.rename(cad / ".venv")
+            if (tmp / dest.name).exists():
+                replace(tmp / dest.name, dest)
+            else:
+                dest.unlink(missing_ok=True)
         restart()
         raise
     return True
@@ -192,12 +175,20 @@ def update(args):
         subprocess.run(["git", "init", "-q", repo], check=True)
         subprocess.run(["git", "-C", repo, "fetch", "--depth=1", ORIGIN, sha], check=True)
         subprocess.run(["git", "-C", repo, "checkout", "-q", "--detach", sha], check=True)
-        target = CACHE / "target"
-        subprocess.run(["cargo", "build", "--locked", "--release", "-p", "physical-server",
-                        "--target-dir", target], cwd=repo / "server", check=True)
-        if install(repo / "server", target / "release/physical-server", tmp):
+        server = repo / "server"
+        if not (server / "Makefile").exists():
+            print(f"{name} {sha[:12]} is from before the rewrite in C, which this updater cannot install.\n"
+                  "Nothing was changed. To go back to it, check it out and run its server/deploy/install.sh.")
+            return
+        subprocess.run(["make", "-j", str(os.cpu_count() or 1), "MODE=release", "B=build"], cwd=server, check=True)
+        # make leaves physical-cad out when it finds no OpenCASCADE.
+        if not (server / "build/release/physical-cad").exists():
+            raise RuntimeError("the build made no physical-cad: install the OpenCASCADE 7.9 development files")
+        if install(server, tmp):
             marker.write_text(sha + "\n")
             print(f"Installed {name} {sha[:12]}")
+            if (DATA / "workers").is_dir():
+                print(f"{DATA / 'workers'} is no longer used and may be deleted.")
         else:
             print("Update deferred. A restart became unsafe during the build.")
 
@@ -209,7 +200,7 @@ def main():
     parser.add_argument("--auto", choices=("on", "off"), help="control the hourly user timer")
     args = parser.parse_args()
     os.environ["GIT_TERMINAL_PROMPT"] = "0"
-    os.environ["PATH"] += f":{HOME}/.cargo/bin:{BIN}"
+    os.environ["PATH"] += f":{BIN}"
     with (DATA / "update.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         update(args)

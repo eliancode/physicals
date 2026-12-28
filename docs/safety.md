@@ -15,8 +15,10 @@ its own and cannot do the one irreversible thing, starting a print, without a pe
 3. **The server's own G-code review.** `file_print_request` parses the G-code itself and refuses to file a request that
    fails any of 13 checks, among them: it extrudes something, fits the bed and the printer's height, homes before the
    first extrusion, uses a sane first layer, has nozzle and bed temperatures that fit the material, waits for heat,
-   runs the part fan, has no skipped layers, has plausible extrusion, and switches the heaters off at the end. The
-   viewer shows failures in full and passes as one line.
+   runs the part fan, has no skipped layers, has plausible extrusion, and switches the heaters off at the end. A line
+   it cannot read for certain fails the file too (`every_line_read`); firmware spellings such as `G01`, `g1x10`, line
+   numbers, checksums and comments are read like the usual form. The viewer shows failures in full and passes as one
+   line.
 4. **Approval stands for a physical statement.** By approving `start_print`, the person confirms the bed is clear and
    the filament is loaded. The agent cannot make that statement; it is the whole point of the prompt.
 5. **File access is fenced.** Tools take absolute paths and refuse anything outside the configured `roots` after

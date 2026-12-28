@@ -45,7 +45,9 @@ can be dropped. If you want to work on something listed, open an issue first so 
 
 ## Needs verification on hardware
 
-- Pause, resume and stop on a real Centauri Carbon 2 (upload, start and a complete print have been checked).
+- Everything on a real Centauri Carbon 2 with the server in C: connecting, status, upload, start, camera, time-lapse. It
+  sends the same messages as the Rust server, but only a simulated printer has answered it so far.
+- Pause, resume and stop on a real Centauri Carbon 2 (with the Rust server, upload, start and a complete print worked).
 - Starting a queued file on the CC2's own screen: that the screen lists uploaded files by name, and that the printer
   then reports that name, which is how the server recognizes the print.
 - Whether the CC2 takes an upload while it still shows the previous print as finished.

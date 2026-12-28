@@ -23,15 +23,17 @@ All changes, including agent-written ones, go through a pull request against `ma
 
 ## Development setup
 
+You need `make`, Clang 19+ (GCC 15+ also builds it) and the development files of OpenSSL and OpenCASCADE 7.9.
+`make check` also needs `clang-format`, `clang-tidy` and GCC.
+
 ```sh
 cd server
-cargo build --workspace
-cargo test --workspace          # unit and integration tests, all against fakes
-cargo clippy --workspace --all-targets
-cargo fmt --all --check
-
-cd workers/cad && ./setup.sh && .venv/bin/python -m pytest -q    # the CAD worker
+make -j                         # debug build, in build/debug
+make test                       # every test, all against fakes, with the sanitizers
+make check                      # formatting, clang-tidy and a GCC build, all without warnings
 ```
+
+`make help` lists the rest, such as testing one component.
 
 `physical-server run --demo` starts the API with in-memory fakes and no hardware. For the real thing you need OrcaSlicer
 (see [server/docs/install.md](server/docs/install.md)). After changing anything under `server/`, re-run
@@ -45,5 +47,5 @@ Testing here can be misleading because the agent reads this repository's own rul
 ## Adding a printer
 
 Write a plugin ([protocol](server/docs/device-plugin-protocol.md), with a working example in
-`server/crates/physical-device/examples/mock_printer_plugin.rs`) or a compiled driver implementing the device standard
-in `physical-device`. Document honestly which calls you verified on hardware and which only against a fake.
+`server/tests/golden/device/plugin.py`) or a compiled driver implementing the device standard in
+`server/src/device/device.h`. Document honestly which calls you verified on hardware and which only against a fake.

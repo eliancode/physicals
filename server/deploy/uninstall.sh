@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Stop and remove the physical-server user service and its binary.
-# Leaves alone: server.toml, the access-code file, the data directory (events, blobs), the CAD venv, and
+# Stop and remove the physical-server user service, its binary and physical-cad.
+# Leaves alone: server.toml, the access-code file, the data directory (events, blobs), and
 # ~/.claude/settings.json (the ask hook stays; remove it by hand if you no longer want it).
 set -euo pipefail
 
 CONF_BASE="${XDG_CONFIG_HOME:-$HOME/.config}"
 UNIT="physical-server.service"
 UNIT_FILE="$CONF_BASE/systemd/user/$UNIT"
-BIN="$HOME/.local/bin/physical-server"
+BINS=("$HOME/.local/bin/physical-server" "$HOME/.local/bin/physical-cad")
 
 if [ -d "$HOME/.local/share/physical-tools" ]; then
   exec 9>"$HOME/.local/share/physical-tools/update.lock"
@@ -37,17 +37,22 @@ rmdir "$UNIT_FILE.d" 2>/dev/null || true
 systemctl --user daemon-reload || true
 systemctl --user reset-failed "$UNIT" 2>/dev/null || true
 
-echo "[4/4]  Remove the binary"
-if [ -e "$BIN" ]; then
-  rm -f "$BIN"
-  echo "    removed $BIN"
-else
-  echo "    $BIN not present"
-fi
+echo "[4/4]  Remove the binaries"
+for bin in "${BINS[@]}"; do
+  if [ -e "$bin" ]; then
+    rm -f "$bin"
+    echo "    removed $bin"
+  else
+    echo "    $bin not present"
+  fi
+done
 
 echo
 echo "Kept for later use:"
 echo "    $CONF_BASE/physical-tools/server.toml and cc2.access_code"
 echo "    $HOME/.local/share/physical-tools (events, blobs, slicer work)"
+if [ -d "$HOME/.local/share/physical-tools/workers" ]; then
+  echo "    $HOME/.local/share/physical-tools/workers is no longer used and may be deleted"
+fi
 echo "    $HOME/.claude/settings.json and hooks/physical-ask-print.sh (the print ask hook)"
 echo "    the MCP registration: claude mcp remove --scope user physical"
