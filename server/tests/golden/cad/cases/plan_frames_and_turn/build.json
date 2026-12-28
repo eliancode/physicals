@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "`moves` entry 1 (Go): `frames` already says where the part goes; leave out turn, slide, at and axis",
+  "traceback_tail": ""
+ }
+}

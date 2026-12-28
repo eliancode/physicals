@@ -1,0 +1,51 @@
+{
+  "user_version": 1,
+  "journal_mode": "wal",
+  "page_size": 4096,
+  "sqlite_version": "3.50.2",
+  "objects": [
+    {
+      "type": "table",
+      "name": "events",
+      "sql": "CREATE TABLE events (\n    seq    INTEGER PRIMARY KEY AUTOINCREMENT,\n    ts     INTEGER NOT NULL,\n    stream TEXT    NOT NULL,\n    type   TEXT    NOT NULL,\n    v      INTEGER NOT NULL,\n    data   TEXT    NOT NULL\n)"
+    },
+    {
+      "type": "table",
+      "name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    },
+    {
+      "type": "index",
+      "name": "events_stream_seq",
+      "sql": "CREATE INDEX events_stream_seq ON events (stream, seq)"
+    },
+    {
+      "type": "trigger",
+      "name": "events_no_update",
+      "sql": "CREATE TRIGGER events_no_update BEFORE UPDATE ON events\nBEGIN SELECT RAISE(ABORT, 'the event log is append-only'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "events_no_delete",
+      "sql": "CREATE TRIGGER events_no_delete BEFORE DELETE ON events\nBEGIN SELECT RAISE(ABORT, 'the event log is append-only'); END"
+    }
+  ],
+  "append_only": [
+    {
+      "sql": "UPDATE events SET ts = 0",
+      "error": "the event log is append-only"
+    },
+    {
+      "sql": "DELETE FROM events",
+      "error": "the event log is append-only"
+    },
+    {
+      "sql": "UPDATE events SET data = data WHERE seq = 2",
+      "error": "the event log is append-only"
+    },
+    {
+      "sql": "DELETE FROM events WHERE seq = 2",
+      "error": "the event log is append-only"
+    }
+  ]
+}

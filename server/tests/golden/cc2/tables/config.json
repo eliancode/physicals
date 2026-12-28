@@ -1,0 +1,706 @@
+{
+  "from_json": [
+    {
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x"
+      },
+      "ok": {
+        "host": "10.0.0.2",
+        "serial": null,
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 1883,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "input": {
+        "host": "cc2.local",
+        "access_code_env": "CC2_CODE"
+      },
+      "ok": {
+        "host": "cc2.local",
+        "serial": null,
+        "access_code_file": null,
+        "access_code_env": "CC2_CODE",
+        "mqtt_port": 1883,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": "F012-ab_3",
+        "mqtt_port": 1,
+        "http_port": 2,
+        "discovery_port": 3,
+        "camera_port": 4,
+        "poll_interval_ms": 500,
+        "request_timeout_ms": 1
+      },
+      "ok": {
+        "host": "10.0.0.2",
+        "serial": "F012-ab_3",
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 1,
+        "http_port": 2,
+        "discovery_port": 3,
+        "camera_port": 4,
+        "poll_interval_ms": 500,
+        "request_timeout_ms": 1
+      }
+    },
+    {
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": null,
+        "access_code_env": null
+      },
+      "ok": {
+        "host": "10.0.0.2",
+        "serial": null,
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 1883,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: missing field `host`"
+      },
+      "input": {}
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: null, expected struct Cc2Config"
+      },
+      "input": null
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid length 0, expected struct Cc2Config with 10 elements"
+      },
+      "input": []
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: string \"host\", expected struct Cc2Config"
+      },
+      "input": "host"
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: missing field `host`"
+      },
+      "input": {
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: set `access_code_file` (or `access_code_env`): the access code is never read from the config itself"
+      },
+      "input": {
+        "host": "h"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: unknown field `access_code`, expected one of `host`, `serial`, `access_code_file`, `access_code_env`, `mqtt_port`, `http_port`, `discovery_port`, `camera_port`, `poll_interval_ms`, `request_timeout_ms`"
+      },
+      "input": {
+        "host": "h",
+        "access_code": "SECRET-123456",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: set only one of `access_code_file` and `access_code_env`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "access_code_env": "X"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: unknown field `hosts`, expected one of `host`, `serial`, `access_code_file`, `access_code_env`, `mqtt_port`, `http_port`, `discovery_port`, `camera_port`, `poll_interval_ms`, `request_timeout_ms`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "hosts": 1
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` is empty or has surrounding whitespace"
+      },
+      "input": {
+        "host": "",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` is empty or has surrounding whitespace"
+      },
+      "input": {
+        "host": " ",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` is empty or has surrounding whitespace"
+      },
+      "input": {
+        "host": " h",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` is empty or has surrounding whitespace"
+      },
+      "input": {
+        "host": "h ",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` must be a bare IP or host name"
+      },
+      "input": {
+        "host": "a b",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` must be a bare IP or host name"
+      },
+      "input": {
+        "host": "a/b",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` must be a bare IP or host name"
+      },
+      "input": {
+        "host": "a\\b",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` must be a bare IP or host name"
+      },
+      "input": {
+        "host": "user@h",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` must be a bare IP or host name"
+      },
+      "input": {
+        "host": "a\tb",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` must be a bare IP or host name"
+      },
+      "input": {
+        "host": "a\u0000b",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `host` must be a bare IP or host name"
+      },
+      "input": {
+        "host": "a b",
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "input": {
+        "host": "[::1]",
+        "access_code_file": "/x"
+      },
+      "ok": {
+        "host": "[::1]",
+        "serial": null,
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 1883,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "input": {
+        "host": "192.168.1.50",
+        "access_code_file": "/x"
+      },
+      "ok": {
+        "host": "192.168.1.50",
+        "serial": null,
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 1883,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "input": {
+        "host": "a:80",
+        "access_code_file": "/x"
+      },
+      "ok": {
+        "host": "a:80",
+        "serial": null,
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 1883,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "input": {
+        "host": "ü.local",
+        "access_code_file": "/x"
+      },
+      "ok": {
+        "host": "ü.local",
+        "serial": null,
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 1883,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `serial` may only hold letters, digits, `-` and `_`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": ""
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `serial` may only hold letters, digits, `-` and `_`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": "AB/CD"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `serial` may only hold letters, digits, `-` and `_`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": "AB#"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `serial` may only hold letters, digits, `-` and `_`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": "AB+"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `serial` may only hold letters, digits, `-` and `_`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": "a b"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `serial` may only hold letters, digits, `-` and `_`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": "é"
+      }
+    },
+    {
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "ok": {
+        "host": "10.0.0.2",
+        "serial": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 1883,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `serial` may only hold letters, digits, `-` and `_`"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: integer `5`, expected a string"
+      },
+      "input": {
+        "host": 5,
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: null, expected a string"
+      },
+      "input": {
+        "host": null,
+        "access_code_file": "/x"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: integer `5`, expected a string"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "serial": 5
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: integer `5`, expected path string"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": 5
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: string \"1883\", expected u16"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "mqtt_port": "1883"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid value: integer `65536`, expected u16"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "mqtt_port": 65536
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid value: integer `-1`, expected u16"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "mqtt_port": -1
+      }
+    },
+    {
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "mqtt_port": 0
+      },
+      "ok": {
+        "host": "10.0.0.2",
+        "serial": null,
+        "access_code_file": "/x",
+        "access_code_env": null,
+        "mqtt_port": 0,
+        "http_port": 80,
+        "discovery_port": 52700,
+        "camera_port": 8080,
+        "poll_interval_ms": 3000,
+        "request_timeout_ms": 10000
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: floating point `1.5`, expected u16"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "http_port": 1.5
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: null, expected u16"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "camera_port": null
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: boolean `true`, expected u16"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "discovery_port": true
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `poll_interval_ms` must be at least 500"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "poll_interval_ms": 499
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `poll_interval_ms` must be at least 500"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "poll_interval_ms": 0
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid value: integer `-1`, expected u64"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "poll_interval_ms": -1
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: `request_timeout_ms` must be positive"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "request_timeout_ms": 0
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: invalid elegoo-cc2 config: invalid type: string \"5\", expected u64"
+      },
+      "input": {
+        "host": "10.0.0.2",
+        "access_code_file": "/x",
+        "request_timeout_ms": "5"
+      }
+    }
+  ],
+  "load_access_code": [
+    {
+      "code": "123456",
+      "file": "plain",
+      "content_hex": "3132333435360a"
+    },
+    {
+      "code": "123456",
+      "file": "padded",
+      "content_hex": "20093132333435360d0a0a"
+    },
+    {
+      "code": "12 34",
+      "file": "inner_space",
+      "content_hex": "31322033340a"
+    },
+    {
+      "code": "1234",
+      "file": "nbsp",
+      "content_hex": "c2a031323334e38080"
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: the access code source is empty"
+      },
+      "file": "empty",
+      "content_hex": ""
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: the access code source is empty"
+      },
+      "file": "blank",
+      "content_hex": "20200a"
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: cannot read the access code file {DIR}/not_utf8: invalid data"
+      },
+      "file": "not_utf8",
+      "content_hex": "fffe"
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: cannot read the access code file {DIR}/missing: entity not found"
+      },
+      "file": "missing",
+      "content_hex": null
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: cannot read the access code file {DIR}: is a directory"
+      },
+      "file": "a directory"
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: the environment variable GOLDEN_CC2_UNSET (access_code_env) is not set"
+      },
+      "env": "GOLDEN_CC2_UNSET",
+      "value": null
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: the access code source is empty"
+      },
+      "env": "GOLDEN_CC2_EMPTY",
+      "value": "  "
+    },
+    {
+      "code": "654321",
+      "env": "GOLDEN_CC2_SET",
+      "value": " 654321 "
+    }
+  ],
+  "debug_of_access_code": "AccessCode(<redacted>)"
+}

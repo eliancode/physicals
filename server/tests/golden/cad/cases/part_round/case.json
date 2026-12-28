@@ -1,0 +1,40 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(70, 30, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= extrude(SlotOverall(20, 6), 8, both=True).moved(Location((-18, 0, 4)))\nresult -= Pos(8, 0, 0) * (Cylinder(5, 8, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Pos(0, 7, 0) * Box(12, 6, 8, align=(Align.CENTER, Align.CENTER, Align.MIN)))\nresult -= Pos(35, 0, 0) * Cylinder(6, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"top\"]"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(70, 30, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= extrude(SlotOverall(20, 6), 8, both=True).moved(Location((-18, 0, 4)))\nresult -= Pos(8, 0, 0) * (Cylinder(5, 8, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Pos(0, 7, 0) * Box(12, 6, 8, align=(Align.CENTER, Align.CENTER, Align.MIN)))\nresult -= Pos(35, 0, 0) * Cylinder(6, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

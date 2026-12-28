@@ -1,0 +1,1281 @@
+{
+  "name": "122_restart_every_state",
+  "about": "a seeded log with every state, an unknown row and a saved schedule",
+  "config": {
+    "offline_grace_ms": 120000,
+    "start_grace_ms": 0,
+    "done_progress": 0.98,
+    "poll_interval_ms": 20,
+    "rescan_interval_ms": 20,
+    "queue_automation": true,
+    "queue_interval_ms": 5000,
+    "schedule_window_ms": 900000,
+    "stage_retry_ms": 60000,
+    "send_timeout_ms": 180000
+  },
+  "printers": [
+    {
+      "bed_mm": [
+        256.0,
+        256.0,
+        256.0
+      ],
+      "nozzle_mm": 0.4,
+      "preset_family": "elegoo-cc2",
+      "materials": [
+        "PLA",
+        "PETG"
+      ],
+      "time_lapse": true
+    }
+  ],
+  "steps": [
+    {
+      "step": {
+        "op": "put_blob",
+        "save": "g",
+        "text": "G28\n",
+        "name": "g.gcode"
+      },
+      "result": {
+        "ok": {
+          "sha256": "8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9",
+          "size": 4,
+          "name": "g.gcode",
+          "media_type": null
+        }
+      },
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_drafted"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_drafted",
+              "device_id": "$printer0",
+              "title": "Seeded preq_drafted",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 1,
+          "ts": 1800000000000,
+          "stream": "preq:preq_drafted",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_drafted\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_drafted\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_queued"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_queued",
+              "device_id": "$printer0",
+              "title": "Seeded preq_queued",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_queued",
+            "to": "queued",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 2,
+          "ts": 1800000000000,
+          "stream": "preq:preq_queued",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_queued\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_queued\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 3,
+          "ts": 1800000000000,
+          "stream": "preq:preq_queued",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_queued\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_old_review"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_old_review",
+              "device_id": "$printer0",
+              "title": "Seeded preq_old_review",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_old_review",
+            "to": "awaiting_review",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 4,
+          "ts": 1800000000000,
+          "stream": "preq:preq_old_review",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_old_review\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_old_review\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 5,
+          "ts": 1800000000000,
+          "stream": "preq:preq_old_review",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_old_review\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_armed"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_armed",
+              "device_id": "$printer0",
+              "title": "Seeded preq_armed",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_armed",
+            "to": "queued",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_armed",
+            "to": "armed",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 6,
+          "ts": 1800000000000,
+          "stream": "preq:preq_armed",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_armed\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_armed\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 7,
+          "ts": 1800000000000,
+          "stream": "preq:preq_armed",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_armed\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 8,
+          "ts": 1800000000000,
+          "stream": "preq:preq_armed",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_armed\",\"to\":\"armed\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_running"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_running",
+              "device_id": "$printer0",
+              "title": "Seeded preq_running",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_running",
+            "to": "queued",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_running",
+            "to": "armed",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_running",
+            "to": "running",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 9,
+          "ts": 1800000000000,
+          "stream": "preq:preq_running",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_running\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_running\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 10,
+          "ts": 1800000000000,
+          "stream": "preq:preq_running",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_running\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 11,
+          "ts": 1800000000000,
+          "stream": "preq:preq_running",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_running\",\"to\":\"armed\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 12,
+          "ts": 1800000000000,
+          "stream": "preq:preq_running",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_running\",\"to\":\"running\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_done"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_done",
+              "device_id": "$printer0",
+              "title": "Seeded preq_done",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_done",
+            "to": "queued",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_done",
+            "to": "armed",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_done",
+            "to": "running",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_done",
+            "to": "done",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 13,
+          "ts": 1800000000000,
+          "stream": "preq:preq_done",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_done\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_done\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 14,
+          "ts": 1800000000000,
+          "stream": "preq:preq_done",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_done\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 15,
+          "ts": 1800000000000,
+          "stream": "preq:preq_done",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_done\",\"to\":\"armed\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 16,
+          "ts": 1800000000000,
+          "stream": "preq:preq_done",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_done\",\"to\":\"running\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 17,
+          "ts": 1800000000000,
+          "stream": "preq:preq_done",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_done\",\"to\":\"done\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_failed"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_failed",
+              "device_id": "$printer0",
+              "title": "Seeded preq_failed",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_failed",
+            "to": "queued",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_failed",
+            "to": "armed",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_failed",
+            "to": "failed",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 18,
+          "ts": 1800000000000,
+          "stream": "preq:preq_failed",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_failed\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_failed\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 19,
+          "ts": 1800000000000,
+          "stream": "preq:preq_failed",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_failed\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 20,
+          "ts": 1800000000000,
+          "stream": "preq:preq_failed",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_failed\",\"to\":\"armed\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 21,
+          "ts": 1800000000000,
+          "stream": "preq:preq_failed",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_failed\",\"to\":\"failed\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_cancelled"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_cancelled",
+              "device_id": "$printer0",
+              "title": "Seeded preq_cancelled",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_cancelled",
+            "to": "queued",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_cancelled",
+            "to": "cancelled",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 22,
+          "ts": 1800000000000,
+          "stream": "preq:preq_cancelled",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_cancelled\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_cancelled\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 23,
+          "ts": 1800000000000,
+          "stream": "preq:preq_cancelled",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_cancelled\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 24,
+          "ts": 1800000000000,
+          "stream": "preq:preq_cancelled",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_cancelled\",\"to\":\"cancelled\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_declined"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_declined",
+              "device_id": "$printer0",
+              "title": "Seeded preq_declined",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_declined",
+            "to": "awaiting_review",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_declined",
+            "to": "declined",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 25,
+          "ts": 1800000000000,
+          "stream": "preq:preq_declined",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_declined\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_declined\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 26,
+          "ts": 1800000000000,
+          "stream": "preq:preq_declined",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_declined\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 27,
+          "ts": 1800000000000,
+          "stream": "preq:preq_declined",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_declined\",\"to\":\"declined\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "print_request",
+          "id": "preq_expired"
+        },
+        "events": [
+          {
+            "type": "print_request_filed",
+            "request": {
+              "id": "preq_expired",
+              "device_id": "$printer0",
+              "title": "Seeded preq_expired",
+              "note": "",
+              "model": null,
+              "gcode": "$g",
+              "summary": {
+                "weight_g": 20.0,
+                "time_s": 60,
+                "layers": 4,
+                "material": "PLA",
+                "nozzle_c": 220.0,
+                "bed_c": 60.0,
+                "preset_family": "elegoo-cc2"
+              },
+              "spool_id": null,
+              "state": "drafted",
+              "created": 1800000000000,
+              "updated": 1800000000000,
+              "reason": null
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_expired",
+            "to": "awaiting_review",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          },
+          {
+            "type": "print_request_moved",
+            "request_id": "preq_expired",
+            "to": "expired",
+            "reason": null,
+            "by": {
+              "kind": "person"
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 28,
+          "ts": 1800000000000,
+          "stream": "preq:preq_expired",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_expired\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Seeded preq_expired\",\"file_name\":null,\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":null},\"summary\":{\"weight_g\":20.0,\"time_s\":60,\"layers\":4,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":null},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 29,
+          "ts": 1800000000000,
+          "stream": "preq:preq_expired",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_expired\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 30,
+          "ts": 1800000000000,
+          "stream": "preq:preq_expired",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_expired\",\"to\":\"expired\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "append_log",
+        "stream": {
+          "kind": "server"
+        },
+        "events": [
+          {
+            "type": "server_started",
+            "version": "0.1.0"
+          },
+          {
+            "type": "from_the_future",
+            "x": 1
+          },
+          {
+            "type": "print_start_scheduled",
+            "start": {
+              "device_id": "$printer0",
+              "request_id": "preq_queued",
+              "at": 0,
+              "level_bed": false
+            }
+          }
+        ]
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 31,
+          "ts": 1800000000000,
+          "stream": "server",
+          "type": "server_started",
+          "v": 1,
+          "data": "{\"type\":\"server_started\",\"version\":\"0.1.0\"}"
+        },
+        {
+          "seq": 32,
+          "ts": 1800000000000,
+          "stream": "server",
+          "type": "from_the_future",
+          "v": 1,
+          "data": "{\"type\":\"from_the_future\",\"x\":1}"
+        },
+        {
+          "seq": 33,
+          "ts": 1800000000000,
+          "stream": "server",
+          "type": "print_start_scheduled",
+          "v": 1,
+          "data": "{\"type\":\"print_start_scheduled\",\"start\":{\"device_id\":\"dev_00000000000000000000000000000001\",\"request_id\":\"preq_queued\",\"at\":0,\"level_bed\":false}}"
+        }
+      ]
+    },
+    {
+      "step": {
+        "op": "restart"
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 34,
+          "ts": 1800000000000,
+          "stream": "preq:preq_armed",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_armed\",\"to\":\"failed\",\"reason\":\"the server stopped while the job was being sent to the printer; check the printer, then file the request again\",\"by\":{\"kind\":\"system\"}}"
+        }
+      ],
+      "view": {
+        "queue": [
+          "preq_queued",
+          "preq_old_review"
+        ],
+        "active": [
+          "preq_running"
+        ],
+        "scheduled": [
+          {
+            "device_id": "dev_00000000000000000000000000000001",
+            "request_id": "preq_queued",
+            "at": 0,
+            "level_bed": false
+          }
+        ],
+        "on_printer": [],
+        "requests": [
+          {
+            "id": "preq_running",
+            "state": "running",
+            "reason": null,
+            "file": "seeded-preq-running-unning.gcode"
+          },
+          {
+            "id": "preq_queued",
+            "state": "queued",
+            "reason": null,
+            "file": "seeded-preq-queued-queued.gcode"
+          },
+          {
+            "id": "preq_old_review",
+            "state": "queued",
+            "reason": null,
+            "file": "seeded-preq-old-review-review.gcode"
+          },
+          {
+            "id": "preq_failed",
+            "state": "failed",
+            "reason": null,
+            "file": "seeded-preq-failed-failed.gcode"
+          },
+          {
+            "id": "preq_expired",
+            "state": "expired",
+            "reason": null,
+            "file": "seeded-preq-expired-xpired.gcode"
+          },
+          {
+            "id": "preq_drafted",
+            "state": "drafted",
+            "reason": null,
+            "file": "seeded-preq-drafted-rafted.gcode"
+          },
+          {
+            "id": "preq_done",
+            "state": "done",
+            "reason": null,
+            "file": "seeded-preq-done-q_done.gcode"
+          },
+          {
+            "id": "preq_declined",
+            "state": "declined",
+            "reason": null,
+            "file": "seeded-preq-declined-clined.gcode"
+          },
+          {
+            "id": "preq_cancelled",
+            "state": "cancelled",
+            "reason": null,
+            "file": "seeded-preq-cancelled-celled.gcode"
+          },
+          {
+            "id": "preq_armed",
+            "state": "failed",
+            "reason": "the server stopped while the job was being sent to the printer; check the printer, then file the request again",
+            "file": "seeded-preq-armed-_armed.gcode"
+          }
+        ],
+        "spools": [],
+        "waiting_count": 2,
+        "availability": [
+          {
+            "state": "idle",
+            "available": false,
+            "current": "preq_running",
+            "next": "preq_queued",
+            "queued": 2,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    }
+  ],
+  "analyzer_calls": 0,
+  "final_queue": {
+    "queue": [
+      {
+        "id": "preq_queued",
+        "device_id": "dev_00000000000000000000000000000001",
+        "title": "Seeded preq_queued",
+        "file_name": null,
+        "note": "",
+        "model": null,
+        "gcode": {
+          "sha256": "8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9",
+          "size": 4,
+          "name": "g.gcode",
+          "media_type": null
+        },
+        "summary": {
+          "weight_g": 20.0,
+          "time_s": 60,
+          "layers": 4,
+          "material": "PLA",
+          "nozzle_c": 220.0,
+          "bed_c": 60.0,
+          "preset_family": "elegoo-cc2",
+          "settings": {},
+          "size_mm": null
+        },
+        "spool_id": null,
+        "time_lapse": false,
+        "state": "queued",
+        "created": 1800000000000,
+        "updated": 1800000000000,
+        "reason": null
+      },
+      {
+        "id": "preq_old_review",
+        "device_id": "dev_00000000000000000000000000000001",
+        "title": "Seeded preq_old_review",
+        "file_name": null,
+        "note": "",
+        "model": null,
+        "gcode": {
+          "sha256": "8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9",
+          "size": 4,
+          "name": "g.gcode",
+          "media_type": null
+        },
+        "summary": {
+          "weight_g": 20.0,
+          "time_s": 60,
+          "layers": 4,
+          "material": "PLA",
+          "nozzle_c": 220.0,
+          "bed_c": 60.0,
+          "preset_family": "elegoo-cc2",
+          "settings": {},
+          "size_mm": null
+        },
+        "spool_id": null,
+        "time_lapse": false,
+        "state": "queued",
+        "created": 1800000000000,
+        "updated": 1800000000000,
+        "reason": null
+      }
+    ],
+    "active": [
+      {
+        "id": "preq_running",
+        "device_id": "dev_00000000000000000000000000000001",
+        "title": "Seeded preq_running",
+        "file_name": null,
+        "note": "",
+        "model": null,
+        "gcode": {
+          "sha256": "8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9",
+          "size": 4,
+          "name": "g.gcode",
+          "media_type": null
+        },
+        "summary": {
+          "weight_g": 20.0,
+          "time_s": 60,
+          "layers": 4,
+          "material": "PLA",
+          "nozzle_c": 220.0,
+          "bed_c": 60.0,
+          "preset_family": "elegoo-cc2",
+          "settings": {},
+          "size_mm": null
+        },
+        "spool_id": null,
+        "time_lapse": false,
+        "state": "running",
+        "created": 1800000000000,
+        "updated": 1800000000000,
+        "reason": null
+      }
+    ],
+    "scheduled": [
+      {
+        "device_id": "dev_00000000000000000000000000000001",
+        "request_id": "preq_queued",
+        "at": 0,
+        "level_bed": false
+      }
+    ],
+    "on_printer": []
+  },
+  "after_restart": {
+    "view": {
+      "queue": [
+        "preq_queued",
+        "preq_old_review"
+      ],
+      "active": [
+        "preq_running"
+      ],
+      "scheduled": [
+        {
+          "device_id": "dev_00000000000000000000000000000001",
+          "request_id": "preq_queued",
+          "at": 0,
+          "level_bed": false
+        }
+      ],
+      "on_printer": [],
+      "requests": [
+        {
+          "id": "preq_running",
+          "state": "running",
+          "reason": null,
+          "file": "seeded-preq-running-unning.gcode"
+        },
+        {
+          "id": "preq_queued",
+          "state": "queued",
+          "reason": null,
+          "file": "seeded-preq-queued-queued.gcode"
+        },
+        {
+          "id": "preq_old_review",
+          "state": "queued",
+          "reason": null,
+          "file": "seeded-preq-old-review-review.gcode"
+        },
+        {
+          "id": "preq_failed",
+          "state": "failed",
+          "reason": null,
+          "file": "seeded-preq-failed-failed.gcode"
+        },
+        {
+          "id": "preq_expired",
+          "state": "expired",
+          "reason": null,
+          "file": "seeded-preq-expired-xpired.gcode"
+        },
+        {
+          "id": "preq_drafted",
+          "state": "drafted",
+          "reason": null,
+          "file": "seeded-preq-drafted-rafted.gcode"
+        },
+        {
+          "id": "preq_done",
+          "state": "done",
+          "reason": null,
+          "file": "seeded-preq-done-q_done.gcode"
+        },
+        {
+          "id": "preq_declined",
+          "state": "declined",
+          "reason": null,
+          "file": "seeded-preq-declined-clined.gcode"
+        },
+        {
+          "id": "preq_cancelled",
+          "state": "cancelled",
+          "reason": null,
+          "file": "seeded-preq-cancelled-celled.gcode"
+        },
+        {
+          "id": "preq_armed",
+          "state": "failed",
+          "reason": "the server stopped while the job was being sent to the printer; check the printer, then file the request again",
+          "file": "seeded-preq-armed-_armed.gcode"
+        }
+      ],
+      "spools": [],
+      "waiting_count": 2,
+      "availability": [
+        {
+          "state": "idle",
+          "available": false,
+          "current": "preq_running",
+          "next": "preq_queued",
+          "queued": 2,
+          "loaded_spool": null,
+          "attention": null
+        }
+      ],
+      "bed_uses": [
+        0
+      ]
+    },
+    "events": []
+  }
+}

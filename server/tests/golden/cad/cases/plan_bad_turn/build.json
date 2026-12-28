@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "`moves` entry 1 (Go): `turn` is a number of degrees, not 'far'",
+  "traceback_tail": ""
+ }
+}

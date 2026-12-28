@@ -1,0 +1,4 @@
+vertex 0.1 1e3 -2 junk
+  vertex +1 .5 5.
+foo vertex 9 9 9
+vertex 0 0 1

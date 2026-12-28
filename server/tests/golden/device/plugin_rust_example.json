@@ -1,0 +1,5 @@
+{
+  "about": "The lifecycle run with examples/mock_printer_plugin.rs behind `plugin.py tee` put the same lines on the wire as `plugin.py mock` (pid aside).",
+  "lines_compared": 36,
+  "same": true
+}

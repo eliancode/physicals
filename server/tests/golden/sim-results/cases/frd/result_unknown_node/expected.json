@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.frd` could not be read: line 21: result `DISP` has node 77, which is not in the node block"}}

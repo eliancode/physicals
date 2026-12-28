@@ -1,0 +1,64 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nHOLES = [(-20, -10), (20, -10), (-20, 10), (20, 10)]\nresult = Box(60, 40, 6, align=(Align.CENTER, Align.CENTER, Align.MIN))\nfor x, y in HOLES:\n    result -= Pos(x, y, 0) * Cylinder(1.7, 20)\nresult -= Pos(0, 0, 2) * Cylinder(4, 4, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(0, 12, 6) * Cylinder(3, 5, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\",\"top\"]",
+    "--design",
+    "{WORK}/design.json"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nHOLES = [(-20, -10), (20, -10), (-20, 10), (20, 10)]\nresult = Box(60, 40, 6, align=(Align.CENTER, Align.CENTER, Align.MIN))\nfor x, y in HOLES:\n    result -= Pos(x, y, 0) * Cylinder(1.7, 20)\nresult -= Pos(0, 0, 2) * Cylinder(4, 4, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(0, 12, 6) * Cylinder(3, 5, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "look0",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"x=0\",\"y=0\",\"z=4\",\"iso\"]"
+   ]
+  },
+  {
+   "id": "look1",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"z=1\"]",
+    "--zoom",
+    "{\"at\": [20, 10, 1], \"size\": 10}"
+   ]
+  }
+ ]
+}

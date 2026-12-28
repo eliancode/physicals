@@ -1,0 +1,27 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import Box\nmy_box = Box(5, 6, 7)\nsame_box = my_box\n_hidden = Box(1, 1, 1)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--name",
+    "single_box"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/single_box.step"
+   ]
+  }
+ ]
+}

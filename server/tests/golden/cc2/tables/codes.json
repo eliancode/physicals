@@ -1,0 +1,1122 @@
+{
+  "methods": {
+    "status": 1002,
+    "start": 1020,
+    "pause": 1021,
+    "stop": 1022,
+    "resume": 1023,
+    "history": 1036,
+    "camera_stream": 1042,
+    "file_detail": 1046,
+    "render_time_lapse": 1051
+  },
+  "composing_machine_status": 12,
+  "machine_status": [
+    {
+      "code": -1,
+      "state": "busy",
+      "label": "unknown machine status"
+    },
+    {
+      "code": 0,
+      "state": "busy",
+      "label": "initializing"
+    },
+    {
+      "code": 1,
+      "state": "idle",
+      "label": "idle"
+    },
+    {
+      "code": 2,
+      "state": "printing",
+      "label": "printing"
+    },
+    {
+      "code": 3,
+      "state": "busy",
+      "label": "filament operating"
+    },
+    {
+      "code": 4,
+      "state": "busy",
+      "label": "filament operating"
+    },
+    {
+      "code": 5,
+      "state": "preparing",
+      "label": "auto leveling"
+    },
+    {
+      "code": 6,
+      "state": "busy",
+      "label": "PID calibrating"
+    },
+    {
+      "code": 7,
+      "state": "busy",
+      "label": "resonance testing"
+    },
+    {
+      "code": 8,
+      "state": "busy",
+      "label": "self check"
+    },
+    {
+      "code": 9,
+      "state": "busy",
+      "label": "updating"
+    },
+    {
+      "code": 10,
+      "state": "preparing",
+      "label": "homing"
+    },
+    {
+      "code": 11,
+      "state": "busy",
+      "label": "transferring a file"
+    },
+    {
+      "code": 12,
+      "state": "busy",
+      "label": "composing the timelapse video"
+    },
+    {
+      "code": 13,
+      "state": "busy",
+      "label": "extruder operating"
+    },
+    {
+      "code": 14,
+      "state": "error",
+      "label": "emergency stop"
+    },
+    {
+      "code": 15,
+      "state": "busy",
+      "label": "power loss recovery"
+    },
+    {
+      "code": 16,
+      "state": "busy",
+      "label": "unknown machine status"
+    }
+  ],
+  "print_sub_status": [
+    {
+      "code": 1045,
+      "state": "preparing",
+      "label": "preheating"
+    },
+    {
+      "code": 1096,
+      "state": "preparing",
+      "label": "preheating"
+    },
+    {
+      "code": 1405,
+      "state": "preparing",
+      "label": "preheating"
+    },
+    {
+      "code": 1906,
+      "state": "preparing",
+      "label": "preheating"
+    },
+    {
+      "code": 2075,
+      "state": "printing",
+      "label": "printing"
+    },
+    {
+      "code": 2077,
+      "state": "finished",
+      "label": "complete"
+    },
+    {
+      "code": 2401,
+      "state": "preparing",
+      "label": "resuming"
+    },
+    {
+      "code": 2402,
+      "state": "printing",
+      "label": "printing"
+    },
+    {
+      "code": 2501,
+      "state": "printing",
+      "label": "pausing"
+    },
+    {
+      "code": 2502,
+      "state": "paused",
+      "label": "paused"
+    },
+    {
+      "code": 2503,
+      "state": "busy",
+      "label": "stopping"
+    },
+    {
+      "code": 2504,
+      "state": "finished",
+      "label": "stopped"
+    },
+    {
+      "code": 2505,
+      "state": "paused",
+      "label": "paused"
+    },
+    {
+      "code": 2801,
+      "state": "preparing",
+      "label": "homing"
+    },
+    {
+      "code": 2802,
+      "state": "printing",
+      "label": "printing"
+    },
+    {
+      "code": 2901,
+      "state": "preparing",
+      "label": "leveling"
+    },
+    {
+      "code": 2902,
+      "state": "printing",
+      "label": "printing"
+    }
+  ],
+  "error_text": [
+    {
+      "code": 109,
+      "text": "filament runout"
+    },
+    {
+      "code": 1000,
+      "text": "access code rejected"
+    },
+    {
+      "code": 1001,
+      "text": "unknown method"
+    },
+    {
+      "code": 1003,
+      "text": "invalid parameter"
+    },
+    {
+      "code": 1004,
+      "text": "file write failed"
+    },
+    {
+      "code": 1009,
+      "text": "printer busy"
+    },
+    {
+      "code": 1010,
+      "text": "not printing"
+    },
+    {
+      "code": 1019,
+      "text": "could not make the time-lapse video"
+    },
+    {
+      "code": 1020,
+      "text": "no such time-lapse"
+    },
+    {
+      "code": 1021,
+      "text": "print file not found"
+    },
+    {
+      "code": 1026,
+      "text": "no bed mesh: run auto leveling"
+    },
+    {
+      "code": 9000,
+      "text": "upload offset mismatch"
+    },
+    {
+      "code": 9001,
+      "text": "file open failed"
+    },
+    {
+      "code": 9002,
+      "text": "file write error"
+    },
+    {
+      "code": 9004,
+      "text": "MD5 check failed"
+    }
+  ],
+  "error_text_otherwise": "unknown",
+  "classify": [
+    {
+      "machine": -1,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "unknown machine status -1",
+      "job_cancelled": false
+    },
+    {
+      "machine": -1,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "unknown machine status -1",
+      "job_cancelled": false
+    },
+    {
+      "machine": -1,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "unknown machine status -1",
+      "job_cancelled": false
+    },
+    {
+      "machine": -1,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "unknown machine status -1",
+      "job_cancelled": false
+    },
+    {
+      "machine": -1,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "unknown machine status -1",
+      "job_cancelled": false
+    },
+    {
+      "machine": -1,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "unknown machine status -1",
+      "job_cancelled": false
+    },
+    {
+      "machine": 0,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "initializing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 0,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "initializing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 0,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "initializing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 0,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "initializing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 0,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "initializing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 0,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "initializing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 1,
+      "sub": 0,
+      "print_state": null,
+      "state": "idle",
+      "message": null,
+      "job_cancelled": false
+    },
+    {
+      "machine": 1,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "idle",
+      "message": null,
+      "job_cancelled": false
+    },
+    {
+      "machine": 1,
+      "sub": 2402,
+      "print_state": null,
+      "state": "idle",
+      "message": null,
+      "job_cancelled": false
+    },
+    {
+      "machine": 1,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "idle",
+      "message": null,
+      "job_cancelled": false
+    },
+    {
+      "machine": 1,
+      "sub": 2504,
+      "print_state": null,
+      "state": "idle",
+      "message": null,
+      "job_cancelled": false
+    },
+    {
+      "machine": 1,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "idle",
+      "message": null,
+      "job_cancelled": false
+    },
+    {
+      "machine": 2,
+      "sub": 0,
+      "print_state": null,
+      "state": "printing",
+      "message": "unknown print sub-status 0",
+      "job_cancelled": false
+    },
+    {
+      "machine": 2,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "paused",
+      "message": "paused",
+      "job_cancelled": false
+    },
+    {
+      "machine": 2,
+      "sub": 2402,
+      "print_state": null,
+      "state": "printing",
+      "message": null,
+      "job_cancelled": false
+    },
+    {
+      "machine": 2,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "printing",
+      "message": null,
+      "job_cancelled": false
+    },
+    {
+      "machine": 2,
+      "sub": 2504,
+      "print_state": null,
+      "state": "finished",
+      "message": "stopped",
+      "job_cancelled": true
+    },
+    {
+      "machine": 2,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "finished",
+      "message": "stopped",
+      "job_cancelled": true
+    },
+    {
+      "machine": 3,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 3,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 3,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 3,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 3,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 3,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 4,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 4,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 4,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 4,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 4,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 4,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "filament operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 5,
+      "sub": 0,
+      "print_state": null,
+      "state": "preparing",
+      "message": "auto leveling",
+      "job_cancelled": false
+    },
+    {
+      "machine": 5,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "preparing",
+      "message": "auto leveling",
+      "job_cancelled": false
+    },
+    {
+      "machine": 5,
+      "sub": 2402,
+      "print_state": null,
+      "state": "preparing",
+      "message": "auto leveling",
+      "job_cancelled": false
+    },
+    {
+      "machine": 5,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "preparing",
+      "message": "auto leveling",
+      "job_cancelled": false
+    },
+    {
+      "machine": 5,
+      "sub": 2504,
+      "print_state": null,
+      "state": "preparing",
+      "message": "auto leveling",
+      "job_cancelled": false
+    },
+    {
+      "machine": 5,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "preparing",
+      "message": "auto leveling",
+      "job_cancelled": false
+    },
+    {
+      "machine": 6,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "PID calibrating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 6,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "PID calibrating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 6,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "PID calibrating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 6,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "PID calibrating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 6,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "PID calibrating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 6,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "PID calibrating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 7,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "resonance testing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 7,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "resonance testing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 7,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "resonance testing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 7,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "resonance testing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 7,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "resonance testing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 7,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "resonance testing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 8,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "self check",
+      "job_cancelled": false
+    },
+    {
+      "machine": 8,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "self check",
+      "job_cancelled": false
+    },
+    {
+      "machine": 8,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "self check",
+      "job_cancelled": false
+    },
+    {
+      "machine": 8,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "self check",
+      "job_cancelled": false
+    },
+    {
+      "machine": 8,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "self check",
+      "job_cancelled": false
+    },
+    {
+      "machine": 8,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "self check",
+      "job_cancelled": false
+    },
+    {
+      "machine": 9,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "updating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 9,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "updating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 9,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "updating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 9,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "updating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 9,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "updating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 9,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "updating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 10,
+      "sub": 0,
+      "print_state": null,
+      "state": "preparing",
+      "message": "homing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 10,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "preparing",
+      "message": "homing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 10,
+      "sub": 2402,
+      "print_state": null,
+      "state": "preparing",
+      "message": "homing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 10,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "preparing",
+      "message": "homing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 10,
+      "sub": 2504,
+      "print_state": null,
+      "state": "preparing",
+      "message": "homing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 10,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "preparing",
+      "message": "homing",
+      "job_cancelled": false
+    },
+    {
+      "machine": 11,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "transferring a file",
+      "job_cancelled": false
+    },
+    {
+      "machine": 11,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "transferring a file",
+      "job_cancelled": false
+    },
+    {
+      "machine": 11,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "transferring a file",
+      "job_cancelled": false
+    },
+    {
+      "machine": 11,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "transferring a file",
+      "job_cancelled": false
+    },
+    {
+      "machine": 11,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "transferring a file",
+      "job_cancelled": false
+    },
+    {
+      "machine": 11,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "transferring a file",
+      "job_cancelled": false
+    },
+    {
+      "machine": 12,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "composing the timelapse video",
+      "job_cancelled": false
+    },
+    {
+      "machine": 12,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "composing the timelapse video",
+      "job_cancelled": false
+    },
+    {
+      "machine": 12,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "composing the timelapse video",
+      "job_cancelled": false
+    },
+    {
+      "machine": 12,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "composing the timelapse video",
+      "job_cancelled": false
+    },
+    {
+      "machine": 12,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "composing the timelapse video",
+      "job_cancelled": false
+    },
+    {
+      "machine": 12,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "composing the timelapse video",
+      "job_cancelled": false
+    },
+    {
+      "machine": 13,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "extruder operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 13,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "extruder operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 13,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "extruder operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 13,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "extruder operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 13,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "extruder operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 13,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "extruder operating",
+      "job_cancelled": false
+    },
+    {
+      "machine": 14,
+      "sub": 0,
+      "print_state": null,
+      "state": "error",
+      "message": "emergency stop",
+      "job_cancelled": false
+    },
+    {
+      "machine": 14,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "error",
+      "message": "emergency stop",
+      "job_cancelled": false
+    },
+    {
+      "machine": 14,
+      "sub": 2402,
+      "print_state": null,
+      "state": "error",
+      "message": "emergency stop",
+      "job_cancelled": false
+    },
+    {
+      "machine": 14,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "error",
+      "message": "emergency stop",
+      "job_cancelled": false
+    },
+    {
+      "machine": 14,
+      "sub": 2504,
+      "print_state": null,
+      "state": "error",
+      "message": "emergency stop",
+      "job_cancelled": false
+    },
+    {
+      "machine": 14,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "error",
+      "message": "emergency stop",
+      "job_cancelled": false
+    },
+    {
+      "machine": 15,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "power loss recovery",
+      "job_cancelled": false
+    },
+    {
+      "machine": 15,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "power loss recovery",
+      "job_cancelled": false
+    },
+    {
+      "machine": 15,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "power loss recovery",
+      "job_cancelled": false
+    },
+    {
+      "machine": 15,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "power loss recovery",
+      "job_cancelled": false
+    },
+    {
+      "machine": 15,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "power loss recovery",
+      "job_cancelled": false
+    },
+    {
+      "machine": 15,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "power loss recovery",
+      "job_cancelled": false
+    },
+    {
+      "machine": 16,
+      "sub": 0,
+      "print_state": null,
+      "state": "busy",
+      "message": "unknown machine status 16",
+      "job_cancelled": false
+    },
+    {
+      "machine": 16,
+      "sub": 0,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "unknown machine status 16",
+      "job_cancelled": false
+    },
+    {
+      "machine": 16,
+      "sub": 2402,
+      "print_state": null,
+      "state": "busy",
+      "message": "unknown machine status 16",
+      "job_cancelled": false
+    },
+    {
+      "machine": 16,
+      "sub": 2402,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "unknown machine status 16",
+      "job_cancelled": false
+    },
+    {
+      "machine": 16,
+      "sub": 2504,
+      "print_state": null,
+      "state": "busy",
+      "message": "unknown machine status 16",
+      "job_cancelled": false
+    },
+    {
+      "machine": 16,
+      "sub": 2504,
+      "print_state": "paused",
+      "state": "busy",
+      "message": "unknown machine status 16",
+      "job_cancelled": false
+    }
+  ]
+}

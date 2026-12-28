@@ -1,0 +1,3097 @@
+[
+  {
+    "name": "succeeded_with_changed_files",
+    "script": "#!/bin/sh\necho 'out line'\necho 'err line' >&2\necho hi > created.txt\necho more >> input.txt\n",
+    "request": {
+      "simulator": "fake",
+      "program": "work",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "work",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "work",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [
+        {
+          "path": "created.txt",
+          "kind": "created",
+          "size_bytes": 3
+        },
+        {
+          "path": "input.txt",
+          "kind": "modified",
+          "size_bytes": 12
+        }
+      ],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "out line"
+      ],
+      "stderr_tail": [
+        "err line"
+      ],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "failed_exit_3",
+    "script": "#!/bin/sh\necho boom >&2\nexit 3\n",
+    "request": {
+      "simulator": "fake",
+      "program": "fail",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "fail",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "fail",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "failed",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 3,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "boom"
+      ],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "environment_of_a_run",
+    "script": "#!/bin/sh\nenv -0 | tr '\\0' '\\n' | sort\n",
+    "request": {
+      "simulator": "fake",
+      "program": "envprint",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "envprint",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "envprint",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "CONDA_PREFIX={ROOT}/sims/envs/fake",
+        "CONDA_SHLVL=1",
+        "HOME=/home/golden",
+        "LANG=C.UTF-8",
+        "PATH={ROOT}/sims/envs/fake/bin:/usr/local/bin:/usr/bin:/bin",
+        "PWD={ROOT}/work",
+        "SHELL=/bin/sh"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "arguments_cwd_and_stdin",
+    "script": "#!/bin/sh\nfor a in \"$@\"; do printf '[%s]\\n' \"$a\"; done\npwd\ncat; echo stdin-closed\n",
+    "request": {
+      "simulator": "fake",
+      "program": "args",
+      "args": [
+        "-a",
+        "b c",
+        "$HOME",
+        "",
+        "é"
+      ],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "args",
+      "args": [
+        "-a",
+        "b c",
+        "$HOME",
+        "",
+        "é"
+      ],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "args",
+      "args": [
+        "-a",
+        "b c",
+        "$HOME",
+        "",
+        "é"
+      ],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "[-a]",
+        "[b c]",
+        "[$HOME]",
+        "[]",
+        "[é]",
+        "{ROOT}/work",
+        "stdin-closed"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "died_by_sigkill",
+    "script": "#!/bin/sh\nkill -KILL $$\n",
+    "request": {
+      "simulator": "fake",
+      "program": "selfkill",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "selfkill",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "selfkill",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "failed",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": null,
+      "signal": 9,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "died_by_sigterm",
+    "script": "#!/bin/sh\nkill -TERM $$\n",
+    "request": {
+      "simulator": "fake",
+      "program": "selfterm",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "selfterm",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "selfterm",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "failed",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": null,
+      "signal": 15,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "timed_out",
+    "script": "#!/bin/sh\nsleep 30\n",
+    "request": {
+      "simulator": "fake",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 1.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 1.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "timed_out",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": null,
+      "signal": 15,
+      "timeout_s": 1.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 1.0
+  },
+  {
+    "name": "timed_out_fractional",
+    "script": "#!/bin/sh\nsleep 30\n",
+    "request": {
+      "simulator": "fake",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 0.5,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 0.5,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "timed_out",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": null,
+      "signal": 15,
+      "timeout_s": 0.5,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.5
+  },
+  {
+    "name": "timed_out_but_exits_0_on_term",
+    "script": "#!/bin/sh\ntrap 'echo got-term; exit 0' TERM\necho ready\nsleep 30 & wait\n",
+    "request": {
+      "simulator": "fake",
+      "program": "polite",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 1.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "polite",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 1.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "polite",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "timed_out",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 1.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "ready",
+        "got-term"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 1.0
+  },
+  {
+    "name": "timed_out_ignoring_term_gets_kill_after_10s",
+    "script": "#!/bin/sh\ntrap '' TERM\necho ready\nwhile :; do sleep 1; done\n",
+    "request": {
+      "simulator": "fake",
+      "program": "stubborn",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 1.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "stubborn",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 1.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "stubborn",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "timed_out",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": null,
+      "signal": 9,
+      "timeout_s": 1.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "ready"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 11.0
+  },
+  {
+    "name": "timed_out_child_ignoring_term_outlives_leader",
+    "script": "#!/bin/sh\n(trap '' TERM; sleep 30) &\nsleep 30\n",
+    "request": {
+      "simulator": "fake",
+      "program": "orphan",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 1.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "orphan",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 1.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "orphan",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "timed_out",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": null,
+      "signal": 15,
+      "timeout_s": 1.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 11.0
+  },
+  {
+    "name": "log_more_than_40_lines",
+    "script": "#!/bin/sh\ni=1; while [ $i -le 60 ]; do echo line $i; i=$((i+1)); done\n",
+    "request": {
+      "simulator": "fake",
+      "program": "loglong",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "loglong",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "loglong",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "line 21",
+        "line 22",
+        "line 23",
+        "line 24",
+        "line 25",
+        "line 26",
+        "line 27",
+        "line 28",
+        "line 29",
+        "line 30",
+        "line 31",
+        "line 32",
+        "line 33",
+        "line 34",
+        "line 35",
+        "line 36",
+        "line 37",
+        "line 38",
+        "line 39",
+        "line 40",
+        "line 41",
+        "line 42",
+        "line 43",
+        "line 44",
+        "line 45",
+        "line 46",
+        "line 47",
+        "line 48",
+        "line 49",
+        "line 50",
+        "line 51",
+        "line 52",
+        "line 53",
+        "line 54",
+        "line 55",
+        "line 56",
+        "line 57",
+        "line 58",
+        "line 59",
+        "line 60"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "log_long_lines_crlf_and_bad_utf8",
+    "script": "#!/bin/sh\nprintf 'a%.0s' $(seq 1 450); echo\nprintf '\\303\\251%.0s' $(seq 1 450); echo\nprintf 'crlf\\r\\nbad \\377\\376 utf8\\n\\n\\nno newline at end'\n",
+    "request": {
+      "simulator": "fake",
+      "program": "logwide",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "logwide",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "logwide",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "crlf",
+        "bad �� utf8",
+        "",
+        "",
+        "no newline at end"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "log_over_256_kib",
+    "script": "#!/bin/sh\nhead -c 300000 /dev/zero | tr '\\0' 'z'; echo; echo last\n",
+    "request": {
+      "simulator": "fake",
+      "program": "loghuge",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "loghuge",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "loghuge",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "last"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "files_changed_truncated_at_200",
+    "script": "#!/bin/sh\ni=100; while [ $i -lt 350 ]; do : > f$i; i=$((i+1)); done\n",
+    "request": {
+      "simulator": "fake",
+      "program": "manyfiles",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "manyfiles",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "manyfiles",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [
+        {
+          "path": "f100",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f101",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f102",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f103",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f104",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f105",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f106",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f107",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f108",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f109",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f110",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f111",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f112",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f113",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f114",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f115",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f116",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f117",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f118",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f119",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f120",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f121",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f122",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f123",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f124",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f125",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f126",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f127",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f128",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f129",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f130",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f131",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f132",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f133",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f134",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f135",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f136",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f137",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f138",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f139",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f140",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f141",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f142",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f143",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f144",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f145",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f146",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f147",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f148",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f149",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f150",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f151",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f152",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f153",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f154",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f155",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f156",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f157",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f158",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f159",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f160",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f161",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f162",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f163",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f164",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f165",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f166",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f167",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f168",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f169",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f170",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f171",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f172",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f173",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f174",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f175",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f176",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f177",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f178",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f179",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f180",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f181",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f182",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f183",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f184",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f185",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f186",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f187",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f188",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f189",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f190",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f191",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f192",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f193",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f194",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f195",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f196",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f197",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f198",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f199",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f200",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f201",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f202",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f203",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f204",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f205",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f206",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f207",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f208",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f209",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f210",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f211",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f212",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f213",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f214",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f215",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f216",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f217",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f218",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f219",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f220",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f221",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f222",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f223",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f224",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f225",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f226",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f227",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f228",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f229",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f230",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f231",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f232",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f233",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f234",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f235",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f236",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f237",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f238",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f239",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f240",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f241",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f242",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f243",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f244",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f245",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f246",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f247",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f248",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f249",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f250",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f251",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f252",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f253",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f254",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f255",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f256",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f257",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f258",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f259",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f260",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f261",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f262",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f263",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f264",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f265",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f266",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f267",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f268",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f269",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f270",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f271",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f272",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f273",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f274",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f275",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f276",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f277",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f278",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f279",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f280",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f281",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f282",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f283",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f284",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f285",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f286",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f287",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f288",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f289",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f290",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f291",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f292",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f293",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f294",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f295",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f296",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f297",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f298",
+          "kind": "created",
+          "size_bytes": 0
+        },
+        {
+          "path": "f299",
+          "kind": "created",
+          "size_bytes": 0
+        }
+      ],
+      "files_changed_truncated": true,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "files_scan_rules",
+    "script": "#!/bin/sh\nmkdir -p .git d1/d2/d3/d4/d5/d6/d7\necho x > .git/hidden\necho x > d1/d2/d3/d4/d5/d6/at-depth-6\necho x > d1/d2/d3/d4/d5/d6/d7/at-depth-7\necho x > .dotfile\nln -s input.txt link\nmkfifo pipe\necho x > 'a b'\necho x > Z\necho x > a-b\nmkdir a; echo x > a/b\nrm gone.txt\ntouch -d '2001-01-01' touched.txt\n",
+    "request": {
+      "simulator": "fake",
+      "program": "tree",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "  Does it work?  ",
+        "decision": "If not, fix it.",
+        "assumptions": "A test.\n"
+      }
+    },
+    "started_record": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "tree",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false
+    },
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "tree",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [
+        {
+          "path": ".dotfile",
+          "kind": "created",
+          "size_bytes": 2
+        },
+        {
+          "path": "Z",
+          "kind": "created",
+          "size_bytes": 2
+        },
+        {
+          "path": "a/b",
+          "kind": "created",
+          "size_bytes": 2
+        },
+        {
+          "path": "a b",
+          "kind": "created",
+          "size_bytes": 2
+        },
+        {
+          "path": "a-b",
+          "kind": "created",
+          "size_bytes": 2
+        },
+        {
+          "path": "d1/d2/d3/d4/d5/d6/at-depth-6",
+          "kind": "created",
+          "size_bytes": 2
+        },
+        {
+          "path": "touched.txt",
+          "kind": "modified",
+          "size_bytes": 7
+        }
+      ],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "about_seconds": 0.0
+  },
+  {
+    "name": "cancelled",
+    "script": "#!/bin/sh\nsleep 30\n",
+    "action": "start, wait 0.3 s, cancel, cancel",
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "cancelled",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": null,
+      "signal": 15,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "second_cancel_error": "Run `<run_id>` has already ended (cancelled), so there is nothing to cancel. Its result is in `simulation_status`.",
+    "about_seconds": 0.0
+  },
+  {
+    "name": "cancelled_exits_0_on_term",
+    "script": "#!/bin/sh\ntrap 'echo got-term; exit 0' TERM\necho ready\nsleep 30 & wait\n",
+    "action": "start, wait 0.3 s, cancel, cancel",
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "polite",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "cancelled",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "ready",
+        "got-term"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "second_cancel_error": "Run `<run_id>` has already ended (cancelled), so there is nothing to cancel. Its result is in `simulation_status`.",
+    "about_seconds": 0.0
+  },
+  {
+    "name": "cancelled_ignoring_term",
+    "script": "#!/bin/sh\ntrap '' TERM\necho ready\nwhile :; do sleep 1; done\n",
+    "action": "start, wait 0.3 s, cancel, cancel",
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "stubborn",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "cancelled",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": null,
+      "signal": 9,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "ready"
+      ],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "second_cancel_error": "Run `<run_id>` has already ended (cancelled), so there is nothing to cancel. Its result is in `simulation_status`.",
+    "about_seconds": 10.0
+  },
+  {
+    "name": "other_process",
+    "action": "A starts; B waits 0.3 s, is refused a second run (limit 1), cancels; A reads again",
+    "b_wait_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "running",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": null,
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "b_start_error": "The server already runs 1 simulation(s) at once (<run_id>). Wait for one to finish with `simulation_status`, or stop one with `cancel_simulation`, then start this run again.",
+    "uninstall_while_running_error": "`fake` is in use by a run or an install; cancel it first (`cancel_simulation` for a run) or wait for it to end.",
+    "gc_while_running": "allowed",
+    "b_cancel_view": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "cancelled",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "a_view_after": {
+      "id": "<run_id>",
+      "simulator": "fake",
+      "simulator_version": "1.0",
+      "program": "sleepy",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "cancelled",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": null,
+      "exit_code": null,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": null,
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [],
+      "files_changed_truncated": false,
+      "stdout_tail": [],
+      "stderr_tail": [],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    }
+  },
+  {
+    "name": "lost_runs",
+    "cases": [
+      {
+        "name": "pid_gone",
+        "record_before": {
+          "id": "run_fixed1",
+          "simulator": "fake",
+          "simulator_version": "1.0",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "state": "running",
+          "pid": "<pid>",
+          "pid_start_time": "<pid_start_time>",
+          "started_at": "2026-12-08T10:00:00.000Z",
+          "ended_at": null,
+          "duration_s": null,
+          "exit_code": null,
+          "signal": null,
+          "timeout_s": 600.0,
+          "warning": null,
+          "files_changed": [],
+          "files_changed_truncated": false
+        },
+        "view": {
+          "id": "run_fixed1",
+          "simulator": "fake",
+          "simulator_version": "1.0",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "state": "lost",
+          "pid": "<pid>",
+          "pid_start_time": "<pid_start_time>",
+          "started_at": "2026-12-08T10:00:00.000Z",
+          "ended_at": "<ended_at>",
+          "duration_s": null,
+          "exit_code": null,
+          "signal": null,
+          "timeout_s": 600.0,
+          "warning": null,
+          "purpose": null,
+          "files_changed": [],
+          "files_changed_truncated": false,
+          "stdout_tail": [],
+          "stderr_tail": [],
+          "log_paths": {
+            "stdout": "{ROOT}/sims/runs/run_fixed1/stdout.log",
+            "stderr": "{ROOT}/sims/runs/run_fixed1/stderr.log"
+          }
+        },
+        "run_json_after": "{\n  \"id\": \"run_fixed1\",\n  \"simulator\": \"fake\",\n  \"simulator_version\": \"1.0\",\n  \"program\": \"work\",\n  \"args\": [],\n  \"cwd\": \"{ROOT}/work\",\n  \"state\": \"lost\",\n  \"pid\": 238006,\n  \"pid_start_time\": 1,\n  \"started_at\": \"2026-12-08T10:00:00.000Z\",\n  \"ended_at\": \"2026-12-27T13:21:34.401Z\",\n  \"duration_s\": null,\n  \"exit_code\": null,\n  \"signal\": null,\n  \"timeout_s\": 600.0,\n  \"warning\": null,\n  \"purpose\": null,\n  \"files_changed\": [],\n  \"files_changed_truncated\": false\n}",
+        "cancel_error": "Run `run_fixed1` has already ended (lost), so there is nothing to cancel. Its result is in `simulation_status`."
+      },
+      {
+        "name": "pid_reused",
+        "record_before": {
+          "id": "run_fixed2",
+          "simulator": "fake",
+          "simulator_version": "1.0",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "state": "running",
+          "pid": "<pid>",
+          "pid_start_time": "<pid_start_time>",
+          "started_at": "2026-12-08T10:00:00.000Z",
+          "ended_at": null,
+          "duration_s": null,
+          "exit_code": null,
+          "signal": null,
+          "timeout_s": 600.0,
+          "warning": null,
+          "files_changed": [],
+          "files_changed_truncated": false
+        },
+        "view": {
+          "id": "run_fixed2",
+          "simulator": "fake",
+          "simulator_version": "1.0",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "state": "lost",
+          "pid": "<pid>",
+          "pid_start_time": "<pid_start_time>",
+          "started_at": "2026-12-08T10:00:00.000Z",
+          "ended_at": "<ended_at>",
+          "duration_s": null,
+          "exit_code": null,
+          "signal": null,
+          "timeout_s": 600.0,
+          "warning": null,
+          "purpose": null,
+          "files_changed": [],
+          "files_changed_truncated": false,
+          "stdout_tail": [],
+          "stderr_tail": [],
+          "log_paths": {
+            "stdout": "{ROOT}/sims/runs/run_fixed2/stdout.log",
+            "stderr": "{ROOT}/sims/runs/run_fixed2/stderr.log"
+          }
+        },
+        "run_json_after": "{\n  \"id\": \"run_fixed2\",\n  \"simulator\": \"fake\",\n  \"simulator_version\": \"1.0\",\n  \"program\": \"work\",\n  \"args\": [],\n  \"cwd\": \"{ROOT}/work\",\n  \"state\": \"lost\",\n  \"pid\": 237348,\n  \"pid_start_time\": 1,\n  \"started_at\": \"2026-12-08T10:00:00.000Z\",\n  \"ended_at\": \"2026-12-27T13:21:34.401Z\",\n  \"duration_s\": null,\n  \"exit_code\": null,\n  \"signal\": null,\n  \"timeout_s\": 600.0,\n  \"warning\": null,\n  \"purpose\": null,\n  \"files_changed\": [],\n  \"files_changed_truncated\": false\n}",
+        "cancel_error": "Run `run_fixed2` has already ended (lost), so there is nothing to cancel. Its result is in `simulation_status`."
+      },
+      {
+        "name": "no_pid",
+        "record_before": {
+          "id": "run_fixed3",
+          "simulator": "fake",
+          "simulator_version": "1.0",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "state": "running",
+          "pid": null,
+          "pid_start_time": null,
+          "started_at": "2026-12-08T10:00:00.000Z",
+          "ended_at": null,
+          "duration_s": null,
+          "exit_code": null,
+          "signal": null,
+          "timeout_s": 600.0,
+          "warning": null,
+          "files_changed": [],
+          "files_changed_truncated": false
+        },
+        "view": {
+          "id": "run_fixed3",
+          "simulator": "fake",
+          "simulator_version": "1.0",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "state": "lost",
+          "pid": null,
+          "pid_start_time": null,
+          "started_at": "2026-12-08T10:00:00.000Z",
+          "ended_at": "<ended_at>",
+          "duration_s": null,
+          "exit_code": null,
+          "signal": null,
+          "timeout_s": 600.0,
+          "warning": null,
+          "purpose": null,
+          "files_changed": [],
+          "files_changed_truncated": false,
+          "stdout_tail": [],
+          "stderr_tail": [],
+          "log_paths": {
+            "stdout": "{ROOT}/sims/runs/run_fixed3/stdout.log",
+            "stderr": "{ROOT}/sims/runs/run_fixed3/stderr.log"
+          }
+        },
+        "run_json_after": "{\n  \"id\": \"run_fixed3\",\n  \"simulator\": \"fake\",\n  \"simulator_version\": \"1.0\",\n  \"program\": \"work\",\n  \"args\": [],\n  \"cwd\": \"{ROOT}/work\",\n  \"state\": \"lost\",\n  \"pid\": null,\n  \"pid_start_time\": null,\n  \"started_at\": \"2026-12-08T10:00:00.000Z\",\n  \"ended_at\": \"2026-12-27T13:21:34.401Z\",\n  \"duration_s\": null,\n  \"exit_code\": null,\n  \"signal\": null,\n  \"timeout_s\": 600.0,\n  \"warning\": null,\n  \"purpose\": null,\n  \"files_changed\": [],\n  \"files_changed_truncated\": false\n}",
+        "cancel_error": "Run `run_fixed3` has already ended (lost), so there is nothing to cancel. Its result is in `simulation_status`."
+      }
+    ],
+    "get_unreadable_record_error": "The data in the run record `{ROOT}/sims/runs/run_broken/run.json` is not valid: EOF while parsing an object at line 1 column 1",
+    "list_skips_unreadable_and_foreign_folders": 3
+  },
+  {
+    "name": "refusals",
+    "cases": [
+      {
+        "name": "unknown_simulator",
+        "request": {
+          "simulator": "nastran",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "`nastran` is not in the simulator catalog. Known simulators: fake, ghost, half, old. Call `list_simulators` to see them with their status."
+      },
+      {
+        "name": "purpose_blank_question",
+        "request": {
+          "simulator": "fake",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  ",
+            "decision": "d",
+            "assumptions": "a"
+          }
+        },
+        "error": "The run request is not valid: every run says why it exists: `question` is empty. Give the `question` the run answers, the `decision` that depends on the answer, and the `assumptions` (load, fixation, material values, safety factor), each short. If no answer would change the design, the material or the print orientation, do not run it."
+      },
+      {
+        "name": "purpose_empty_all",
+        "request": {
+          "simulator": "fake",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "",
+            "decision": "",
+            "assumptions": ""
+          }
+        },
+        "error": "The run request is not valid: every run says why it exists: `question` is empty; `decision` is empty; `assumptions` is empty. Give the `question` the run answers, the `decision` that depends on the answer, and the `assumptions` (load, fixation, material values, safety factor), each short. If no answer would change the design, the material or the print orientation, do not run it."
+      },
+      {
+        "name": "purpose_too_long",
+        "request": {
+          "simulator": "fake",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+            "decision": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "assumptions": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "error": "The run request is not valid: every run says why it exists: `question` has 201 characters, at most 200 are allowed; `decision` has 201 characters, at most 200 are allowed; `assumptions` has 401 characters, at most 400 are allowed. Give the `question` the run answers, the `decision` that depends on the answer, and the `assumptions` (load, fixation, material values, safety factor), each short. If no answer would change the design, the material or the print orientation, do not run it."
+      },
+      {
+        "name": "not_installed",
+        "request": {
+          "simulator": "ghost",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "`ghost` is not installed. Install it with `install_simulator {\"simulator\":\"ghost\"}` (about 1 MB) or `physical-server sim install ghost`, then run again."
+      },
+      {
+        "name": "broken_env_without_receipt",
+        "request": {
+          "simulator": "half",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "`half` is broken: the environment has no receipt, so its install was interrupted or failed. Reinstall it with `install_simulator {\"simulator\":\"half\",\"force\":true}`."
+      },
+      {
+        "name": "program_not_bare:/bin/sh",
+        "request": {
+          "simulator": "fake",
+          "program": "/bin/sh",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `program` must be the bare name of a program, such as `work`, not a path. Call `simulator_info` to see the programs of `fake`."
+      },
+      {
+        "name": "program_not_bare:bin/work",
+        "request": {
+          "simulator": "fake",
+          "program": "bin/work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `program` must be the bare name of a program, such as `work`, not a path. Call `simulator_info` to see the programs of `fake`."
+      },
+      {
+        "name": "program_not_bare:",
+        "request": {
+          "simulator": "fake",
+          "program": "",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `program` must be the bare name of a program, such as `work`, not a path. Call `simulator_info` to see the programs of `fake`."
+      },
+      {
+        "name": "program_not_bare:.",
+        "request": {
+          "simulator": "fake",
+          "program": ".",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `program` must be the bare name of a program, such as `work`, not a path. Call `simulator_info` to see the programs of `fake`."
+      },
+      {
+        "name": "program_not_bare:..",
+        "request": {
+          "simulator": "fake",
+          "program": "..",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `program` must be the bare name of a program, such as `work`, not a path. Call `simulator_info` to see the programs of `fake`."
+      },
+      {
+        "name": "program_not_allowed",
+        "request": {
+          "simulator": "fake",
+          "program": "rm",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "`rm` is not a program that `fake` allows to run. Allowed: work, sleepy, fail, envprint, args, selfkill, selfterm, stubborn, polite, orphan, loglong, logwide, loghuge, manyfiles, tree, missing, not-executable. Call `simulator_info` for its usage notes, then run one of the allowed programs."
+      },
+      {
+        "name": "program_allowed_but_missing",
+        "request": {
+          "simulator": "fake",
+          "program": "missing",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "`missing` is not in the environment of `fake`. Its bin/ has: args, envprint, fail, loghuge, loglong, logwide, manyfiles, orphan, polite, selfkill, selfterm, sleepy, stubborn, tree, work. Check the program name; if the environment is incomplete, reinstall with `install_simulator` and `force` set to true."
+      },
+      {
+        "name": "program_allowed_but_not_executable",
+        "request": {
+          "simulator": "fake",
+          "program": "not-executable",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "`not-executable` is not in the environment of `fake`. Its bin/ has: args, envprint, fail, loghuge, loglong, logwide, manyfiles, orphan, polite, selfkill, selfterm, sleepy, stubborn, tree, work. Check the program name; if the environment is incomplete, reinstall with `install_simulator` and `force` set to true."
+      },
+      {
+        "name": "cwd_relative",
+        "request": {
+          "simulator": "fake",
+          "program": "work",
+          "args": [],
+          "cwd": "relative",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `cwd` must be an absolute path, got `relative`."
+      },
+      {
+        "name": "cwd_missing",
+        "request": {
+          "simulator": "fake",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work/missing",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `cwd` `{ROOT}/work/missing` is not an existing folder. Create it first, or pass a folder that exists."
+      },
+      {
+        "name": "cwd_is_a_file",
+        "request": {
+          "simulator": "fake",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work/input.txt",
+          "timeout": 600.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `cwd` `{ROOT}/work/input.txt` is not an existing folder. Create it first, or pass a folder that exists."
+      },
+      {
+        "name": "timeout_zero",
+        "request": {
+          "simulator": "fake",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 0.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `timeout` must be more than 0 s and at most 86400 s (24 h), got 0 s."
+      },
+      {
+        "name": "timeout_over_24h",
+        "request": {
+          "simulator": "fake",
+          "program": "work",
+          "args": [],
+          "cwd": "{ROOT}/work",
+          "timeout": 86401.0,
+          "purpose": {
+            "question": "  Does it work?  ",
+            "decision": "If not, fix it.",
+            "assumptions": "A test.\n"
+          }
+        },
+        "error": "The run request is not valid: `timeout` must be more than 0 s and at most 86400 s (24 h), got 86401 s."
+      }
+    ],
+    "bad_run_ids": [
+      {
+        "id": "../etc",
+        "error": "The run request is not valid: `../etc` is not a run id. Run ids look like `run_3k9x2b7qz1ac`; list them with `simulation_status`."
+      },
+      {
+        "id": "run_Upper",
+        "error": "The run request is not valid: `run_Upper` is not a run id. Run ids look like `run_3k9x2b7qz1ac`; list them with `simulation_status`."
+      },
+      {
+        "id": "run_",
+        "error": "The run request is not valid: `run_` is not a run id. Run ids look like `run_3k9x2b7qz1ac`; list them with `simulation_status`."
+      },
+      {
+        "id": "nope",
+        "error": "The run request is not valid: `nope` is not a run id. Run ids look like `run_3k9x2b7qz1ac`; list them with `simulation_status`."
+      },
+      {
+        "id": "run_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "error": "The run request is not valid: `run_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` is not a run id. Run ids look like `run_3k9x2b7qz1ac`; list them with `simulation_status`."
+      },
+      {
+        "id": "run_nothere0001",
+        "error": "There is no run `run_nothere0001`. Call `simulation_status` without a run id to list the recent runs."
+      }
+    ],
+    "run_folders_created": 0
+  },
+  {
+    "name": "outdated_install_runs_with_warning",
+    "final_view": {
+      "id": "<run_id>",
+      "simulator": "old",
+      "simulator_version": "0.9",
+      "program": "work",
+      "args": [],
+      "cwd": "{ROOT}/work",
+      "state": "succeeded",
+      "pid": "<pid>",
+      "pid_start_time": "<pid_start_time>",
+      "started_at": "<started_at>",
+      "ended_at": "<ended_at>",
+      "duration_s": "<duration_s>",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_s": 600.0,
+      "warning": "installed 0.9, catalog pins 1.0; reinstall with `install_simulator` and force=true to use the pinned version",
+      "purpose": {
+        "question": "Does it work?",
+        "decision": "If not, fix it.",
+        "assumptions": "A test."
+      },
+      "files_changed": [
+        {
+          "path": "created.txt",
+          "kind": "created",
+          "size_bytes": 3
+        },
+        {
+          "path": "input.txt",
+          "kind": "modified",
+          "size_bytes": 12
+        }
+      ],
+      "files_changed_truncated": false,
+      "stdout_tail": [
+        "out line"
+      ],
+      "stderr_tail": [
+        "err line"
+      ],
+      "log_paths": {
+        "stdout": "{ROOT}/sims/runs/<run_id>/stdout.log",
+        "stderr": "{ROOT}/sims/runs/<run_id>/stderr.log"
+      }
+    },
+    "run_json": "{\n  \"id\": \"<run_id>\",\n  \"simulator\": \"old\",\n  \"simulator_version\": \"0.9\",\n  \"program\": \"work\",\n  \"args\": [],\n  \"cwd\": \"{ROOT}/work\",\n  \"state\": \"succeeded\",\n  \"pid\": 238010,\n  \"pid_start_time\": 1279503,\n  \"started_at\": \"2026-12-27T13:21:34.406Z\",\n  \"ended_at\": \"2026-12-27T13:21:34.407Z\",\n  \"duration_s\": 0.000890781,\n  \"exit_code\": 0,\n  \"signal\": null,\n  \"timeout_s\": 600.0,\n  \"warning\": \"installed 0.9, catalog pins 1.0; reinstall with `install_simulator` and force=true to use the pinned version\",\n  \"purpose\": {\n    \"question\": \"Does it work?\",\n    \"decision\": \"If not, fix it.\",\n    \"assumptions\": \"A test.\"\n  },\n  \"files_changed\": [\n    {\n      \"path\": \"created.txt\",\n      \"kind\": \"created\",\n      \"size_bytes\": 3\n    },\n    {\n      \"path\": \"input.txt\",\n      \"kind\": \"modified\",\n      \"size_bytes\": 12\n    }\n  ],\n  \"files_changed_truncated\": false\n}"
+  },
+  {
+    "name": "request_defaults",
+    "parsed": {
+      "simulator": "fake",
+      "program": "work",
+      "args": [],
+      "cwd": "/w",
+      "timeout": 600.0,
+      "purpose": {
+        "question": "q",
+        "decision": "d",
+        "assumptions": "a"
+      }
+    }
+  }
+]

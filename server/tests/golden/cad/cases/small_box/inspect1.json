@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "part.stl is not a STEP file; `cad_build` writes one next to the part's source",
+  "traceback_tail": ""
+ }
+}

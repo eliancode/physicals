@@ -1,0 +1,33 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nslab = Box(150, 150, 3)\nslab.label = \"slab\"\nresult = Compound(children=[Pos(0, 0, 10 * i) * slab for i in range(3)])\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "clashes",
+   "argv": [
+    "clashes",
+    "--folder",
+    "{CASE}/model/clashes"
+   ]
+  }
+ ]
+}

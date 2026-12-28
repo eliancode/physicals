@@ -1,0 +1,180 @@
+{
+  "protocol_version": 1,
+  "default_retry_interval_ms": 15000,
+  "toml": [
+    {
+      "toml": "[[plugins]]\nid = \"acme\"\ncommand = [\"/opt/acme\", \"--x\"]\n",
+      "devices": [],
+      "plugins": [
+        {
+          "id": "acme",
+          "command": [
+            "/opt/acme",
+            "--x"
+          ],
+          "env": {},
+          "working_dir": null,
+          "call_timeout_ms": 15000,
+          "upload_timeout_ms": 300000,
+          "restart_backoff_ms": 1000,
+          "restart_backoff_max_ms": 30000,
+          "inline_upload_max_bytes": 262144
+        }
+      ]
+    },
+    {
+      "toml": "[[plugins]]\nid = \"acme\"\ncommand = [\"a\"]\nenv = { K = \"v\" }\nworking_dir = \"/w\"\ncall_timeout_ms = 1\nupload_timeout_ms = 2\nrestart_backoff_ms = 3\nrestart_backoff_max_ms = 4\ninline_upload_max_bytes = 5\nunknown = 1\n",
+      "devices": [],
+      "plugins": [
+        {
+          "id": "acme",
+          "command": [
+            "a"
+          ],
+          "env": {
+            "K": "v"
+          },
+          "working_dir": "/w",
+          "call_timeout_ms": 1,
+          "upload_timeout_ms": 2,
+          "restart_backoff_ms": 3,
+          "restart_backoff_max_ms": 4,
+          "inline_upload_max_bytes": 5
+        }
+      ]
+    },
+    {
+      "toml": "[[devices]]\nid = \"dev_cc2\"\nname = \"Centauri Carbon 2\"\ndriver = \"elegoo-cc2\"\n[devices.config]\nhost = \"192.168.1.50\"\nport = 1883\n\n[[devices]]\nid = \"dev_shelf\"\ndriver = \"acme\"\nunknown = 1\n",
+      "devices": [
+        {
+          "id": "dev_cc2",
+          "name": "Centauri Carbon 2",
+          "driver": "elegoo-cc2",
+          "config": {
+            "host": "192.168.1.50",
+            "port": 1883
+          }
+        },
+        {
+          "id": "dev_shelf",
+          "name": null,
+          "driver": "acme",
+          "config": null
+        }
+      ],
+      "plugins": []
+    },
+    {
+      "toml": "[[plugins]]\nid = \"a\"\n",
+      "error": "missing field `command`"
+    },
+    {
+      "toml": "[[plugins]]\ncommand = [\"a\"]\n",
+      "error": "missing field `id`"
+    },
+    {
+      "toml": "[[devices]]\ndriver = \"a\"\n",
+      "error": "missing field `id`"
+    },
+    {
+      "toml": "[[devices]]\nid = \"a\"\n",
+      "error": "missing field `driver`"
+    }
+  ],
+  "plugin_driver_new": [
+    {
+      "id": "",
+      "command": [
+        "a"
+      ],
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin id is empty"
+        }
+      }
+    },
+    {
+      "id": "  ",
+      "command": [
+        "a"
+      ],
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin id is empty"
+        }
+      }
+    },
+    {
+      "id": "x",
+      "command": [],
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin x: command is empty"
+        }
+      }
+    },
+    {
+      "id": "x",
+      "command": [
+        ""
+      ],
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin x: command is empty"
+        }
+      }
+    },
+    {
+      "id": "x",
+      "command": [
+        " "
+      ],
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin x: command is empty"
+        }
+      }
+    },
+    {
+      "id": "x",
+      "command": [
+        "a",
+        ""
+      ],
+      "result": {
+        "ok": true
+      }
+    }
+  ],
+  "device_error_display": [
+    {
+      "error": {
+        "kind": "unreachable",
+        "text": "device unreachable: X"
+      }
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: X"
+      }
+    },
+    {
+      "error": {
+        "kind": "unsupported",
+        "text": "not supported: X"
+      }
+    },
+    {
+      "error": {
+        "kind": "other",
+        "text": "device error: X"
+      }
+    }
+  ]
+}

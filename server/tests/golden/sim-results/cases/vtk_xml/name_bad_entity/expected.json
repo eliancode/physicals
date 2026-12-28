@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.vtu` could not be read: <DataArray Name> has a bad value: at 1..5: unrecognized entity `nope`","stable_prefix":"`in.vtu` could not be read: <DataArray Name> has a bad value: "}}

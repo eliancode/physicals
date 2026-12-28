@@ -1,6 +1,10 @@
 import runpy
+import subprocess
 import tempfile
 import unittest
+from argparse import Namespace
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -79,13 +83,61 @@ preview refs/tags/v1.0.0-rc1"""
             binary.write_text("old")
             source = root / "build"
             source.write_text("new")
+            # physical-cad is not installed yet the first time.
+            cad = root / "cad"
+            files = {cad: source, binary: source}
             stop = Mock()
             restart = Mock(side_effect=[RuntimeError("unhealthy"), None])
-            with patch.dict(activate.__globals__, can_restart=Mock(side_effect=[False, True]),
+            with patch.dict(activate.__globals__, can_restart=Mock(side_effect=[False, True, True]),
                             systemctl=stop, restart=restart):
-                self.assertFalse(activate({binary: source}, tmp, root, tmp))
+                self.assertFalse(activate(files, tmp))
                 stop.assert_not_called()
                 with self.assertRaisesRegex(RuntimeError, "unhealthy"):
-                    activate({binary: source}, tmp, root, tmp)
+                    activate(files, tmp)
                 self.assertEqual(binary.read_text(), "old")
+                self.assertFalse(cad.exists())
                 self.assertEqual(restart.call_count, 2)
+                restart.side_effect = None
+                self.assertTrue(activate(files, tmp))
+                self.assertEqual((binary.read_text(), cad.read_text()), ("new", "new"))
+
+    def test_build(self):
+        run_update = update["update"]
+        args = Namespace(track="release", check=False, auto=None)
+
+        def run(checkout, made=("physical-server", "physical-cad"), fail=False):
+            """What the updater installs when the checked-out commit has these files and `make` does this."""
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                install = Mock(return_value=True)
+
+                def process(command, cwd=None, check=True):
+                    if command[0] == "git" and "checkout" in command:
+                        (command[2] / "server").mkdir(parents=True)
+                        for name in checkout:
+                            (command[2] / "server" / name).touch()
+                    if command[0] == "make":
+                        if fail:
+                            raise subprocess.CalledProcessError(2, command)
+                        (cwd / "build/release").mkdir(parents=True)
+                        for name in made:
+                            (cwd / "build/release" / name).touch()
+
+                with patch.dict(run_update.__globals__, CONF=root, DATA=root, CACHE=root / "cache",
+                                latest=Mock(return_value=("v1.0.0", "a" * 40)), can_restart=Mock(return_value=True),
+                                install=install), patch.object(subprocess, "run", side_effect=process), \
+                        redirect_stdout(StringIO()) as out:
+                    try:
+                        run_update(args)
+                    except (RuntimeError, subprocess.CalledProcessError) as error:
+                        out.write(str(error))
+                return install.called, (root / "installed-revision").exists(), out.getvalue()
+
+        self.assertEqual(run(["Makefile"])[:2], (True, True))
+        for case, said in [({"checkout": ["Cargo.toml"]}, "before the rewrite in C"),
+                           ({"checkout": ["Makefile"], "fail": True}, "returned non-zero"),
+                           ({"checkout": ["Makefile"], "made": ("physical-server",)}, "OpenCASCADE")]:
+            with self.subTest(said):
+                installed, marked, out = run(**case)
+                self.assertFalse(installed or marked)
+                self.assertIn(said, out)

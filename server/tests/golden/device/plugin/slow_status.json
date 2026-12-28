@@ -1,0 +1,252 @@
+{
+  "scenario": "slow_status",
+  "about": "status over the limit: offline status (not an error), process killed and restarted.",
+  "plugin_args": [
+    "slow",
+    "status",
+    "3000"
+  ],
+  "plugin_config": {
+    "call_timeout_ms": 500,
+    "restart_backoff_ms": 1000
+  },
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 16
+    },
+    {
+      "t_ms": 16,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 16,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "status": {
+          "device_id": "dev_p",
+          "state": "offline",
+          "progress": null,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": null,
+          "bed_c": null,
+          "job_file": null,
+          "message": "plugin did not answer `status` within 500ms; restarting it"
+        }
+      },
+      "took_ms": 501
+    },
+    {
+      "t_ms": 517,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "status": {
+          "device_id": "dev_p",
+          "state": "offline",
+          "progress": null,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": null,
+          "bed_c": null,
+          "job_file": null,
+          "message": "plugin closed its output"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 518,
+      "do": {
+        "op": "pause"
+      },
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: plugin is not running"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 518,
+      "do": {
+        "op": "sleep",
+        "ms": 1600
+      },
+      "result": null,
+      "took_ms": 1600
+    },
+    {
+      "t_ms": 2119,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 518,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    },
+    {
+      "t_ms": 2036,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    }
+  ],
+  "wire": [
+    {
+      "t_ms": 16,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 16,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 16,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 16,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 17,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    },
+    {
+      "t_ms": 17,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":3,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 1535,
+      "process": 2,
+      "ev": "start"
+    },
+    {
+      "t_ms": 1535,
+      "process": 2,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 1535,
+      "process": 2,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 1535,
+      "process": 2,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"status\",\"params\":{}}"
+    }
+  ],
+  "processes": {
+    "started": 2,
+    "alive_before_drop": [
+      false,
+      false
+    ],
+    "alive_after_drop": [
+      false,
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

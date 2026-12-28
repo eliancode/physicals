@@ -1,0 +1,549 @@
+[
+  {
+    "name": "valid_base",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "ok",
+    "message": null,
+    "parsed": {
+      "id": "demo",
+      "name": "Demo",
+      "version": "1.0",
+      "summary": "A demo.",
+      "domains": [
+        "fea"
+      ],
+      "homepage": "https://example.invalid",
+      "license": "MIT",
+      "gpu": "none",
+      "approx_size_mb": 1,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "demo ==1.0"
+      ],
+      "programs": [
+        "demo"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu"
+        ],
+        "how": "Read it."
+      },
+      "check": {
+        "program": "demo",
+        "args": [
+          "-v"
+        ],
+        "expect": "1.0"
+      },
+      "usage": {
+        "notes": "Notes."
+      }
+    }
+  },
+  {
+    "name": "file_name_mismatch",
+    "file": "other.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `other.toml` is not valid: the id `demo` must match the file name `other.toml`",
+    "parsed": null
+  },
+  {
+    "name": "id_uppercase",
+    "file": "Demo.toml",
+    "toml": "id = \"Demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `Demo.toml` is not valid: the id `Demo` must match ^[a-z0-9-]+$",
+    "parsed": null
+  },
+  {
+    "name": "id_underscore",
+    "file": "de_mo.toml",
+    "toml": "id = \"de_mo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `de_mo.toml` is not valid: the id `de_mo` must match ^[a-z0-9-]+$",
+    "parsed": null
+  },
+  {
+    "name": "id_empty",
+    "file": ".toml",
+    "toml": "id = \"\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `.toml` is not valid: the id `` must match ^[a-z0-9-]+$",
+    "parsed": null
+  },
+  {
+    "name": "specs_empty",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = []\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `specs` must not be empty",
+    "parsed": null
+  },
+  {
+    "name": "first_spec_unpinned",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo >=1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the first spec `demo >=1.0` must pin the version with `== 1.0`",
+    "parsed": null
+  },
+  {
+    "name": "first_spec_other_version",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.1\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the first spec `demo ==1.1` must pin the version with `== 1.0`",
+    "parsed": null
+  },
+  {
+    "name": "pypi_first_unpinned",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\npypi = [\"demo >=1\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the first PyPI requirement `demo >=1` must pin the version with `== 1.0`; the PyPI requirement `demo >=1` must pin a version with `==`",
+    "parsed": null
+  },
+  {
+    "name": "pypi_second_unpinned",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\npypi = [\"demo ==1.0\", \"other\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the PyPI requirement `other` must pin a version with `==`",
+    "parsed": null
+  },
+  {
+    "name": "source_and_pypi",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\npypi = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[source]\nurl = \"https://example.invalid/demo-1.0.tar.gz\"\nsha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\nbuild = [[\"make\"]]\napprox_build_minutes = 1\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: an entry builds from `source` or installs from `pypi`, not both",
+    "parsed": null
+  },
+  {
+    "name": "source_url_http",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[source]\nurl = \"http://example.invalid/demo-1.0.tar.gz\"\nsha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\nbuild = [[\"make\"]]\napprox_build_minutes = 1\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the source url must be https, end in .tar.gz, .tgz or .zip, and contain the version `1.0`",
+    "parsed": null
+  },
+  {
+    "name": "source_url_no_version",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[source]\nurl = \"https://example.invalid/demo.tar.gz\"\nsha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\nbuild = [[\"make\"]]\napprox_build_minutes = 1\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the source url must be https, end in .tar.gz, .tgz or .zip, and contain the version `1.0`",
+    "parsed": null
+  },
+  {
+    "name": "source_url_bz2",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[source]\nurl = \"https://example.invalid/demo-1.0.tar.bz2\"\nsha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\nbuild = [[\"make\"]]\napprox_build_minutes = 1\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the source url must be https, end in .tar.gz, .tgz or .zip, and contain the version `1.0`",
+    "parsed": null
+  },
+  {
+    "name": "source_sha_short",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[source]\nurl = \"https://example.invalid/demo-1.0.tar.gz\"\nsha256 = \"abc\"\nbuild = [[\"make\"]]\napprox_build_minutes = 1\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the source `sha256` must be 64 lowercase hex characters",
+    "parsed": null
+  },
+  {
+    "name": "source_sha_uppercase",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[source]\nurl = \"https://example.invalid/demo-1.0.tar.gz\"\nsha256 = \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"\nbuild = [[\"make\"]]\napprox_build_minutes = 1\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the source `sha256` must be 64 lowercase hex characters",
+    "parsed": null
+  },
+  {
+    "name": "source_build_empty",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[source]\nurl = \"https://example.invalid/demo-1.0.tar.gz\"\nsha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\nbuild = []\napprox_build_minutes = 1\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the source `build` needs at least one non-empty command",
+    "parsed": null
+  },
+  {
+    "name": "source_build_empty_command",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[source]\nurl = \"https://example.invalid/demo-1.0.tar.gz\"\nsha256 = \"0000000000000000000000000000000000000000000000000000000000000000\"\nbuild = [[\"make\"], []]\napprox_build_minutes = 1\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the source `build` needs at least one non-empty command",
+    "parsed": null
+  },
+  {
+    "name": "unknown_domain",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\", \"magic\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the domain `magic` is not one of fea, thermal, cfd, motion, softbody, meshing, results",
+    "parsed": null
+  },
+  {
+    "name": "domains_empty",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = []\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `domains` must not be empty",
+    "parsed": null
+  },
+  {
+    "name": "unknown_format",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"stl\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the result format `stl` is not one of frd, vtu, vtp, vtk, pvd, series, json, csv",
+    "parsed": null
+  },
+  {
+    "name": "how_blank",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"  \"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `results.how` must be 1 to 400 characters",
+    "parsed": null
+  },
+  {
+    "name": "how_401_chars",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `results.how` must be 1 to 400 characters",
+    "parsed": null
+  },
+  {
+    "name": "how_400_non_ascii_chars_ok",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "ok",
+    "message": null,
+    "parsed": {
+      "id": "demo",
+      "name": "Demo",
+      "version": "1.0",
+      "summary": "A demo.",
+      "domains": [
+        "fea"
+      ],
+      "homepage": "https://example.invalid",
+      "license": "MIT",
+      "gpu": "none",
+      "approx_size_mb": 1,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "demo ==1.0"
+      ],
+      "programs": [
+        "demo"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu"
+        ],
+        "how": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      "check": {
+        "program": "demo",
+        "args": [
+          "-v"
+        ],
+        "expect": "1.0"
+      },
+      "usage": {
+        "notes": "Notes."
+      }
+    }
+  },
+  {
+    "name": "programs_empty",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = []\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `programs` must not be empty; the check program `demo` must be one of `programs`",
+    "parsed": null
+  },
+  {
+    "name": "check_program_not_listed",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"else\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the check program `else` must be one of `programs`",
+    "parsed": null
+  },
+  {
+    "name": "wildcard_programs_ok",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"*\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"else\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "ok",
+    "message": null,
+    "parsed": {
+      "id": "demo",
+      "name": "Demo",
+      "version": "1.0",
+      "summary": "A demo.",
+      "domains": [
+        "fea"
+      ],
+      "homepage": "https://example.invalid",
+      "license": "MIT",
+      "gpu": "none",
+      "approx_size_mb": 1,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "demo ==1.0"
+      ],
+      "programs": [
+        "*"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu"
+        ],
+        "how": "Read it."
+      },
+      "check": {
+        "program": "else",
+        "args": [
+          "-v"
+        ],
+        "expect": "1.0"
+      },
+      "usage": {
+        "notes": "Notes."
+      }
+    }
+  },
+  {
+    "name": "wildcard_plus_one",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"*\", \"a\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: the check program `demo` must be one of `programs`",
+    "parsed": null
+  },
+  {
+    "name": "no_linux",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"osx-arm64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `platforms` must contain \"linux-64\"",
+    "parsed": null
+  },
+  {
+    "name": "channels_empty",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = []\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `channels` must not be empty",
+    "parsed": null
+  },
+  {
+    "name": "notes_blank",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \" \"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `usage.notes` must not be empty",
+    "parsed": null
+  },
+  {
+    "name": "notes_1500_chars",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `usage.notes` must be under 1500 characters",
+    "parsed": null
+  },
+  {
+    "name": "notes_1499_chars_ok",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n",
+    "result": "ok",
+    "message": null,
+    "parsed": {
+      "id": "demo",
+      "name": "Demo",
+      "version": "1.0",
+      "summary": "A demo.",
+      "domains": [
+        "fea"
+      ],
+      "homepage": "https://example.invalid",
+      "license": "MIT",
+      "gpu": "none",
+      "approx_size_mb": 1,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "demo ==1.0"
+      ],
+      "programs": [
+        "demo"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu"
+        ],
+        "how": "Read it."
+      },
+      "check": {
+        "program": "demo",
+        "args": [
+          "-v"
+        ],
+        "expect": "1.0"
+      },
+      "usage": {
+        "notes": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    }
+  },
+  {
+    "name": "summary_two_lines",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"a\\nb\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `summary` must be one line under 120 characters",
+    "parsed": null
+  },
+  {
+    "name": "summary_120_chars",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` is not valid: `summary` must be one line under 120 characters",
+    "parsed": null
+  },
+  {
+    "name": "everything_wrong",
+    "file": "wrong.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = []\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"win-64\"]\nchannels = [\"conda-forge\"]\nextra_is_refused = 1\nspecs = [\"demo\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"x\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `wrong.toml` does not parse: TOML parse error at line 12, column 1\n   |\n12 | extra_is_refused = 1\n   | ^^^^^^^^^^^^^^^^\nunknown field `extra_is_refused`, expected one of `id`, `name`, `version`, `summary`, `domains`, `homepage`, `license`, `gpu`, `approx_size_mb`, `platforms`, `channels`, `specs`, `programs`, `system_programs`, `pypi`, `source`, `results`, `check`, `usage`\n",
+    "parsed": null
+  },
+  {
+    "name": "everything_wrong_parses",
+    "file": "wrong.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = []\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"win-64\"]\nchannels = []\nspecs = [\"demo\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"x\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: `wrong.toml` is not valid: the id `demo` must match the file name `wrong.toml`; the first spec `demo` must pin the version with `== 1.0`; `domains` must not be empty; the result format `x` is not one of frd, vtu, vtp, vtk, pvd, series, json, csv; `platforms` must contain \"linux-64\"; `channels` must not be empty",
+    "parsed": null
+  },
+  {
+    "name": "parse_unknown_field",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\nsurprise = 1\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 9, column 1\n  |\n9 | surprise = 1\n  | ^^^^^^^^\nunknown field `surprise`, expected one of `id`, `name`, `version`, `summary`, `domains`, `homepage`, `license`, `gpu`, `approx_size_mb`, `platforms`, `channels`, `specs`, `programs`, `system_programs`, `pypi`, `source`, `results`, `check`, `usage`\n",
+    "parsed": null
+  },
+  {
+    "name": "parse_missing_field",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 1, column 1\n  |\n1 | id = \"demo\"\n  | ^^^^^^^^^^^\nmissing field `license`\n",
+    "parsed": null
+  },
+  {
+    "name": "parse_missing_table",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 1, column 1\n  |\n1 | id = \"demo\"\n  | ^^^^^^^^^^^\nmissing field `usage`\n",
+    "parsed": null
+  },
+  {
+    "name": "parse_bad_gpu",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"maybe\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 8, column 7\n  |\n8 | gpu = \"maybe\"\n  |       ^^^^^^^\nunknown variant `maybe`, expected one of `none`, `optional`, `required`\n",
+    "parsed": null
+  },
+  {
+    "name": "parse_wrong_type",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = \"big\"\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 9, column 18\n  |\n9 | approx_size_mb = \"big\"\n  |                  ^^^^^\ninvalid type: string \"big\", expected u64\n",
+    "parsed": null
+  },
+  {
+    "name": "parse_negative_size",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = -1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 9, column 18\n  |\n9 | approx_size_mb = -1\n  |                  ^^\ninvalid value: integer `-1`, expected u64\n",
+    "parsed": null
+  },
+  {
+    "name": "parse_syntax",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 2, column 13\n  |\n2 | name = \"Demo\n  |             ^\ninvalid basic string\n",
+    "parsed": null
+  },
+  {
+    "name": "parse_duplicate_key",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 3, column 1\n  |\n3 | name = \"Demo\"\n  | ^\nduplicate key `name` in document root\n",
+    "parsed": null
+  },
+  {
+    "name": "parse_unknown_check_field",
+    "file": "demo.toml",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\nx = 1\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "parse",
+    "message": "The built-in simulator catalog is invalid: `demo.toml` does not parse: TOML parse error at line 23, column 1\n   |\n23 | x = 1\n   | ^\nunknown field `x`, expected one of `program`, `args`, `expect`\n",
+    "parsed": null
+  },
+  {
+    "name": "duplicate_id",
+    "file": "demo.toml twice",
+    "toml": "id = \"demo\"\nname = \"Demo\"\nversion = \"1.0\"\nsummary = \"A demo.\"\ndomains = [\"fea\"]\nhomepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\nplatforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"demo ==1.0\"]\nprograms = [\"demo\"]\n\n[results]\nformats = [\"vtu\"]\nhow = \"Read it.\"\n\n[check]\nprogram = \"demo\"\nargs = [\"-v\"]\nexpect = \"1.0\"\n\n[usage]\nnotes = \"Notes.\"\n",
+    "result": "invalid",
+    "message": "The built-in simulator catalog is invalid: the id in `demo.toml` is used twice"
+  }
+]

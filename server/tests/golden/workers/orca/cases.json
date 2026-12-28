@@ -1,0 +1,2862 @@
+[
+  {
+    "name": "ok",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "1d317c6849eb3ab9d3913ff6140a58bb8851dab89e5a95a2a1f66bab17b135e7",
+          "size": 13825,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "overrides",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {
+        "nozzle_temperature": "205",
+        "outer_wall_speed": "150"
+      }
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "02591f6aea0c4a17eefe556ba1eb6733ae749575c5e7e4d6639f650678d3e5ff",
+          "size": 13826,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/435d237624b427cc.json",
+      "filament.json": "files/8a8a39601ec51886.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "unknown_override",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {
+        "no_such_key": "1"
+      }
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: override \"no_such_key\" is not a setting of the fine process or PLA filament preset (Orca would ignore it without a word)"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "dual_extruder",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "bambu-h2d",
+      "material": "PLA",
+      "quality": "standard",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "65b9b97efbfd610cf5c344cefe26a9b195a0d30b8a44f20f379765feec2d46d6",
+          "size": 56600,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json;filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/97c128a12efdf0a8.json",
+      "process.json": "files/449b97e2f4394f01.json",
+      "filament.json": "files/36d168c853091594.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "supports",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": true,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "33851902c92eda79e5a011290c9ecb2ef4f09c62b8f495aa1b2cbab115811630",
+          "size": 13827,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/bb3ce463a9634a36.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "exit_3",
+    "model_text": "FAIL please",
+    "request": {
+      "model": {
+        "sha256": "992b5f9a5b4bb1ce5dc950927af02f9a3a0689bf0c4ff30b7bcb26281c4ebcf0",
+        "size": 11,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer failed (exit 3): bad model"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "killed_by_signal",
+    "model_text": "SIGNAL",
+    "request": {
+      "model": {
+        "sha256": "8e1a5272bdd1d3e31686395747952c2384871c7f71f73dc660dcd0999f934582",
+        "size": 6,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer failed (exit signal): "
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "fails_silently",
+    "model_text": "SILENT",
+    "request": {
+      "model": {
+        "sha256": "f4726202f85a8f5dff6e08a5f2f491a9a9b3f35a57e999993cf539cf0b1923fe",
+        "size": 6,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer failed (exit 1): "
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "fails_stdout_only",
+    "model_text": "STDOUTONLY",
+    "request": {
+      "model": {
+        "sha256": "ab913d7aec007a8cfb8a63d7dd83ca8b5a7010c41dbff7ee64b6641047df5b38",
+        "size": 10,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer failed (exit 2): "
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "error_string",
+    "model_text": "ERRORSTRING",
+    "request": {
+      "model": {
+        "sha256": "b7a687c563b5725f1f51fcb7ccda9df79657305bc650469c1ba4a65ec833ae2a",
+        "size": 11,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer failed (exit 1): The part is outside the plate"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "result_not_json",
+    "model_text": "BADJSON",
+    "request": {
+      "model": {
+        "sha256": "5224650f97ec62d968c485444259704cafb820563df3b3f75a0eb8998307a81c",
+        "size": 7,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer failed (exit 1): boom"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "empty_error_string_long_stderr",
+    "model_text": "EMPTYERROR",
+    "request": {
+      "model": {
+        "sha256": "6c52afe4ebddbfb6a92642440e322d245b29d971c6b9654dd55cd1fbbdf27244",
+        "size": 10,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer failed (exit 4): err 11\nerr 12\nerr 13\nerr 14\nerr 15\nerr 16\nerr 17\nerr 18\nerr 19\nerr 20\nerr 21\nerr 22\nerr 23\nerr 24\nerr 25\nerr 26\nerr 27\nerr 28\nerr 29\nerr 30\nerr 31\nerr 32\nerr 33\nerr 34\nerr 35\nerr 36\nerr 37\nerr 38\nerr 39\nerr 40\nerr 41\nerr 42\nerr 43\nerr 44\nerr 45\nerr 46\nerr 47\nerr 48\nerr 49\nerr 50"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "slice_pass_fails",
+    "model_text": "FAILSLICE",
+    "request": {
+      "model": {
+        "sha256": "ee7624fea682a6eef78c965b217771e4646ea24f9f62a5622477db0aa287c03a",
+        "size": 9,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer failed (exit 5): slicing went wrong"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "no_gcode",
+    "model_text": "NOGCODE",
+    "request": {
+      "model": {
+        "sha256": "eea031266da49e01e15c8f186f2dd2656d10ae91e7f7d03730235bb6279d1952",
+        "size": 7,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer wrote no G-code for the model"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "stability_floating",
+    "model_text": "STABILITY",
+    "request": {
+      "model": {
+        "sha256": "e95f0163d9ba64c5049f5b77f0778451f6bbbb182660d0fa4f345f8ce27ab3cd",
+        "size": 9,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer stability alert with supports off: Some objects are floating (fix the geometry, orient it differently, or slice with supports)"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "stability_with_supports",
+    "model_text": "STABILITY",
+    "request": {
+      "model": {
+        "sha256": "e95f0163d9ba64c5049f5b77f0778451f6bbbb182660d0fa4f345f8ce27ab3cd",
+        "size": 9,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": true,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "ecc0f5b1cc42fa8b6bc91aaf8299e974b1fbfe9f82327035fe0a4effbe02965c",
+          "size": 13823,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: Some objects are floating\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/bb3ce463a9634a36.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "stability_cantilever",
+    "model_text": "CANTILEVER",
+    "request": {
+      "model": {
+        "sha256": "f836cca8aed25bca6682863f7db23a008158939e1ca058493ab94e28082b38e1",
+        "size": 10,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer stability alert with supports off: Long CANTILEVER detected | Floating regions (fix the geometry, orient it differently, or slice with supports)"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "cantilever_with_supports",
+    "model_text": "CANTILEVER",
+    "request": {
+      "model": {
+        "sha256": "f836cca8aed25bca6682863f7db23a008158939e1ca058493ab94e28082b38e1",
+        "size": 10,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": true,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "784d917d70b50168391680a538e1acc69e3c6ee95e45fff7d874451a2e28f2a8",
+          "size": 13824,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: Long CANTILEVER detected\nwarning: Plate is crowded\nwarning: Floating regions\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/bb3ce463a9634a36.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "warnings",
+    "model_text": "WARN",
+    "request": {
+      "model": {
+        "sha256": "1440a7f63a8dd416f66e8fad0d5067962f726d9185c237d08401b54d42b56bed",
+        "size": 4,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "3634c6b17a2031588364cff9626ac10bc94793474f140622df3c6330f77d0797",
+          "size": 13816,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: Plate is crowded\nwarning: Seam is visible\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "warning_left_from_pass_1",
+    "model_text": "WARNFIRST",
+    "request": {
+      "model": {
+        "sha256": "8ba710fcb129328432049bb7815794251b16e995d8060b18c87571e633bba618",
+        "size": 9,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: OrcaSlicer stability alert with supports off: floating region seen in pass 1 (fix the geometry, orient it differently, or slice with supports)"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf",
+          "result.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "long_output",
+    "model_text": "LONG",
+    "request": {
+      "model": {
+        "sha256": "a8f3862b96300e62f5acf41c5c22ff8d224bb8707afa52efe3d98c481942c4c3",
+        "size": 4,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "c91667d968a2fe9fdbcfff9467ec703d8494381ea0350d0cc75f4ab97432d867",
+          "size": 13816,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nout 22\nout 23\nout 24\nout 25\nout 26\nout 27\nout 28\nout 29\nout 30\nassembled\nerr 1\nerr 2\nerr 3\nerr 4\nerr 5\nerr 6\nerr 7\nerr 8\nerr 9\nerr 10\nerr 11\nerr 12\nerr 13\nerr 14\nerr 15\nerr 16\nerr 17\nerr 18\nerr 19\nerr 20\nerr 21\nerr 22\nerr 23\nerr 24\nerr 25\nerr 26\nerr 27\nerr 28\nerr 29\nerr 30\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "preview_picture",
+    "model_text": "PREVIEW",
+    "request": {
+      "model": {
+        "sha256": "59e1f415bf9d7761b450dcb4785daac53307323451bc453bfaa06a46d4649e2a",
+        "size": 7,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": null,
+          "size": null,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        },
+        "picture_sizes": [
+          "144x144"
+        ]
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "timeout",
+    "model_text": "HANG",
+    "request": {
+      "model": {
+        "sha256": "b1432642907bf9ece49a1ea6cb8c54bebd9f1e5ca2df66bfd995cf6a7a6f73c9",
+        "size": 4,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 400,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "timeout",
+        "text": "worker timed out after 400ms"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0,
+    "grandchild_alive_after": false
+  },
+  {
+    "name": "name_upper_case",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "Part.STL",
+        "media_type": null
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "1d317c6849eb3ab9d3913ff6140a58bb8851dab89e5a95a2a1f66bab17b135e7",
+          "size": 13825,
+          "name": "Part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "name_3mf",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "my.part.3mf",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "1d317c6849eb3ab9d3913ff6140a58bb8851dab89e5a95a2a1f66bab17b135e7",
+          "size": 13825,
+          "name": "my.part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.3mf",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.3mf",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "name_obj",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.obj",
+        "media_type": null
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "1d317c6849eb3ab9d3913ff6140a58bb8851dab89e5a95a2a1f66bab17b135e7",
+          "size": 13825,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.obj"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.obj",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.obj",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "media_type_stl",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "1d317c6849eb3ab9d3913ff6140a58bb8851dab89e5a95a2a1f66bab17b135e7",
+          "size": 13825,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "media_type_3mf",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": null,
+        "media_type": "application/vnd.ms-package.3dmanufacturing-3dmodel+3mf"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "1d317c6849eb3ab9d3913ff6140a58bb8851dab89e5a95a2a1f66bab17b135e7",
+          "size": 13825,
+          "name": "part.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.3mf",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.3mf",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "name_without_stem",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": ".stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "ok": {
+        "gcode": {
+          "sha256": "1d317c6849eb3ab9d3913ff6140a58bb8851dab89e5a95a2a1f66bab17b135e7",
+          "size": 13825,
+          "name": ".stl.gcode",
+          "media_type": "text/x.gcode"
+        }
+      }
+    },
+    "log": "$ orca pass 1\nassembled\n$ orca pass 2\nsliced\nwarning: the G-code has no preview picture: the project 3MF is unreadable: invalid Zip archive: Could not find EOCD\n",
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "step_is_refused",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.step",
+        "media_type": "model/step"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: cannot slice part.step: Orca reads STL, 3MF or OBJ"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "nameless_unknown_is_refused",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": null,
+        "media_type": null
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: cannot slice 6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f: Orca reads STL, 3MF or OBJ"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "unknown_family",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "no-such-printer",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: no preset family \"no-such-printer\"; known: anycubic-kobra-2-pro, anycubic-kobra-3-max, anycubic-kobra-s1, bambu-a1, bambu-a1-mini, bambu-h2d, bambu-h2s, bambu-p1p, bambu-p1s, bambu-p2s, bambu-x1c, bambu-x1e, creality-ender3-v2, creality-ender3-v3, creality-ender3-v3-ke, creality-ender3-v3-se, creality-hi, creality-k1, creality-k1-max, creality-k1c, creality-k2-plus, creality-k2-pro, elegoo-cc, elegoo-cc2, elegoo-neptune3-pro, elegoo-neptune4-max, elegoo-neptune4-pro, flashforge-ad5m, flashforge-ad5m-pro, flashforge-ad5x, prusa-core-one, prusa-core-one-l, prusa-mini, prusa-mk3.5, prusa-mk3s, prusa-mk4, prusa-mk4s, prusa-xl, qidi-plus4, qidi-q1-pro, qidi-q2, qidi-xmax3, ratrig-vcore4-300, sovol-sv06-ace, sovol-sv08, sovol-zero, voron-0.1, voron-2.4-300, voron-2.4-350, voron-trident-300"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "unknown_material",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "Unobtainium",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: no filament preset for \"Unobtainium\" on the elegoo-cc2 printer; known: PLA, PETG, ABS, ASA, TPU, PLA-CF, PETG-CF, PA-CF"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "unknown_quality",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "sovol-sv08",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: no \"fine\" quality preset on the sovol-sv08 printer; known: optimal, standard"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "no_bed_temperature",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {
+        "textured_plate_temp": "0"
+      }
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: PLA has no bed temperature for Textured PEI Plate (textured_plate_temp)"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "binary_missing",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "missing",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "unavailable",
+        "text": "worker orca is not available: the configured OrcaSlicer $ROOT/no-such-orca does not exist; install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the binary in the server config (`slicer.orca_path`), or put `orca-slicer` on PATH"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "binary_missing_wins_over_bad_request",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "no-such-printer",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "missing",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "unavailable",
+        "text": "worker orca is not available: the configured OrcaSlicer $ROOT/no-such-orca does not exist; install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the binary in the server config (`slicer.orca_path`), or put `orca-slicer` on PATH"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "binary_is_a_directory",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "directory",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "unavailable",
+        "text": "worker orca is not available: the configured OrcaSlicer $ROOT does not exist; install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the binary in the server config (`slicer.orca_path`), or put `orca-slicer` on PATH"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "binary_not_executable",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "not_executable",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "unavailable",
+        "text": "worker orca is not available: `$ROOT/plain` is not executable (Permission denied (os error 13))"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "binary_bad_interpreter",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "bad_interpreter",
+    "store": "",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "unavailable",
+        "text": "worker orca is not available: `$ROOT/broken` was not found (No such file or directory (os error 2))"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "model_not_in_store",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "no_local_path",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: could not read the model: not found: 6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "model_file_gone",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "wrong_local_path",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: could not copy the model for Orca: No such file or directory (os error 2)"
+      }
+    },
+    "calls": [],
+    "work_dirs_left": 0
+  },
+  {
+    "name": "gcode_not_stored",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "put_fails",
+    "work_root_is_a_file": false,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: could not store the G-code: storage error: disk full"
+      }
+    },
+    "calls": [
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--assemble",
+          "--arrange",
+          "1",
+          "--orient",
+          "0",
+          "--load-settings",
+          "machine.json;process.json",
+          "--load-filaments",
+          "filament.json",
+          "--outputdir",
+          "$WORK",
+          "--export-3mf",
+          "project.3mf",
+          "model.stl"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "model.stl",
+          "process.json"
+        ]
+      },
+      {
+        "argv": [
+          "--datadir",
+          "$WORK/data",
+          "--slice",
+          "0",
+          "--outputdir",
+          "$WORK",
+          "--export-statistics",
+          "project.3mf"
+        ],
+        "cwd": "$WORK",
+        "APPIMAGE_EXTRACT_AND_RUN": "1",
+        "work_dir_holds": [
+          "data/",
+          "filament.json",
+          "machine.json",
+          "mode",
+          "model.stl",
+          "process.json",
+          "project.3mf"
+        ]
+      }
+    ],
+    "files": {
+      "machine.json": "files/7bfcd725600ae562.json",
+      "process.json": "files/9ece7a289748bce9.json",
+      "filament.json": "files/e20a2cec39b7e28a.json"
+    },
+    "work_dirs_left": 0
+  },
+  {
+    "name": "work_root_unusable",
+    "model_text": "OK solid part",
+    "request": {
+      "model": {
+        "sha256": "6b82993fe687155c78f7b86b5633867f2f37f6659b0210baa725099d911f945f",
+        "size": 13,
+        "name": "part.stl",
+        "media_type": "model/stl"
+      },
+      "preset_family": "elegoo-cc2",
+      "material": "PLA",
+      "quality": "fine",
+      "supports": false,
+      "overrides": {}
+    },
+    "timeout_ms": 20000,
+    "binary": "fake",
+    "store": "",
+    "work_root_is_a_file": true,
+    "result": {
+      "error": {
+        "kind": "reported",
+        "text": "worker reported: could not create a work directory: Not a directory (os error 20)"
+      }
+    },
+    "calls": []
+  }
+]

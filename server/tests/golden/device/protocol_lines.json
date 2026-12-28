@@ -1,0 +1,261 @@
+[
+  {
+    "line": "{\"id\":7,\"ok\":true,\"result\":{\"a\":1}}",
+    "parsed": {
+      "response": "7",
+      "result": {
+        "a": 1
+      }
+    }
+  },
+  {
+    "line": "{\"id\":7,\"ok\":true}",
+    "parsed": {
+      "response": "7",
+      "result": null
+    }
+  },
+  {
+    "line": "{\"id\":7,\"ok\":true,\"result\":null}",
+    "parsed": {
+      "response": "7",
+      "result": null
+    }
+  },
+  {
+    "line": "{\"id\":0,\"ok\":true,\"result\":5}",
+    "parsed": {
+      "response": "0",
+      "result": 5
+    }
+  },
+  {
+    "line": "{\"id\":18446744073709551615,\"ok\":true}",
+    "parsed": {
+      "response": "18446744073709551615",
+      "result": null
+    }
+  },
+  {
+    "line": "{\"id\":-1,\"ok\":true}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"id\":1.0,\"ok\":true}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"id\":\"1\",\"ok\":true}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"ok\":true}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"id\":1}",
+    "parsed": {
+      "error": {
+        "kind": "other",
+        "text": "device error: plugin reported an error"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":1,\"result\":{}}",
+    "parsed": {
+      "error": {
+        "kind": "other",
+        "text": "device error: plugin reported an error"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":{\"kind\":\"unreachable\",\"message\":\"m\"}}",
+    "parsed": {
+      "error": {
+        "kind": "unreachable",
+        "text": "device unreachable: m"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"m\"}}",
+    "parsed": {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: m"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":{\"kind\":\"unsupported\",\"message\":\"m\"}}",
+    "parsed": {
+      "error": {
+        "kind": "unsupported",
+        "text": "not supported: m"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":{\"kind\":\"other\",\"message\":\"m\"}}",
+    "parsed": {
+      "error": {
+        "kind": "other",
+        "text": "device error: m"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":{\"kind\":\"weird\",\"message\":\"m\"}}",
+    "parsed": {
+      "error": {
+        "kind": "other",
+        "text": "device error: m"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"\"}}",
+    "parsed": {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: plugin reported an error"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":{}}",
+    "parsed": {
+      "error": {
+        "kind": "other",
+        "text": "device error: plugin reported an error"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":{\"kind\":5,\"message\":\"m\"}}",
+    "parsed": {
+      "error": {
+        "kind": "other",
+        "text": "device error: plugin reported an error"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false,\"error\":null}",
+    "parsed": {
+      "error": {
+        "kind": "other",
+        "text": "device error: plugin reported an error"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":false}",
+    "parsed": {
+      "error": {
+        "kind": "other",
+        "text": "device error: plugin reported an error"
+      },
+      "response": "1"
+    }
+  },
+  {
+    "line": "{\"id\":1,\"ok\":true,\"result\":{},\"extra\":1}",
+    "parsed": {
+      "response": "1",
+      "result": {}
+    }
+  },
+  {
+    "line": "  {\"id\":2,\"ok\":true}  ",
+    "parsed": {
+      "response": "2",
+      "result": null
+    }
+  },
+  {
+    "line": "{\"event\":\"status\",\"status\":{\"state\":\"printing\",\"progress\":0.5,\"layer\":3}}",
+    "parsed": {
+      "status_event": {
+        "device_id": "dev_p",
+        "state": "printing",
+        "progress": 0.5,
+        "layer": 3,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": null
+      }
+    }
+  },
+  {
+    "line": "{\"event\":\"status\"}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"event\":\"status\",\"status\":{}}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"event\":\"status\",\"status\":{\"state\":\"nope\"}}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"event\":\"log\",\"text\":\"hi\"}",
+    "parsed": "ignored"
+  },
+  {
+    "line": "{\"event\":null,\"id\":1,\"ok\":true}",
+    "parsed": "ignored"
+  },
+  {
+    "line": "{\"nothing\":1}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "hello",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "[1]",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "7",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "\"x\"",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{}",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"id\":1,\"ok\":true} x",
+    "parsed": "not protocol (logged, ignored)"
+  },
+  {
+    "line": "{\"id\":1,\"id\":2,\"ok\":true}",
+    "parsed": {
+      "response": "2",
+      "result": null
+    }
+  }
+]

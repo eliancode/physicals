@@ -1,0 +1,272 @@
+{
+  "name": "04_filing_no_time_lapse_printer",
+  "about": "a time lapse from a printer that has none; a profile with no materials takes anything",
+  "config": {
+    "offline_grace_ms": 120000,
+    "start_grace_ms": 0,
+    "done_progress": 0.98,
+    "poll_interval_ms": 20,
+    "rescan_interval_ms": 20,
+    "queue_automation": true,
+    "queue_interval_ms": 5000,
+    "schedule_window_ms": 900000,
+    "stage_retry_ms": 60000,
+    "send_timeout_ms": 180000
+  },
+  "printers": [
+    {
+      "bed_mm": [
+        256.0,
+        256.0,
+        256.0
+      ],
+      "nozzle_mm": 0.4,
+      "preset_family": "elegoo-cc2",
+      "materials": [],
+      "time_lapse": false
+    }
+  ],
+  "steps": [
+    {
+      "step": {
+        "op": "put_blob",
+        "save": "g",
+        "text": "G28\n",
+        "name": "g.gcode"
+      },
+      "result": {
+        "ok": {
+          "sha256": "8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9",
+          "size": 4,
+          "name": "g.gcode",
+          "media_type": null
+        }
+      },
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g",
+        "time_lapse": true
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the server cannot get time-lapses from this printer; file it without `time_lapse`"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "y",
+        "printer": 0,
+        "title": "T",
+        "file_name": "t",
+        "note": "",
+        "material": "Unobtainium",
+        "preset_family": "elegoo-cc2",
+        "settings": {},
+        "gcode": "$g"
+      },
+      "result": {
+        "ok": {
+          "id": "preq_00000000000000000000000000000001",
+          "device_id": "dev_00000000000000000000000000000001",
+          "title": "T",
+          "file_name": "t",
+          "note": "",
+          "model": null,
+          "gcode": {
+            "sha256": "8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9",
+            "size": 4,
+            "name": "g.gcode",
+            "media_type": "text/x.gcode"
+          },
+          "summary": {
+            "weight_g": 42.5,
+            "time_s": 5400,
+            "layers": 120,
+            "material": "Unobtainium",
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "preset_family": "elegoo-cc2",
+            "settings": {},
+            "size_mm": [
+              80.0,
+              80.0,
+              23.799999237060547
+            ]
+          },
+          "spool_id": null,
+          "time_lapse": false,
+          "state": "queued",
+          "created": 1800000000000,
+          "updated": 1800000000000,
+          "reason": null
+        }
+      },
+      "events": [
+        {
+          "seq": 1,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000001",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_00000000000000000000000000000001\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"T\",\"file_name\":\"t\",\"note\":\"\",\"model\":null,\"gcode\":{\"sha256\":\"8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9\",\"size\":4,\"name\":\"g.gcode\",\"media_type\":\"text/x.gcode\"},\"summary\":{\"weight_g\":42.5,\"time_s\":5400,\"layers\":120,\"material\":\"Unobtainium\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{},\"size_mm\":[80.0,80.0,23.799999237060547]},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 2,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000001",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_00000000000000000000000000000001\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"agent\"}}"
+        }
+      ],
+      "view": {
+        "queue": [
+          "preq_00000000000000000000000000000001"
+        ],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [
+          {
+            "id": "preq_00000000000000000000000000000001",
+            "state": "queued",
+            "reason": null,
+            "file": "t.gcode"
+          }
+        ],
+        "spools": [],
+        "waiting_count": 1,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": "preq_00000000000000000000000000000001",
+            "queued": 1,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    }
+  ],
+  "analyzer_calls": 1,
+  "final_queue": {
+    "queue": [
+      {
+        "id": "preq_00000000000000000000000000000001",
+        "device_id": "dev_00000000000000000000000000000001",
+        "title": "T",
+        "file_name": "t",
+        "note": "",
+        "model": null,
+        "gcode": {
+          "sha256": "8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9",
+          "size": 4,
+          "name": "g.gcode",
+          "media_type": "text/x.gcode"
+        },
+        "summary": {
+          "weight_g": 42.5,
+          "time_s": 5400,
+          "layers": 120,
+          "material": "Unobtainium",
+          "nozzle_c": 220.0,
+          "bed_c": 60.0,
+          "preset_family": "elegoo-cc2",
+          "settings": {},
+          "size_mm": [
+            80.0,
+            80.0,
+            23.799999237060547
+          ]
+        },
+        "spool_id": null,
+        "time_lapse": false,
+        "state": "queued",
+        "created": 1800000000000,
+        "updated": 1800000000000,
+        "reason": null
+      }
+    ],
+    "active": [],
+    "scheduled": [],
+    "on_printer": []
+  },
+  "after_restart": {
+    "view": {
+      "queue": [
+        "preq_00000000000000000000000000000001"
+      ],
+      "active": [],
+      "scheduled": [],
+      "on_printer": [],
+      "requests": [
+        {
+          "id": "preq_00000000000000000000000000000001",
+          "state": "queued",
+          "reason": null,
+          "file": "t.gcode"
+        }
+      ],
+      "spools": [],
+      "waiting_count": 1,
+      "availability": [
+        {
+          "state": "idle",
+          "available": true,
+          "current": null,
+          "next": "preq_00000000000000000000000000000001",
+          "queued": 1,
+          "loaded_spool": null,
+          "attention": null
+        }
+      ],
+      "bed_uses": [
+        0
+      ]
+    },
+    "events": []
+  }
+}

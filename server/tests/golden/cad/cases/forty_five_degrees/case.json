@@ -1,0 +1,25 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = extrude(make_face(Plane.XZ * Polyline((0, 0), (10, 0), (20, 10), (0, 10), close=True)), 5)\nresult += Pos(-10, 0, 0) * extrude(make_face(Plane.XZ * Polyline((0, 0), (4, 0), (9, 4), (0, 4), close=True)), 5)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

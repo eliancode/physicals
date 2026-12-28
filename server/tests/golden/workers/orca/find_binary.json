@@ -1,0 +1,162 @@
+[
+  {
+    "name": "configured",
+    "files": [
+      "x/orca",
+      "home/Applications/OrcaSlicer_9.AppImage"
+    ],
+    "directories": [],
+    "configured": "x/orca",
+    "PATH": [
+      "bin"
+    ],
+    "HOME": "home",
+    "result": {
+      "ok": "$ROOT/x/orca"
+    }
+  },
+  {
+    "name": "configured_missing_no_fallback",
+    "files": [
+      "home/Applications/OrcaSlicer_9.AppImage",
+      "bin/orca-slicer"
+    ],
+    "directories": [],
+    "configured": "x/orca",
+    "PATH": [
+      "bin"
+    ],
+    "HOME": "home",
+    "result": {
+      "error": {
+        "kind": "unavailable",
+        "text": "worker orca is not available: the configured OrcaSlicer $ROOT/x/orca does not exist; install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the binary in the server config (`slicer.orca_path`), or put `orca-slicer` on PATH"
+      }
+    }
+  },
+  {
+    "name": "configured_is_a_directory",
+    "files": [],
+    "directories": [
+      "x/orca"
+    ],
+    "configured": "x/orca",
+    "PATH": [],
+    "HOME": "home",
+    "result": {
+      "error": {
+        "kind": "unavailable",
+        "text": "worker orca is not available: the configured OrcaSlicer $ROOT/x/orca does not exist; install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the binary in the server config (`slicer.orca_path`), or put `orca-slicer` on PATH"
+      }
+    }
+  },
+  {
+    "name": "last_appimage_by_name",
+    "files": [
+      "home/Applications/OrcaSlicer_2.10.AppImage",
+      "home/Applications/OrcaSlicer_2.5.AppImage",
+      "home/Applications/OrcaSlicer.txt",
+      "home/Applications/orcaslicer_z.AppImage",
+      "bin/orca-slicer"
+    ],
+    "directories": [
+      "home/Applications/OrcaSlicer_z.AppImage"
+    ],
+    "configured": null,
+    "PATH": [
+      "bin"
+    ],
+    "HOME": "home",
+    "result": {
+      "ok": "$ROOT/home/Applications/OrcaSlicer_2.5.AppImage"
+    }
+  },
+  {
+    "name": "path_name_order",
+    "files": [
+      "b/orca-slicer",
+      "a/orcaslicer",
+      "a/OrcaSlicer"
+    ],
+    "directories": [],
+    "configured": null,
+    "PATH": [
+      "a",
+      "b"
+    ],
+    "HOME": "home",
+    "result": {
+      "ok": "$ROOT/b/orca-slicer"
+    }
+  },
+  {
+    "name": "path_second_name",
+    "files": [
+      "b/orcaslicer",
+      "a/OrcaSlicer"
+    ],
+    "directories": [],
+    "configured": null,
+    "PATH": [
+      "a",
+      "b"
+    ],
+    "HOME": "home",
+    "result": {
+      "ok": "$ROOT/b/orcaslicer"
+    }
+  },
+  {
+    "name": "path_third_name",
+    "files": [
+      "a/OrcaSlicer"
+    ],
+    "directories": [],
+    "configured": null,
+    "PATH": [
+      "a",
+      "b"
+    ],
+    "HOME": "home",
+    "result": {
+      "ok": "$ROOT/a/OrcaSlicer"
+    }
+  },
+  {
+    "name": "path_first_directory",
+    "files": [
+      "a/orca-slicer",
+      "b/orca-slicer"
+    ],
+    "directories": [],
+    "configured": null,
+    "PATH": [
+      "b",
+      "a"
+    ],
+    "HOME": "home",
+    "result": {
+      "ok": "$ROOT/b/orca-slicer"
+    }
+  },
+  {
+    "name": "none",
+    "files": [
+      "bin/other"
+    ],
+    "directories": [
+      "bin/orca-slicer"
+    ],
+    "configured": null,
+    "PATH": [
+      "bin"
+    ],
+    "HOME": "home",
+    "result": {
+      "error": {
+        "kind": "unavailable",
+        "text": "worker orca is not available: no OrcaSlicer was found; install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the binary in the server config (`slicer.orca_path`), or put `orca-slicer` on PATH"
+      }
+    }
+  }
+]

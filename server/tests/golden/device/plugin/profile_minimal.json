@@ -1,0 +1,91 @@
+{
+  "scenario": "profile_minimal",
+  "about": "bed_origin and time_lapse are optional.",
+  "plugin_args": [
+    "profile",
+    "{\"ok\":true,\"result\":{\"bed_mm\":[10,20,30],\"nozzle_mm\":0.4,\"preset_family\":\"p\",\"materials\":[]}}"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 22
+    },
+    {
+      "t_ms": 22,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            10.0,
+            20.0,
+            30.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "p",
+          "materials": [],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 22,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 22,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 22,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 22,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 22,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[10,20,30],\"nozzle_mm\":0.4,\"preset_family\":\"p\",\"materials\":[]}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      true
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

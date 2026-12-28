@@ -1,0 +1,10 @@
+{
+  "prefixes": {
+    "DeviceId": "dev",
+    "PrintRequestId": "preq",
+    "SpoolId": "spool"
+  },
+  "new_id_shape": "<prefix>_<32 lowercase hex: a UUIDv7 without hyphens>",
+  "new_id_regex": "^(dev|preq|spool)_[0-9a-f]{12}7[0-9a-f]{3}[89ab][0-9a-f]{15}$",
+  "parsing": "none: any JSON string is accepted as any id (see decode_types.jsonl, DeviceId)"
+}

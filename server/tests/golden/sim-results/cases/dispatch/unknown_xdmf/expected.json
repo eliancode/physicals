@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`result.xdmf` could not be read: `.xdmf` is not a result format the card reads. It reads .vtu, .vtp, .vtk, .pvd, .series, .frd, .json, .csv; convert other formats to .vtu with the meshio simulator"}}

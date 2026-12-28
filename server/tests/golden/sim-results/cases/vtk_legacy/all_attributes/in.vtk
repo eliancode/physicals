@@ -1,0 +1,37 @@
+# vtk DataFile Version 5.1
+title
+ASCII
+DATASET UNSTRUCTURED_GRID
+POINTS 4 float
+0 0 0 1 0 0 0 1 0 0 0 1
+CELLS 1 5
+4 0 1 2 3
+CELL_TYPES 1
+10
+POINT_DATA 4
+VECTORS v float
+1 0 0 0 1 0 0 0 1 1 1 1
+NORMALS n double
+0 0 1 0 0 1 0 0 1 0 0 1
+TENSORS s float
+1 2 3 2 4 5 3 5 6 1 0 0 0 1 0 0 0 1 9 8 7 6 5 4 3 2 1 0 0 0 0 0 0 0 0 0
+TEXTURE_COORDINATES uv 2 float
+0 0 1 0 0 1 1 1
+COLOR_SCALARS col 4
+0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1
+SCALARS two float 2
+LOOKUP_TABLE default
+1 2 3 4 5 6 7 8
+SCALARS nolut int
+1 2 3 4
+SCALARS bits bit
+1 0 1 1
+FIELD FieldData 1
+f 2 4 int
+1 2 3 4 5 6 7 8
+SCALARS meta float
+METADATA
+INFORMATION 0
+
+LOOKUP_TABLE default
+1 2 3 4

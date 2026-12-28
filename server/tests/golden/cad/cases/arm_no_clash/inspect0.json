@@ -1,0 +1,155 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -20.0,
+    -5.0,
+    -10.0
+   ],
+   "max": [
+    30.0,
+    27.0,
+    50.0
+   ],
+   "size": [
+    50.0,
+    32.0,
+    60.0
+   ]
+  },
+  "volume_mm3": 14680.0,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-20 faces -X, 240 mm2",
+    "x=-5 faces -X, 400 mm2",
+    "x=0 faces -X, 36 mm2",
+    "x=5 faces +X, 400 mm2",
+    "x=20 faces +X, 240 mm2",
+    "x=30 faces +X, 36 mm2"
+   ],
+   "y": [
+    "y=-5 faces -Y, 400 mm2",
+    "y=-3 faces -Y, 180 mm2",
+    "y=3 faces +Y, 180 mm2",
+    "y=5 faces +Y, 400 mm2",
+    "y=23 faces -Y, 2400 mm2",
+    "y=27 faces +Y, 2400 mm2"
+   ],
+   "z": [
+    "z=-10 faces -Z, 160 mm2",
+    "z=0 faces -Z, 100 mm2",
+    "z=40 faces +Z, 100 mm2",
+    "z=40 faces -Z, 180 mm2",
+    "z=46 faces +Z, 180 mm2",
+    "z=50 faces +Z, 160 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 160.0,
+   "overhangs": [
+    {
+     "area_mm2": 180.0,
+     "kind": "flat ceiling",
+     "min": [
+      0.0,
+      -3.0,
+      40.0
+     ],
+     "max": [
+      30.0,
+      3.0,
+      40.0
+     ]
+    },
+    {
+     "area_mm2": 100.0,
+     "kind": "flat ceiling",
+     "min": [
+      -5.0,
+      -5.0,
+      0.0
+     ],
+     "max": [
+      5.0,
+      5.0,
+      0.0
+     ]
+    }
+   ],
+   "thinnest_walls": [
+    {
+     "mm": 4.0,
+     "at": [
+      -17.78,
+      25.0,
+      -6.67
+     ]
+    },
+    {
+     "mm": 6.0,
+     "at": [
+      1.67,
+      -2.67,
+      43.0
+     ]
+    },
+    {
+     "mm": 6.0,
+     "at": [
+      1.67,
+      0.0,
+      40.33
+     ]
+    }
+   ]
+  },
+  "solids": [
+   {
+    "mm3": 9600.0,
+    "min": [
+     -20.0,
+     23.0,
+     -10.0
+    ],
+    "max": [
+     20.0,
+     27.0,
+     50.0
+    ]
+   },
+   {
+    "mm3": 4000.0,
+    "min": [
+     -5.0,
+     -5.0,
+     0.0
+    ],
+    "max": [
+     5.0,
+     5.0,
+     40.0
+    ]
+   },
+   {
+    "mm3": 1080.0,
+    "min": [
+     0.0,
+     -3.0,
+     40.0
+    ],
+    "max": [
+     30.0,
+     3.0,
+     46.0
+    ]
+   }
+  ]
+ }
+}

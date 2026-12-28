@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.vtk` could not be read: it is a UNSTRUCTURED, and only UNSTRUCTURED_GRID and POLYDATA are read; convert it to .vtu or .vtp first, for example with meshio"}}

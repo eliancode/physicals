@@ -1,0 +1,39 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(50, 30, 12, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(0, 0, 2) * Box(40.6, 20.6, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step",
+    "--against",
+    "{CORPUS}/phone/model/part.step"
+   ]
+  },
+  {
+   "id": "look0",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"iso\",\"y=0\"]",
+    "--with",
+    "{CORPUS}/phone/model/part.step"
+   ]
+  }
+ ]
+}

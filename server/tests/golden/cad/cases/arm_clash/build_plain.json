@@ -1,0 +1,91 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "bbox": {
+   "min": [
+    -20.0,
+    -5.0,
+    -10.0
+   ],
+   "max": [
+    30.0,
+    27.0,
+    50.0
+   ],
+   "size": [
+    50.0,
+    32.0,
+    60.0
+   ]
+  },
+  "volume_mm3": 14680.0,
+  "solid_mass_pla_g": 18.2,
+  "warnings": [
+   "wall: it would print standing up, 60 mm tall on 40 x 4 mm; lay it down with `print_as = {'wall': Rot(0, 90, 0)}`"
+  ],
+  "parts": [
+   {
+    "name": "post",
+    "count": 1,
+    "size": [
+     10.0,
+     10.0,
+     40.0
+    ],
+    "volume_mm3": 4000.0,
+    "solid_mass_pla_g": 4.96,
+    "stl": "{WORK}/out/parts/post.stl"
+   },
+   {
+    "name": "arm",
+    "count": 1,
+    "size": [
+     30.0,
+     6.0,
+     6.0
+    ],
+    "volume_mm3": 1080.0,
+    "solid_mass_pla_g": 1.34,
+    "stl": "{WORK}/out/parts/arm.stl"
+   },
+   {
+    "name": "wall",
+    "count": 1,
+    "size": [
+     40.0,
+     4.0,
+     60.0
+    ],
+    "volume_mm3": 9600.0,
+    "solid_mass_pla_g": 11.9,
+    "stl": "{WORK}/out/parts/wall.stl"
+   }
+  ],
+  "plate": {
+   "stl": "{WORK}/out/part-plate.stl",
+   "pieces": 3,
+   "size": [
+    92.0,
+    10.0,
+    60.0
+   ]
+  },
+  "clashes": [
+   "Swing: arm and wall collide from 57% of the move, up to 153.4 mm3 at (9.18, 25, 43)"
+  ],
+  "moves": [
+   "Swing"
+  ],
+  "files": [
+   "part-plate.stl",
+   "part.step",
+   "parts",
+   "parts/arm.stl",
+   "parts/post.stl",
+   "parts/wall.stl"
+  ]
+ }
+}

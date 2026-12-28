@@ -1,0 +1,112 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -10.0,
+    -10.0,
+    -9.0
+   ],
+   "max": [
+    50.0,
+    10.0,
+    -5.0
+   ],
+   "size": [
+    60.0,
+    20.0,
+    4.0
+   ]
+  },
+  "volume_mm3": 4800.0,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-10 faces -X, 80 mm2",
+    "x=50 faces +X, 80 mm2"
+   ],
+   "y": [
+    "y=-10 faces -Y, 240 mm2",
+    "y=10 faces +Y, 240 mm2"
+   ],
+   "z": [
+    "z=-9 faces -Z, 1200 mm2",
+    "z=-5 faces +Z, 1200 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 1200.0,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 4.0,
+     "at": [
+      -6.67,
+      -8.89,
+      -7.0
+     ]
+    }
+   ]
+  },
+  "fit": [
+   {
+    "file": "{CORPUS}/odd_faces/model/part.step",
+    "overlap_mm3": 1.99,
+    "overlaps_at": [
+     {
+      "mm3": 1.99,
+      "min": [
+       20.66,
+       -4.0,
+       -5.46
+      ],
+      "max": [
+       21.73,
+       4.0,
+       -5.0
+      ]
+     }
+    ],
+    "gaps": [
+     {
+      "face": "flat facing (-0.5, 0, -0.87)",
+      "gap_mm": [
+       -0.206,
+       3.753
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat facing (0.87, 0, -0.5)",
+      "gap_mm": [
+       0.062,
+       4.021
+      ],
+      "covered": "43%"
+     },
+     {
+      "face": "flat z=-2 facing -Z",
+      "gap_mm": [
+       3.0,
+       3.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "torus surface near (36, 0, 0)",
+      "gap_mm": [
+       3.129,
+       4.395
+      ],
+      "covered": "29%"
+     }
+    ]
+   }
+  ]
+ }
+}

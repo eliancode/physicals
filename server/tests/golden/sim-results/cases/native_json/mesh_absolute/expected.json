@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`r.json` could not be read: the mesh `/etc/x.stl` of body `b` must be a relative path inside the JSON's folder"}}

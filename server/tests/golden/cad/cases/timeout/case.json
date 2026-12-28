@@ -1,0 +1,19 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "import time\ntime.sleep(30)\nfrom build123d import Box\nresult = Box(1, 1, 1)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--timeout-s",
+    "1"
+   ]
+  }
+ ]
+}

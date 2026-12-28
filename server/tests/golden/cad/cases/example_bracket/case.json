@@ -1,0 +1,104 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "\"\"\"L-bracket: a foot and an upright, 3 mm thick, with two mounting holes in the foot and a filleted inner corner.\n\nCoordinates: the outer corner sits at the origin, X along the foot, Y across the width, Z up the upright. All in mm.\n\"\"\"\n\nfrom build123d import Align, Axis, BuildPart, Box, Cylinder, Locations, Mode, fillet\n\nFOOT_LENGTH = 40.0  # X\nWIDTH = 20.0  # Y\nUPRIGHT_HEIGHT = 30.0  # Z\nTHICKNESS = 3.0\nHOLE_DIAMETER = 3.4\nHOLE_X = (10.0, 35.0)  # hole centres along X, centred across Y\nFILLET_RADIUS = 2.0\n\nwith BuildPart() as bracket:\n    Box(FOOT_LENGTH, WIDTH, THICKNESS, align=(Align.MIN, Align.MIN, Align.MIN))\n    Box(THICKNESS, WIDTH, UPRIGHT_HEIGHT, align=(Align.MIN, Align.MIN, Align.MIN))\n    inner_corner = bracket.edges().filter_by_position(Axis.X, THICKNESS - 0.01, THICKNESS + 0.01).filter_by_position(\n        Axis.Z, THICKNESS - 0.01, THICKNESS + 0.01\n    )\n    fillet(inner_corner, FILLET_RADIUS)\n    with Locations(*[(x, WIDTH / 2, THICKNESS / 2) for x in HOLE_X]):\n        Cylinder(HOLE_DIAMETER / 2, THICKNESS, mode=Mode.SUBTRACT)\n\nresult = bracket.part\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\"]",
+    "--design",
+    "{WORK}/design.json"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "\"\"\"L-bracket: a foot and an upright, 3 mm thick, with two mounting holes in the foot and a filleted inner corner.\n\nCoordinates: the outer corner sits at the origin, X along the foot, Y across the width, Z up the upright. All in mm.\n\"\"\"\n\nfrom build123d import Align, Axis, BuildPart, Box, Cylinder, Locations, Mode, fillet\n\nFOOT_LENGTH = 40.0  # X\nWIDTH = 20.0  # Y\nUPRIGHT_HEIGHT = 30.0  # Z\nTHICKNESS = 3.0\nHOLE_DIAMETER = 3.4\nHOLE_X = (10.0, 35.0)  # hole centres along X, centred across Y\nFILLET_RADIUS = 2.0\n\nwith BuildPart() as bracket:\n    Box(FOOT_LENGTH, WIDTH, THICKNESS, align=(Align.MIN, Align.MIN, Align.MIN))\n    Box(THICKNESS, WIDTH, UPRIGHT_HEIGHT, align=(Align.MIN, Align.MIN, Align.MIN))\n    inner_corner = bracket.edges().filter_by_position(Axis.X, THICKNESS - 0.01, THICKNESS + 0.01).filter_by_position(\n        Axis.Z, THICKNESS - 0.01, THICKNESS + 0.01\n    )\n    fillet(inner_corner, FILLET_RADIUS)\n    with Locations(*[(x, WIDTH / 2, THICKNESS / 2) for x in HOLE_X]):\n        Cylinder(HOLE_DIAMETER / 2, THICKNESS, mode=Mode.SUBTRACT)\n\nresult = bracket.part\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "look0",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"front\",\"back\",\"left\",\"right\"]"
+   ]
+  },
+  {
+   "id": "look1",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"top\",\"bottom\",\"iso\",\"iso_back\"]"
+   ]
+  },
+  {
+   "id": "look2",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"iso_below\"]"
+   ]
+  },
+  {
+   "id": "look3",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"x=10\",\"y=10\",\"z=1.5\"]"
+   ]
+  },
+  {
+   "id": "look4",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"x=999\",\"y=-999\",\"z=999\"]"
+   ]
+  },
+  {
+   "id": "look5",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"x=10\"]",
+    "--zoom",
+    "{\"at\": [10, 10, 1.5], \"size\": 8}"
+   ]
+  }
+ ]
+}

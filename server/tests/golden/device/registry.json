@@ -1,0 +1,1397 @@
+{
+  "load": {
+    "about": "A config is rejected only for an unknown driver or a repeated id; anything else registers, online or offline. A null config becomes {}. The name defaults to the id.",
+    "retry_interval_ms": 5000,
+    "driver_ids": [
+      "scripted",
+      "scripted-profile"
+    ],
+    "steps": [
+      {
+        "t_ms": 4,
+        "do": {
+          "load": [
+            {
+              "id": "dev_on",
+              "name": "On",
+              "driver": "scripted"
+            },
+            {
+              "id": "dev_off",
+              "driver": "scripted",
+              "config": {
+                "outcomes": [
+                  {
+                    "error": "unreachable",
+                    "message": "switched off"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "dev_off2",
+              "name": "Known bed",
+              "driver": "scripted-profile",
+              "config": {
+                "outcomes": [
+                  {
+                    "error": "refused",
+                    "message": "bad code"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "dev_x",
+              "driver": "nope"
+            },
+            {
+              "id": "dev_on",
+              "driver": "scripted"
+            }
+          ]
+        },
+        "result": {
+          "online": [
+            {
+              "id": "dev_on",
+              "kind": "printer",
+              "driver": "fake",
+              "name": "On",
+              "model": "Fake Printer"
+            }
+          ],
+          "offline": [
+            [
+              "dev_off",
+              "device unreachable: switched off"
+            ],
+            [
+              "dev_off2",
+              "device refused: bad code"
+            ]
+          ],
+          "rejected": [
+            {
+              "error": {
+                "kind": "unsupported",
+                "text": "not supported: no driver named `nope` is registered"
+              },
+              "id": "dev_x"
+            },
+            {
+              "error": {
+                "kind": "refused",
+                "text": "device refused: device dev_on is listed twice"
+              },
+              "id": "dev_on"
+            }
+          ],
+          "all_registered": false
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "info",
+          "device": "dev_on"
+        },
+        "result": {
+          "info": {
+            "id": "dev_on",
+            "kind": "printer",
+            "driver": "fake",
+            "name": "On",
+            "model": "Fake Printer"
+          },
+          "profile": {
+            "bed_mm": [
+              256.0,
+              256.0,
+              256.0
+            ],
+            "nozzle_mm": 0.4,
+            "preset_family": "fake",
+            "materials": [
+              "PLA",
+              "PETG"
+            ],
+            "time_lapse": false
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "info",
+          "device": "dev_off"
+        },
+        "result": {
+          "info": {
+            "id": "dev_off",
+            "kind": "printer",
+            "driver": "scripted",
+            "name": "dev_off",
+            "model": "scripted"
+          },
+          "profile": {
+            "bed_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "nozzle_mm": 0.0,
+            "preset_family": "scripted",
+            "materials": [],
+            "time_lapse": false
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "info",
+          "device": "dev_off2"
+        },
+        "result": {
+          "info": {
+            "id": "dev_off2",
+            "kind": "printer",
+            "driver": "scripted-profile",
+            "name": "Known bed",
+            "model": "scripted-profile"
+          },
+          "profile": {
+            "bed_mm": [
+              1.0,
+              2.0,
+              3.0
+            ],
+            "nozzle_mm": 0.4,
+            "preset_family": "static",
+            "materials": [
+              "PLA"
+            ],
+            "time_lapse": true
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "info",
+          "device": "dev_x"
+        },
+        "result": "no such device"
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "status",
+          "device": "dev_off"
+        },
+        "result": {
+          "status": {
+            "device_id": "dev_off",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": null,
+            "bed_c": null,
+            "job_file": null,
+            "message": "device unreachable: switched off"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "upload",
+          "file_name": "a.gcode",
+          "len": 1,
+          "device": "dev_off"
+        },
+        "result": {
+          "error": {
+            "kind": "unreachable",
+            "text": "device unreachable: device is offline, reconnecting (device unreachable: switched off)"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "start",
+          "file_name": "a.gcode",
+          "device": "dev_off"
+        },
+        "result": {
+          "error": {
+            "kind": "unreachable",
+            "text": "device unreachable: device is offline, reconnecting (device unreachable: switched off)"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "pause",
+          "device": "dev_off"
+        },
+        "result": {
+          "error": {
+            "kind": "unreachable",
+            "text": "device unreachable: device is offline, reconnecting (device unreachable: switched off)"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "resume",
+          "device": "dev_off"
+        },
+        "result": {
+          "error": {
+            "kind": "unreachable",
+            "text": "device unreachable: device is offline, reconnecting (device unreachable: switched off)"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "stop",
+          "device": "dev_off"
+        },
+        "result": {
+          "error": {
+            "kind": "unreachable",
+            "text": "device unreachable: device is offline, reconnecting (device unreachable: switched off)"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "snapshot",
+          "device": "dev_off"
+        },
+        "result": {
+          "error": {
+            "kind": "unreachable",
+            "text": "device unreachable: device is offline, reconnecting (device unreachable: switched off)"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "time_lapse",
+          "file_name": "a",
+          "device": "dev_off"
+        },
+        "result": {
+          "error": {
+            "kind": "unreachable",
+            "text": "device unreachable: device is offline, reconnecting (device unreachable: switched off)"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "snapshot",
+          "device": "dev_on"
+        },
+        "result": {
+          "error": {
+            "kind": "unsupported",
+            "text": "not supported: this printer has no camera the server can read"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "op": "time_lapse",
+          "file_name": "a",
+          "device": "dev_on"
+        },
+        "result": {
+          "error": {
+            "kind": "unsupported",
+            "text": "not supported: the server cannot get time-lapses from this printer"
+          }
+        }
+      }
+    ],
+    "connect_attempts": [
+      {
+        "t_ms": 0,
+        "device": "dev_on",
+        "name": "On",
+        "config": {}
+      },
+      {
+        "t_ms": 1,
+        "device": "dev_off",
+        "name": "dev_off",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "switched off"
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 3,
+        "device": "dev_off2",
+        "name": "Known bed",
+        "config": {
+          "outcomes": [
+            {
+              "error": "refused",
+              "message": "bad code"
+            }
+          ]
+        }
+      }
+    ],
+    "status_events": [],
+    "devices_at_end": [
+      {
+        "id": "dev_on",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "On",
+        "model": "Fake Printer"
+      },
+      {
+        "id": "dev_off",
+        "kind": "printer",
+        "driver": "scripted",
+        "name": "dev_off",
+        "model": "scripted"
+      },
+      {
+        "id": "dev_off2",
+        "kind": "printer",
+        "driver": "scripted-profile",
+        "name": "Known bed",
+        "model": "scripted-profile"
+      }
+    ]
+  },
+  "retry_until_connected": {
+    "about": "Each retry waits retry_interval after the previous attempt ENDED. Any error kind is retried. On success one status is sent to subscribers, then the device's updates are relayed.",
+    "retry_interval_ms": 100,
+    "driver_ids": [
+      "scripted",
+      "scripted-profile"
+    ],
+    "steps": [
+      {
+        "t_ms": 1,
+        "do": {
+          "load": [
+            {
+              "id": "dev_a",
+              "driver": "scripted",
+              "config": {
+                "model": "Late",
+                "outcomes": [
+                  {
+                    "error": "unreachable",
+                    "message": "first"
+                  },
+                  {
+                    "error": "unreachable",
+                    "message": "second",
+                    "takes_ms": 60
+                  },
+                  {
+                    "error": "refused",
+                    "message": "third",
+                    "takes_ms": 60
+                  },
+                  {
+                    "error": "other",
+                    "message": "fourth"
+                  },
+                  {
+                    "ok": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "result": {
+          "online": [],
+          "offline": [
+            [
+              "dev_a",
+              "device unreachable: first"
+            ]
+          ],
+          "rejected": [],
+          "all_registered": true
+        }
+      },
+      {
+        "t_ms": 1,
+        "do": {
+          "op": "status",
+          "device": "dev_a"
+        },
+        "result": {
+          "status": {
+            "device_id": "dev_a",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": null,
+            "bed_c": null,
+            "job_file": null,
+            "message": "device unreachable: first"
+          }
+        }
+      },
+      {
+        "t_ms": 132,
+        "do": {
+          "op": "sleep",
+          "ms": 130,
+          "device": "dev_a"
+        },
+        "result": null
+      },
+      {
+        "t_ms": 132,
+        "do": {
+          "op": "status",
+          "device": "dev_a"
+        },
+        "result": {
+          "status": {
+            "device_id": "dev_a",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": null,
+            "bed_c": null,
+            "job_file": null,
+            "message": "device unreachable: first"
+          }
+        }
+      },
+      {
+        "t_ms": 244,
+        "do": {
+          "op": "sleep",
+          "ms": 110,
+          "device": "dev_a"
+        },
+        "result": null
+      },
+      {
+        "t_ms": 244,
+        "do": {
+          "op": "status",
+          "device": "dev_a"
+        },
+        "result": {
+          "status": {
+            "device_id": "dev_a",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": null,
+            "bed_c": null,
+            "job_file": null,
+            "message": "device unreachable: second"
+          }
+        }
+      },
+      {
+        "t_ms": 356,
+        "do": {
+          "op": "sleep",
+          "ms": 110,
+          "device": "dev_a"
+        },
+        "result": null
+      },
+      {
+        "t_ms": 356,
+        "do": {
+          "op": "status",
+          "device": "dev_a"
+        },
+        "result": {
+          "status": {
+            "device_id": "dev_a",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": null,
+            "bed_c": null,
+            "job_file": null,
+            "message": "device refused: third"
+          }
+        }
+      },
+      {
+        "t_ms": 467,
+        "do": {
+          "op": "sleep",
+          "ms": 110,
+          "device": "dev_a"
+        },
+        "result": null
+      },
+      {
+        "t_ms": 467,
+        "do": {
+          "op": "status",
+          "device": "dev_a"
+        },
+        "result": {
+          "status": {
+            "device_id": "dev_a",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": null,
+            "bed_c": null,
+            "job_file": null,
+            "message": "device error: fourth"
+          }
+        }
+      },
+      {
+        "t_ms": 579,
+        "do": {
+          "op": "sleep",
+          "ms": 110,
+          "device": "dev_a"
+        },
+        "result": null
+      },
+      {
+        "t_ms": 880,
+        "do": {
+          "op": "sleep",
+          "ms": 300,
+          "device": "dev_a"
+        },
+        "result": null
+      },
+      {
+        "t_ms": 880,
+        "do": {
+          "op": "info",
+          "device": "dev_a"
+        },
+        "result": {
+          "info": {
+            "id": "dev_a",
+            "kind": "printer",
+            "driver": "fake",
+            "name": "dev_a",
+            "model": "Late"
+          },
+          "profile": {
+            "bed_mm": [
+              256.0,
+              256.0,
+              256.0
+            ],
+            "nozzle_mm": 0.4,
+            "preset_family": "fake",
+            "materials": [
+              "PLA",
+              "PETG"
+            ],
+            "time_lapse": false
+          }
+        }
+      },
+      {
+        "t_ms": 880,
+        "do": {
+          "op": "upload",
+          "file_name": "a.gcode",
+          "len": 3,
+          "device": "dev_a"
+        },
+        "result": {
+          "ok": true
+        }
+      },
+      {
+        "t_ms": 880,
+        "do": {
+          "op": "start",
+          "file_name": "a.gcode",
+          "device": "dev_a"
+        },
+        "result": {
+          "ok": true
+        }
+      },
+      {
+        "t_ms": 880,
+        "do": {
+          "op": "pause",
+          "device": "dev_a"
+        },
+        "result": {
+          "error": {
+            "kind": "refused",
+            "text": "device refused: nothing is printing"
+          }
+        }
+      },
+      {
+        "t_ms": 880,
+        "do": "the fake printer ticks 3 times",
+        "result": null
+      },
+      {
+        "t_ms": 930,
+        "do": {
+          "op": "sleep",
+          "ms": 50,
+          "device": "dev_a"
+        },
+        "result": null
+      }
+    ],
+    "connect_attempts": [
+      {
+        "t_ms": 0,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "model": "Late",
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "first"
+            },
+            {
+              "error": "unreachable",
+              "message": "second",
+              "takes_ms": 60
+            },
+            {
+              "error": "refused",
+              "message": "third",
+              "takes_ms": 60
+            },
+            {
+              "error": "other",
+              "message": "fourth"
+            },
+            {
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 102,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "model": "Late",
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "first"
+            },
+            {
+              "error": "unreachable",
+              "message": "second",
+              "takes_ms": 60
+            },
+            {
+              "error": "refused",
+              "message": "third",
+              "takes_ms": 60
+            },
+            {
+              "error": "other",
+              "message": "fourth"
+            },
+            {
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 264,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "model": "Late",
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "first"
+            },
+            {
+              "error": "unreachable",
+              "message": "second",
+              "takes_ms": 60
+            },
+            {
+              "error": "refused",
+              "message": "third",
+              "takes_ms": 60
+            },
+            {
+              "error": "other",
+              "message": "fourth"
+            },
+            {
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 426,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "model": "Late",
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "first"
+            },
+            {
+              "error": "unreachable",
+              "message": "second",
+              "takes_ms": 60
+            },
+            {
+              "error": "refused",
+              "message": "third",
+              "takes_ms": 60
+            },
+            {
+              "error": "other",
+              "message": "fourth"
+            },
+            {
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 528,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "model": "Late",
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "first"
+            },
+            {
+              "error": "unreachable",
+              "message": "second",
+              "takes_ms": 60
+            },
+            {
+              "error": "refused",
+              "message": "third",
+              "takes_ms": 60
+            },
+            {
+              "error": "other",
+              "message": "fourth"
+            },
+            {
+              "ok": true
+            }
+          ]
+        }
+      }
+    ],
+    "status_events": [
+      {
+        "t_ms": 529,
+        "status": {
+          "device_id": "dev_a",
+          "state": "idle",
+          "progress": null,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": 25.0,
+          "bed_c": 25.0,
+          "job_file": null,
+          "message": null
+        }
+      },
+      {
+        "t_ms": 880,
+        "status": {
+          "device_id": "dev_a",
+          "state": "preparing",
+          "progress": 0.0,
+          "layer": 0,
+          "total_layers": 100,
+          "remaining_s": 720,
+          "nozzle_c": 25.0,
+          "bed_c": 25.0,
+          "job_file": "a.gcode",
+          "message": null
+        }
+      },
+      {
+        "t_ms": 880,
+        "status": {
+          "device_id": "dev_a",
+          "state": "preparing",
+          "progress": 0.0,
+          "layer": 0,
+          "total_layers": 100,
+          "remaining_s": 720,
+          "nozzle_c": 122.5,
+          "bed_c": 42.5,
+          "job_file": "a.gcode",
+          "message": null
+        }
+      },
+      {
+        "t_ms": 880,
+        "status": {
+          "device_id": "dev_a",
+          "state": "printing",
+          "progress": 0.0,
+          "layer": 1,
+          "total_layers": 100,
+          "remaining_s": 600,
+          "nozzle_c": 220.0,
+          "bed_c": 60.0,
+          "job_file": "a.gcode",
+          "message": null
+        }
+      },
+      {
+        "t_ms": 880,
+        "status": {
+          "device_id": "dev_a",
+          "state": "printing",
+          "progress": 0.1,
+          "layer": 10,
+          "total_layers": 100,
+          "remaining_s": 540,
+          "nozzle_c": 220.0,
+          "bed_c": 60.0,
+          "job_file": "a.gcode",
+          "message": null
+        }
+      }
+    ],
+    "devices_at_end": [
+      {
+        "id": "dev_a",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "dev_a",
+        "model": "Late"
+      }
+    ]
+  },
+  "remove_stops_retries": {
+    "about": "Removing an offline device ends its retries.",
+    "retry_interval_ms": 50,
+    "driver_ids": [
+      "scripted",
+      "scripted-profile"
+    ],
+    "steps": [
+      {
+        "t_ms": 1,
+        "do": {
+          "load": [
+            {
+              "id": "dev_a",
+              "driver": "scripted",
+              "config": {
+                "outcomes": [
+                  {
+                    "error": "unreachable",
+                    "message": "switched off"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "result": {
+          "online": [],
+          "offline": [
+            [
+              "dev_a",
+              "device unreachable: switched off"
+            ]
+          ],
+          "rejected": [],
+          "all_registered": true
+        }
+      },
+      {
+        "t_ms": 232,
+        "do": {
+          "op": "sleep",
+          "ms": 230,
+          "device": "dev_a"
+        },
+        "result": null
+      },
+      {
+        "t_ms": 232,
+        "do": {
+          "remove_device": "dev_a"
+        },
+        "result": true
+      },
+      {
+        "t_ms": 232,
+        "do": {
+          "remove_device": "dev_a"
+        },
+        "result": false
+      },
+      {
+        "t_ms": 533,
+        "do": {
+          "op": "sleep",
+          "ms": 300
+        },
+        "result": null
+      }
+    ],
+    "connect_attempts": [
+      {
+        "t_ms": 0,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "switched off"
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 52,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "switched off"
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 104,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "switched off"
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 157,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "switched off"
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 209,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "switched off"
+            }
+          ]
+        }
+      }
+    ],
+    "status_events": [],
+    "devices_at_end": []
+  },
+  "add_device": {
+    "about": "add_device fails when the driver cannot connect now; nothing is registered then. Listing order is registration order.",
+    "retry_interval_ms": 100,
+    "driver_ids": [
+      "scripted",
+      "scripted-profile"
+    ],
+    "steps": [
+      {
+        "t_ms": 0,
+        "do": {
+          "add_device_with_id": {
+            "id": "dev_1",
+            "driver": "nope",
+            "name": "X",
+            "config": {}
+          }
+        },
+        "result": {
+          "error": {
+            "kind": "unsupported",
+            "text": "not supported: no driver named `nope` is registered"
+          }
+        }
+      },
+      {
+        "t_ms": 1,
+        "do": {
+          "add_device_with_id": {
+            "id": "dev_1",
+            "driver": "scripted",
+            "name": "X",
+            "config": {
+              "outcomes": [
+                {
+                  "error": "unreachable",
+                  "message": "off"
+                }
+              ]
+            }
+          }
+        },
+        "result": {
+          "error": {
+            "kind": "unreachable",
+            "text": "device unreachable: off"
+          }
+        }
+      },
+      {
+        "t_ms": 2,
+        "do": {
+          "add_device_with_id": {
+            "id": "dev_1",
+            "driver": "scripted",
+            "name": "X",
+            "config": null
+          }
+        },
+        "result": {
+          "info": {
+            "id": "dev_1",
+            "kind": "printer",
+            "driver": "fake",
+            "name": "X",
+            "model": "Fake Printer"
+          }
+        }
+      },
+      {
+        "t_ms": 2,
+        "do": {
+          "add_device_with_id": {
+            "id": "dev_1",
+            "driver": "scripted",
+            "name": "Again",
+            "config": {}
+          }
+        },
+        "result": {
+          "error": {
+            "kind": "refused",
+            "text": "device refused: device dev_1 already exists"
+          }
+        }
+      },
+      {
+        "t_ms": 3,
+        "do": {
+          "add_device_with_id": {
+            "id": "dev_2",
+            "driver": "scripted",
+            "name": "Y",
+            "config": {}
+          }
+        },
+        "result": {
+          "info": {
+            "id": "dev_2",
+            "kind": "printer",
+            "driver": "fake",
+            "name": "Y",
+            "model": "Fake Printer"
+          }
+        }
+      },
+      {
+        "t_ms": 4,
+        "do": {
+          "add_device": {
+            "driver": "scripted",
+            "name": "New"
+          }
+        },
+        "result": {
+          "id_prefix": "dev_",
+          "id_len": 36
+        }
+      }
+    ],
+    "connect_attempts": [
+      {
+        "t_ms": 0,
+        "device": "dev_1",
+        "name": "X",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "off"
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 1,
+        "device": "dev_1",
+        "name": "X",
+        "config": {}
+      },
+      {
+        "t_ms": 2,
+        "device": "dev_2",
+        "name": "Y",
+        "config": {}
+      },
+      {
+        "t_ms": 3,
+        "device": "{NEW_ID}",
+        "name": "New",
+        "config": {}
+      }
+    ],
+    "status_events": [],
+    "devices_at_end": [
+      {
+        "id": "dev_1",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "X",
+        "model": "Fake Printer"
+      },
+      {
+        "id": "dev_2",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "Y",
+        "model": "Fake Printer"
+      },
+      {
+        "id": "{NEW_ID}",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "New",
+        "model": "Fake Printer"
+      }
+    ]
+  },
+  "default_interval": {
+    "about": "DeviceRegistry::new retries every 15 s.",
+    "retry_interval_ms": 15000,
+    "driver_ids": [
+      "scripted",
+      "scripted-profile"
+    ],
+    "steps": [
+      {
+        "t_ms": 1,
+        "do": {
+          "load": [
+            {
+              "id": "dev_a",
+              "driver": "scripted",
+              "config": {
+                "outcomes": [
+                  {
+                    "error": "unreachable",
+                    "message": "attempt 1"
+                  },
+                  {
+                    "error": "unreachable",
+                    "message": "attempt 2"
+                  },
+                  {
+                    "ok": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "result": {
+          "online": [],
+          "offline": [
+            [
+              "dev_a",
+              "device unreachable: attempt 1"
+            ]
+          ],
+          "rejected": [],
+          "all_registered": true
+        }
+      },
+      {
+        "t_ms": 31001,
+        "do": {
+          "op": "sleep",
+          "ms": 31000,
+          "device": "dev_a"
+        },
+        "result": null
+      },
+      {
+        "t_ms": 31001,
+        "do": {
+          "op": "status",
+          "device": "dev_a"
+        },
+        "result": {
+          "status": {
+            "device_id": "dev_a",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        }
+      }
+    ],
+    "connect_attempts": [
+      {
+        "t_ms": 0,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "attempt 1"
+            },
+            {
+              "error": "unreachable",
+              "message": "attempt 2"
+            },
+            {
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 15001,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "attempt 1"
+            },
+            {
+              "error": "unreachable",
+              "message": "attempt 2"
+            },
+            {
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "t_ms": 30004,
+        "device": "dev_a",
+        "name": "dev_a",
+        "config": {
+          "outcomes": [
+            {
+              "error": "unreachable",
+              "message": "attempt 1"
+            },
+            {
+              "error": "unreachable",
+              "message": "attempt 2"
+            },
+            {
+              "ok": true
+            }
+          ]
+        }
+      }
+    ],
+    "status_events": [],
+    "devices_at_end": [
+      {
+        "id": "dev_a",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "dev_a",
+        "model": "Fake Printer"
+      }
+    ]
+  }
+}

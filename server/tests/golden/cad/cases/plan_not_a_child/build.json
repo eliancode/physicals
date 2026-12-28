@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "`steps` entry 1: that Box is not a part of `result`. Use a label (post, arm) or the object that is a child of `result`",
+  "traceback_tail": ""
+ }
+}

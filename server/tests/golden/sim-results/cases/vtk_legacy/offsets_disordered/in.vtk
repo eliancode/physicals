@@ -1,0 +1,11 @@
+# vtk DataFile Version 5.1
+title
+ASCII
+DATASET UNSTRUCTURED_GRID
+POINTS 4 float
+0 0 0 1 0 0 0 1 0 0 0 1
+CELLS 3 4
+OFFSETS int
+0 9 4
+CONNECTIVITY int
+0 1 2 3

@@ -1,0 +1,57 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -10.0,
+    -5.0,
+    -0.1
+   ],
+   "max": [
+    10.0,
+    5.0,
+    0.1
+   ],
+   "size": [
+    20.0,
+    10.0,
+    0.2
+   ]
+  },
+  "volume_mm3": 40.0,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-10 faces -X, 2 mm2",
+    "x=10 faces +X, 2 mm2"
+   ],
+   "y": [
+    "y=-5 faces -Y, 4 mm2",
+    "y=5 faces +Y, 4 mm2"
+   ],
+   "z": [
+    "z=-0.1 faces -Z, 200 mm2",
+    "z=0.1 faces +Z, 200 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 200.0,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 0.2,
+     "at": [
+      -8.89,
+      -4.44,
+      0.0
+     ]
+    }
+   ]
+  }
+ }
+}

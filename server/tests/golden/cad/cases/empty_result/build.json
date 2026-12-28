@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "the result is empty: it contains no solids",
+  "traceback_tail": ""
+ }
+}

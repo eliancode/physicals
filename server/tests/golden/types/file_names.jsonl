@@ -1,0 +1,39 @@
+{"name":"a8-front","ok":true}
+{"name":"phone-stand","ok":true}
+{"name":"hook","ok":true}
+{"name":"a8-fit-test","ok":true}
+{"name":"gear-20t","ok":true}
+{"name":"","ok":false,"error":"it must be 1 to 32 characters"}
+{"name":"A8-front","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"a8 front","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"a8_front","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"a8--front","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"-a8","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"a8-","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"-","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"a8-front.gcode","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"../a8","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"häken","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"part","ok":false,"error":"it does not say what the part is"}
+{"name":"v","ok":false,"error":"it does not say what the part is"}
+{"name":"v2","ok":false,"error":"it does not say what the part is"}
+{"name":"vv2","ok":true}
+{"name":"version","ok":false,"error":"it does not say what the part is"}
+{"name":"version2","ok":true}
+{"name":"v1a","ok":true}
+{"name":"123","ok":false,"error":"it does not say what the part is"}
+{"name":"1-2","ok":false,"error":"it does not say what the part is"}
+{"name":"final-v2","ok":false,"error":"it does not say what the part is"}
+{"name":"test-print-3","ok":false,"error":"it does not say what the part is"}
+{"name":"a-hook","ok":true}
+{"name":"the-hook","ok":true}
+{"name":"a8-race-front-module-only-ballast-pockets","ok":false,"error":"it must be 1 to 32 characters"}
+{"name":"abcdefghijklmnopqrstuvwxyz012345","ok":true}
+{"name":"abcdefghijklmnopqrstuvwxyz0123456","ok":false,"error":"it must be 1 to 32 characters"}
+{"name":"ääääääääääääääää","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"äääääääääääääääää","ok":false,"error":"it must be 1 to 32 characters"}
+{"name":"hook\n","ok":false,"error":"use only lowercase letters and digits, words joined by single hyphens, no extension"}
+{"name":"untitled","ok":false,"error":"it does not say what the part is"}
+{"name":"reprint-copy","ok":false,"error":"it does not say what the part is"}
+{"name":"gcode-stl","ok":false,"error":"it does not say what the part is"}
+{"name":"x","ok":true}

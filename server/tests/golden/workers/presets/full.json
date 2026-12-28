@@ -1,0 +1,42 @@
+[
+  {
+    "dir": "full/1_elegoo-cc2",
+    "preset_family": "elegoo-cc2",
+    "material": "PLA",
+    "quality": "fine",
+    "supports": true,
+    "extruder_count": 1
+  },
+  {
+    "dir": "full/2_bambu-h2d",
+    "preset_family": "bambu-h2d",
+    "material": "PLA",
+    "quality": "standard",
+    "supports": false,
+    "extruder_count": 2
+  },
+  {
+    "dir": "full/3_bambu-p2s",
+    "preset_family": "bambu-p2s",
+    "material": "PETG",
+    "quality": "optimal",
+    "supports": true,
+    "extruder_count": 1
+  },
+  {
+    "dir": "full/4_prusa-core-one",
+    "preset_family": "prusa-core-one",
+    "material": "PETG",
+    "quality": "standard",
+    "supports": false,
+    "extruder_count": 1
+  },
+  {
+    "dir": "full/5_voron-2.4-350",
+    "preset_family": "voron-2.4-350",
+    "material": "PLA-CF",
+    "quality": "draft",
+    "supports": false,
+    "extruder_count": 1
+  }
+]

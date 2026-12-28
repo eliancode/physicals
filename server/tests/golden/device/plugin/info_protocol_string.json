@@ -1,0 +1,55 @@
+{
+  "scenario": "info_protocol_string",
+  "about": "A protocol that is not a number.",
+  "plugin_args": [
+    "info",
+    "{\"ok\":true,\"result\":{\"model\":\"X\",\"protocol\":\"1\"}}"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin sent a bad `info` result: invalid type: string \"1\", expected u32"
+        }
+      },
+      "took_ms": 25
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"X\",\"protocol\":\"1\"}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      false
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

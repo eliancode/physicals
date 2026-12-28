@@ -1,0 +1,42 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(80, 30, 12, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(-30, 0, 4) * Cylinder(2, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(-20, 0, 0) * Cylinder(2.5, 7, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(-8, 0, 0) * Cylinder(1.7, 20, align=(Align.CENTER, Align.CENTER, Align.MIN)) + Pos(-8, 0, 8) * Cylinder(3.2, 4, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(5, 0, 0) * Cylinder(1.7, 20, align=(Align.CENTER, Align.CENTER, Align.MIN)) + Pos(5, 0, 9) * Cone(1.7, 4.7, 3, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(18, 0, 3) * Cylinder(2, 6, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(30, 0, 8) * (Cylinder(5, 4, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(3, 4, align=(Align.CENTER, Align.CENTER, Align.MIN)))\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"top\",\"y=0\"]",
+    "--design",
+    "{WORK}/design.json"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(80, 30, 12, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(-30, 0, 4) * Cylinder(2, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(-20, 0, 0) * Cylinder(2.5, 7, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(-8, 0, 0) * Cylinder(1.7, 20, align=(Align.CENTER, Align.CENTER, Align.MIN)) + Pos(-8, 0, 8) * Cylinder(3.2, 4, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(5, 0, 0) * Cylinder(1.7, 20, align=(Align.CENTER, Align.CENTER, Align.MIN)) + Pos(5, 0, 9) * Cone(1.7, 4.7, 3, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(18, 0, 3) * Cylinder(2, 6, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult -= Pos(30, 0, 8) * (Cylinder(5, 4, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(3, 4, align=(Align.CENTER, Align.CENTER, Align.MIN)))\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

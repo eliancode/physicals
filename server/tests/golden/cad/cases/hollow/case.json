@@ -1,0 +1,82 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = Box(20, 20, 20) - Box(16, 16, 16)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\"]"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = Box(20, 20, 20) - Box(16, 16, 16)\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "look0",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"x=0\"]"
+   ]
+  },
+  {
+   "id": "look1",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"x=-9\"]"
+   ]
+  },
+  {
+   "id": "look2",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"front\",\"x=0\",\"iso_below\"]"
+   ]
+  },
+  {
+   "id": "look3",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"x=0\"]",
+    "--zoom",
+    "{\"at\": [0, 9, 0], \"size\": 1.5}"
+   ]
+  }
+ ]
+}

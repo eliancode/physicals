@@ -3,7 +3,7 @@
 You are an AI agent and the person asked you to install physicals. This file is the whole procedure. Follow it from
 top to bottom. You are installing, not developing: do not branch, commit or open a pull request.
 
-**What you are installing:** `physical-server`, a Rust MCP server that runs as a systemd user service on
+**What you are installing:** `physical-server`, an MCP server that runs as a systemd user service on
 `127.0.0.1:7878`. It lets agents design parts in CAD, slice them with OrcaSlicer and send them to a 3D printer. A
 person approves every print. Details for humans: [server/docs/install.md](server/docs/install.md).
 
@@ -35,7 +35,11 @@ physicals needs Linux with a systemd user session. Run:
 ```sh
 uname -s                                          # must print Linux
 systemctl --user is-system-running                # any answer but "offline" or a bus error is fine
-for t in cargo uv jq git curl python3 flock; do command -v "$t" >/dev/null || echo "missing: $t"; done
+for t in make cc jq git curl python3 flock; do command -v "$t" >/dev/null || echo "missing: $t"; done
+command -v clang++ >/dev/null || command -v g++ >/dev/null || echo "missing: a C++ compiler"
+{ clang --version || gcc --version; } 2>/dev/null | head -1   # needs Clang 19+ or GCC 15+
+test -f /usr/include/openssl/ssl.h || echo "missing: OpenSSL development files"
+grep -h 'OCC_VERSION_COMPLETE ' /usr/include/opencascade/Standard_Version.hxx || echo "missing: OpenCASCADE development files"   # needs 7.9
 python3 -c 'import sys; assert sys.version_info >= (3, 11)' || echo "python3 is older than 3.11"
 ls ~/Applications/OrcaSlicer*.AppImage 2>/dev/null || echo "missing: OrcaSlicer"
 ```
@@ -44,8 +48,8 @@ If anything is missing, show the list to the person and suggest how to install e
 
 | Missing | How to install it |
 | --- | --- |
-| `cargo` | [rustup](https://rustup.rs). `server/rust-toolchain.toml` picks the stable toolchain |
-| `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| `make`, a compiler | the system package manager: Clang 19 or newer, or GCC 15 or newer with `g++` |
+| OpenSSL and OpenCASCADE 7.9 development files | the system package manager (on Arch: `openssl` and `opencascade`) |
 | `jq`, `git`, `curl`, `python3`, `flock` | the system package manager (`flock` is in `util-linux`) |
 | OrcaSlicer | The Linux AppImage from [OrcaSlicer's releases](https://github.com/SoftFever/OrcaSlicer/releases), version 2.5.2 or later. Save it in `~/Applications/` and run `chmod +x` on it. Keep a file name that starts with `OrcaSlicer` and ends with `.AppImage` |
 
@@ -95,11 +99,10 @@ deploy/install.sh --dry-run    # shows every step and changes nothing
 deploy/install.sh --enable     # builds, installs, enables and starts the service
 ```
 
-The first build compiles the Rust workspace and takes several minutes. Give the command a long timeout or run it in the
+The build compiles the server and the CAD program and can take a few minutes. Give the command a long timeout or run it in the
 background. The installer:
 
-- installs `~/.local/bin/physical-server` and `~/.local/bin/physical-update`
-- copies the CAD worker to `~/.local/share/physical-tools/` and builds its Python 3.12 venv with `uv`
+- installs `physical-server`, `physical-cad` and `physical-update` in `~/.local/bin`
 - writes `~/.config/physical-tools/server.toml` if it doesn't exist yet, and copies the access code into
   `cc2.access_code` (mode 600)
 - installs and starts the `physical-server` systemd user unit
@@ -163,7 +166,8 @@ Tell the person, briefly:
 | `doctor` warns about OrcaSlicer | Put the AppImage in `~/Applications` (step 2) or set `[slicer] orca_path` in `server.toml`. |
 | An agent's file can't be written, or `doctor` says the service may not write in a root | `physical-server allow-roots`, then `systemctl --user restart physical-server`. |
 | Printer added after the first install | `server.toml` is never overwritten. Move it aside, write `printer.env` (step 3) and rerun `deploy/install.sh --enable`, then copy back any edits the person made. The `[[devices]]` block it writes is in `render_config` in [install.sh](server/deploy/install.sh). |
+| `the build made no physical-cad` | The OpenCASCADE development files are missing (step 2). Nothing was installed. |
 | `another install or update is running` | Wait for it to finish. Don't delete the lock. |
 
-To remove it: `server/deploy/uninstall.sh`. It keeps the config, the data, the CAD venv and the approval hook in
+To remove it: `server/deploy/uninstall.sh`. It keeps the config, the data and the approval hook in
 `~/.claude/settings.json`. Remove the hook by hand if the person wants it gone.

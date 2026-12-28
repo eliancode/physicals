@@ -86,11 +86,11 @@ themselves, in the engines' own formats. There are no tools for one kind of obje
 
 ### Principles
 
-- **Our own installer, in Rust.** No `pixi`, `conda` or `pip` process. Conda-forge packages go through the
-  [rattler](https://github.com/conda/rattler) crates, the library `pixi` is built on. Two backends cover what conda-forge
-  does not have: a **PyPI** backend for Taichi (wheels only, exact `==` pins, SHA-256 checked, no source builds, no
-  backtracking: a conflict is an error that says which package to pin), and a **source** backend for Elmer FEM (an archive
-  pinned by SHA-256, built with the catalog's commands in the engine's environment).
+- **Our own installer.** No `pixi`, `conda` or `pip` process, and no solver. Each engine has a lockfile
+  (`server/src/sims/locks/`) that names every package and its SHA-256, so every install is the same, and a new engine
+  version needs a new list. Most packages come from conda-forge. Two backends cover what conda-forge does not have: a
+  **PyPI** backend for Taichi (wheels only, no source builds) and a **source** backend for Elmer FEM (an archive pinned
+  by SHA-256, built with the catalog's commands in the engine's environment).
 - **Nothing implicit.** A run on an engine that is not installed fails with `not_installed` and the exact
   install call. Only `install` installs, and nothing is downloaded by a run.
 - **Installed means verified.** An engine counts as installed once its smoke check passes and its receipt is written.
@@ -109,6 +109,12 @@ One TOML file per engine in `server/sims/`, compiled into the binary and checked
 pinned version, the packages (conda specs, PyPI requirements, or a source archive with its build commands), the programs
 a run may start, the smoke check, the GPU need, the approximate size, the result formats with a line on how to write
 them for the card, and notes for agents (under 1500 characters). `server/sims/calculix.toml` is a good model to read.
+
+- After changing an engine's version or specs, run `cd server && make lock-sims && build/debug/lock-sims ENGINE`.
+- It needs micromamba on the `PATH` or `--solver PATH`; it reads package indexes and PyPI and downloads no package.
+- `src/sims/locks/<id>.json` assumes x86-64-v3, the oldest glibc that solves and no GPU; `<id>.cuda.json` adds a GPU.
+- A new engine also goes into `src/sims/catalog.c`, `src/sims/lock.c`, `tests/sims/install_machine.c` and, for a GPU build from conda, `CUDA_BUILDS` in `dev/lock_sims.c`.
+- Check the locks with `make test-sims T=install_machine`, then install the engine once.
 
 ### Engines
 

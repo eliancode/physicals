@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Fake systemctl, so no test ever asks the real user manager anything."""
+import json, os, sys
+home = os.environ["HOME"] + "/.."
+with open(home + "/systemctl.log", "a") as f:
+    f.write(json.dumps(sys.argv[1:]) + "\n")
+try:
+    with open(home + "/systemctl.out") as f:
+        sys.stdout.write(f.read())
+except OSError:
+    pass
+sys.exit(1 if os.path.exists(home + "/systemctl.fail") else 0)

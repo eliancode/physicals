@@ -1,0 +1,33 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nbody = Box(20, 20, 10)\nbody.label = \"body\"\nnut = Box(4, 4, 2)\nnut.label = \"nut\"\nbuy = [\"nut\"]\nresult = Compound(children=[body, Pos(0, 0, 6) * nut])\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "clashes",
+   "argv": [
+    "clashes",
+    "--folder",
+    "{CASE}/model/clashes"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.vtu` could not be read: it is compressed with vtkLZ4DataCompressor, which is not supported; write it uncompressed or with zlib"}}

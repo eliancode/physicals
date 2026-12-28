@@ -1,0 +1,167 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -10.0,
+    -10.0,
+    -10.0
+   ],
+   "max": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "size": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  "volume_mm3": 8000.0,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-10 faces -X, 400 mm2",
+    "x=10 faces +X, 400 mm2"
+   ],
+   "y": [
+    "y=-10 faces -Y, 400 mm2",
+    "y=10 faces +Y, 400 mm2"
+   ],
+   "z": [
+    "z=-10 faces -Z, 400 mm2",
+    "z=10 faces +Z, 400 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 400.0,
+   "overhangs": [],
+   "thinnest_walls": []
+  },
+  "fit": [
+   {
+    "file": "{CORPUS}/hollow/model/part.step",
+    "overlap_mm3": 3904.0,
+    "overlaps_at": [
+     {
+      "mm3": 3904.0,
+      "min": [
+       -10.0,
+       -10.0,
+       -10.0
+      ],
+      "max": [
+       10.0,
+       10.0,
+       10.0
+      ]
+     }
+    ],
+    "gaps": [
+     {
+      "face": "flat x=-8 facing +X",
+      "gap_mm": [
+       -2.0,
+       -2.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat y=-8 facing +Y",
+      "gap_mm": [
+       -2.0,
+       -2.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat z=8 facing -Z",
+      "gap_mm": [
+       -2.0,
+       -2.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat y=8 facing -Y",
+      "gap_mm": [
+       -2.0,
+       -2.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat z=-8 facing +Z",
+      "gap_mm": [
+       -2.0,
+       -2.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=8 facing -X",
+      "gap_mm": [
+       -2.0,
+       -2.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=-10 facing -X",
+      "gap_mm": [
+       0.0,
+       0.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat y=-10 facing -Y",
+      "gap_mm": [
+       0.0,
+       0.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat z=10 facing +Z",
+      "gap_mm": [
+       0.0,
+       0.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat y=10 facing +Y",
+      "gap_mm": [
+       0.0,
+       0.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat z=-10 facing -Z",
+      "gap_mm": [
+       0.0,
+       0.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=10 facing +X",
+      "gap_mm": [
+       0.0,
+       0.0
+      ],
+      "covered": "100%"
+     }
+    ]
+   }
+  ]
+ }
+}

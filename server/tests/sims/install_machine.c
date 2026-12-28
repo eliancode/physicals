@@ -1,0 +1,344 @@
+// The embedded lockfiles, versions, and the check that a machine can run a lock.
+#include "_install_support.h"
+
+#include <fnmatch.h>
+
+static const char *const ENGINES[] = {"calculix",   "chrono", "code-aster", "elmer",    "fenicsx",  "genesis",
+                                      "gmsh",       "meshio", "mujoco",     "openfoam", "pybullet", "pyvista",
+                                      "scikit-fem", "sfepy",  "su2",        "taichi",   "warp"};
+
+static bool one_of(const char *id, const char *first, const char *second) {
+    return strcmp(id, first) == 0 || strcmp(id, second) == 0;
+}
+
+static bool has_cuda_lock(const char *id) { return one_of(id, "genesis", "warp"); }
+
+static Machine machine(const char *glibc, int cpu_level, const char *cuda) {
+    return (Machine){.glibc = str_from(glibc),
+                     .kernel = S("5.4.0"),
+                     .cuda = cuda ? str_from(cuda) : STR_NONE,
+                     .cpu_level = cpu_level};
+}
+
+static bool asks_for_cuda(const Lockfile *l) {
+    list_for(Package, p, &l->packages) list_for(Str, spec, &p->depends) if (str_starts(*spec, S("__cuda"))) return true;
+    return false;
+}
+
+static void same_list(const StrList *got, const StrList *want) {
+    CHECK_INT(got->len, want->len);
+    for (size_t i = 0; i < MIN(got->len, want->len); i++) CHECK_STR(got->items[i], want->items[i]);
+}
+
+// "name", "name version", "name version build" or "name ==version=build", held against the packages of a lock. A
+// package that is not there satisfies a constraint, and no dependency.
+static bool satisfied(Arena *a, const Lockfile *l, const Index *by_name, Str spec, bool required) {
+    Str fields[3] = {STR_NONE, STR_NONE, STR_NONE};
+    size_t n = 0;
+    for (size_t at = 0; at < spec.len && n < 3;) {
+        while (at < spec.len && spec.ptr[at] == ' ') at++;
+        size_t end = at;
+        while (end < spec.len && spec.ptr[end] != ' ') end++;
+        if (end > at) fields[n++] = str_sub(spec, at, end);
+        at = end;
+    }
+    size_t i;
+    if (!index_get(by_name, fields[0], &i)) return !required;
+    Str version = fields[1], build = fields[2];
+    if (str_is_some(version) && str_starts(version, S("="))) { // also "=version=build" and "==version=build"
+        size_t skip = str_starts(version, S("==")) ? 2 : 1;
+        ptrdiff_t next = str_find_char(str_from_pos(version, skip), '=');
+        if (next >= 0) {
+            build = str_from_pos(version, skip + (size_t)next + 1);
+            version = str_sub(version, 0, skip + (size_t)next);
+        }
+    }
+    const Package *p = &l->packages.items[i];
+    if (str_is_some(version) && !version_matches(p->version, version)) return false;
+    return !str_is_some(build) || fnmatch(str_c(a, build), str_c(a, p->build), 0) == 0;
+}
+
+static void check_closed(Arena *a, const Lockfile *l) {
+    Index *by_name = index_new(a, l->packages.len);
+    for (size_t i = 0; i < l->packages.len; i++) index_put(by_name, l->packages.items[i].name, i);
+    list_for(Str, spec, &l->specs) {
+        test_checks++;
+        if (!satisfied(a, l, by_name, *spec, true)) FAILED("the spec `%.*s` is not met", STR_ARG(*spec));
+    }
+    list_for(Package, p, &l->packages) {
+        list_for(Str, spec, &p->depends) {
+            if (str_starts(*spec, S("__"))) continue;
+            test_checks++;
+            if (!satisfied(a, l, by_name, *spec, true))
+                FAILED("%.*s needs `%.*s`, which the lock does not hold", STR_ARG(p->name), STR_ARG(*spec));
+        }
+        list_for(Str, spec, &p->constrains) {
+            if (str_starts(*spec, S("__"))) continue;
+            test_checks++;
+            if (!satisfied(a, l, by_name, *spec, false))
+                FAILED("%.*s excludes what the lock holds: `%.*s`", STR_ARG(p->name), STR_ARG(*spec));
+        }
+    }
+}
+
+// The oldest computer a lock says it was solved for. Only that is recorded: nothing about the computer that solved.
+static Machine assumed_by(Arena *a, Str text, bool cuda) {
+    Json root;
+    Err err = {};
+    if (!json_parse(a, text, &root, &err)) die("lock: %.*s", STR_ARG(err.msg));
+    const Json *list = json_get(&root, "virtual_packages");
+    Machine m = {};
+    CHECK_INT(json_len(list), cuda ? 5 : 4);
+    for (size_t i = 0; i < json_len(list); i++) {
+        Str name = json_str(json_get(json_at(list, i), "name"));
+        Str version = json_str(json_get(json_at(list, i), "version"));
+        Str build = json_str(json_get(json_at(list, i), "build"));
+        if (str_eq(name, S("__unix"))) {
+            CHECK_STR(version, S("0"));
+        } else if (str_eq(name, S("__linux"))) {
+            CHECK_STR(version, S("0")); // no kernel in particular
+            m.kernel = version;
+        } else if (str_eq(name, S("__glibc"))) {
+            CHECK(version_compare(version, S("2.28")) >= 0 && version_compare(version, S("2.39")) <= 0);
+            m.glibc = version;
+        } else if (str_eq(name, S("__archspec"))) {
+            CHECK_STR(build, S("x86_64_v3"));
+            m.cpu_level = 3;
+        } else if (str_eq(name, S("__cuda"))) {
+            CHECK(cuda);
+            m.cuda = version;
+        } else {
+            FAILED("a lock assumes `%.*s`", STR_ARG(name));
+        }
+    }
+    return m;
+}
+
+TEST(embedded_locks) {
+    Arena *a = arena_new();
+    Err err = {};
+    Catalog catalog;
+    REQUIRE(catalog_builtin(a, &catalog, &err));
+    CHECK_INT(catalog.entries.len, COUNT_OF(ENGINES));
+    for (size_t i = 0; i < COUNT_OF(ENGINES); i++) {
+        Str id = str_from(ENGINES[i]);
+        const Simulator *e = catalog_get(&catalog, id);
+        REQUIRE(e != nullptr);
+        CHECK_INT(str_is_some(lockfile_cuda_text(id)), has_cuda_lock(ENGINES[i]));
+        for (int cuda = 0; cuda <= has_cuda_lock(ENGINES[i]); cuda++) {
+            test_context = str_c(a, str_fmt(a, "%s%s", ENGINES[i], cuda ? ".cuda" : ""));
+            Str text = cuda ? lockfile_cuda_text(id) : lockfile_text(id);
+            REQUIRE(str_is_some(text));
+            Lockfile l;
+            err = (Err){};
+            if (!lockfile_parse(a, text, &l, &err)) {
+                FAILED("%.*s", STR_ARG(err.msg));
+                continue;
+            }
+            CHECK_STR(l.id, id);
+            same_list(&l.specs, &e->specs);
+            same_list(&l.pypi, &e->pypi);
+            CHECK(l.wheels.len >= l.pypi.len);
+            CHECK_INT(asks_for_cuda(&l), cuda);
+            check_closed(a, &l);
+            Machine m = assumed_by(a, text, cuda);
+            test_checks++;
+            if (!lockfile_check_machine(a, &l, &m, &err)) FAILED("%.*s", STR_ARG(err.msg));
+        }
+    }
+    test_context = "embedded_locks";
+    CHECK(!str_is_some(lockfile_text(S("nothing"))));
+    CHECK(!str_is_some(lockfile_text(S("../calculix"))));
+    arena_free(a);
+}
+
+// Four made-up computers, and the lock each of them gets for every engine.
+TEST(choosing_a_variant) {
+    Arena *a = arena_new();
+    const Machine old_cpu = machine("2.39", 2, nullptr), no_gpu = machine("2.28", 3, nullptr),
+                  gpu = machine("2.28", 3, "12.0"), old_glibc = machine("2.12", 4, "13.5");
+    for (size_t i = 0; i < COUNT_OF(ENGINES); i++) {
+        const char *id = ENGINES[i];
+        test_context = id;
+        Lockfile l;
+        Err err = {};
+        if (!lockfile_select(a, str_from(id), &no_gpu, &l, &err)) FAILED("%.*s", STR_ARG(err.msg));
+        CHECK(!asks_for_cuda(&l));
+
+        err = (Err){};
+        if (!lockfile_select(a, str_from(id), &gpu, &l, &err)) FAILED("%.*s", STR_ARG(err.msg));
+        CHECK_INT(asks_for_cuda(&l), has_cuda_lock(id));
+
+        err = (Err){};
+        bool needs_v3 = one_of(id, "openfoam", "fenicsx");
+        CHECK_INT(lockfile_select(a, str_from(id), &old_cpu, &l, &err), !needs_v3);
+        if (needs_v3) {
+            CHECK_INT(err.kind, SIM_PLATFORM);
+            CHECK_STR(err.msg, str_fmt(a,
+                                       "`%s` needs an x86-64-v3 processor (with AVX2, as most since 2013 have); this "
+                                       "computer has an x86-64-v2 one.",
+                                       id));
+        }
+
+        err = (Err){};
+        CHECK(!lockfile_select(a, str_from(id), &old_glibc, &l, &err));
+        CHECK_INT(err.kind, SIM_PLATFORM);
+        CHECK(str_starts(err.msg, str_fmt(a, "`%s` needs glibc 2.", id)));
+        CHECK(str_ends(err.msg, S(" or newer; this computer has 2.12.")));
+    }
+    test_context = "choosing_a_variant";
+
+    // A driver too old for the CUDA lock, or a system too old for it, still gets the one without.
+    Lockfile l;
+    Err err = {};
+    Machine old_driver = machine("2.28", 3, "11.4"), old_system = machine("2.17", 3, "13.5");
+    CHECK(lockfile_select(a, S("genesis"), &old_driver, &l, &err) && !asks_for_cuda(&l));
+    CHECK(lockfile_select(a, S("warp"), &old_driver, &l, &err) && !asks_for_cuda(&l));
+    CHECK(lockfile_select(a, S("warp"), &old_system, &l, &err) && !asks_for_cuda(&l));
+    // Constraints on the driver in a lock without a GPU refuse nothing.
+    CHECK(lockfile_select(a, S("su2"), &old_driver, &l, &err));
+    CHECK(lockfile_select(a, S("code-aster"), &old_driver, &l, &err));
+    CHECK(!lockfile_select(a, S("nothing"), &gpu, &l, &err));
+    CHECK_INT(err.kind, SIM_CATALOG);
+    arena_free(a);
+}
+
+TEST(refusals) {
+    Arena *a = arena_new();
+    Lockfile l;
+    Err err = {};
+    Machine m = machine("2.27", 3, nullptr);
+    CHECK(!lockfile_select(a, S("su2"), &m, &l, &err));
+    CHECK_STR(err.msg, S("`su2` needs glibc 2.28 or newer; this computer has 2.27."));
+    m = machine("2.12", 2, nullptr);
+    CHECK(!lockfile_select(a, S("openfoam"), &m, &l, &err));
+    CHECK_STR(err.msg, S("`openfoam` needs glibc 2.28 or newer and an x86-64-v3 processor (with AVX2, as most since "
+                         "2013 have); this computer has glibc 2.12 and an x86-64-v2 one."));
+    arena_free(a);
+}
+
+static bool check_one(Arena *a, const char *kind, const char *spec, Machine m, Err *err) {
+    Str text = str_fmt(a,
+                       "{\"id\":\"x\",\"specs\":[],\"pypi\":[],\"packages\":[{\"name\":\"p\",\"version\":\"1\","
+                       "\"build\":\"0\",\"subdir\":\"linux-64\",\"url\":\"u\",\"fn\":\"p-1-0.conda\",\"sha256\":"
+                       "\"%064d\",\"size\":1,\"%s\":[\"%s\"]}]}",
+                       0, kind, spec);
+    Lockfile l;
+    *err = (Err){};
+    if (!lockfile_parse(a, text, &l, err)) die("test lock: %.*s", STR_ARG(err->msg));
+    return lockfile_check_machine(a, &l, &m, err);
+}
+
+TEST(virtual_specs) {
+    Arena *a = arena_new();
+    Err err = {};
+    Machine m = machine("2.44", 4, "13.5"), bare = machine("2.44", 4, nullptr), old = machine("2.44", 2, "13.5");
+    CHECK(check_one(a, "depends", "__unix", bare, &err));
+    CHECK(check_one(a, "depends", "__glibc >=2.17,<3.0.a0", m, &err));
+    CHECK(!check_one(a, "depends", "__glibc >=2.45", m, &err));
+    CHECK(check_one(a, "depends", "__linux >=4.18", m, &err));
+    CHECK(!check_one(a, "depends", "__linux >=8", m, &err));
+    CHECK_STR(err.msg, S("`x` needs Linux 8 or newer; this computer has Linux 5.4.0."));
+    CHECK(check_one(a, "depends", "__cuda >=12,<14", m, &err));
+    CHECK(!check_one(a, "depends", "__cuda >=14", m, &err));
+    CHECK_STR(err.msg, S("`x` needs an NVIDIA driver for CUDA 14 or newer; this computer has one for CUDA 13.5."));
+    CHECK(!check_one(a, "depends", "__cuda", bare, &err));
+    CHECK_STR(err.msg, S("`x` needs an NVIDIA GPU with its driver; this computer has none."));
+    // A constraint holds only where the virtual package exists, and one on the driver only in a lock for GPUs.
+    CHECK(check_one(a, "constrains", "__cuda >=12", bare, &err));
+    CHECK(check_one(a, "constrains", "__cuda >=14", m, &err));
+    CHECK(!check_one(a, "constrains", "__glibc >=2.45", m, &err));
+    CHECK(!check_one(a, "depends", "__osx >=10", m, &err));
+    CHECK(str_has(err.msg, S("`__osx >=10`")));
+    CHECK(check_one(a, "constrains", "__osx >=10", m, &err));
+    CHECK(check_one(a, "depends", "__archspec 1 x86_64_v3", m, &err));
+    CHECK(!check_one(a, "depends", "__archspec 1 x86_64_v3", old, &err));
+    CHECK(str_has(err.msg, S("x86-64-v3 processor")));
+    CHECK(check_one(a, "depends", "__archspec * *", old, &err));
+    CHECK(check_one(a, "depends", "__archspec=1=x86_64_v4", m, &err));
+    CHECK(!check_one(a, "depends", "__archspec 1 m1", m, &err));
+    arena_free(a);
+}
+
+TEST(versions) {
+    // The order conda documents for its versions. A leading "=" marks one that equals the one before it.
+    static const char *const ORDER[] = {"0.4",   "0.4.1.rc",   "=0.4.1.RC",  "0.4.1",    "0.5a1",     "0.5b3",
+                                        "0.5C1", "0.5",        "0.9.6",      "0.960923", "1.0",       "1.1dev1",
+                                        "1.1a1", "1.1.0dev1",  "=1.1.dev1",  "1.1.a1",   "1.1.0rc1",  "1.1.0",
+                                        "=1.1",  "1.1.0post1", "=1.1.post1", "1.1post1", "1996.07.12"};
+    int ranks[COUNT_OF(ORDER)];
+    const char *texts[COUNT_OF(ORDER)];
+    for (size_t i = 0, rank = 0; i < COUNT_OF(ORDER); i++) {
+        bool same = ORDER[i][0] == '=';
+        texts[i] = ORDER[i] + same;
+        ranks[i] = (int)(same ? rank : ++rank);
+    }
+    for (size_t i = 0; i < COUNT_OF(ORDER); i++)
+        for (size_t j = 0; j < COUNT_OF(ORDER); j++) {
+            int got = version_compare(str_from(texts[i]), str_from(texts[j]));
+            int want = (ranks[i] > ranks[j]) - (ranks[i] < ranks[j]);
+            if ((got > 0) - (got < 0) != want) FAILED("%s against %s: %d", texts[i], texts[j], got);
+            test_checks++;
+        }
+    CHECK_INT(version_compare(S("1.0"), S("1")), 0);
+    CHECK_INT(version_compare(S("1.0"), S("1.0.0")), 0);
+    CHECK_INT(version_compare(S("007"), S("7")), 0);
+    CHECK_INT(version_compare(S("1!164.3095"), S("2000.1")), 1);
+    CHECK_INT(version_compare(S("1!164.3095"), S("1!165")), -1);
+    CHECK_INT(version_compare(S("0!1.0"), S("1.0")), 0);
+}
+
+// The golden is what VirtualPackage::detect saw; it says something only on the machine it was made on.
+TEST(virtual_packages_of_this_machine) {
+    Arena *a = arena_new();
+    Json golden_machine = it_golden_json(a, "sims/virtual-packages.json");
+    const Json *packages = json_get(&golden_machine, "virtual_packages");
+    Machine m;
+    machine_detect(a, &m);
+    Str kernel = STR_NONE;
+    for (size_t i = 0; i < json_len(packages); i++)
+        if (str_eq(json_str(json_get(json_at(packages, i), "name")), S("__linux")))
+            kernel = json_str(json_get(json_at(packages, i), "version"));
+    if (!str_eq(m.kernel, kernel)) {
+        printf("skipped: another machine than the golden's\n");
+        arena_free(a);
+        return;
+    }
+    for (size_t i = 0; i < json_len(packages); i++) {
+        Str name = json_str(json_get(json_at(packages, i), "name"));
+        Str version = json_str(json_get(json_at(packages, i), "version"));
+        if (str_eq(name, S("__glibc"))) CHECK_STR(m.glibc, version);
+        if (str_eq(name, S("__cuda"))) CHECK_STR(m.cuda, version);
+        if (str_eq(name, S("__cuda_arch"))) CHECK_STR(m.cuda_arch, version);
+        if (str_eq(name, S("__archspec"))) CHECK_INT(m.cpu_level, 4); // zen4
+    }
+    arena_free(a);
+}
+
+TEST(mutated_lockfiles) {
+    Arena *a = arena_new();
+    Str text = lockfile_text(S("calculix"));
+    Str small = str_fmt(a, "%.*s", (int)MIN(text.len, 6000), text.ptr);
+    uint64_t seed = 0x9e3779b97f4a7c15ull;
+    for (int round = 0; round < 4000; round++) {
+        Arena *scratch = arena_new();
+        Str copy = str_dup(scratch, round % 2 ? text : small);
+        char *bytes = (char *)copy.ptr;
+        for (int change = 0; change <= round % 7; change++) {
+            seed ^= seed << 13, seed ^= seed >> 7, seed ^= seed << 17;
+            bytes[seed % copy.len] = "{}[]\",:.0a-/\\\0 "[(seed >> 32) % 16];
+        }
+        if (round % 3 == 0) copy.len = (size_t)(seed % (copy.len + 1));
+        Lockfile l;
+        Err err = {};
+        Machine m = machine("2.44", 4, "13.5");
+        if (lockfile_parse(scratch, copy, &l, &err))
+            (void)lockfile_check_machine(scratch, &l, &m, &err);
+        else
+            CHECK(str_is_some(err.msg));
+        arena_free(scratch);
+    }
+    arena_free(a);
+}
+
+TEST_MAIN

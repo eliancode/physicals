@@ -1,0 +1,61 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "bbox": {
+   "min": [
+    -2.0,
+    -2.0,
+    -5.0
+   ],
+   "max": [
+    22.0,
+    2.0,
+    5.0
+   ],
+   "size": [
+    24.0,
+    4.0,
+    10.0
+   ]
+  },
+  "volume_mm3": 376.98,
+  "solid_mass_pla_g": 0.48,
+  "warnings": [],
+  "parts": [
+   {
+    "name": "peg",
+    "count": 3,
+    "size": [
+     4.0,
+     4.0,
+     10.0
+    ],
+    "volume_mm3": 125.66,
+    "solid_mass_pla_g": 0.16,
+    "cylinders": [
+     "4 mm, 10 long: C1 x=0 y=0 z=-5..5"
+    ],
+    "stl": "{WORK}/out/parts/peg.stl"
+   }
+  ],
+  "plate": {
+   "stl": "{WORK}/out/part-plate.stl",
+   "pieces": 3,
+   "size": [
+    24.0,
+    4.0,
+    10.0
+   ]
+  },
+  "clashes": [],
+  "files": [
+   "part-plate.stl",
+   "part.step",
+   "parts",
+   "parts/peg.stl"
+  ]
+ }
+}

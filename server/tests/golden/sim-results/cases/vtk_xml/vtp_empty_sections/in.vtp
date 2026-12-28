@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<VTKFile type="PolyData" version="1.0" byte_order="LittleEndian" header_type="UInt32">
+<PolyData>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="ascii">0 0 0</DataArray>
+</Points>
+<Verts>
+</Verts>
+<Lines>
+</Lines>
+<PointData>
+</PointData>
+<CellData>
+</CellData>
+</Piece>
+</PolyData>
+</VTKFile>

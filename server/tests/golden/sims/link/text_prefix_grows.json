@@ -1,0 +1,92 @@
+{
+  "prefix": "{SCRATCH}/link/growtext/env",
+  "packages": [
+    "fix-growtext-1-0"
+  ],
+  "error": null,
+  "env": [
+    {
+      "path": "CACHEDIR.TAG",
+      "type": "file",
+      "mode": "644",
+      "size": 183,
+      "sha256": "5fd8d0f0d1bc590ed69ecd369111ed0e01944ae48cf7da43e99e32db6a367699",
+      "content_hex": "5369676e61747572653a2038613437376635393764323864313732373839663036383836383036626335350a2320546869732066696c652069732061206361636865206469726563746f727920746167206372656174656420627920726174746c65722e0a2320466f7220696e666f726d6174696f6e2061626f7574206361636865206469726563746f727920746167732c207365653a0a230968747470733a2f2f62666f72642e696e666f2f63616368656469722f0a",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "conda-meta/fix-growtext-1-0.json",
+      "type": "file",
+      "mode": "600",
+      "size": 1092,
+      "sha256": "a7f2bb4cd35052531685945e88d5b382892434d54d5ed80482d4bf4d4c023633",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta/history",
+      "type": "file",
+      "mode": "644",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime": "now"
+    },
+    {
+      "path": "etc",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "etc/grow.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 48,
+      "sha256": "5869836526d22ceecdba24cfe337eedd852802f07a6d60d1177e516249cccfeb",
+      "content_hex": "613d2f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f67726f77746578742f656e762f780a",
+      "mtime": 1600000001
+    }
+  ],
+  "conda_meta": {
+    "fix-growtext-1-0.json": {
+      "build": "0",
+      "build_number": 0,
+      "depends": [],
+      "name": "fix-growtext",
+      "sha256": "b7c51fbb1ceba7154e6cdd92740a52eb2d7bb83f0f011aeb5b0b51daa8966e59",
+      "size": 894,
+      "subdir": "linux-64",
+      "version": "1",
+      "fn": "fix-growtext-1-0.conda",
+      "url": "file://{SCRATCH}/link/packages/fix-growtext-1-0.conda",
+      "channel": "https://example.invalid/fixture/",
+      "extracted_package_dir": "{SCRATCH}/link/text_prefix_grows/pkgs/fix-growtext-1-0",
+      "requested_specs": [],
+      "files": [
+        "etc/grow.txt"
+      ],
+      "paths_data": {
+        "paths_version": 1,
+        "paths": [
+          {
+            "_path": "etc/grow.txt",
+            "path_type": "hardlink",
+            "sha256": "44caa41e8e10bf627bb7f9bb751f592fb9890f8c185d7ba7cac874efe1b07f40",
+            "sha256_in_prefix": "5869836526d22ceecdba24cfe337eedd852802f07a6d60d1177e516249cccfeb",
+            "size_in_bytes": 48,
+            "file_mode": "text",
+            "prefix_placeholder": "/ph"
+          }
+        ]
+      },
+      "link": {
+        "source": "{SCRATCH}/link/text_prefix_grows/pkgs/fix-growtext-1-0",
+        "type": 1
+      }
+    },
+    "history": ""
+  }
+}

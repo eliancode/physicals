@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`a` could not be read: only .vtu, .vtp and .vtk files can be steps of a series"}}

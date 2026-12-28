@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<VTKFile type="PolyData" version="1.0" byte_order="LittleEndian" header_type="UInt32" compressor="vtkZLibDataCompressor">
+<PolyData>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="appended" offset="0"/>
+</Points>
+<Lines>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="appended" offset="92"/>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="appended" offset="136"/>
+</Lines>
+<Polys>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="appended" offset="176"/>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="appended" offset="248"/>
+</Polys>
+<PointData>
+<DataArray type="Float32" Name="p" NumberOfComponents="1" format="appended" offset="292"/>
+</PointData>
+<CellData>
+<DataArray type="Int32" Name="id" NumberOfComponents="1" format="appended" offset="348"/>
+</CellData>
+</Piece>
+</PolyData>
+<AppendedData encoding="base64">
+_AwAAACAAAAAAAAAADgAAAA8AAAAPAAAAeJxjYMAHPtgDAAI/ATB4nGNgwAY+2MNoAA3WAl94nGNgwAY+2MNYAAu3ATA=AQAAACAAAAAQAAAADgAAAA==eJxjYIAARigNAAAYAAI=AQAAACAAAAAIAAAACwAAAA==eJxjYoAAAAAYAAM=AgAAACAAAAAQAAAAEQAAAA4AAAA=eJxjYIAARijNxIAKAABYAAR4nGNigABmKA0AAEgABg==AQAAACAAAAAQAAAADgAAAA==eJxjZoAANigNAABwAAo=AQAAACAAAAAQAAAAFgAAAA==eJxjYGiwY2BgsGdgcADiBnsAEGcCPA==AQAAACAAAAAMAAAAEQAAAA==eJzjYmBgEAFiOSAGAAGcAD0=
+</AppendedData>
+</VTKFile>

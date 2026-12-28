@@ -1,0 +1,67 @@
+{
+  "scenario": "profile_bad",
+  "about": "A missing field.",
+  "plugin_args": [
+    "profile",
+    "{\"ok\":true,\"result\":{\"bed_mm\":[10,20],\"nozzle_mm\":0.4}}"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin sent a bad profile: invalid length 2, expected an array of length 3"
+        }
+      },
+      "took_ms": 34
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 33,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 33,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 33,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 33,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 33,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[10,20],\"nozzle_mm\":0.4}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      false
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

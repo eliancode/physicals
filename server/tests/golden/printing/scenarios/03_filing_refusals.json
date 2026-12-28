@@ -1,0 +1,531 @@
+{
+  "name": "03_filing_refusals",
+  "about": "every refusal of file_request, and nothing is logged",
+  "config": {
+    "offline_grace_ms": 120000,
+    "start_grace_ms": 0,
+    "done_progress": 0.98,
+    "poll_interval_ms": 20,
+    "rescan_interval_ms": 20,
+    "queue_automation": true,
+    "queue_interval_ms": 5000,
+    "schedule_window_ms": 900000,
+    "stage_retry_ms": 60000,
+    "send_timeout_ms": 180000
+  },
+  "printers": [
+    {
+      "bed_mm": [
+        256.0,
+        256.0,
+        256.0
+      ],
+      "nozzle_mm": 0.4,
+      "preset_family": "elegoo-cc2",
+      "materials": [
+        "PLA",
+        "PETG"
+      ],
+      "time_lapse": true
+    }
+  ],
+  "steps": [
+    {
+      "step": {
+        "op": "put_blob",
+        "save": "g",
+        "text": "G28\n",
+        "name": "g.gcode"
+      },
+      "result": {
+        "ok": {
+          "sha256": "8080cd1d636d28b227689516fdadfd2aaed94e57b113db13523a38b51d0d09e9",
+          "size": 4,
+          "name": "g.gcode",
+          "media_type": null
+        }
+      },
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "  ",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: a print request needs a title"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": "dev_missing",
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "not_found",
+          "text": "not found: device dev_missing"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "TPU",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: this printer does not take TPU; it takes PLA, PETG"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "bambu-x1",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the file was sliced with the bambu-x1 presets but this printer uses elegoo-cc2"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g",
+        "model": {
+          "sha256": "abababababababababababababababababababababababababababababababab",
+          "size": 1,
+          "name": null,
+          "media_type": null
+        }
+      },
+      "result": {
+        "error": {
+          "kind": "not_found",
+          "text": "not found: model file abababababababababababababababababababababababababababababababab"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": {
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "size": 1,
+          "name": null,
+          "media_type": null
+        }
+      },
+      "result": {
+        "error": {
+          "kind": "not_found",
+          "text": "not found: blob 0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "put_blob",
+        "save": "binary",
+        "hex": "fffefd00"
+      },
+      "result": {
+        "ok": {
+          "sha256": "a7a2936cc5d73c165a98f9c34c997ccf32f798ca29eeb3a6128160abcc7c6881",
+          "size": 4,
+          "name": null,
+          "media_type": null
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$binary"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the G-code is not valid text"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "analyzer",
+        "report": {
+          "layers": 0
+        }
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the G-code prints nothing: no layers or no filament used"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "analyzer",
+        "report": {
+          "filament_g": 0.0
+        }
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the G-code prints nothing: no layers or no filament used"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "analyzer",
+        "report": {
+          "filament_g": -1.0
+        }
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the G-code prints nothing: no layers or no filament used"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "analyzer",
+        "report": {
+          "filament_g": "nan"
+        }
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the G-code prints nothing: no layers or no filament used"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "analyzer",
+        "report": {
+          "filament_g": "inf"
+        }
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the G-code prints nothing: no layers or no filament used"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "analyzer",
+        "report": {}
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g",
+        "spool": "spool_missing"
+      },
+      "result": {
+        "error": {
+          "kind": "not_found",
+          "text": "not found: spool spool_missing"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "put_blob",
+        "save": "damaged",
+        "text": "G28 ; to be damaged\n",
+        "name": "damaged.gcode"
+      },
+      "result": {
+        "ok": {
+          "sha256": "e13c614e176caa99ac2158582e83b6e4d3f7bfee5ee655db0419d2939b5c9dfd",
+          "size": 20,
+          "name": "damaged.gcode",
+          "media_type": null
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "tamper_blob",
+        "blob": "$damaged",
+        "text": "something else"
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "x",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$damaged"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the stored file e13c614e176caa99ac2158582e83b6e4d3f7bfee5ee655db0419d2939b5c9dfd does not match its SHA-256"
+        }
+      }
+    }
+  ],
+  "analyzer_calls": 6,
+  "final_queue": {
+    "queue": [],
+    "active": [],
+    "scheduled": [],
+    "on_printer": []
+  },
+  "after_restart": {
+    "view": {
+      "queue": [],
+      "active": [],
+      "scheduled": [],
+      "on_printer": [],
+      "requests": [],
+      "spools": [],
+      "waiting_count": 0,
+      "availability": [
+        {
+          "state": "idle",
+          "available": true,
+          "current": null,
+          "next": null,
+          "queued": 0,
+          "loaded_spool": null,
+          "attention": null
+        }
+      ],
+      "bed_uses": [
+        0
+      ]
+    },
+    "events": []
+  }
+}

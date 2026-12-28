@@ -1,0 +1,17 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\ncube = Box(1, 1, 1)\ncube.label = \"cube\"\nresult = Compound(children=[Pos(2 * i, 0, 0) * cube for i in range(301)])\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  }
+ ]
+}

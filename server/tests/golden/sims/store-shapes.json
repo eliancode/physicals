@@ -1,0 +1,15 @@
+{
+  "phases": [
+    "resolving",
+    "downloading",
+    "linking",
+    "pypi",
+    "building",
+    "checking"
+  ],
+  "progress_file_compact": "{\"phase\":\"resolving\",\"packages_total\":0,\"packages_done\":0,\"bytes_total\":0,\"bytes_done\":0,\"started_at\":\"T\",\"updated_at\":\"T\",\"pid\":1}",
+  "install_record_failed_pretty": "{\n  \"started_at\": \"T\",\n  \"ended_at\": \"U\",\n  \"outcome\": \"failed\",\n  \"error\": \"E \\\"q\\\" \\n é \\u001b\",\n  \"pid\": 7\n}",
+  "install_record_installed_pretty": "{\n  \"started_at\": \"T\",\n  \"ended_at\": \"U\",\n  \"outcome\": \"installed\",\n  \"error\": null,\n  \"pid\": 7\n}",
+  "receipt_pretty": "{\n  \"id\": \"x\",\n  \"catalog_version\": \"1\",\n  \"specs\": [],\n  \"packages\": [\n    {\n      \"name\": \"n\",\n      \"version\": \"1\",\n      \"build\": \"pypi\",\n      \"url\": \"u\",\n      \"sha256\": null\n    }\n  ],\n  \"installed_at\": \"T\",\n  \"check_output\": \"o\",\n  \"size_bytes\": 1,\n  \"exclusive_bytes\": 0\n}",
+  "check_output_limit_chars": 2000
+}

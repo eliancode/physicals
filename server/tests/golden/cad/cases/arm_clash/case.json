@@ -1,0 +1,50 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\npost = Box(10, 10, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\npost.label = \"post\"\narm = Box(30, 6, 6, align=(Align.MIN, Align.CENTER, Align.MIN))\narm.label = \"arm\"\nplaced = Pos(0, 0, 40) * arm\nwall = Pos(0, 25, 20) * Box(40, 4, 60)\nwall.label = \"wall\"\nmoves = [{\"name\": \"Swing\", \"parts\": [{\"part\": \"arm\", \"turn\": 90, \"at\": (0, 0, 0), \"axis\": (0, 0, 1)}]}]\nresult = Compound(children=[post, placed, wall])"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\"]",
+    "--design",
+    "{WORK}/design.json"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\npost = Box(10, 10, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\npost.label = \"post\"\narm = Box(30, 6, 6, align=(Align.MIN, Align.CENTER, Align.MIN))\narm.label = \"arm\"\nplaced = Pos(0, 0, 40) * arm\nwall = Pos(0, 25, 20) * Box(40, 4, 60)\nwall.label = \"wall\"\nmoves = [{\"name\": \"Swing\", \"parts\": [{\"part\": \"arm\", \"turn\": 90, \"at\": (0, 0, 0), \"axis\": (0, 0, 1)}]}]\nresult = Compound(children=[post, placed, wall])"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "clashes",
+   "argv": [
+    "clashes",
+    "--folder",
+    "{CASE}/model/clashes"
+   ]
+  }
+ ]
+}

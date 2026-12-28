@@ -1,0 +1,53 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "stl": "{WORK}/out/part.stl",
+  "bbox": {
+   "min": [
+    -5.0,
+    -5.0,
+    0.0
+   ],
+   "max": [
+    5.0,
+    5.0,
+    40.0
+   ],
+   "size": [
+    10.0,
+    10.0,
+    40.0
+   ]
+  },
+  "volume_mm3": 3999.999999999999,
+  "area_mm2": 1799.9999999999998,
+  "solids": 1,
+  "valid": true,
+  "watertight": true,
+  "triangles": 12,
+  "solid_mass_pla_g": 4.959999999999999,
+  "warnings": [
+   "left from an earlier build, not part of this one: part-plate.stl"
+  ],
+  "holes": [],
+  "cylinders": [],
+  "change": {
+   "volume_mm3": [
+    6160.0,
+    4000.0
+   ],
+   "note": "where it changed could not be worked out reliably; compare the numbers and look at both"
+  },
+  "files": [
+   "part-plate.stl",
+   "part.step",
+   "part.stl",
+   "parts",
+   "parts/arm.stl",
+   "parts/post.stl"
+  ]
+ }
+}

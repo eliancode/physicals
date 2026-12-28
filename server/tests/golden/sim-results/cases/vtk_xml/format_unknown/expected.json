@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.vtu` could not be read: piece 1: `T` has the format `hex`, which is not ascii, binary or appended"}}

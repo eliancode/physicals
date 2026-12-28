@@ -1,0 +1,17 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import Box, Cylinder\na = Box(10, 10, 10)\nb = Cylinder(2, 5)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  }
+ ]
+}

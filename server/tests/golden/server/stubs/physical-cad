@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Fake `physical-cad` for the C server (replay.py --c). It answers as cad.py does, which expects a script first."""
+import os
+import runpy
+import sys
+
+sys.argv.insert(1, "physical-cad")
+runpy.run_path(os.path.join(os.path.dirname(os.path.realpath(__file__)), "cad.py"), run_name="__main__")

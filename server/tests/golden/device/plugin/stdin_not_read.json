@@ -1,0 +1,147 @@
+{
+  "scenario": "stdin_not_read",
+  "about": "The plugin stops reading: a request larger than the pipe buffer cannot be written.",
+  "plugin_args": [
+    "no_read_after_handshake"
+  ],
+  "plugin_config": {
+    "upload_timeout_ms": 700,
+    "restart_backoff_ms": 2000
+  },
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 14
+    },
+    {
+      "t_ms": 14,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 14,
+      "do": {
+        "op": "upload",
+        "file_name": "a.gcode",
+        "len": 200000
+      },
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: plugin did not answer `upload` within 700ms; restarting it"
+        }
+      },
+      "took_ms": 701
+    },
+    {
+      "t_ms": 715,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "status": {
+          "device_id": "dev_p",
+          "state": "offline",
+          "progress": null,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": null,
+          "bed_c": null,
+          "job_file": null,
+          "message": "cannot write to plugin: Broken pipe (os error 32)"
+        }
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 716,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    }
+  ],
+  "wire": [
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 15,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 15,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      false
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

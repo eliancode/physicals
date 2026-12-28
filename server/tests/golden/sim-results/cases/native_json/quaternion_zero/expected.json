@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`r.json` could not be read: body `b` pose 0 is not valid: the position must be finite and the quaternion (qw, qx, qy, qz) not zero"}}

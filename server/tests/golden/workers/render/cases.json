@@ -1,0 +1,114 @@
+[
+  {
+    "mesh": "tetrahedra",
+    "width": 144,
+    "height": 144,
+    "png": "tetrahedra_144x144.png",
+    "rgba_sha256": "db993d9c424dfb79320737da19bc71c9f8378138419e73500d311ee1cc41d8c0"
+  },
+  {
+    "mesh": "tetrahedra",
+    "width": 230,
+    "height": 110,
+    "png": "tetrahedra_230x110.png",
+    "rgba_sha256": "7b54e2cbc6ed8ab8ed9dc6bcb44668e7ceb91af6c89031369db2408dfec8b681"
+  },
+  {
+    "mesh": "tetrahedra",
+    "width": 1,
+    "height": 1,
+    "png": "tetrahedra_1x1.png",
+    "rgba_sha256": "0e53c6260016993b0e1504ed9026c7a2843fda0fb478cf9a24085aa9bd1e3791"
+  },
+  {
+    "mesh": "tetrahedra",
+    "width": 7,
+    "height": 3,
+    "png": "tetrahedra_7x3.png",
+    "rgba_sha256": "121a803f5157d6aabe712d91ffb4c472c7cef5e1058fbf60e6130f70cc2d53fd"
+  },
+  {
+    "mesh": "cube",
+    "width": 144,
+    "height": 144,
+    "png": "cube_144x144.png",
+    "rgba_sha256": "474f7ad6f498e4b8c0674367226d0b0e459026d1583762d898bc0a5f51606f11"
+  },
+  {
+    "mesh": "cube",
+    "width": 300,
+    "height": 300,
+    "png": "cube_300x300.png",
+    "rgba_sha256": "c733b16debef8ff4bc7e2797a4e65252f7b7fda3eb281c3d84baa84525e8735d"
+  },
+  {
+    "mesh": "overlap",
+    "width": 144,
+    "height": 144,
+    "png": "overlap_144x144.png",
+    "rgba_sha256": "14bbb9d46d32f8ce179547452b29a81a3cd36c81e339f6112c7ab7742861130a"
+  },
+  {
+    "mesh": "flipped",
+    "width": 144,
+    "height": 144,
+    "png": "flipped_144x144.png",
+    "rgba_sha256": "14bbb9d46d32f8ce179547452b29a81a3cd36c81e339f6112c7ab7742861130a"
+  },
+  {
+    "mesh": "sphere",
+    "width": 144,
+    "height": 144,
+    "png": "sphere_144x144.png",
+    "rgba_sha256": "7ee77624276549b534f70e7ffcbce6e3a5e44f0cf9713bad4659c9cc4dcc69f6"
+  },
+  {
+    "mesh": "sphere",
+    "width": 48,
+    "height": 48,
+    "png": "sphere_48x48.png",
+    "rgba_sha256": "3224d43627ed979fb92ee579b1fe836b81b8cf6ef9e39b5787593f229d4c5f0f"
+  },
+  {
+    "mesh": "rod",
+    "width": 140,
+    "height": 110,
+    "png": "rod_140x110.png",
+    "rgba_sha256": "6ea1b0015bf550698abb175474d25181bd3e4b877013cdf6310b40943e613e96"
+  },
+  {
+    "mesh": "tower",
+    "width": 144,
+    "height": 144,
+    "png": "tower_144x144.png",
+    "rgba_sha256": "378faef059d4eaeb51c9138d36c6d0d954fc32d913c80540798df4b214c2b1ab"
+  },
+  {
+    "mesh": "plane",
+    "width": 64,
+    "height": 64,
+    "png": "plane_64x64.png",
+    "rgba_sha256": "1ccbdb976b339951e7f3427ebd0426677d6f438f2bea6597ade636e3f809ffc8"
+  },
+  {
+    "mesh": "degenerate",
+    "width": 64,
+    "height": 64,
+    "png": "degenerate_64x64.png",
+    "rgba_sha256": "c4cfc55b9b89e756e9f1b7bbfe6b179fd7f9e397009eb7a2d8809b779aa3e75b"
+  },
+  {
+    "mesh": "point",
+    "width": 16,
+    "height": 16,
+    "png": "point_16x16.png",
+    "rgba_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+  },
+  {
+    "mesh": "tiny",
+    "width": 32,
+    "height": 32,
+    "png": "tiny_32x32.png",
+    "rgba_sha256": "05ae12e4ac61eb44a80efb2eb62dfbdafb8b254b36860b6a5bdec009b36c5728"
+  }
+]

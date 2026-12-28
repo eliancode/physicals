@@ -1,0 +1,57 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "stl": "{WORK}/out/part.stl",
+  "bbox": {
+   "min": [
+    -5.0,
+    -5.0,
+    -2.5
+   ],
+   "max": [
+    187.0,
+    5.0,
+    2.5
+   ],
+   "size": [
+    192.0,
+    10.0,
+    5.0
+   ]
+  },
+  "volume_mm3": 6667.635405561798,
+  "area_mm2": 5211.677976667679,
+  "solids": 14,
+  "valid": true,
+  "watertight": true,
+  "triangles": 7336,
+  "solid_mass_pla_g": 8.26786790289663,
+  "warnings": [
+   "14 solids: the part is several disconnected bodies",
+   "to make this a design of several parts, give every child a `label`"
+  ],
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {
+   "outside R0.5": 4,
+   "outside R0.75": 4,
+   "outside R1": 4,
+   "outside R1.25": 4,
+   "outside R1.5": 4,
+   "outside R1.75": 4,
+   "outside R2": 4,
+   "outside R2.25": 4,
+   "outside R2.5": 4,
+   "outside R2.75": 4,
+   "outside R3": 4,
+   "outside R3.25": 4
+  },
+  "files": [
+   "part.step",
+   "part.stl"
+  ]
+ }
+}

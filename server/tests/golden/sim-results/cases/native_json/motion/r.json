@@ -1,0 +1,5 @@
+{"format":"physical-sim-result","version":1,"times":[0,0.5],
+        "bodies":[{"name":"box","shape":{"type":"box","size":[1,2,3]},"poses":[[0,0,0,2,0,0,0],[1,0,0,1,0,0,0]]},
+                  {"name":"arm","shape":{"type":"mesh","path":"arm.stl"},"poses":[[0,0,0,1,0,0,0],[0,0,1,1,0,0,0]]}],
+        "particles":[{"name":"sand","radius":0.01,"positions":[[0,0,0,1,1,1],[0,0,1,1,1,2]]}],
+        "series":[{"name":"height","x_label":"time","x_unit":"s","y_label":"z","y_unit":"m","x":[0,0.5],"y":[0,1]}]}

@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "two different parts are both labelled 'arm': give each its own label, or place copies of one shape (`Pos(x, y, z) * part`)",
+  "traceback_tail": ""
+ }
+}

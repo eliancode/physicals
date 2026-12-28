@@ -1,0 +1,126 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -40.0,
+    -15.0,
+    0.0
+   ],
+   "max": [
+    40.0,
+    15.0,
+    12.0
+   ],
+   "size": [
+    80.0,
+    30.0,
+    12.0
+   ]
+  },
+  "volume_mm3": 27898.96,
+  "valid": true,
+  "holes": [
+   "10 mm ring around a core, 4 long: H1 x=30 y=0 z=8..12",
+   "3.4 mm through, 12 long (from the -Z end: 3.4 mm for 8, then 6.4 mm for 4): H2 x=-8 y=0 z=0..12",
+   "3.4 mm through, 12 long (from the -Z end: 3.4 mm for 9, then 3.4 to 9.4 mm for 3): H3 x=5 y=0 z=0..12",
+   "4 mm blind, opens +Z, 8 long: H4 x=-30 y=0 z=4..12",
+   "4 mm closed at both ends, 6 long: H5 x=18 y=0 z=3..9",
+   "5 mm blind, opens -Z, 7 long: H6 x=-20 y=0 z=0..7"
+  ],
+  "cylinders": [
+   "6 mm, 4 long: C1 x=30 y=0 z=8..12"
+  ],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-40 faces -X, 360 mm2",
+    "x=40 faces +X, 360 mm2"
+   ],
+   "y": [
+    "y=-15 faces -Y, 960 mm2",
+    "y=15 faces +Y, 960 mm2"
+   ],
+   "z": [
+    "z=0 faces -Z, 2362.2 mm2",
+    "z=3 faces +Z, 12.6 mm2",
+    "z=4 faces +Z, 12.6 mm2",
+    "z=7 faces -Z, 19.6 mm2",
+    "z=8 faces +Z, 73.4 mm2",
+    "z=9 faces -Z, 12.6 mm2",
+    "z=12 faces +Z, 2235.6 mm2"
+   ]
+  },
+  "other_faces": {
+   "cone": 1
+  },
+  "as_printed": {
+   "bed_contact_mm2": 2362.3,
+   "overhangs": [
+    {
+     "area_mm2": 19.6,
+     "kind": "flat ceiling",
+     "min": [
+      -22.5,
+      -2.5,
+      7.0
+     ],
+     "max": [
+      -17.5,
+      2.5,
+      7.0
+     ]
+    },
+    {
+     "area_mm2": 12.5,
+     "kind": "flat ceiling",
+     "min": [
+      16.0,
+      -2.0,
+      9.0
+     ],
+     "max": [
+      20.0,
+      2.0,
+      9.0
+     ]
+    }
+   ],
+   "thinnest_walls": [
+    {
+     "mm": 3.0,
+     "at": [
+      17.78,
+      0.0,
+      1.5
+     ]
+    },
+    {
+     "mm": 3.0,
+     "at": [
+      17.78,
+      0.0,
+      10.5
+     ]
+    },
+    {
+     "mm": 4.0,
+     "at": [
+      -31.78,
+      -0.89,
+      2.0
+     ]
+    },
+    {
+     "mm": 5.0,
+     "at": [
+      37.5,
+      0.0,
+      8.67
+     ]
+    }
+   ]
+  }
+ }
+}

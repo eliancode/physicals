@@ -1,0 +1,1 @@
+{"op":"convert","request":{"path":"bar.pvd","fields":[{"array":"T","component":"auto","label":null,"unit":null,"factor":1.0}],"deform":null,"sections":[],"streamlines":{"array":"U","seeds":[],"max_steps":3},"surface":false,"context":[],"max_steps":60}}

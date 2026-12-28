@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="1.0" byte_order="BigEndian" header_type="UInt64">
+<UnstructuredGrid>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="binary">AAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAA=</DataArray>
+</Points>
+<Cells>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="binary">AAAAAAAAACAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAIAAAAAAAAAAw==</DataArray>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="binary">AAAAAAAAAAgAAAAAAAAABA==</DataArray>
+<DataArray type="UInt8" Name="types" NumberOfComponents="1" format="binary">AAAAAAAAAAEK</DataArray>
+</Cells>
+<PointData>
+<DataArray type="Int8" Name="i8" NumberOfComponents="1" format="binary">AAAAAAAAAASA/wB/</DataArray>
+<DataArray type="UInt8" Name="u8" NumberOfComponents="1" format="binary">AAAAAAAAAAQAAYD/</DataArray>
+<DataArray type="Int16" Name="i16" NumberOfComponents="1" format="binary">AAAAAAAAAAiAAP/+AAJ//w==</DataArray>
+<DataArray type="UInt16" Name="u16" NumberOfComponents="1" format="binary">AAAAAAAAAAgAAAABgAD//w==</DataArray>
+<DataArray type="Int32" Name="i32" NumberOfComponents="1" format="binary">AAAAAAAAABCAAAAA/////QAAAAN/////</DataArray>
+<DataArray type="UInt32" Name="u32" NumberOfComponents="1" format="binary">AAAAAAAAABAAAAAAAAAAAYAAAAD/////</DataArray>
+<DataArray type="Int64" Name="i64" NumberOfComponents="1" format="binary">AAAAAAAAACD/4AAAAAAAAP/////////8AAAAAAAAAAR//////////w==</DataArray>
+<DataArray type="UInt64" Name="u64" NumberOfComponents="1" format="binary">AAAAAAAAACAAAAAAAAAAAAAAAAAAAAABACAAAAAAAAD//////////w==</DataArray>
+<DataArray type="Float32" Name="f32" NumberOfComponents="1" format="binary">AAAAAAAAABA9zMzNgAAAAH/AAAB/gAAA</DataArray>
+<DataArray type="Float64" Name="f64" NumberOfComponents="1" format="binary">AAAAAAAAACA/uZmZmZmZmoAAAAAAAAAA//AAAAAAAAAAAAAAAAAH6A==</DataArray>
+<DataArray type="Float32" Name="vec" NumberOfComponents="3" format="binary">AAAAAAAAADA/gAAAQAAAAEBAAABAgAAAQKAAAEDAAABA4AAAQQAAAEEQAAA9zMzNPkzMzT6ZmZo=</DataArray>
+<DataArray type="Float64" Name="sym" NumberOfComponents="6" format="binary">AAAAAAAAAMAAAAAAAAAAAEBVQstb9wLWQFZeqds/UwVAIjRZA3w/28BT+bzKZx11wFdK/PL1q+fAMiEAexgLQkBShjmGiaDIQFgFzlrRD2VAOwFMgbxUGMBQ61cslgXQwFiNkQMV5NrAQdQZiA2LMUBOWP4NjB+bQFjhJGB/P1FARgGoTwMuEMBKms2agOKzwFj/1tGDxA3ASgBxWwXy40BGpBGHJFkMQFjpZxfewShATcf22jt2gsBCfTaI8bnUwFieBOM7C6c=</DataArray>
+<DataArray type="Float64" Name="full" NumberOfComponents="9" format="binary">AAAAAAAAASBASQAAAAAAAMBI+ncHu7HMQEjp3pJfDKnASM49+SUMFkBIp6F30l3cwEh2GidKoGJASDm99f5JGcBH8qeeNI0pQEeg9po1mXnAR0TPFlpXIkBG3lnhB+jpwEZtxFid+UlARfNAV1/Y4cBFbwQdYVNSQEThSjiBADbAREpRanq0LUBDqlyNHYt7wEMBsnSx3mxAQlCd0Jw5ecBBl20KSzz+QEDWciJ/CgbAQA4CjPmaKEA+fO4VUDCLwDzQVwSr+PVAOxb9r/adhMA5UaWFcC4uQDeBF0MfMznANaYgnez+ykAzwZPmj0f7wDHUR6xnVB9AL74svP/i7MArxbvVqLmWQCfA/rgVp+DAI7G865zd4UAfM4U/0TX9wBb1v8JjIhE=</DataArray>
+</PointData>
+<CellData>
+</CellData>
+</Piece>
+</UnstructuredGrid>
+</VTKFile>

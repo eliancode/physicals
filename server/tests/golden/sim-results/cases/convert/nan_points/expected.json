@@ -1,0 +1,1 @@
+{"format":"physical-sim-result","version":1,"times":[0.0],"time_unit":"s","bbox":{"min":[0.0,0.0,0.0],"max":[0.0,1.0,0.0]},"objects":[{"name":"part","role":"part","positions":[null,0.0,0.0,null,0.0,0.0,0.0,1.0,0.0],"triangles":[0,1,2],"strips":[],"values":{},"displacement":[]}],"fields":[],"bodies":[],"particles":[],"series":[],"notes":[]}

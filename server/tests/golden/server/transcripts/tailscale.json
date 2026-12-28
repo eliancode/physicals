@@ -1,0 +1,4 @@
+[
+{"kind": "http", "request": {"method": "GET", "path": "/api/versions"}, "response": {"body": {"json": {"server_version": "<VERSION>", "supported": ["v1"]}}, "headers": {"connection": "close", "content-type": "application/json"}, "length_matches": true, "status": 200}, "step": "loopback"},
+{"kind": "http", "request": {"method": "GET", "path": "/api/versions"}, "response": {"body": {"json": {"server_version": "<VERSION>", "supported": ["v1"]}}, "headers": {"connection": "close", "content-type": "application/json"}, "length_matches": true, "status": 200}, "step": "the tailscale address"}
+]

@@ -1,0 +1,6 @@
+{"format":"physical-sim-result","version":1,"time_unit":"ms","bodies":[
+        {"name":"b","shape":{"type":"box","size":[0.1,0.2,0.3]},"poses":[[10,0,0,0.5,0.5,0.5,0.5]]},
+        {"name":"s","shape":{"type":"sphere","radius":0.7},"poses":[[0,10,0,1,2,3,4]]},
+        {"name":"c","shape":{"type":"capsule","radius":0.3,"length":0},"poses":[[0,0,10,-1,0,0,0]]},
+        {"name":"y","shape":{"type":"cylinder","radius":0.3,"length":2.2},"poses":[[-5.123456789,0.1,0.2,1e-6,0,0,0]]},
+        {"name":"m","shape":{"type":"mesh","path":"./sub/b.stl"},"poses":[[1,1,1,0,1,0,0]]}]}

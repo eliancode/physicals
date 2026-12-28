@@ -1,0 +1,173 @@
+{
+  "validate_schedule_time": [
+    {
+      "at": 1799999940000,
+      "now": 1800000000000,
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the scheduled time is in the past"
+        }
+      }
+    },
+    {
+      "at": 1799999999999,
+      "now": 1800000000000,
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the scheduled time is in the past"
+        }
+      }
+    },
+    {
+      "at": 1800000000000,
+      "now": 1800000000000,
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the scheduled time is in the past"
+        }
+      }
+    },
+    {
+      "at": 1800000000001,
+      "now": 1800000000000,
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "at": 1800000001000,
+      "now": 1800000000000,
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "at": 1800172799999,
+      "now": 1800000000000,
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "at": 1800172800000,
+      "now": 1800000000000,
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "at": 1800172800001,
+      "now": 1800000000000,
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: a start can be scheduled at most 48 h ahead"
+        }
+      }
+    },
+    {
+      "at": 1800360000000,
+      "now": 1800000000000,
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: a start can be scheduled at most 48 h ahead"
+        }
+      }
+    }
+  ],
+  "printer_file": [
+    {
+      "title": "Pencil (136 mm, black PLA)",
+      "id": "preq_0123abcdef",
+      "file_name": null,
+      "printer_file": "pencil-136-mm-black-pla-abcdef.gcode"
+    },
+    {
+      "title": "🥚",
+      "id": "preq_0123abcdef",
+      "file_name": null,
+      "printer_file": "print-abcdef.gcode"
+    },
+    {
+      "title": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long ",
+      "id": "preq_0123abcdef",
+      "file_name": null,
+      "printer_file": "long-long-long-long-long-long-long-long-abcdef.gcode"
+    },
+    {
+      "title": "  Hä--Ken_2!! ",
+      "id": "preq_0123abcdef",
+      "file_name": null,
+      "printer_file": "h-ken-2-abcdef.gcode"
+    },
+    {
+      "title": "x",
+      "id": "abc",
+      "file_name": null,
+      "printer_file": "x-abc.gcode"
+    },
+    {
+      "title": "Bracket",
+      "id": "preq_0123abcdef",
+      "file_name": "bracket-2",
+      "printer_file": "bracket-2.gcode"
+    }
+  ],
+  "allowed_moves": [
+    [
+      "drafted",
+      "queued"
+    ],
+    [
+      "drafted",
+      "cancelled"
+    ],
+    [
+      "queued",
+      "armed"
+    ],
+    [
+      "queued",
+      "cancelled"
+    ],
+    [
+      "armed",
+      "queued"
+    ],
+    [
+      "armed",
+      "running"
+    ],
+    [
+      "armed",
+      "failed"
+    ],
+    [
+      "armed",
+      "cancelled"
+    ],
+    [
+      "running",
+      "done"
+    ],
+    [
+      "running",
+      "failed"
+    ],
+    [
+      "running",
+      "cancelled"
+    ]
+  ],
+  "terminal": [
+    "done",
+    "failed",
+    "declined",
+    "cancelled",
+    "expired"
+  ]
+}

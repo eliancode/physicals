@@ -1,0 +1,9 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "the labels 'arm' and 'Arm!' make the same file name; rename one",
+  "traceback_tail": "",
+  "files": []
+ }
+}

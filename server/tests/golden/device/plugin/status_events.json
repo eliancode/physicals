@@ -1,0 +1,310 @@
+{
+  "scenario": "status_events",
+  "about": "Pushed events: clamping, ignored fields, bad events dropped. device_id and ts come from the server.",
+  "plugin_args": [
+    "events",
+    "{\"event\":\"status\",\"status\":{\"state\":\"printing\",\"progress\":1.5,\"layer\":3,\"total_layers\":10,\"remaining_s\":5,\"nozzle_c\":215.3,\"bed_c\":60,\"job_file\":\"p.gcode\",\"message\":\"m\"}}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"printing\",\"progress\":-1}}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"finished\",\"job_cancelled\":true}}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"finished\",\"job_cancelled\":null,\"progress\":null}}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"offline\",\"unknown_field\":1}}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"Printing\"}}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"idle\",\"layer\":-1}}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"idle\",\"layer\":1.5}}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"idle\",\"progress\":\"0.5\"}}",
+    "{\"event\":\"status\",\"status\":null}",
+    "{\"event\":\"status\",\"status\":{\"state\":\"busy\"},\"id\":1,\"ok\":true}",
+    "{\"event\":\"log\",\"status\":{\"state\":\"busy\"}}"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 23
+    },
+    {
+      "t_ms": 23,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "status": {
+          "device_id": "dev_p",
+          "state": "idle",
+          "progress": null,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": 25.0,
+          "bed_c": 25.0,
+          "job_file": null,
+          "message": "pid={PID_1}"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "sleep",
+        "ms": 100
+      },
+      "result": null,
+      "took_ms": 101
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 24,
+      "status": {
+        "device_id": "dev_p",
+        "state": "printing",
+        "progress": 1.0,
+        "layer": 3,
+        "total_layers": 10,
+        "remaining_s": 5,
+        "nozzle_c": 215.3,
+        "bed_c": 60.0,
+        "job_file": "p.gcode",
+        "message": "m"
+      }
+    },
+    {
+      "t_ms": 24,
+      "status": {
+        "device_id": "dev_p",
+        "state": "printing",
+        "progress": 0.0,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": null
+      }
+    },
+    {
+      "t_ms": 24,
+      "status": {
+        "device_id": "dev_p",
+        "state": "finished",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "job_cancelled": true,
+        "message": null
+      }
+    },
+    {
+      "t_ms": 24,
+      "status": {
+        "device_id": "dev_p",
+        "state": "finished",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": null
+      }
+    },
+    {
+      "t_ms": 24,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": null
+      }
+    },
+    {
+      "t_ms": 24,
+      "status": {
+        "device_id": "dev_p",
+        "state": "busy",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": null
+      }
+    }
+  ],
+  "wire": [
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":3,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"printing\",\"progress\":1.5,\"layer\":3,\"total_layers\":10,\"remaining_s\":5,\"nozzle_c\":215.3,\"bed_c\":60,\"job_file\":\"p.gcode\",\"message\":\"m\"}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"printing\",\"progress\":-1}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"finished\",\"job_cancelled\":true}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"finished\",\"job_cancelled\":null,\"progress\":null}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"offline\",\"unknown_field\":1}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"Printing\"}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"idle\",\"layer\":-1}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"idle\",\"layer\":1.5}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"idle\",\"progress\":\"0.5\"}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":null}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"busy\"},\"id\":1,\"ok\":true}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"log\",\"status\":{\"state\":\"busy\"}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":3,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_1}\"}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      true
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

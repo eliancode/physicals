@@ -1,0 +1,74 @@
+[
+  {
+    "error": {
+      "kind": "refused",
+      "text": "device refused: the printer refused the MQTT login (RefusedProtocolVersion): check the access code"
+    },
+    "case": "CONNACK 1",
+    "took_ms": 0
+  },
+  {
+    "error": {
+      "kind": "refused",
+      "text": "device refused: the printer refused the MQTT login (BadClientId): check the access code"
+    },
+    "case": "CONNACK 2",
+    "took_ms": 0
+  },
+  {
+    "error": {
+      "kind": "refused",
+      "text": "device refused: the printer refused the MQTT login (ServiceUnavailable): check the access code"
+    },
+    "case": "CONNACK 3",
+    "took_ms": 0
+  },
+  {
+    "error": {
+      "kind": "refused",
+      "text": "device refused: the printer refused the MQTT login (BadUserNamePassword): check the access code"
+    },
+    "case": "CONNACK 4",
+    "took_ms": 0
+  },
+  {
+    "error": {
+      "kind": "refused",
+      "text": "device refused: the printer refused the MQTT login (NotAuthorized): check the access code"
+    },
+    "case": "CONNACK 5",
+    "took_ms": 0
+  },
+  {
+    "error": {
+      "kind": "unreachable",
+      "text": "device unreachable: I/O: Invalid Connect return code: 6"
+    },
+    "case": "CONNACK 6",
+    "took_ms": 0
+  },
+  {
+    "error": {
+      "kind": "unreachable",
+      "text": "device unreachable: I/O: connection closed by peer"
+    },
+    "case": "closes without answering",
+    "took_ms": 0
+  },
+  {
+    "error": {
+      "kind": "unreachable",
+      "text": "device unreachable: Network timeout"
+    },
+    "case": "never answers (5 s)",
+    "took_ms": 5001
+  },
+  {
+    "error": {
+      "kind": "unreachable",
+      "text": "device unreachable: I/O: Connection refused (os error 111)"
+    },
+    "case": "nothing listens",
+    "took_ms": 0
+  }
+]

@@ -1,0 +1,1 @@
+{"op":"convert","request":{"path":"f.csv","fields":[],"deform":null,"sections":[],"streamlines":null,"surface":true,"context":[],"max_steps":60},"generate":{"file":"f.csv","parts":[["x,y\n",1],["0,0\n",200001]]}}

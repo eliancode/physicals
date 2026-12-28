@@ -1,0 +1,40 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = Box(4, 10, 2, align=Align.MIN)\nfor i in range(1, 18):\n    result += Pos(4 * i, 0, 0) * Box(4, 10, 2 + i, align=Align.MIN)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"front\"]"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = Box(4, 10, 2, align=Align.MIN)\nfor i in range(1, 18):\n    result += Pos(4 * i, 0, 0) * Box(4, 10, 2 + i, align=Align.MIN)\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

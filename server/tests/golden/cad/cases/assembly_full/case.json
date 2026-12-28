@@ -1,0 +1,60 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\npost = Box(10, 10, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\npost.label = \"post\"\narm = Box(30, 6, 6, align=(Align.MIN, Align.CENTER, Align.MIN))\narm.label = \"arm\"\nplaced = Pos(0, 0, 40) * arm\n\nscrew = Cylinder(1.5, 8)\nscrew.label, screw.color = \"M3 x 8 screw\", Color(\"#b8bcc4\")\npost.color = Color(0.2, 0.4, 1.0)\nlower = Compound(label=\"screws\", children=[Pos(3, 3, 44) * screw, Pos(3, -3, 44) * screw])\nupper = Pos(0, 0, 40) * Compound(label=\"top\", children=[arm, Pos(0, 0, 10) * lower])\nresult = Compound(label=\"thing\", children=[post, upper])\nmoves = [\n    {\"name\": \"  Lift   and  turn \", \"parts\": [\n        {\"part\": upper, \"slide\": (0, 0, 20), \"during\": (0, 0.5)},\n        {\"part\": arm if False else \"arm\", \"turn\": 45, \"at\": (0, 0, 40), \"axis\": (0, 0, 2), \"during\": (0.5, 1)},\n        {\"part\": \"M3 x 8 screw\", \"turn\": 180, \"at\": (0, 0, 0), \"axis\": (0, 0, 1), \"slide\": (0, 0, 5)},\n    ]},\n    {\"name\": \"Frames\", \"parts\": [{\"part\": \"post\", \"frames\": [Pos(0, 0, 0), Pos(0, 0, -5) * Rot(0, 0, 45),\n                                                            Rot(0, 0, 200)]}]},\n]\nsteps = [{\"text\": \"Get ready.\"}, {\"add\": [\"post\"], \"text\": \"Stand it.\"},\n         {\"add\": upper, \"from\": (0, 0, 30), \"text\": \"Put the top on.\"}]\nbuy = [\"M3 x 8 screw\", {\"name\": \"Glue\", \"count\": 2, \"note\": \"a   drop\"}]\ntools = [\"2 mm hex key\", \"knife\"]\nprint_as = {\"arm\": Rot(90, 0, 0)}\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\",\"front\"]",
+    "--design",
+    "{WORK}/design.json"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\npost = Box(10, 10, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\npost.label = \"post\"\narm = Box(30, 6, 6, align=(Align.MIN, Align.CENTER, Align.MIN))\narm.label = \"arm\"\nplaced = Pos(0, 0, 40) * arm\n\nscrew = Cylinder(1.5, 8)\nscrew.label, screw.color = \"M3 x 8 screw\", Color(\"#b8bcc4\")\npost.color = Color(0.2, 0.4, 1.0)\nlower = Compound(label=\"screws\", children=[Pos(3, 3, 44) * screw, Pos(3, -3, 44) * screw])\nupper = Pos(0, 0, 40) * Compound(label=\"top\", children=[arm, Pos(0, 0, 10) * lower])\nresult = Compound(label=\"thing\", children=[post, upper])\nmoves = [\n    {\"name\": \"  Lift   and  turn \", \"parts\": [\n        {\"part\": upper, \"slide\": (0, 0, 20), \"during\": (0, 0.5)},\n        {\"part\": arm if False else \"arm\", \"turn\": 45, \"at\": (0, 0, 40), \"axis\": (0, 0, 2), \"during\": (0.5, 1)},\n        {\"part\": \"M3 x 8 screw\", \"turn\": 180, \"at\": (0, 0, 0), \"axis\": (0, 0, 1), \"slide\": (0, 0, 5)},\n    ]},\n    {\"name\": \"Frames\", \"parts\": [{\"part\": \"post\", \"frames\": [Pos(0, 0, 0), Pos(0, 0, -5) * Rot(0, 0, 45),\n                                                            Rot(0, 0, 200)]}]},\n]\nsteps = [{\"text\": \"Get ready.\"}, {\"add\": [\"post\"], \"text\": \"Stand it.\"},\n         {\"add\": upper, \"from\": (0, 0, 30), \"text\": \"Put the top on.\"}]\nbuy = [\"M3 x 8 screw\", {\"name\": \"Glue\", \"count\": 2, \"note\": \"a   drop\"}]\ntools = [\"2 mm hex key\", \"knife\"]\nprint_as = {\"arm\": Rot(90, 0, 0)}\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "look0",
+   "argv": [
+    "look",
+    "--file",
+    "{CASE}/model/part.step",
+    "--views",
+    "[\"iso\",\"y=0\"]"
+   ]
+  },
+  {
+   "id": "clashes",
+   "argv": [
+    "clashes",
+    "--folder",
+    "{CASE}/model/clashes"
+   ]
+  }
+ ]
+}

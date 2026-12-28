@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "ValueError: the shell is not closed, so it does not enclose a solid: check shell.is_manifold",
+  "traceback_tail": "Traceback (most recent call last):\n  File \"{WORK}/src/part.py\", line 2, in <module>\n    result = Solid(Shell(Box(10, 10, 10).faces()[:5]))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"{SITE}/build123d/topology/three_d.py\", line 983, in __init__\n    obj = Solid._make_solid(obj)\n          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"{SITE}/build123d/topology/three_d.py\", line 1225, in _make_solid\n    raise ValueError(\nValueError: the shell is not closed, so it does not enclose a solid: check shell.is_manifold"
+ }
+}

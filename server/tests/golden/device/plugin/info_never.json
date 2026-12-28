@@ -1,0 +1,51 @@
+{
+  "scenario": "info_never",
+  "about": "No answer to info within call_timeout_ms.",
+  "plugin_args": [
+    "never",
+    "info"
+  ],
+  "plugin_config": {
+    "call_timeout_ms": 500
+  },
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: plugin did not answer `info` within 500ms; restarting it"
+        }
+      },
+      "took_ms": 501
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      false
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

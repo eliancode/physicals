@@ -1,0 +1,41 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "stl": "{WORK}/out/part.stl",
+  "bbox": {
+   "min": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "max": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "size": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  "volume_mm3": 7.999999999999998,
+  "area_mm2": 24.0,
+  "solids": 1,
+  "valid": true,
+  "watertight": true,
+  "triangles": 12,
+  "solid_mass_pla_g": 0.009919999999999998,
+  "warnings": [],
+  "holes": [],
+  "cylinders": [],
+  "output": "... 333 red ü\nline 334 red ü\nline 335 red ü\nline 336 red ü\nline 337 red ü\nline 338 red ü\nline 339 red ü\nline 340 red ü\nline 341 red ü\nline 342 red ü\nline 343 red ü\nline 344 red ü\nline 345 red ü\nline 346 red ü\nline 347 red ü\nline 348 red ü\nline 349 red ü\nline 350 red ü\nline 351 red ü\nline 352 red ü\nline 353 red ü\nline 354 red ü\nline 355 red ü\nline 356 red ü\nline 357 red ü\nline 358 red ü\nline 359 red ü\nline 360 red ü\nline 361 red ü\nline 362 red ü\nline 363 red ü\nline 364 red ü\nline 365 red ü\nline 366 red ü\nline 367 red ü\nline 368 red ü\nline 369 red ü\nline 370 red ü\nline 371 red ü\nline 372 red ü\nline 373 red ü\nline 374 red ü\nline 375 red ü\nline 376 red ü\nline 377 red ü\nline 378 red ü\nline 379 red ü\nline 380 red ü\nline 381 red ü\nline 382 red ü\nline 383 red ü\nline 384 red ü\nline 385 red ü\nline 386 red ü\nline 387 red ü\nline 388 red ü\nline 389 red ü\nline 390 red ü\nline 391 red ü\nline 392 red ü\nline 393 red ü\nline 394 red ü\nline 395 red ü\nline 396 red ü\nline 397 red ü\nline 398 red ü\nline 399 red ü\nline 400 red ü\nline 401 red ü\nline 402 red ü\nline 403 red ü\nline 404 red ü\nline 405 red ü\nline 406 red ü\nline 407 red ü\nline 408 red ü\nline 409 red ü\nline 410 red ü\nline 411 red ü\nline 412 red ü\nline 413 red ü\nline 414 red ü\nline 415 red ü\nline 416 red ü\nline 417 red ü\nline 418 red ü\nline 419 red ü\nline 420 red ü\nline 421 red ü\nline 422 red ü\nline 423 red ü\nline 424 red ü\nline 425 red ü\nline 426 red ü\nline 427 red ü\nline 428 red ü\nline 429 red ü\nline 430 red ü\nline 431 red ü\nline 432 red ü\nline 433 red ü\nline 434 red ü\nline 435 red ü\nline 436 red ü\nline 437 red ü\nline 438 red ü\nline 439 red ü\nline 440 red ü\nline 441 red ü\nline 442 red ü\nline 443 red ü\nline 444 red ü\nline 445 red ü\nline 446 red ü\nline 447 red ü\nline 448 red ü\nline 449 red ü\nline 450 red ü\nline 451 red ü\nline 452 red ü\nline 453 red ü\nline 454 red ü\nline 455 red ü\nline 456 red ü\nline 457 red ü\nline 458 red ü\nline 459 red ü\nline 460 red ü\nline 461 red ü\nline 462 red ü\nline 463 red ü\nline 464 red ü\nline 465 red ü\nline 466 red ü\nline 467 red ü\nline 468 red ü\nline 469 red ü\nline 470 red ü\nline 471 red ü\nline 472 red ü\nline 473 red ü\nline 474 red ü\nline 475 red ü\nline 476 red ü\nline 477 red ü\nline 478 red ü\nline 479 red ü\nline 480 red ü\nline 481 red ü\nline 482 red ü\nline 483 red ü\nline 484 red ü\nline 485 red ü\nline 486 red ü\nline 487 red ü\nline 488 red ü\nline 489 red ü\nline 490 red ü\nline 491 red ü\nline 492 red ü\nline 493 red ü\nline 494 red ü\nline 495 red ü\nline 496 red ü\nline 497 red ü\nline 498 red ü\nline 499 red ü\nline 500 red ü\nline 501 red ü\nline 502 red ü\nline 503 red ü\nline 504 red ü\nline 505 red ü\nline 506 red ü\nline 507 red ü\nline 508 red ü\nline 509 red ü\nline 510 red ü\nline 511 red ü\nline 512 red ü\nline 513 red ü\nline 514 red ü\nline 515 red ü\nline 516 red ü\nline 517 red ü\nline 518 red ü\nline 519 red ü\nline 520 red ü\nline 521 red ü\nline 522 red ü\nline 523 red ü\nline 524 red ü\nline 525 red ü\nline 526 red ü\nline 527 red ü\nline 528 red ü\nline 529 red ü\nline 530 red ü\nline 531 red ü\nline 532 red ü\nline 533 red ü\nline 534 red ü\nline 535 red ü\nline 536 red ü\nline 537 red ü\nline 538 red ü\nline 539 red ü\nline 540 red ü\nline 541 red ü\nline 542 red ü\nline 543 red ü\nline 544 red ü\nline 545 red ü\nline 546 red ü\nline 547 red ü\nline 548 red ü\nline 549 red ü\nline 550 red ü\nline 551 red ü\nline 552 red ü\nline 553 red ü\nline 554 red ü\nline 555 red ü\nline 556 red ü\nline 557 red ü\nline 558 red ü\nline 559 red ü\nline 560 red ü\nline 561 red ü\nline 562 red ü\nline 563 red ü\nline 564 red ü\nline 565 red ü\nline 566 red ü\nline 567 red ü\nline 568 red ü\nline 569 red ü\nline 570 red ü\nline 571 red ü\nline 572 red ü\nline 573 red ü\nline 574 red ü\nline 575 red ü\nline 576 red ü\nline 577 red ü\nline 578 red ü\nline 579 red ü\nline 580 red ü\nline 581 red ü\nline 582 red ü\nline 583 red ü\nline 584 red ü\nline 585 red ü\nline 586 red ü\nline 587 red ü\nline 588 red ü\nline 589 red ü\nline 590 red ü\nline 591 red ü\nline 592 red ü\nline 593 red ü\nline 594 red ü\nline 595 red ü\nline 596 red ü\nline 597 red ü\nline 598 red ü\nline 599 red ü",
+  "files": [
+   "part.step",
+   "part.stl"
+  ]
+ }
+}

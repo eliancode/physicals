@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "--timeout-s must be positive",
+  "traceback_tail": ""
+ }
+}

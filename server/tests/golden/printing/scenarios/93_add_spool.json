@@ -1,0 +1,331 @@
+{
+  "name": "93_add_spool",
+  "about": "validation, trimming and defaults",
+  "config": {
+    "offline_grace_ms": 120000,
+    "start_grace_ms": 0,
+    "done_progress": 0.98,
+    "poll_interval_ms": 20,
+    "rescan_interval_ms": 20,
+    "queue_automation": true,
+    "queue_interval_ms": 5000,
+    "schedule_window_ms": 900000,
+    "stage_retry_ms": 60000,
+    "send_timeout_ms": 180000
+  },
+  "printers": [
+    {
+      "bed_mm": [
+        256.0,
+        256.0,
+        256.0
+      ],
+      "nozzle_mm": 0.4,
+      "preset_family": "elegoo-cc2",
+      "materials": [
+        "PLA",
+        "PETG"
+      ],
+      "time_lapse": true
+    }
+  ],
+  "steps": [
+    {
+      "step": {
+        "op": "add_spool",
+        "material": " "
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: a spool needs a material"
+        }
+      },
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "add_spool",
+        "initial_g": 0.0
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: a spool needs a starting weight above 0 g"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "add_spool",
+        "initial_g": -5.0
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: a spool needs a starting weight above 0 g"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "add_spool",
+        "initial_g": "nan"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: a spool needs a starting weight above 0 g"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "add_spool",
+        "initial_g": "inf"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: a spool needs a starting weight above 0 g"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "add_spool",
+        "diameter_mm": 0.0
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the filament diameter must be above 0 mm"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "add_spool",
+        "diameter_mm": "nan"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "refused: the filament diameter must be above 0 mm"
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "add_spool",
+        "material": "  PLA  ",
+        "color": "red",
+        "brand": "Acme",
+        "diameter_mm": 2.85
+      },
+      "result": {
+        "ok": {
+          "id": "spool_00000000000000000000000000000001",
+          "material": "PLA",
+          "color": "red",
+          "brand": "Acme",
+          "diameter_mm": 2.8499999046325684,
+          "initial_g": 1000.0,
+          "remaining_g": 1000.0,
+          "loaded_in": null
+        }
+      },
+      "events": [
+        {
+          "seq": 1,
+          "ts": 1800000000000,
+          "stream": "spool:spool_00000000000000000000000000000001",
+          "type": "spool_added",
+          "v": 1,
+          "data": "{\"type\":\"spool_added\",\"spool\":{\"id\":\"spool_00000000000000000000000000000001\",\"material\":\"PLA\",\"color\":\"red\",\"brand\":\"Acme\",\"diameter_mm\":2.8499999046325684,\"initial_g\":1000.0,\"remaining_g\":1000.0,\"loaded_in\":null}}"
+        }
+      ],
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [
+          {
+            "id": "spool_00000000000000000000000000000001",
+            "material": "PLA",
+            "color": "red",
+            "brand": "Acme",
+            "diameter_mm": 2.8499999046325684,
+            "initial_g": 1000.0,
+            "remaining_g": 1000.0,
+            "loaded_in": null
+          }
+        ],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "add_spool"
+      },
+      "result": {
+        "ok": {
+          "id": "spool_00000000000000000000000000000002",
+          "material": "PLA",
+          "color": "grey",
+          "brand": null,
+          "diameter_mm": 1.75,
+          "initial_g": 1000.0,
+          "remaining_g": 1000.0,
+          "loaded_in": null
+        }
+      },
+      "events": [
+        {
+          "seq": 2,
+          "ts": 1800000000000,
+          "stream": "spool:spool_00000000000000000000000000000002",
+          "type": "spool_added",
+          "v": 1,
+          "data": "{\"type\":\"spool_added\",\"spool\":{\"id\":\"spool_00000000000000000000000000000002\",\"material\":\"PLA\",\"color\":\"grey\",\"brand\":null,\"diameter_mm\":1.75,\"initial_g\":1000.0,\"remaining_g\":1000.0,\"loaded_in\":null}}"
+        }
+      ],
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [
+          {
+            "id": "spool_00000000000000000000000000000001",
+            "material": "PLA",
+            "color": "red",
+            "brand": "Acme",
+            "diameter_mm": 2.8499999046325684,
+            "initial_g": 1000.0,
+            "remaining_g": 1000.0,
+            "loaded_in": null
+          },
+          {
+            "id": "spool_00000000000000000000000000000002",
+            "material": "PLA",
+            "color": "grey",
+            "brand": null,
+            "diameter_mm": 1.75,
+            "initial_g": 1000.0,
+            "remaining_g": 1000.0,
+            "loaded_in": null
+          }
+        ],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    }
+  ],
+  "analyzer_calls": 0,
+  "final_queue": {
+    "queue": [],
+    "active": [],
+    "scheduled": [],
+    "on_printer": []
+  },
+  "after_restart": {
+    "view": {
+      "queue": [],
+      "active": [],
+      "scheduled": [],
+      "on_printer": [],
+      "requests": [],
+      "spools": [
+        {
+          "id": "spool_00000000000000000000000000000001",
+          "material": "PLA",
+          "color": "red",
+          "brand": "Acme",
+          "diameter_mm": 2.8499999046325684,
+          "initial_g": 1000.0,
+          "remaining_g": 1000.0,
+          "loaded_in": null
+        },
+        {
+          "id": "spool_00000000000000000000000000000002",
+          "material": "PLA",
+          "color": "grey",
+          "brand": null,
+          "diameter_mm": 1.75,
+          "initial_g": 1000.0,
+          "remaining_g": 1000.0,
+          "loaded_in": null
+        }
+      ],
+      "waiting_count": 0,
+      "availability": [
+        {
+          "state": "idle",
+          "available": true,
+          "current": null,
+          "next": null,
+          "queued": 0,
+          "loaded_spool": null,
+          "attention": null
+        }
+      ],
+      "bed_uses": [
+        0
+      ]
+    },
+    "events": []
+  }
+}

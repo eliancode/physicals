@@ -1,0 +1,27 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = Pos(20, 0, -7) * Box(60, 20, 4)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step",
+    "--against",
+    "{CORPUS}/odd_faces/model/part.step"
+   ]
+  }
+ ]
+}

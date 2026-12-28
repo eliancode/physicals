@@ -26,9 +26,10 @@ the model and scrub through its layers in the chat, and nothing prints until you
 
 ## What you get
 
-- **CAD the agent can check.** The agent writes a [build123d](https://github.com/gumyr/build123d) model and gets back
-  what it built: every hole, what changed since the last build, walls too thin to print. It can measure the gap to the
-  thing the part has to fit, and look at the part or a cut through it. *CAD is in active development.*
+- **CAD the agent can check.** The agent writes a part in C, with a small CAD library on
+  [OpenCASCADE](https://dev.opencascade.org), and gets back what it built: every hole, what changed since the last build,
+  walls too thin to print. It can measure the gap to the thing the part has to fit, and look at the part or a cut through
+  it. *CAD is in active development.*
 - **Real slicing.** [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer) slices with 50 bundled printer presets, and
   every layer is on the print card.
 - **Nothing prints without you.** The server reads the G-code itself and runs
@@ -61,8 +62,10 @@ it asks which ones to install on. It asks for the printer's access code through 
 
 ### Or by hand
 
-You'll need Linux with systemd, [Rust](https://rustup.rs), [uv](https://docs.astral.sh/uv/), `jq` and an
-[OrcaSlicer](https://github.com/SoftFever/OrcaSlicer/releases) AppImage in `~/Applications`.
+You'll need Linux with systemd, `make`, a C and C++ compiler (Clang 19+ or GCC 15+), the development files of OpenSSL
+and OpenCASCADE 7.9, `jq`, Python 3.11+ (for updates) and an
+[OrcaSlicer](https://github.com/SoftFever/OrcaSlicer/releases) AppImage in `~/Applications`. The compiler is also needed
+later: parts are compiled when they are built.
 
 1. [Describe your printer](server/docs/install.md#describe-your-printer) in `~/.config/physical-tools/printer.env`.
    Keep its access code out of the repo.
@@ -103,16 +106,16 @@ In this example, the volume knob on an amplifier is missing.
   </picture>
 </p>
 
-The agent puts your measurements at the top of [knob.py](docs/knob.py) and leaves a little room for the fit.
+The agent puts your measurements at the top of [knob.c](docs/knob.c) and leaves a little room for the fit.
 `cad_build` runs the model, checks the solid and exports STEP and STL. You can rotate the model in the chat. If the knob
 turns out too tight, the next revision is a one-line change:
 
 ```diff
-- CLEARANCE = 0.1
-+ CLEARANCE = 0.2
+- constexpr double CLEARANCE = 0.1;
++ constexpr double CLEARANCE = 0.2;
 ```
 
-A design can also have several parts, like a [box with a hinged lid](server/workers/cad/examples/hinged_box.py). The
+A design can also have several parts, like a [box with a hinged lid](server/examples/hinged_box.c). The
 server looks for collisions, also while the parts move. Its card in the chat plays how it works and how to put it
 together, cuts it open and measures it. Click a spot to ask for a change there. All printed parts fit on one plate if
 the bed is big enough, so that is one print to start.
@@ -135,7 +138,8 @@ prints face down, so the socket is open at the top. You can scrub through every 
 
 When the agent calls `file_print_request`, the server runs [13 checks](docs/safety.md#the-layers) on the G-code,
 including bed limits, temperatures, extrusion and heater shutdown. It refuses a request that fails any of them. A
-request that passes joins the print queue, and waits there until you press **Print** or remove it.
+request that passes joins the print queue, and waits there until you press **Print** or remove it. A line the server
+cannot read for certain fails it too (`every_line_read`); spellings such as `G01`, `g1x10` and line numbers are read.
 
 > **You** &nbsp; Fine, after the cable clips. I'll clear the bed when I get home.
 
@@ -150,7 +154,7 @@ the queue card or the desktop notification. You can also approve a start in chat
 7 pm*. When the job ends, the server updates the spool. It never messages your chat, so nothing wakes a thread or spends
 your usage. Come back when you like and ask how it went.
 
-<sub>The chat and the queue are made up. The estimates come from slicing [knob.py](docs/knob.py) for an Elegoo Centauri
+<sub>The chat and the queue are made up. The estimates come from slicing [knob.c](docs/knob.c) for an Elegoo Centauri
 Carbon 2. The fit hasn't been tested on hardware.</sub>
 
 ## Safety
@@ -173,8 +177,9 @@ The [safety model](docs/safety.md) covers the details and
 - **Controls:** the Elegoo Centauri Carbon 2 in LAN-only mode. To support another printer, write a
   [device plugin](server/docs/device-plugin-protocol.md).
 - **Slices for:** printers with one of the 50 bundled [OrcaSlicer presets](server/presets/).
-- **Tested on a real machine and CC2:** `cad_build`, `slice_model`, all 13 G-code checks, printer status and one
-  complete print through `start_print`.
+- **Tested on a real machine:** `cad_build`, `slice_model` with OrcaSlicer, and all 13 G-code checks.
+- **Tested on a real CC2, before the server was rewritten in C:** printer status and one complete print through
+  `start_print`. The C server has so far only talked to a simulated CC2.
 - **Not tested on hardware yet:** pause, resume and stop. See the [roadmap](docs/roadmap.md#needs-verification-on-hardware).
 
 <details>
@@ -183,7 +188,7 @@ The [safety model](docs/safety.md) covers the details and
 | Task | MCP tools |
 | --- | --- |
 | Get oriented | `physical_briefing`, `list_devices`, `printer_status`, `list_presets` |
-| Design and slice | `cad_build`, `cad_inspect`, `cad_look`, `slice_model` |
+| Design and slice | `cad_guide`, `cad_build`, `cad_inspect`, `cad_look`, `slice_model` |
 | Manage the queue | `file_print_request`, `queue_status`, `reorder_queue`, `remove_from_queue`, `unschedule_print` |
 | Show you something | `show_card` (running print, queue, printers, filament, model or design) |
 | Control the printer | `start_print`, `cancel_print`, `printer_snapshot`, `export_time_lapse` |
@@ -208,7 +213,8 @@ MCP clients other than T3 Code can use the tools, but they don't show the embedd
 | [Print log](docs/print-log.md) | The optional local record of your prints, its photos and who can see them |
 | [Simulation](docs/simulation.md) | The engines, the runner and the result card |
 | [Architecture](docs/architecture.md) | What the server owns and why it's built this way |
-| [Server](server/README.md) and [HTTP API](server/docs/api-v1.md) | Crates, CLI commands and endpoints |
+| [Written in C](docs/c.md) | Why C, how the code is written, and what changed from the Rust server |
+| [Server](server/README.md) and [HTTP API](server/docs/api-v1.md) | Code layout, CLI commands and endpoints |
 | [Device plugins](server/docs/device-plugin-protocol.md) | How to add a printer |
 | [Roadmap](docs/roadmap.md) | What's missing and what's undecided |
 
@@ -219,7 +225,7 @@ request; see [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the develop
 
 ## Acknowledgements
 
-physicals is one Rust service with SQLite. It uses [build123d](https://github.com/gumyr/build123d) for CAD,
+physicals is one server written in C, with SQLite. It uses [OpenCASCADE](https://dev.opencascade.org) for CAD,
 [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer) for slicing and [three.js](https://threejs.org) for the in-chat
 viewer. Thanks to the elegoo-homeassistant project for its notes on the Centauri Carbon protocol.
 

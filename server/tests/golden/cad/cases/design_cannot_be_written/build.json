@@ -1,0 +1,41 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "stl": "{WORK}/out/part.stl",
+  "bbox": {
+   "min": [
+    -1.5,
+    -1.5,
+    -1.5
+   ],
+   "max": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ]
+  },
+  "volume_mm3": 27.0,
+  "area_mm2": 54.0,
+  "solids": 1,
+  "valid": true,
+  "watertight": true,
+  "triangles": 12,
+  "solid_mass_pla_g": 0.03348,
+  "warnings": [],
+  "holes": [],
+  "cylinders": [],
+  "note": "no design card: it could not be drawn (FileNotFoundError: [Errno 2] No such file or directory: '{WORK}/no/such/dir/design.json')",
+  "files": [
+   "part.step",
+   "part.stl"
+  ]
+ }
+}

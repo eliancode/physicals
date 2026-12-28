@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Fake OrcaSlicer. The model's text picks what happens: FAIL, FAILJSON, STABILITY, NOGCODE; else it "slices"
+into the fixture G-code. Logs its arguments and the settings it was given."""
+import hashlib, json, os, sys, zipfile
+a = sys.argv[1:]
+home = os.environ["HOME"] + "/.."
+out = a[a.index("--outputdir") + 1]
+entry = {"args": a, "APPIMAGE_EXTRACT_AND_RUN": os.environ.get("APPIMAGE_EXTRACT_AND_RUN")}
+if "--slice" not in a:
+    entry["settings"] = {n: hashlib.sha256(json.dumps(json.load(open(f"{out}/{n}")), sort_keys=True).encode()).hexdigest()
+                         for n in ("machine.json", "process.json", "filament.json")}
+    entry["process"] = json.load(open(f"{out}/process.json"))
+with open(home + "/orca.log", "a") as f:
+    f.write(json.dumps(entry, sort_keys=True) + "\n")
+if "--slice" not in a:
+    model = open(a[-1]).read()
+    if "FAILJSON" in model:
+        open(f"{out}/result.json", "w").write(json.dumps({"error_string": "The model does not fit the plate"}))
+        sys.exit(2)
+    if "FAIL" in model:
+        sys.exit("bad model\nsecond line")
+    with zipfile.ZipFile(f"{out}/project.3mf", "w") as z:
+        z.writestr("model.txt", model)
+    print("assembled")
+    sys.exit(0)
+model = zipfile.ZipFile(f"{out}/project.3mf").read("model.txt").decode()
+if "STABILITY" in model:
+    open(f"{out}/result.json", "w").write(json.dumps({"error_string": "", "warnings": [{"text": "Object has floating regions"}, {"text": "other note"}]}))
+if "NOGCODE" not in model:
+    here = os.path.dirname(os.path.realpath(__file__))
+    open(f"{out}/plate_1.gcode", "w").write(open(here + "/../fixtures/cube.gcode").read())
+print("sliced")

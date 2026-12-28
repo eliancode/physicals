@@ -1,0 +1,27 @@
+{"key":"server","ok":true,"stream":"{\"kind\":\"server\"}","rekey":"server"}
+{"key":"preq:preq_1","ok":true,"stream":"{\"kind\":\"print_request\",\"id\":\"preq_1\"}","rekey":"preq:preq_1"}
+{"key":"dev:dev_1","ok":true,"stream":"{\"kind\":\"device\",\"id\":\"dev_1\"}","rekey":"dev:dev_1"}
+{"key":"spool:spool_1","ok":true,"stream":"{\"kind\":\"spool\",\"id\":\"spool_1\"}","rekey":"spool:spool_1"}
+{"key":"preq:","ok":true,"stream":"{\"kind\":\"print_request\",\"id\":\"\"}","rekey":"preq:"}
+{"key":"dev:","ok":true,"stream":"{\"kind\":\"device\",\"id\":\"\"}","rekey":"dev:"}
+{"key":"spool:","ok":true,"stream":"{\"kind\":\"spool\",\"id\":\"\"}","rekey":"spool:"}
+{"key":"dev:a:b","ok":true,"stream":"{\"kind\":\"device\",\"id\":\"a:b\"}","rekey":"dev:a:b"}
+{"key":"dev::","ok":true,"stream":"{\"kind\":\"device\",\"id\":\":\"}","rekey":"dev::"}
+{"key":"dev:ü 🖨","ok":true,"stream":"{\"kind\":\"device\",\"id\":\"ü 🖨\"}","rekey":"dev:ü 🖨"}
+{"key":"dev:spool_1","ok":true,"stream":"{\"kind\":\"device\",\"id\":\"spool_1\"}","rekey":"dev:spool_1"}
+{"key":"","ok":false}
+{"key":":","ok":false}
+{"key":":x","ok":false}
+{"key":"server:","ok":false}
+{"key":"server:x","ok":false}
+{"key":"Server","ok":false}
+{"key":"SERVER","ok":false}
+{"key":" server","ok":false}
+{"key":"server ","ok":false}
+{"key":"dev","ok":false}
+{"key":"device:dev_1","ok":false}
+{"key":"print_request:preq_1","ok":false}
+{"key":"gizmo:1","ok":false}
+{"key":"Dev:1","ok":false}
+{"key":"dev :1","ok":false}
+{"key":"nonsense","ok":false}

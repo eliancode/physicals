@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`r.json` could not be read: duplicate field `version` at line 1 column 53","stable_prefix":"`r.json` could not be read: "}}

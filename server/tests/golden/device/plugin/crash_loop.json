@@ -1,0 +1,486 @@
+{
+  "scenario": "crash_loop",
+  "about": "Dies after every handshake. Restart waits double from restart_backoff_ms up to the maximum (not reset: never up 30 s).",
+  "plugin_args": [
+    "crash_loop"
+  ],
+  "plugin_config": {
+    "restart_backoff_ms": 200,
+    "restart_backoff_max_ms": 800
+  },
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 13
+    },
+    {
+      "t_ms": 13,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 13,
+      "do": {
+        "op": "sleep",
+        "ms": 4000
+      },
+      "result": null,
+      "took_ms": 4001
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 14,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    },
+    {
+      "t_ms": 230,
+      "status": {
+        "device_id": "dev_p",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 25.0,
+        "job_file": null,
+        "message": "pid={PID_2}"
+      }
+    },
+    {
+      "t_ms": 230,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    },
+    {
+      "t_ms": 645,
+      "status": {
+        "device_id": "dev_p",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 25.0,
+        "job_file": null,
+        "message": "pid={PID_3}"
+      }
+    },
+    {
+      "t_ms": 645,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    },
+    {
+      "t_ms": 1460,
+      "status": {
+        "device_id": "dev_p",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 25.0,
+        "job_file": null,
+        "message": "pid={PID_4}"
+      }
+    },
+    {
+      "t_ms": 1461,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    },
+    {
+      "t_ms": 2276,
+      "status": {
+        "device_id": "dev_p",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 25.0,
+        "job_file": null,
+        "message": "pid={PID_5}"
+      }
+    },
+    {
+      "t_ms": 2277,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    },
+    {
+      "t_ms": 3092,
+      "status": {
+        "device_id": "dev_p",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 25.0,
+        "job_file": null,
+        "message": "pid={PID_6}"
+      }
+    },
+    {
+      "t_ms": 3092,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    },
+    {
+      "t_ms": 3909,
+      "status": {
+        "device_id": "dev_p",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 25.0,
+        "job_file": null,
+        "message": "pid={PID_7}"
+      }
+    },
+    {
+      "t_ms": 3909,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    }
+  ],
+  "wire": [
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    },
+    {
+      "t_ms": 230,
+      "process": 2,
+      "ev": "start"
+    },
+    {
+      "t_ms": 230,
+      "process": 2,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 230,
+      "process": 2,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 230,
+      "process": 2,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 230,
+      "process": 2,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_2}\"}}"
+    },
+    {
+      "t_ms": 645,
+      "process": 3,
+      "ev": "start"
+    },
+    {
+      "t_ms": 645,
+      "process": 3,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 645,
+      "process": 3,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 645,
+      "process": 3,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 645,
+      "process": 3,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_3}\"}}"
+    },
+    {
+      "t_ms": 1460,
+      "process": 4,
+      "ev": "start"
+    },
+    {
+      "t_ms": 1461,
+      "process": 4,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 1461,
+      "process": 4,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 1461,
+      "process": 4,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 1461,
+      "process": 4,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_4}\"}}"
+    },
+    {
+      "t_ms": 2276,
+      "process": 5,
+      "ev": "start"
+    },
+    {
+      "t_ms": 2276,
+      "process": 5,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 2277,
+      "process": 5,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 2277,
+      "process": 5,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 2277,
+      "process": 5,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_5}\"}}"
+    },
+    {
+      "t_ms": 3092,
+      "process": 6,
+      "ev": "start"
+    },
+    {
+      "t_ms": 3092,
+      "process": 6,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 3092,
+      "process": 6,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 3092,
+      "process": 6,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 3092,
+      "process": 6,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_6}\"}}"
+    },
+    {
+      "t_ms": 3909,
+      "process": 7,
+      "ev": "start"
+    },
+    {
+      "t_ms": 3909,
+      "process": 7,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 3909,
+      "process": 7,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 3909,
+      "process": 7,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 3909,
+      "process": 7,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_7}\"}}"
+    }
+  ],
+  "processes": {
+    "started": 7,
+    "alive_before_drop": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "alive_after_drop": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

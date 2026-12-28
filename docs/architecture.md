@@ -26,14 +26,15 @@ upstream). A fork remains the last resort if a feature ever needs a native panel
 
 ## The server
 
-One Rust binary, `physical-server` (Tokio and Axum). Rust was chosen for reliability and performance, and because its
-strictness suits code that agents help write. This is software for one person's workshop, not a scaled service, which
+One binary, `physical-server`, written in C23, with threads and blocking calls. It uses two libraries, SQLite and
+OpenSSL; JSON, TOML, HTTP, WebSocket, MQTT and the archive formats are its own, so a library needs a reason. The CAD
+program `physical-cad` is a second binary. This is software for one person's workshop, not a scaled service, which
 is why the database is SQLite and why there is no auth layer.
 
 - **The server owns the real-world state**: devices, the print queue, filament. A print keeps going when no chat is
   open, and "an agent prints on its own" has exactly one place to live.
-- **External programs are supervised child processes** behind a JSON protocol: the slicer and the Python geometry
-  worker. A hung or crashing worker cannot take the server down.
+- **External programs are supervised child processes:** the slicer and `physical-cad`. A hung or crashing one cannot
+  take the server down.
 - **Protocols:** MCP over Streamable HTTP at `/mcp` for agents; HTTP + JSON and a WebSocket stream at `/v1/...` for
   other clients; `/health` for whoever connects. The API can serve several versions, and a caller picks one. Version
   differences live in the API layer, never in stored data.
@@ -43,22 +44,24 @@ is why the database is SQLite and why there is no auth layer.
 - **Network:** loopback by default; `tailscale = true` also binds the machine's tailnet address. Never `0.0.0.0`.
   Anything on the loopback or tailnet is trusted; there are no tokens on top.
 
-### Crates
+### Components
 
-| Crate | Role |
+Each is a folder in `server/src/`; its header is its contract with the others.
+
+| Folder | Role |
 |---|---|
-| `physical-types` | The contract: ids, events, permissions, print-request state machine, API bodies |
-| `physical-store` | SQLite event log, content-addressed blob store |
-| `physical-device`, `physical-device-cc2` | The device standard, registry and plugin driver; the Elegoo CC2 driver |
-| `physical-gcode` | G-code analysis and the safety checks |
-| `physical-printing` | Print requests, queue, filament, one job per printer |
-| `physical-workers` | Supervised worker pool, OrcaSlicer wrapper, vendored presets |
-| `physical-sims` | Simulation engines: the catalog, the store, the installers (conda-forge, PyPI, source), runs |
-| `physical-sim-results` | Reads solver output (VTK, CalculiX, the JSON result format, CSV) into the card's result |
-| `physical-tools` | The agent tools, the per-call permission check, the `/mcp` endpoint |
-| `physical-api`, `physical-server` | HTTP and WebSocket API; the binary, config, health, systemd unit |
-
-Python lives in `server/workers/cad/`: the build123d worker (Python 3.12, build123d pinned).
+| `base`, `codec`, `net` | Strings, JSON, TOML and XML; compression, archives and PNG; HTTP, WebSocket and MQTT |
+| `types` | The contract: ids, events, permissions, print-request state machine, API bodies |
+| `store` | SQLite event log, content-addressed blob store |
+| `device`, `cc2` | The device standard, registry and plugin driver; the Elegoo CC2 driver |
+| `gcode` | G-code analysis and the safety checks |
+| `printing` | Print requests, queue, filament, one job per printer |
+| `workers` | OrcaSlicer wrapper, vendored presets |
+| `sims` | Simulation engines: the catalog, the store, the installers (conda-forge, PyPI, source), runs |
+| `simres` | Reads solver output (VTK, CalculiX, the JSON result format, CSV) into the card's result |
+| `tools` | The agent tools, the per-call permission check, the `/mcp` endpoint |
+| `api`, `server` | HTTP and WebSocket API; the binary, config, health, systemd unit |
+| `cad` | `physical-cad`: the library parts are written with, measuring and drawing |
 
 ## Devices
 
@@ -137,19 +140,18 @@ later, deliberate change, not a setting someone drifts into. The server enforces
 
 ## Workers
 
-- **CAD:** `cad_build` runs the agent's build123d file in a child process with a hard 180 s limit and writes `.step`
-  and `.stl` next to it, with bounding box, volume, mass (an upper bound, solid PLA), watertightness and warnings. The
+- **CAD:** `cad_build` has `physical-cad` compile the agent's C file and run it in a child process, with a hard 180 s
+  limit, and write `.step` and `.stl` next to it, with bounding box, volume, mass (an upper bound, solid PLA), watertightness and warnings. The
   result also lists the holes and cylinders as built and what changed since the last build, because an edit that goes
   wrong usually leaves a valid solid. `cad_inspect` measures a finished STEP file and its fit to others, and `cad_look`
   draws it for the agent, in software. The tools report measurements and leave the verdict to the agent: a tool cannot
   know what the part was meant to be.
-  A design of several parts is what build123d calls an assembly: a compound of labelled, placed children. The same source
-  says how it moves and goes together, in the same named dimensions, so nothing has to be kept in step by hand. The
-  worker exports each part as it prints, all of them on one plate, and looks for collisions.
+  A design of several parts is a group of labelled, placed shapes. The same source says how it moves and goes together,
+  in the same named dimensions, so nothing has to be kept in step by hand. `physical-cad` exports each part as it prints, all of them on one plate, and looks for collisions.
 - **Slicing:** OrcaSlicer behind one trait so nothing else knows about Orca. It arranges the part on the plate itself
   (a part built at the origin would otherwise hang off the bed's corner).
 - **Simulation:** each run is a child process in its own process group, with a time limit, watched by a supervisor
-  task. Installs run in-process with rattler; the server never shells out to `pixi`, `conda` or `pip`. The details are in
+  task. Installs run in-process from lockfiles, without a solver; the server never shells out to `pixi`, `conda` or `pip`. The details are in
   [simulation.md](simulation.md).
 
 ## Choices that were considered and dropped

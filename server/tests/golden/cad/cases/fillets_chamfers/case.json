@@ -1,0 +1,40 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(30, 20, 10)\nresult -= Pos(0, 0, 3) * Box(20, 12, 10)\nresult = fillet(result.edges().filter_by(Axis.Z), 2)\nresult = chamfer(result.faces().sort_by(Axis.Z)[0].edges(), 0.8)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\",\"iso_below\"]"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(30, 20, 10)\nresult -= Pos(0, 0, 3) * Box(20, 12, 10)\nresult = fillet(result.edges().filter_by(Axis.Z), 2)\nresult = chamfer(result.faces().sort_by(Axis.Z)[0].edges(), 0.8)\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

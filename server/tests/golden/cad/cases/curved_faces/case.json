@@ -1,0 +1,50 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Pos(0, 0, 8) * Torus(12, 3)\nresult += loft([Plane.XY * Circle(9), Plane.XY.offset(8) * Rectangle(10, 10)])\nresult += Pos(30, 0, 8) * Sphere(8)\nresult += Pos(-30, 0, 0) * Rot(0, 20, 0) * Box(8, 8, 20)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\",\"top\"]"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Pos(0, 0, 8) * Torus(12, 3)\nresult += loft([Plane.XY * Circle(9), Plane.XY.offset(8) * Rectangle(10, 10)])\nresult += Pos(30, 0, 8) * Sphere(8)\nresult += Pos(-30, 0, 0) * Rot(0, 20, 0) * Box(8, 8, 20)\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "inspect1",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step",
+    "--against",
+    "{CORPUS}/phone/model/part.step"
+   ]
+  }
+ ]
+}

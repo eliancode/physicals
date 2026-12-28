@@ -5,10 +5,10 @@
 #   deploy/install.sh               do it, but do not start the service.
 #   deploy/install.sh --enable      do it, and enable and start physical-server.service now.
 #
-# Steps: a) build and install the binary, b) set up the CAD worker's Python venv, c) write the config (only if it
-# does not exist yet), d) install the systemd user unit, e) add the Claude Code ask hook to ~/.claude/settings.json,
-# f) print how to register the MCP server, g) health check when the service runs.
-# Idempotent: re-running updates the binary, unit and ask hook; it never overwrites server.toml.
+# Steps: a) build and install physical-server and physical-cad, b) write the config (only if it does not exist yet),
+# c) install the systemd user unit, d) add the Claude Code ask hook to ~/.claude/settings.json,
+# e) print how to register the MCP server, f) health check when the service runs.
+# Idempotent: re-running updates the binaries, unit and ask hook; it never overwrites server.toml.
 # The printer's access code is copied from printer.env into its own 600 file; it is never printed.
 set -euo pipefail
 
@@ -18,12 +18,12 @@ for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY=1 ;;
     --enable) ENABLE=1 ;;
-    -h|--help) sed -n '2,12{s/^# \{0,1\}//;p;}' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,11{s/^# \{0,1\}//;p;}' "$0"; exit 0 ;;
     *) echo "install.sh: unknown argument: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"   # the server workspace root (this checkout)
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"   # the server folder of this checkout
 CONF_BASE="${XDG_CONFIG_HOME:-$HOME/.config}"
 CONF_DIR="$CONF_BASE/physical-tools"
 CONFIG="$CONF_DIR/server.toml"
@@ -40,7 +40,7 @@ TODAY="$(date +%F)"
 TMP_CLEAN=""
 trap 'if [ -n "$TMP_CLEAN" ]; then rm -f "$TMP_CLEAN"; fi' EXIT
 
-step() { printf '\n[%s/8]  %s\n' "$1" "$2"; }
+step() { printf '\n[%s/7]  %s\n' "$1" "$2"; }
 say() { printf '    %s\n' "$*"; }
 die() { echo "install.sh: $*" >&2; exit 1; }
 
@@ -88,13 +88,13 @@ if [ -f "$PRINTER_ENV" ]; then
   fi
 fi
 
-# The Orca AppImage, the same choice orca.rs makes: the last OrcaSlicer*.AppImage in ~/Applications, sorted.
+# The Orca AppImage, the same choice orca.c makes: the last OrcaSlicer*.AppImage in ~/Applications, sorted.
 ORCA_BIN=""
 for img in "$ORCA_DIR"/OrcaSlicer*.AppImage; do
   if [ -f "$img" ]; then ORCA_BIN="$img"; fi
 done
 
-for tool in jq uv cargo curl systemctl git python3 flock; do
+for tool in jq make cc curl systemctl git python3 flock; do
   if ! command -v "$tool" >/dev/null 2>&1; then
     if [ "$tool" = jq ]; then die "jq is required to merge ~/.claude/settings.json (install it, e.g. pacman -S jq)"; fi
     echo "install.sh: note: $tool is not on PATH; the step that needs it will fail" >&2
@@ -109,38 +109,35 @@ if [ "$DRY" -eq 0 ]; then
   flock -n 9 || die "another install or update is running"
 fi
 
-# ---- a. binary -------------------------------------------------------------------------------------------------------
-step 1 "Build and install the server"
-say "source: $HERE (workspace root)"
+# ---- a. programs -----------------------------------------------------------------------------------------------------
+step 1 "Build and install the server and the CAD program"
+say "source: $HERE"
+BUILD_DIR="$HERE/build/release"
 if [ "$DRY" -eq 1 ]; then
-  say "[dry-run] would run: cargo build --release -p physical-server (in $HERE)"
-  say "[dry-run] would install target/release/physical-server to $BIN_DIR/physical-server (mode 755)"
+  say "[dry-run] would run: make -j $(nproc) MODE=release (in $HERE)"
+  say "[dry-run] would install build/release/physical-server and physical-cad to $BIN_DIR (mode 755)"
 else
-  (cd "$HERE" && cargo build --release -p physical-server)
-  TARGET_DIR="${CARGO_TARGET_DIR:-$HERE/target}"
+  make -C "$HERE" -j "$(nproc)" MODE=release B=build
+  # make leaves physical-cad out when it finds no OpenCASCADE.
+  [ -x "$BUILD_DIR/physical-cad" ] ||
+    die "the build made no physical-cad: install the OpenCASCADE 7.9 development files. Nothing was installed."
   echo unknown > "$DATA_DIR/installed-revision"
-  install -Dm755 "$TARGET_DIR/release/physical-server" "$BIN_DIR/physical-server"
-  say "installed $BIN_DIR/physical-server"
+  install -Dm755 "$BUILD_DIR/physical-cad" "$BIN_DIR/physical-cad"
+  install -Dm755 "$BUILD_DIR/physical-server" "$BIN_DIR/physical-server"
+  say "installed $BIN_DIR/physical-server and $BIN_DIR/physical-cad"
+fi
+if [ -d "$DATA_DIR/workers" ]; then
+  say "note: $DATA_DIR/workers is no longer used and may be deleted"
 fi
 
-# ---- b. CAD worker ---------------------------------------------------------------------------------------------------
-CAD_DIR="$DATA_DIR/workers/cad"
-step 2 "Set up the CAD worker"
-say "destination: $CAD_DIR"
-say "a copy, so the server keeps working when this checkout moves or a worktree is removed"
-say "creates $CAD_DIR/.venv (Python 3.12) with uv; safe to re-run"
-run mkdir -p "$CAD_DIR"
-run cp -r "$HERE/workers/cad/cad_build.py" "$HERE/workers/cad/pyproject.toml" "$HERE/workers/cad/setup.sh" "$HERE/workers/cad/README.md" "$CAD_DIR/"
-run "$CAD_DIR/setup.sh"
-
-# ---- c. config and access code ---------------------------------------------------------------------------------------
+# ---- b. config and access code ---------------------------------------------------------------------------------------
 # T3 Code's threads without a project work in ~/.t3/scratch.
 ROOTS="\"$HOME/Repos\""
 if [ -d "$HOME/.t3/scratch" ]; then ROOTS="$ROOTS, \"$HOME/.t3/scratch\""; fi
 render_config() {
   cat <<TOML
 # Written by deploy/install.sh on $TODAY. install.sh never overwrites this file: edit it by hand.
-# Every field is documented in crates/physical-server/src/config.rs.
+# Every field is listed in src/server/server.h of the source (struct Config).
 
 listen = "$LISTEN"
 data_dir = "$DATA_DIR"
@@ -154,10 +151,6 @@ TOML
     printf '\n[slicer]\norca_path = "%s"\n' "$ORCA_BIN"
   fi
   cat <<TOML
-
-[cad]
-python = "$CAD_DIR/.venv/bin/python"
-script = "$CAD_DIR/cad_build.py"
 
 # A record of each print, with photos if you want them. Off by default, and only ever written to this computer's disk:
 # nobody collects it. See docs/print-log.md.
@@ -181,7 +174,7 @@ TOML
   fi
 }
 
-step 3 "Configure the server"
+step 2 "Configure the server"
 say "$CONFIG"
 if [ -e "$CONFIG" ]; then
   say "exists: leaving it unchanged"
@@ -201,7 +194,7 @@ if [ "$HAS_DEVICE" -eq 0 ]; then
   say "      the config has no [[devices]] entry for the CC2 unless you add one by hand"
 fi
 
-step 4 "Store the printer access code privately"
+step 3 "Store the printer access code privately"
 say "$ACCESS_CODE_FILE (mode 600)"
 if [ "$HAS_CODE" -ne 1 ]; then
   say "no PHYSICAL_PRINTER_ACCESS_CODE in $PRINTER_ENV: skipped"
@@ -220,8 +213,8 @@ else
   say "wrote $ACCESS_CODE_FILE (mode 600)"
 fi
 
-# ---- d. systemd user unit --------------------------------------------------------------------------------------------
-step 5 "Install the systemd user service"
+# ---- c. systemd user unit --------------------------------------------------------------------------------------------
+step 4 "Install the systemd user service"
 run install -Dm755 "$HERE/deploy/physical-update" "$BIN_DIR/physical-update"
 for file in physical-update.service physical-update.timer; do
   run install -Dm644 "$HERE/deploy/$file" "$UNIT_DIR/$file"
@@ -249,7 +242,7 @@ else
   fi
 fi
 
-# ---- e. Claude Code ask hook -----------------------------------------------------------------------------------------
+# ---- d. Claude Code ask hook -----------------------------------------------------------------------------------------
 # start_print, cancel_print, printer_snapshot and export_time_lapse (the camera) always ask the person, through a PreToolUse hook that answers "ask". Not a permissions.ask
 # rule: with any `mcp__` ask rule present, T3 Code stops treating read-only MCP App tools as read-only and pops up
 # "Allow physical to run preview_data?" on every layer page of the viewer. The old rules are removed (only ours).
@@ -269,7 +262,7 @@ merge_ask_hook() {
   '
 }
 
-step 6 "Set up approval prompts in Claude Code"
+step 5 "Set up approval prompts in Claude Code"
 say "$CLAUDE_SETTINGS"
 say "hook: $HOOK_DST on $HOOK_MATCHER (PreToolUse, answers ask); removes the old mcp__physical__ ask rules"
 if [ -f "$CLAUDE_SETTINGS" ] && ! jq -e . "$CLAUDE_SETTINGS" >/dev/null 2>&1; then
@@ -311,14 +304,14 @@ else
   say "updated $CLAUDE_SETTINGS (atomic replace)"
 fi
 
-# ---- f. how to connect --------------------------------------------------------------------------------------------------
-step 7 "Connect Claude Code and T3 Code"
+# ---- e. how to connect --------------------------------------------------------------------------------------------------
+step 6 "Connect Claude Code and T3 Code"
 say "Run this command yourself to register the server:"
 say "claude mcp add --transport http --scope user physical http://127.0.0.1:7878/mcp"
 say "T3 Code runs Claude Code, so the same registration serves it. Details: docs/install.md"
 
-# ---- g. health --------------------------------------------------------------------------------------------------------
-step 8 "Check the service"
+# ---- f. health --------------------------------------------------------------------------------------------------------
+step 7 "Check the service"
 if systemctl --user is-active --quiet "$UNIT" 2>/dev/null; then
   if [ "$DRY" -eq 1 ]; then
     say "[dry-run] would run: curl -fsS http://127.0.0.1:7878/health"

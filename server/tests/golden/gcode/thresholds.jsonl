@@ -1,0 +1,103 @@
+{"limit":"triangles on one STL page","last_on_one_page":2500,"first_on_two_pages":2501,"cases":["stl_2500_triangles","stl_2501_triangles"]}
+{"limit":"STL header bytes","last_refused":83,"first_accepted":84,"cases":["stl_83_bytes","stl_84_bytes_no_triangles"]}
+{"limit":"fits_bed: min x of the part on cc2","last_accepted":"-0.5","first_refused":"-0.5000000000000001","cases":["limit_bed_cc2_min_x_last","limit_bed_cc2_min_x_first_refused"]}
+{"limit":"fits_bed: min y of the part on cc2","last_accepted":"-0.5","first_refused":"-0.5000000000000001","cases":["limit_bed_cc2_min_y_last","limit_bed_cc2_min_y_first_refused"]}
+{"limit":"fits_bed: max x of the part on cc2","last_accepted":"256.5","first_refused":"256.50000000000006","cases":["limit_bed_cc2_max_x_last","limit_bed_cc2_max_x_first_refused"]}
+{"limit":"fits_bed: max y of the part on cc2","last_accepted":"256.5","first_refused":"256.50000000000006","cases":["limit_bed_cc2_max_y_last","limit_bed_cc2_max_y_first_refused"]}
+{"limit":"fits_bed: min x of the part on centre_origin","last_accepted":"-110.5","first_refused":"-110.50000000000001","cases":["limit_bed_centre_origin_min_x_last","limit_bed_centre_origin_min_x_first_refused"]}
+{"limit":"fits_bed: min y of the part on centre_origin","last_accepted":"-110.5","first_refused":"-110.50000000000001","cases":["limit_bed_centre_origin_min_y_last","limit_bed_centre_origin_min_y_first_refused"]}
+{"limit":"fits_bed: max x of the part on centre_origin","last_accepted":"110.5","first_refused":"110.50000000000001","cases":["limit_bed_centre_origin_max_x_last","limit_bed_centre_origin_max_x_first_refused"]}
+{"limit":"fits_bed: max y of the part on centre_origin","last_accepted":"110.5","first_refused":"110.50000000000001","cases":["limit_bed_centre_origin_max_y_last","limit_bed_centre_origin_max_y_first_refused"]}
+{"limit":"fits_height: highest Z, build height 256","last_accepted":"256.01","first_refused":"256.01000000000005","cases":["limit_height_h256_last","limit_height_h256_first_refused"]}
+{"limit":"fits_height: highest Z, build height 3","last_accepted":"3.01","first_refused":"3.0100000000000002","cases":["limit_height_h3_last","limit_height_h3_first_refused"]}
+{"limit":"fits_height: highest Z, build height 220.3","last_accepted":"220.3100030517578","first_refused":"220.31000305175783","cases":["limit_height_h220_3_last","limit_height_h220_3_first_refused"]}
+{"limit":"first_layer: lowest first-layer Z (0.08)","last_accepted":"0.08","first_refused":"0.07999999999999999","cases":["limit_first_layer_low_last","limit_first_layer_low_first_refused"]}
+{"limit":"first_layer: highest first-layer Z, nozzle 0.2 (0.85 x, nozzle at least 0.1)","last_accepted":"0.1700000025331974","first_refused":"0.17000000253319741","cases":["limit_first_layer_high_n0.2_last","limit_first_layer_high_n0.2_first_refused"]}
+{"limit":"first_layer: highest first-layer Z, nozzle 0.4 (0.85 x, nozzle at least 0.1)","last_accepted":"0.3400000050663948","first_refused":"0.34000000506639483","cases":["limit_first_layer_high_n0.4_last","limit_first_layer_high_n0.4_first_refused"]}
+{"limit":"first_layer: highest first-layer Z, nozzle 0.6 (0.85 x, nozzle at least 0.1)","last_accepted":"0.5100000202655792","first_refused":"0.5100000202655793","cases":["limit_first_layer_high_n0.6_last","limit_first_layer_high_n0.6_first_refused"]}
+{"limit":"first_layer: highest first-layer Z, nozzle 0.8 (0.85 x, nozzle at least 0.1)","last_accepted":"0.6800000101327895","first_refused":"0.6800000101327897","cases":["limit_first_layer_high_n0.8_last","limit_first_layer_high_n0.8_first_refused"]}
+{"limit":"first_layer: highest first-layer Z, nozzle 0.1 (0.85 x, nozzle at least 0.1)","last_accepted":"0.0850000012665987","first_refused":"0.08500000126659871","cases":["limit_first_layer_high_n0.1_last","limit_first_layer_high_n0.1_first_refused"]}
+{"limit":"first_layer: highest first-layer Z, nozzle 0.05 (0.85 x, nozzle at least 0.1)","last_accepted":"0.085","first_refused":"0.08500000000000002","cases":["limit_first_layer_high_n0.05_last","limit_first_layer_high_n0.05_first_refused"]}
+{"limit":"first_layer: highest first-layer Z, nozzle 0 (0.85 x, nozzle at least 0.1)","last_accepted":"0.085","first_refused":"0.08500000000000002","cases":["limit_first_layer_high_n0_last","limit_first_layer_high_n0_first_refused"]}
+{"limit":"first_layer: fastest F (mm/min) on layer 1 (110 mm/s)","last_accepted":"6600","first_refused":"6600.000000000001","cases":["limit_first_layer_feed_last","limit_first_layer_feed_first_refused"]}
+{"limit":"nozzle_temp: nozzle_low of PLA","last_accepted":"190","first_refused":"189.99999999999997","cases":["limit_pla_nozzle_low_last","limit_pla_nozzle_low_first_refused"]}
+{"limit":"nozzle_temp: nozzle_high of PLA","last_accepted":"240","first_refused":"240.00000000000003","cases":["limit_pla_nozzle_high_last","limit_pla_nozzle_high_first_refused"]}
+{"limit":"bed_temp: bed_low of PLA","last_accepted":"25","first_refused":"24.999999999999996","cases":["limit_pla_bed_low_last","limit_pla_bed_low_first_refused"]}
+{"limit":"bed_temp: bed_high of PLA","last_accepted":"70","first_refused":"70.00000000000001","cases":["limit_pla_bed_high_last","limit_pla_bed_high_first_refused"]}
+{"limit":"nozzle_temp: nozzle_low of PETG","last_accepted":"220","first_refused":"219.99999999999997","cases":["limit_petg_nozzle_low_last","limit_petg_nozzle_low_first_refused"]}
+{"limit":"nozzle_temp: nozzle_high of PETG","last_accepted":"270","first_refused":"270.00000000000006","cases":["limit_petg_nozzle_high_last","limit_petg_nozzle_high_first_refused"]}
+{"limit":"bed_temp: bed_low of PETG","last_accepted":"55","first_refused":"54.99999999999999","cases":["limit_petg_bed_low_last","limit_petg_bed_low_first_refused"]}
+{"limit":"bed_temp: bed_high of PETG","last_accepted":"90","first_refused":"90.00000000000001","cases":["limit_petg_bed_high_last","limit_petg_bed_high_first_refused"]}
+{"limit":"nozzle_temp: nozzle_low of ABS","last_accepted":"240","first_refused":"239.99999999999997","cases":["limit_abs_nozzle_low_last","limit_abs_nozzle_low_first_refused"]}
+{"limit":"nozzle_temp: nozzle_high of ABS","last_accepted":"280","first_refused":"280.00000000000006","cases":["limit_abs_nozzle_high_last","limit_abs_nozzle_high_first_refused"]}
+{"limit":"bed_temp: bed_low of ABS","last_accepted":"80","first_refused":"79.99999999999999","cases":["limit_abs_bed_low_last","limit_abs_bed_low_first_refused"]}
+{"limit":"bed_temp: bed_high of ABS","last_accepted":"110","first_refused":"110.00000000000001","cases":["limit_abs_bed_high_last","limit_abs_bed_high_first_refused"]}
+{"limit":"nozzle_temp: nozzle_low of ASA","last_accepted":"240","first_refused":"239.99999999999997","cases":["limit_asa_nozzle_low_last","limit_asa_nozzle_low_first_refused"]}
+{"limit":"nozzle_temp: nozzle_high of ASA","last_accepted":"280","first_refused":"280.00000000000006","cases":["limit_asa_nozzle_high_last","limit_asa_nozzle_high_first_refused"]}
+{"limit":"bed_temp: bed_low of ASA","last_accepted":"80","first_refused":"79.99999999999999","cases":["limit_asa_bed_low_last","limit_asa_bed_low_first_refused"]}
+{"limit":"bed_temp: bed_high of ASA","last_accepted":"110","first_refused":"110.00000000000001","cases":["limit_asa_bed_high_last","limit_asa_bed_high_first_refused"]}
+{"limit":"nozzle_temp: nozzle_low of TPU","last_accepted":"200","first_refused":"199.99999999999997","cases":["limit_tpu_nozzle_low_last","limit_tpu_nozzle_low_first_refused"]}
+{"limit":"nozzle_temp: nozzle_high of TPU","last_accepted":"250","first_refused":"250.00000000000003","cases":["limit_tpu_nozzle_high_last","limit_tpu_nozzle_high_first_refused"]}
+{"limit":"bed_temp: bed_low of TPU","last_accepted":"25","first_refused":"24.999999999999996","cases":["limit_tpu_bed_low_last","limit_tpu_bed_low_first_refused"]}
+{"limit":"bed_temp: bed_high of TPU","last_accepted":"65","first_refused":"65.00000000000001","cases":["limit_tpu_bed_high_last","limit_tpu_bed_high_first_refused"]}
+{"limit":"nozzle_temp: nozzle_low of PLA-CF","last_accepted":"190","first_refused":"189.99999999999997","cases":["limit_pla-cf_nozzle_low_last","limit_pla-cf_nozzle_low_first_refused"]}
+{"limit":"nozzle_temp: nozzle_high of PLA-CF","last_accepted":"240","first_refused":"240.00000000000003","cases":["limit_pla-cf_nozzle_high_last","limit_pla-cf_nozzle_high_first_refused"]}
+{"limit":"bed_temp: bed_low of PLA-CF","last_accepted":"35","first_refused":"34.99999999999999","cases":["limit_pla-cf_bed_low_last","limit_pla-cf_bed_low_first_refused"]}
+{"limit":"bed_temp: bed_high of PLA-CF","last_accepted":"75","first_refused":"75.00000000000001","cases":["limit_pla-cf_bed_high_last","limit_pla-cf_bed_high_first_refused"]}
+{"limit":"nozzle_temp: nozzle_low of PETG-CF","last_accepted":"230","first_refused":"229.99999999999997","cases":["limit_petg-cf_nozzle_low_last","limit_petg-cf_nozzle_low_first_refused"]}
+{"limit":"nozzle_temp: nozzle_high of PETG-CF","last_accepted":"280","first_refused":"280.00000000000006","cases":["limit_petg-cf_nozzle_high_last","limit_petg-cf_nozzle_high_first_refused"]}
+{"limit":"bed_temp: bed_low of PETG-CF","last_accepted":"55","first_refused":"54.99999999999999","cases":["limit_petg-cf_bed_low_last","limit_petg-cf_bed_low_first_refused"]}
+{"limit":"bed_temp: bed_high of PETG-CF","last_accepted":"90","first_refused":"90.00000000000001","cases":["limit_petg-cf_bed_high_last","limit_petg-cf_bed_high_first_refused"]}
+{"limit":"nozzle_temp: nozzle_low of PA-CF","last_accepted":"260","first_refused":"259.99999999999994","cases":["limit_pa-cf_nozzle_low_last","limit_pa-cf_nozzle_low_first_refused"]}
+{"limit":"nozzle_temp: nozzle_high of PA-CF","last_accepted":"300","first_refused":"300.00000000000006","cases":["limit_pa-cf_nozzle_high_last","limit_pa-cf_nozzle_high_first_refused"]}
+{"limit":"bed_temp: bed_low of PA-CF","last_accepted":"60","first_refused":"59.99999999999999","cases":["limit_pa-cf_bed_low_last","limit_pa-cf_bed_low_first_refused"]}
+{"limit":"bed_temp: bed_high of PA-CF","last_accepted":"110","first_refused":"110.00000000000001","cases":["limit_pa-cf_bed_high_last","limit_pa-cf_bed_high_first_refused"]}
+{"limit":"nozzle_temp: highest M104 set during the print (PLA)","last_accepted":"240","first_refused":"240.00000000000003","cases":["limit_spike_high_last","limit_spike_high_first_refused"]}
+{"limit":"nozzle_temp: lowest M104 set during the print (PLA)","last_accepted":"190","first_refused":"189.99999999999997","cases":["limit_spike_low_last","limit_spike_low_first_refused"]}
+{"limit":"nozzle_temp: temperatures less than 0.5 apart are shown as one number","last_accepted":"210.49999999999997","first_refused":"210.5","cases":["limit_shown_as_range_last","limit_shown_as_range_first_refused"]}
+{"limit":"bed_temp: highest M140 set during the print (PLA)","last_accepted":"70","first_refused":"70.00000000000001","cases":["limit_bed_spike_high_last","limit_bed_spike_high_first_refused"]}
+{"limit":"bed_temp: temperatures less than 0.5 apart are shown as one number","last_accepted":"60.49999999999999","first_refused":"60.5","cases":["limit_bed_shown_as_range_last","limit_bed_shown_as_range_first_refused"]}
+{"limit":"waits_for_heat: lowest nozzle target at first extrusion (170)","last_accepted":"170","first_refused":"169.99999999999997","cases":["limit_extrude_min_last","limit_extrude_min_first_refused"]}
+{"limit":"waits_for_heat: lowest M109 wait for a 210 target (target - 5)","last_accepted":"205","first_refused":"204.99999999999997","cases":["limit_nozzle_wait_slack_last","limit_nozzle_wait_slack_first_refused"]}
+{"limit":"waits_for_heat: lowest M190 wait for a 60 target (target - 2)","last_accepted":"58","first_refused":"57.99999999999999","cases":["limit_bed_wait_slack_last","limit_bed_wait_slack_first_refused"]}
+{"limit":"waits_for_heat: highest bed target that needs no M190 (0)","last_accepted":"0","first_refused":"0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005","cases":["limit_bed_off_last","limit_bed_off_first_refused"]}
+{"limit":"cooling_fan: highest M106 S for ABS (0.9 x 255)","last_accepted":"229.5","first_refused":"229.50000000000003","cases":["limit_fan_max_abs_last","limit_fan_max_abs_first_refused"]}
+{"limit":"cooling_fan: highest M106 S for ASA (0.9 x 255)","last_accepted":"229.5","first_refused":"229.50000000000003","cases":["limit_fan_max_asa_last","limit_fan_max_asa_first_refused"]}
+{"limit":"cooling_fan: highest M106 S for PA-CF (0.9 x 255)","last_accepted":"229.5","first_refused":"229.50000000000003","cases":["limit_fan_max_pa-cf_last","limit_fan_max_pa-cf_first_refused"]}
+{"limit":"cooling_fan: cooled layers out of 1 (90 %)","last_accepted":1,"first_refused":0,"cases":["fan_1_of_1","fan_0_of_1"]}
+{"limit":"cooling_fan: cooled layers out of 2 (90 %)","last_accepted":2,"first_refused":1,"cases":["fan_2_of_2","fan_1_of_2"]}
+{"limit":"cooling_fan: cooled layers out of 9 (90 %)","last_accepted":9,"first_refused":8,"cases":["fan_9_of_9","fan_8_of_9"]}
+{"limit":"cooling_fan: cooled layers out of 10 (90 %)","last_accepted":9,"first_refused":8,"cases":["fan_9_of_10","fan_8_of_10"]}
+{"limit":"cooling_fan: cooled layers out of 11 (90 %)","last_accepted":10,"first_refused":9,"cases":["fan_10_of_11","fan_9_of_11"]}
+{"limit":"cooling_fan: cooled layers out of 20 (90 %)","last_accepted":18,"first_refused":17,"cases":["fan_18_of_20","fan_17_of_20"]}
+{"limit":"cooling_fan: cooled layers out of 30 (90 %)","last_accepted":27,"first_refused":26,"cases":["fan_27_of_30","fan_26_of_30"]}
+{"limit":"no_skipped_layers: biggest step, 1.6 x typical + 0.01 and 0.8 x nozzle + 0.01 (typical 0.2)","last_accepted":"0.3300000000000001","first_refused":"0.3300000000000002","cases":["limit_step_thin_last","limit_step_thin_first_refused"]}
+{"limit":"no_skipped_layers: biggest step, 1.6 x typical + 0.01 (typical 0.1)","last_accepted":"0.1700000000000001","first_refused":"0.17000000000000012","cases":["limit_step_1_6_last","limit_step_1_6_first_refused"]}
+{"limit":"no_skipped_layers: biggest step, 0.8 x nozzle + 0.01 (typical 0.25, nozzle 0.4)","last_accepted":"0.3300000047683716","first_refused":"0.33000000476837166","cases":["limit_step_nozzle_cap_last","limit_step_nozzle_cap_first_refused"]}
+{"limit":"no_skipped_layers: biggest step, typical + 0.01 (typical 0.4, nozzle 0.4)","last_accepted":"0.41","first_refused":"0.41000000000000003","cases":["limit_step_floor_last","limit_step_floor_first_refused"]}
+{"limit":"a move is a new layer when Z differs by more than 1e-4 (upwards)","last_accepted":"0.0001000000000000445","first_refused":"0.00010000000000004448","cases":["limit_layer_new_up_last","limit_layer_new_up_first_refused"]}
+{"limit":"a move is a new layer when Z differs by more than 1e-4 (downwards)","last_accepted":"-0.0001000000000000445","first_refused":"-0.00010000000000004448","cases":["limit_layer_new_down_last","limit_layer_new_down_first_refused"]}
+{"limit":"no_skipped_layers: biggest climb within one turn of a spiral","last_accepted":"0.13000000000000003","first_refused":"0.13000000000000006","cases":["limit_spiral_climb_last","limit_spiral_climb_first_refused"]}
+{"limit":"plausible_extrusion: E on a 20 mm move 0.2 high, median line not too thin for nozzle 0.4","last_accepted":"0.4656418975846072","first_refused":"0.46564189758460717","cases":["limit_width_thin_n0.4_last","limit_width_thin_n0.4_first_refused"]}
+{"limit":"plausible_extrusion: E on a 20 mm move 0.2 high, median line not too wide for nozzle 0.4","last_accepted":"1.4634459638373372","first_refused":"1.4634459638373374","cases":["limit_width_wide_n0.4_last","limit_width_wide_n0.4_first_refused"]}
+{"limit":"plausible_extrusion: E on a 20 mm move 0.2 high, median line not too thin for nozzle 0.2","last_accepted":"0.2328209487923036","first_refused":"0.23282094879230358","cases":["limit_width_thin_n0.2_last","limit_width_thin_n0.2_first_refused"]}
+{"limit":"plausible_extrusion: E on a 20 mm move 0.2 high, median line not too wide for nozzle 0.2","last_accepted":"0.7317229819186686","first_refused":"0.7317229819186687","cases":["limit_width_wide_n0.2_last","limit_width_wide_n0.2_first_refused"]}
+{"limit":"plausible_extrusion: E on a 20 mm move 0.2 high, median line not too thin for nozzle 0.8","last_accepted":"0.9312837951692144","first_refused":"0.9312837951692143","cases":["limit_width_thin_n0.8_last","limit_width_thin_n0.8_first_refused"]}
+{"limit":"plausible_extrusion: E on a 20 mm move 0.2 high, median line not too wide for nozzle 0.8","last_accepted":"2.9268919276746743","first_refused":"2.9268919276746748","cases":["limit_width_wide_n0.8_last","limit_width_wide_n0.8_first_refused"]}
+{"limit":"plausible_extrusion: moves over 4 nozzle widths out of 20 (5 %)","last_accepted":1,"first_refused":2,"cases":["fat_1_of_20","fat_2_of_20"]}
+{"limit":"plausible_extrusion: moves over 4 nozzle widths out of 40 (5 %)","last_accepted":2,"first_refused":3,"cases":["fat_2_of_40","fat_3_of_40"]}
+{"limit":"plausible_extrusion: E of a 20 mm move not counted as over 4 nozzle widths (2 of 20 moves)","last_accepted":"2.660810843340613","first_refused":"2.6608108433406135","cases":["limit_fat_width_last","limit_fat_width_first_refused"]}
+{"limit":"plausible_extrusion: longest retraction (10 mm)","last_accepted":"10","first_refused":"10.000000000000002","cases":["limit_retraction_last","limit_retraction_first_refused"]}
+{"limit":"plausible_extrusion: longest extrusion with no XY movement (5 mm)","last_accepted":"5","first_refused":"5.000000000000001","cases":["limit_blob_last","limit_blob_first_refused"]}
+{"limit":"plausible_extrusion: X after 100 that counts as moving, not a blob (path 1e-4)","last_accepted":"100.0001","first_refused":"100.00009999999999","cases":["limit_blob_path_last","limit_blob_path_first_refused"]}
+{"limit":"plausible_extrusion: X after 100 where a move is still too short to judge its width (1 mm)","last_accepted":"101","first_refused":"101.00000000000001","cases":["limit_width_min_path_last","limit_width_min_path_first_refused"]}
+{"limit":"the largest E that is not extrusion (1e-9)","last_accepted":"0.000000001","first_refused":"0.0000000010000000000000003","cases":["limit_extrudes_last","limit_extrudes_first_refused"]}
+{"limit":"the smallest E that is not a retraction (-1e-9)","last_accepted":"-0.000000001","first_refused":"-0.0000000010000000000000003","cases":["limit_retracts_last","limit_retracts_first_refused"]}
+{"limit":"plausible_extrusion: line widths kept for the median","last_counted":500000,"first_ignored":500001,"cases":["widths_cap_500000th_is_normal","widths_cap_500001st_ignored"]}
+{"limit":"report: smallest filament_diameter believed (1.0)","last_accepted":"1","first_refused":"0.9999999999999999","cases":["limit_diameter_low_last","limit_diameter_low_first_refused"]}
+{"limit":"report: largest filament_diameter believed (3.5)","last_accepted":"3.5","first_refused":"3.5000000000000004","cases":["limit_diameter_high_last","limit_diameter_high_first_refused"]}
+{"limit":"preview: smallest X step from the kept point that is kept (0.3 mm)","last_accepted":"0.3","first_refused":"0.29999999999999993","cases":["limit_preview_gap_last","limit_preview_gap_first_refused"]}
+{"limit":"preview: largest X change that is not a movement (1e-9)","last_accepted":"0.000000001","first_refused":"0.0000000010000000000000003","cases":["limit_preview_moves_last","limit_preview_moves_first_refused"]}
+{"limit":"preview: largest E that draws travel, not extrusion (0)","last_accepted":"0.00000000000000011102230246251565","first_refused":"0.00000000000000011102230246251568","cases":["limit_preview_extrudes_last","limit_preview_extrudes_first_refused"]}
+{"limit":"preview without layer comments: Z difference that is the same layer (< 1e-6)","last_accepted":"0.20000099999999998","first_refused":"0.200001","cases":["limit_preview_same_z_last","limit_preview_same_z_first_refused"]}
+{"limit":"preview: sum of (layer JSON bytes + 1) on one page","last_accepted":180000,"first_on_next_page":180001,"cases":["page_budget_180000","page_budget_180001"]}

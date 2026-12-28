@@ -1,0 +1,40 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(60, 40, 30)\ntilt = Rot(0, 35, 0)\nresult -= Pos(-15, 0, 15) * tilt * Cylinder(3, 24)\nresult -= Pos(12, 0, -15) * tilt * Cylinder(2.5, 20)\nstep = Cylinder(2, 30) + Pos(0, 0, 12) * Cylinder(4, 6)\nresult -= Pos(8, 12, 9) * Rot(30, 0, 0) * step\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\",\"x=-15\"]"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(60, 40, 30)\ntilt = Rot(0, 35, 0)\nresult -= Pos(-15, 0, 15) * tilt * Cylinder(3, 24)\nresult -= Pos(12, 0, -15) * tilt * Cylinder(2.5, 20)\nstep = Cylinder(2, 30) + Pos(0, 0, 12) * Cylinder(4, 6)\nresult -= Pos(8, 12, 9) * Rot(30, 0, 0) * step\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

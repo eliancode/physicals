@@ -1,0 +1,300 @@
+[
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "one write, with length",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "without length",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "one byte at a time",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": "each byte on its own: 485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff",
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "one byte at a time, without length",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": "each byte on its own: 485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff",
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "split inside the start marker",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0aff",
+      "d8",
+      "ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "split inside the length header",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e677468",
+      "3a2031300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "split inside the end marker",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb00040102ff",
+      "d90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "lower case and no space",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a636f6e74656e742d6c656e6774683a31300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "length of a part wins over one before",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d4c656e6774683a2039393939390d0a0d0a2d2d6672616d650d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb00040102ffd9"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera frame is not a complete JPEG"
+    },
+    "case": "only the response has a length",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d4c656e6774683a20340d0a0d0affd8ffdb00040102ffd9"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera frame is not a complete JPEG"
+    },
+    "case": "length too short",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a20380d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera stream ended before a whole frame arrived"
+    },
+    "case": "length too long, then close",
+    "timeout_ms": 2000,
+    "server_closes": true,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a203530300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "unreachable",
+      "text": "device unreachable: camera at 127.0.0.1:{CAMERA_PORT}: no frame arrived in time"
+    },
+    "case": "length too long, stays open",
+    "timeout_ms": 500,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a203530300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "unparsable length falls back to the end marker",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2074656e0d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera stream ended before a whole frame arrived"
+    },
+    "case": "length over 4 MiB",
+    "timeout_ms": 2000,
+    "server_closes": true,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a20343139343330350d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffe1ffd90506ffd9",
+    "case": "end marker inside the data, with length",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffe1ffd90506ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffe1ffd9",
+    "case": "end marker inside the data, without length",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ffe1ffd90506ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera stream ended before a whole frame arrived"
+    },
+    "case": "cut mid frame",
+    "timeout_ms": 2000,
+    "server_closes": true,
+    "segments_hex": [
+      "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera port did not answer with HTTP"
+    },
+    "case": "not HTTP",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "5353482d322e302d4f70656e5353485f392e300d0a"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera stream ended before a whole frame arrived"
+    },
+    "case": "not HTTP, shorter than 12 bytes",
+    "timeout_ms": 2000,
+    "server_closes": true,
+    "segments_hex": [
+      "6e6f70650d0a"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "frame_hex": "ffd8ffdb00040102ffd9",
+    "case": "no HTTP header, under 12 bytes, a frame",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": [
+      "ffd8ffdb00040102ffd9"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera stream ended before a whole frame arrived"
+    },
+    "case": "HTTP error without image",
+    "timeout_ms": 2000,
+    "server_closes": true,
+    "segments_hex": [
+      "485454502f312e3120343034204e6f7420466f756e640d0a436f6e74656e742d4c656e6774683a20300d0a0d0a"
+    ],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera stream ended before a whole frame arrived"
+    },
+    "case": "closed at once",
+    "timeout_ms": 2000,
+    "server_closes": true,
+    "segments_hex": [],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "unreachable",
+      "text": "device unreachable: camera at 127.0.0.1:{CAMERA_PORT}: no frame arrived in time"
+    },
+    "case": "silent (timeout 500 ms)",
+    "timeout_ms": 500,
+    "server_closes": false,
+    "segments_hex": [],
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera did not send an image"
+    },
+    "case": "17000 bytes without an image",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": "generated: \"HTTP/1.1 200 OK\\r\\n\\r\\n\" padded with 'x' to 17000 bytes",
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "other",
+      "text": "device error: the camera sent more than a frame without ending it"
+    },
+    "case": "more than 4 MiB + 16 KiB without an end",
+    "timeout_ms": 2000,
+    "server_closes": false,
+    "segments_hex": "generated: the part header without a length, FF D8 FF, then 4227072 bytes of 0x11",
+    "request_text": "GET /?action=snapshot HTTP/1.0\r\nHost: 127.0.0.1\r\nAccept: image/jpeg\r\nConnection: close\r\n\r\n"
+  },
+  {
+    "error": {
+      "kind": "unreachable",
+      "text": "device unreachable: camera at 127.0.0.1:{CAMERA_PORT}: connection refused"
+    },
+    "case": "closed port"
+  }
+]

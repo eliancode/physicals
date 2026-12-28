@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<VTKFile type="Collection" version="0.1">
+<Collection>
+<Block><DataSet timestep="2" file="b.vtu"/></Block><DataSet timestep="1" file="a.vtu"/>
+</Collection>
+</VTKFile>

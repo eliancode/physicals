@@ -1,0 +1,18 @@
+{
+ "parts/slab.stl": {
+  "triangles": 12,
+  "min": [
+   -75.0,
+   -75.0,
+   -1.5
+  ],
+  "max": [
+   75.0,
+   75.0,
+   1.5
+  ],
+  "volume_mm3": 67500.0,
+  "watertight": true,
+  "sha256": "a53e0c4ac2b4559659ad4da46bade3eb91b0ba8b1f0bafe30636a2436b5d7134"
+ }
+}

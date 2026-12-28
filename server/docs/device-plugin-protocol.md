@@ -1,6 +1,6 @@
 # Device plugin protocol (version 1)
 
-A **plugin** adds a printer the server does not ship a driver for, without forking the server. It is an executable the server runs as a child process and talks to over **stdin and stdout, one JSON object per line** (UTF-8, `\n`-terminated). The server speaks first; the plugin answers. Code: `crates/physical-device/src/plugin/`; a working example is `crates/physical-device/examples/mock_printer_plugin.rs`.
+A **plugin** adds a printer the server does not ship a driver for, without forking the server. It is an executable the server runs as a child process and talks to over **stdin and stdout, one JSON object per line** (UTF-8, `\n`-terminated). The server speaks first; the plugin answers. Code: `src/device/plugin.c`; a working example is `tests/golden/device/plugin.py` (mode `mock`).
 
 ## Wiring it in
 
@@ -163,10 +163,11 @@ No parameters. Answer `ok` once the printer has accepted the command, or `refuse
 
 ## Try the example
 
+From `server/` (the first argument is a log file the example writes):
+
 ```text
-cargo build -p physical-device --example mock_printer_plugin
 printf '%s\n' '{"id":1,"method":"info","params":{"config":{}}}' '{"id":2,"method":"status","params":{}}' \
-  | target/debug/examples/mock_printer_plugin
+  | python3 tests/golden/device/plugin.py /tmp/plugin.log mock
 ```
 
-Writing a plugin in another language only needs a line reader and a JSON library. The example is about 150 lines of Rust; the structure is: read a line, parse, switch on `method`, write one response line, flush.
+Writing a plugin only needs a line reader and a JSON library, in any language. The structure is: read a line, parse, switch on `method`, write one response line, flush.

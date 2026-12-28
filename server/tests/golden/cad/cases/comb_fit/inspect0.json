@@ -1,0 +1,296 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    80.0,
+    30.0,
+    9.0
+   ],
+   "size": [
+    80.0,
+    30.0,
+    9.0
+   ]
+  },
+  "volume_mm3": 12240.0,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=1 faces -X, 180 mm2",
+    "x=3 faces +X, 180 mm2",
+    "x=6.5 faces -X, 180 mm2",
+    "x=8.5 faces +X, 180 mm2",
+    "x=12 faces -X, 180 mm2",
+    "x=14 faces +X, 180 mm2",
+    "x=17.5 faces -X, 180 mm2",
+    "x=19.5 faces +X, 180 mm2",
+    "x=23 faces -X, 180 mm2",
+    "x=25 faces +X, 180 mm2",
+    "x=28.5 faces -X, 180 mm2",
+    "x=30.5 faces +X, 180 mm2",
+    "x=34 faces -X, 180 mm2",
+    "x=36 faces +X, 180 mm2",
+    "and 16 smaller"
+   ],
+   "y": [
+    "y=0 faces -Y, 408 mm2",
+    "y=30 faces +Y, 408 mm2"
+   ],
+   "z": [
+    "z=0 faces -Z, 2400 mm2",
+    "z=3 faces +Z, 1560 mm2",
+    "z=9 faces +Z, 840 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 2400.0,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 2.0,
+     "at": [
+      35.0,
+      28.12,
+      3.38
+     ]
+    },
+    {
+     "mm": 2.0,
+     "at": [
+      40.5,
+      28.12,
+      3.38
+     ]
+    },
+    {
+     "mm": 2.0,
+     "at": [
+      46.0,
+      28.12,
+      3.38
+     ]
+    },
+    {
+     "mm": 2.0,
+     "at": [
+      51.5,
+      28.12,
+      3.38
+     ]
+    }
+   ]
+  },
+  "fit": [
+   {
+    "file": "{CORPUS}/comb_other/model/part.step",
+    "overlap_mm3": 0,
+    "gaps": [
+     {
+      "face": "flat z=3.2 facing -Z",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=0.8 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=6.3 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=3.2 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=11.8 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=8.7 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=17.3 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=14.2 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=22.8 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=19.7 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=28.3 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=25.2 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=33.8 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=30.7 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=39.3 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=36.2 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=44.8 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=41.7 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=50.3 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=47.2 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=55.8 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=52.7 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=61.3 facing +X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=58.2 facing -X",
+      "gap_mm": [
+       0.2,
+       0.2
+      ],
+      "covered": "100%"
+     }
+    ],
+    "more_gaps": 19
+   }
+  ]
+ }
+}

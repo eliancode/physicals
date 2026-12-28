@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<VTKFile type="PolyData" version="1.0" byte_order="LittleEndian" header_type="UInt32">
+<PolyData>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="binary">YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAPA/AAAAAAAA8D8AAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAAAAAA==</DataArray>
+</Points>
+<Lines>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="binary">EAAAAAAAAAAAAAAAAQAAAAAAAAA=</DataArray>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="binary">CAAAAAIAAAAAAAAA</DataArray>
+</Lines>
+<Polys>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="binary">MAAAAAAAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAAAAAAAA==</DataArray>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="binary">EAAAAAMAAAAAAAAABgAAAAAAAAA=</DataArray>
+</Polys>
+<PointData>
+<DataArray type="Float32" Name="p" NumberOfComponents="1" format="binary">EAAAAAAAgD4AAAA/AABAPwAAgD8=</DataArray>
+</PointData>
+<CellData>
+<DataArray type="Int32" Name="id" NumberOfComponents="1" format="binary">DAAAAAoAAAAUAAAAHgAAAA==</DataArray>
+</CellData>
+</Piece>
+</PolyData>
+</VTKFile>

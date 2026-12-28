@@ -11,15 +11,19 @@ Type=simple
 ExecStart=%h/.local/bin/physical-server run
 Restart=on-failure
 RestartSec=5
+# Stopping waits until a print start that is being sent has an answer from the printer (at most 5 minutes).
+TimeoutStopSec=330
 # Structured logs for the journal (one JSON object per line).
 Environment=PHYSICAL_LOG_JSON=1
 
 # Hardening. The server runs as the user, but its file access is narrowed to what it needs:
-#  - it reads the home directory (config, the CAD worker, the Orca AppImage) but writes only where listed below;
+#  - it reads the home directory (config, physical-cad, the Orca AppImage) but writes only where listed below;
 #  - it writes .step/.stl/.gcode files into the agents' project folders (by default ~/Repos, and ~/.t3/scratch for T3 Code's
 #    threads without a project), so those are writable. A "-" prefix means the path may be absent (no failure at start-up). Other roots are opened
 #    by `physical-server allow-roots`, which writes physical-server.service.d/roots.conf.
 #  - the data directory holds the event log, blobs and slicer work directories.
+#  - physical-cad compiles a part with `cc` into the private /tmp, loads it with dlopen and runs it in a child process.
+#    So nothing here may forbid that: no MemoryDenyWriteExecute, no NoExecPaths on /tmp.
 #  - OrcaSlicer keeps its settings under ~/.config/OrcaSlicer; allowed if it exists.
 NoNewPrivileges=yes
 PrivateTmp=yes

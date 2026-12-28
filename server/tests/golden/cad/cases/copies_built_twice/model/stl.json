@@ -1,0 +1,34 @@
+{
+ "part-plate.stl": {
+  "triangles": 1500,
+  "min": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max": [
+   24.0,
+   3.9988,
+   10.0
+  ],
+  "volume_mm3": 376.835,
+  "watertight": true,
+  "sha256": "89e9d7c7852f37a45c746bb0e70fdda19ed79e98b14a3d073bb9e16b70e7de58"
+ },
+ "parts/peg.stl": {
+  "triangles": 500,
+  "min": [
+   -2.0,
+   -1.9994,
+   -5.0
+  ],
+  "max": [
+   2.0,
+   1.9994,
+   5.0
+  ],
+  "volume_mm3": 125.612,
+  "watertight": true,
+  "sha256": "a5000264de30d8886be8fcf1891ec1649904fa1fae12875d28891e7484f997c7"
+ }
+}

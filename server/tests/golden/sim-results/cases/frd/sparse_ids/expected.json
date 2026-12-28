@@ -1,0 +1,1 @@
+{"dataset":{"points":[[0.0,0.0,0.0],[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"cell_types":[10],"cell_offsets":[0,4],"connectivity":[3,0,2,1],"polyhedra":{},"steps":[{"time":1.0,"point_data":[{"name":"DISP","components":3,"values":[1.0,0.0,0.0,"NaN","NaN","NaN",3.0,0.0,0.0,"NaN","NaN","NaN"]}],"cell_data":[]}]}}

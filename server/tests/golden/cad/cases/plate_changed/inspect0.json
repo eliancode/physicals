@@ -1,0 +1,145 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -30.0,
+    -20.0,
+    0.0
+   ],
+   "max": [
+    30.0,
+    20.0,
+    11.0
+   ],
+   "size": [
+    60.0,
+    40.0,
+    11.0
+   ]
+  },
+  "volume_mm3": 14313.42,
+  "valid": true,
+  "holes": [
+   "4 x 3.4 mm through, 6 long: H1 x=-20 y=-10 z=0..6; H2 x=-20 y=10 z=0..6; H3 x=20 y=-10 z=0..6; H4 x=21 y=10 z=0..6",
+   "8 mm blind, opens +Z, 0.2 long: H5 x=0 y=0 z=5.8..6"
+  ],
+  "cylinders": [
+   "6 mm, 5 long: C1 x=0 y=12 z=6..11"
+  ],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-30 faces -X, 240 mm2",
+    "x=30 faces +X, 240 mm2"
+   ],
+   "y": [
+    "y=-20 faces -Y, 360 mm2",
+    "y=20 faces +Y, 360 mm2"
+   ],
+   "z": [
+    "z=0 faces -Z, 2363.7 mm2",
+    "z=5.8 faces +Z, 50.3 mm2",
+    "z=6 faces +Z, 2285.1 mm2",
+    "z=11 faces +Z, 28.3 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 2363.7,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 5.8,
+     "at": [
+      0.0,
+      0.0,
+      2.9
+     ]
+    },
+    {
+     "mm": 6.0,
+     "at": [
+      0.0,
+      12.0,
+      6.28
+     ]
+    },
+    {
+     "mm": 6.0,
+     "at": [
+      -26.67,
+      -17.78,
+      3.0
+     ]
+    },
+    {
+     "mm": 7.878,
+     "at": [
+      26.3,
+      8.07,
+      0.33
+     ]
+    }
+   ]
+  },
+  "change": {
+   "volume_mm3": [
+    14122.41,
+    14313.42
+   ],
+   "material_added": [
+    {
+     "mm3": 191.009,
+     "min": [
+      -4.0,
+      -4.0,
+      2.0
+     ],
+     "max": [
+      4.0,
+      4.0,
+      5.8
+     ]
+    },
+    {
+     "mm3": 20.102,
+     "min": [
+      18.3,
+      8.3,
+      0.0
+     ],
+     "max": [
+      20.5,
+      11.7,
+      6.0
+     ]
+    }
+   ],
+   "material_removed": [
+    {
+     "mm3": 20.102,
+     "min": [
+      20.5,
+      8.3,
+      0.0
+     ],
+     "max": [
+      22.7,
+      11.7,
+      6.0
+     ]
+    }
+   ],
+   "features_gone": [
+    "hole 3.4 mm through, 6 long: x=20 y=10 z=0..6",
+    "hole 8 mm blind, opens +Z, 4 long: x=0 y=0 z=2..6"
+   ],
+   "features_new": [
+    "hole 3.4 mm through, 6 long: x=21 y=10 z=0..6",
+    "hole 8 mm blind, opens +Z, 0.2 long: x=0 y=0 z=5.8..6"
+   ]
+  }
+ }
+}

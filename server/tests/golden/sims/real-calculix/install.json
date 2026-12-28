@@ -1,0 +1,197 @@
+{
+  "store_top_level": [
+    {
+      "dir": "envs",
+      "entries": [
+        "calculix"
+      ]
+    },
+    {
+      "dir": "installs",
+      "entries": [
+        "calculix.json"
+      ]
+    },
+    {
+      "dir": "locks",
+      "entries": [
+        "calculix.lock"
+      ]
+    },
+    {
+      "dir": "pkgs",
+      "entries": [
+        ".cache.lock",
+        "_openmp_mutex-4.5-20_gnu",
+        "_openmp_mutex-4.5-20_gnu.lock",
+        "arpack-3.9.1-nompi_hf03ea27_102",
+        "arpack-3.9.1-nompi_hf03ea27_102.lock",
+        "calculix-2.24-pl5321h92dc11e_0",
+        "calculix-2.24-pl5321h92dc11e_0.lock",
+        "libblas-3.11.0-12_h4a7cf45_openblas",
+        "libblas-3.11.0-12_h4a7cf45_openblas.lock",
+        "libgcc-16.2.0-ha9f2e26_10",
+        "libgcc-16.2.0-ha9f2e26_10.lock",
+        "libgfortran-16.2.0-h69a702a_10",
+        "libgfortran-16.2.0-h69a702a_10.lock",
+        "libgfortran5-16.2.0-h6b99dfc_10",
+        "libgfortran5-16.2.0-h6b99dfc_10.lock",
+        "libgomp-16.2.0-he0feb66_10",
+        "libgomp-16.2.0-he0feb66_10.lock",
+        "liblapack-3.11.0-12_h47877c9_openblas",
+        "liblapack-3.11.0-12_h47877c9_openblas.lock",
+        "libopenblas-0.3.34-pthreads_hf13c14d_2",
+        "libopenblas-0.3.34-pthreads_hf13c14d_2.lock",
+        "libstdcxx-16.2.0-h934c35e_10",
+        "libstdcxx-16.2.0-h934c35e_10.lock"
+      ]
+    },
+    {
+      "dir": "progress",
+      "entries": []
+    },
+    {
+      "dir": "repodata",
+      "entries": [
+        "8720a3f8.shards-cache-v1",
+        "ca815ad9.shards-cache-v1",
+        "shards-v1"
+      ]
+    },
+    {
+      "dir": "runs",
+      "entries": []
+    }
+  ],
+  "repodata_files": [
+    "repodata/8720a3f8.shards-cache-v1",
+    "repodata/ca815ad9.shards-cache-v1",
+    "repodata/shards-v1/<sha256>.msgpack (163 files)"
+  ],
+  "receipt_text": "{\n  \"id\": \"calculix\",\n  \"catalog_version\": \"2.24\",\n  \"specs\": [\n    \"calculix ==2.24\"\n  ],\n  \"packages\": [\n    {\n      \"name\": \"calculix\",\n      \"version\": \"2.24\",\n      \"build\": \"pl5321h92dc11e_0\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/calculix-2.24-pl5321h92dc11e_0.conda\",\n      \"sha256\": \"e372fd7054edd041a566426947a583d082c36c2598383ed291fc43de65b7df4f\"\n    },\n    {\n      \"name\": \"arpack\",\n      \"version\": \"3.9.1\",\n      \"build\": \"nompi_hf03ea27_102\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/arpack-3.9.1-nompi_hf03ea27_102.conda\",\n      \"sha256\": \"6d71343420292132be0192ddd962b308f7b8a0a0630d1db83fb9d65e8167c6ce\"\n    },\n    {\n      \"name\": \"libgcc\",\n      \"version\": \"16.2.0\",\n      \"build\": \"ha9f2e26_10\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_10.conda\",\n      \"sha256\": \"33ebbb8512f7df4586553b20f8b3639cb7c317eff04f77157a24d5c5d9b7f108\"\n    },\n    {\n      \"name\": \"libstdcxx\",\n      \"version\": \"16.2.0\",\n      \"build\": \"h934c35e_10\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_10.conda\",\n      \"sha256\": \"e1f2d7ab4cbb175629a609b0386d20db4ef0b7da3dcf2775c130fd0a994ddb44\"\n    },\n    {\n      \"name\": \"libgfortran5\",\n      \"version\": \"16.2.0\",\n      \"build\": \"h6b99dfc_10\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/libgfortran5-16.2.0-h6b99dfc_10.conda\",\n      \"sha256\": \"72939e896b1bf8e26e470092408e15769bf044d5687e6c821c25bea5b0cdd22f\"\n    },\n    {\n      \"name\": \"libgfortran\",\n      \"version\": \"16.2.0\",\n      \"build\": \"h69a702a_10\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/libgfortran-16.2.0-h69a702a_10.conda\",\n      \"sha256\": \"761ba8ca381ef8065ca7e3265db24884429da498e6edf45fdbce0f3b05668c74\"\n    },\n    {\n      \"name\": \"libblas\",\n      \"version\": \"3.11.0\",\n      \"build\": \"12_h4a7cf45_openblas\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/libblas-3.11.0-12_h4a7cf45_openblas.conda\",\n      \"sha256\": \"6a6263c3d4a484dbac4ae7a8191be5f868c0574bbc7faa42b258bb59dc6d5fa2\"\n    },\n    {\n      \"name\": \"liblapack\",\n      \"version\": \"3.11.0\",\n      \"build\": \"12_h47877c9_openblas\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/liblapack-3.11.0-12_h47877c9_openblas.conda\",\n      \"sha256\": \"f048e68a22fbdd927b8a7e007c3da19c6f1d2c08a9e4f6065af68f463c369f19\"\n    },\n    {\n      \"name\": \"_openmp_mutex\",\n      \"version\": \"4.5\",\n      \"build\": \"20_gnu\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda\",\n      \"sha256\": \"1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9\"\n    },\n    {\n      \"name\": \"libgomp\",\n      \"version\": \"16.2.0\",\n      \"build\": \"he0feb66_10\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_10.conda\",\n      \"sha256\": \"8f10809bcc745bca927dabc57eac358045e22aa1382a07af40253d2c55b9dfd8\"\n    },\n    {\n      \"name\": \"libopenblas\",\n      \"version\": \"0.3.34\",\n      \"build\": \"pthreads_hf13c14d_2\",\n      \"url\": \"https://conda.anaconda.org/conda-forge/linux-64/libopenblas-0.3.34-pthreads_hf13c14d_2.conda\",\n      \"sha256\": \"69a722751e14eab2eb3bfdcb9acb1187afbd962b0c49b48d829341e0f6787f60\"\n    }\n  ],\n  \"installed_at\": \"2026-12-27T13:25:21.348687746+00:00\",\n  \"check_output\": \"\\nThis is Version 2.24\\n\\n\",\n  \"size_bytes\": 89882938,\n  \"exclusive_bytes\": 30549\n}",
+  "install_record_text": "{\n  \"started_at\": \"2026-12-27T13:25:18.416569841+00:00\",\n  \"ended_at\": \"2026-12-27T13:25:21.349031818+00:00\",\n  \"outcome\": \"installed\",\n  \"error\": null,\n  \"pid\": 265456\n}",
+  "progress_snapshots": [
+    {
+      "phase": "resolving",
+      "packages_total": 0,
+      "packages_done": 0,
+      "bytes_total": 0,
+      "bytes_done": 0,
+      "started_at": "2026-12-27T13:25:18.416575622+00:00",
+      "updated_at": "2026-12-27T13:25:18.416576954+00:00",
+      "pid": 265456
+    },
+    {
+      "phase": "resolving",
+      "packages_total": 0,
+      "packages_done": 0,
+      "bytes_total": 0,
+      "bytes_done": 0,
+      "started_at": "2026-12-27T13:25:18.416575622+00:00",
+      "updated_at": "2026-12-27T13:25:18.416695836+00:00",
+      "pid": 265456
+    },
+    {
+      "phase": "downloading",
+      "packages_total": 11,
+      "packages_done": 0,
+      "bytes_total": 20636279,
+      "bytes_done": 0,
+      "started_at": "2026-12-27T13:25:18.416575622+00:00",
+      "updated_at": "2026-12-27T13:25:19.119559081+00:00",
+      "pid": 265456
+    },
+    {
+      "phase": "linking",
+      "packages_total": 11,
+      "packages_done": 5,
+      "bytes_total": 20636279,
+      "bytes_done": 3990255,
+      "started_at": "2026-12-27T13:25:18.416575622+00:00",
+      "updated_at": "2026-12-27T13:25:19.619714286+00:00",
+      "pid": 265456
+    },
+    {
+      "phase": "linking",
+      "packages_total": 11,
+      "packages_done": 7,
+      "bytes_total": 20636279,
+      "bytes_done": 9061194,
+      "started_at": "2026-12-27T13:25:18.416575622+00:00",
+      "updated_at": "2026-12-27T13:25:20.120848356+00:00",
+      "pid": 265456
+    },
+    {
+      "phase": "linking",
+      "packages_total": 11,
+      "packages_done": 9,
+      "bytes_total": 20636279,
+      "bytes_done": 14130778,
+      "started_at": "2026-12-27T13:25:18.416575622+00:00",
+      "updated_at": "2026-12-27T13:25:20.620918984+00:00",
+      "pid": 265456
+    },
+    {
+      "phase": "linking",
+      "packages_total": 11,
+      "packages_done": 9,
+      "bytes_total": 20636279,
+      "bytes_done": 19192624,
+      "started_at": "2026-12-27T13:25:18.416575622+00:00",
+      "updated_at": "2026-12-27T13:25:21.122738305+00:00",
+      "pid": 265456
+    },
+    {
+      "phase": "checking",
+      "packages_total": 11,
+      "packages_done": 11,
+      "bytes_total": 20636279,
+      "bytes_done": 20636279,
+      "started_at": "2026-12-27T13:25:18.416575622+00:00",
+      "updated_at": "2026-12-27T13:25:21.323505407+00:00",
+      "pid": 265456
+    }
+  ],
+  "progress_file_equals_compact_json_of_callback": true,
+  "activated_env": {
+    "CONDA_PREFIX": "{SCRATCH}/real/sims/envs/calculix",
+    "CONDA_SHLVL": "1",
+    "HOME": "/home/golden",
+    "LANG": "C.UTF-8",
+    "PATH": "{SCRATCH}/real/sims/envs/calculix/bin:/usr/local/bin:/usr/bin:/bin",
+    "SHELL": "/bin/sh",
+    "TERM": "dumb"
+  },
+  "check_output": "\nThis is Version 2.24\n\n",
+  "verify_output_equals_check_output": true,
+  "status_json": {
+    "status": "installed",
+    "version": "2.24",
+    "installed_at": "2026-12-27T13:25:21.348687746+00:00",
+    "size_bytes": 89882938,
+    "system_copy": "/usr/bin/ccx"
+  },
+  "install_again_error": "`calculix` is already installed. Run it with `run_simulation`, or reinstall with `install_simulator` and `force` set to true.",
+  "size_bytes": 89882938,
+  "exclusive_bytes": 30549,
+  "disk_usage": {
+    "envs_bytes": 89886331,
+    "cache_bytes": 6301671,
+    "total_unique_bytes": 96188002
+  },
+  "uninstall_frees": 33942,
+  "gc_freed_while_installed": 6301671,
+  "uninstall_frees_after_gc": 89886331,
+  "uninstall_returned": 89886331,
+  "store_after_gc_and_uninstall": [
+    "envs",
+    "installs",
+    "installs/calculix.json",
+    "locks",
+    "locks/calculix.lock",
+    "pkgs",
+    "progress",
+    "repodata",
+    "runs"
+  ]
+}

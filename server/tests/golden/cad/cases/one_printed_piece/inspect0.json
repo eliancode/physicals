@@ -1,0 +1,122 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -10.0,
+    -10.0,
+    -5.0
+   ],
+   "max": [
+    10.0,
+    10.0,
+    7.0
+   ],
+   "size": [
+    20.0,
+    20.0,
+    12.0
+   ]
+  },
+  "volume_mm3": 4032.0,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-10 faces -X, 200 mm2",
+    "x=-2 faces -X, 8 mm2",
+    "x=2 faces +X, 8 mm2",
+    "x=10 faces +X, 200 mm2"
+   ],
+   "y": [
+    "y=-10 faces -Y, 200 mm2",
+    "y=-2 faces -Y, 8 mm2",
+    "y=2 faces +Y, 8 mm2",
+    "y=10 faces +Y, 200 mm2"
+   ],
+   "z": [
+    "z=-5 faces -Z, 400 mm2",
+    "z=5 faces +Z, 400 mm2",
+    "z=5 faces -Z, 16 mm2",
+    "z=7 faces +Z, 16 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 400.0,
+   "overhangs": [
+    {
+     "area_mm2": 16.0,
+     "kind": "flat ceiling",
+     "min": [
+      -2.0,
+      -2.0,
+      5.0
+     ],
+     "max": [
+      2.0,
+      2.0,
+      5.0
+     ]
+    }
+   ],
+   "thinnest_walls": [
+    {
+     "mm": 2.0,
+     "at": [
+      -1.78,
+      -1.78,
+      6.0
+     ]
+    },
+    {
+     "mm": 4.0,
+     "at": [
+      0.0,
+      1.78,
+      5.11
+     ]
+    },
+    {
+     "mm": 4.0,
+     "at": [
+      -1.78,
+      0.0,
+      5.11
+     ]
+    }
+   ]
+  },
+  "solids": [
+   {
+    "mm3": 4000.0,
+    "min": [
+     -10.0,
+     -10.0,
+     -5.0
+    ],
+    "max": [
+     10.0,
+     10.0,
+     5.0
+    ]
+   },
+   {
+    "mm3": 32.0,
+    "min": [
+     -2.0,
+     -2.0,
+     5.0
+    ],
+    "max": [
+     2.0,
+     2.0,
+     7.0
+    ]
+   }
+  ]
+ }
+}

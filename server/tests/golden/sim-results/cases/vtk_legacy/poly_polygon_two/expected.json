@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.vtk` could not be read: a polygon has 2 points, need at least 3"}}

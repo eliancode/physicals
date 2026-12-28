@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.frd` could not be read: binary .frd is not supported; configure the solver to write ASCII .frd output"}}

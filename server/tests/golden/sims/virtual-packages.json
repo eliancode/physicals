@@ -1,0 +1,45 @@
+{
+  "detected_at": "2026-12-27T13:23:07.448629908+00:00",
+  "virtual_packages": [
+    {
+      "name": "__unix",
+      "version": "0",
+      "build": "0"
+    },
+    {
+      "name": "__linux",
+      "version": "7.3.10",
+      "build": "0"
+    },
+    {
+      "name": "__glibc",
+      "version": "2.44",
+      "build": "0"
+    },
+    {
+      "name": "__cuda",
+      "version": "13.5",
+      "build": "0"
+    },
+    {
+      "name": "__cuda_arch",
+      "version": "8.9",
+      "build": "0"
+    },
+    {
+      "name": "__amdgpu",
+      "version": "0",
+      "build": "0"
+    },
+    {
+      "name": "__amdgpu_arch",
+      "version": "10.3.6",
+      "build": "0"
+    },
+    {
+      "name": "__archspec",
+      "version": "1",
+      "build": "zen4"
+    }
+  ]
+}

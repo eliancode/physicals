@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="1.0" byte_order="BigEndian" header_type="UInt64" compressor="vtkZLibDataCompressor">
+<UnstructuredGrid>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="binary">AAAAAAAAAAMAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAPeJxjYMAO7D9AaAAIqAEweJxjYMAO7D9AaAAIqAEweJxjYMAO7D9AaAAIqAEw</DataArray>
+</Points>
+<Cells>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABI=eJxjYEABjFCaCUozAwAARgAH</DataArray>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAIAAAAAAAAAAw=eJxjYAADFgAADAAF</DataArray>
+<DataArray type="UInt8" Name="types" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAABAAAAAAAAAAk=eJzjAgAACwAL</DataArray>
+</Cells>
+<PointData>
+<DataArray type="Int8" Name="i8" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAw=eJxr+M9QDwAFgAH/</DataArray>
+<DataArray type="UInt8" Name="u8" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAw=eJxjYGz4DwACBgGB</DataArray>
+<DataArray type="Int16" Name="i16" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAIAAAAAAAAABA=eJxrYPj/j4Gp/j8AEPsD/g==</DataArray>
+<DataArray type="UInt16" Name="u16" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAIAAAAAAAAABA=eJxjYGBgbGD4/x8ABQoCgA==</DataArray>
+<DataArray type="Int32" Name="i32" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAQAAAAAAAAABY=eJxrYGBg+P///18gxVwPZAAAOdkH+g==</DataArray>
+<DataArray type="UInt32" Name="u32" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAQAAAAAAAAABE=eJxjYAADxgYg8R8IAA4PBH4=</DataArray>
+<DataArray type="Int64" Name="i64" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABc=eJz7/4ABDP5DwB8Ij4GlHioAAP5JEVE=</DataArray>
+<DataArray type="UInt64" Name="u64" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABM=eJxjYEABjAwKEMZ/KAAAJe0IGg==</DataArray>
+<DataArray type="Float32" Name="f32" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAQAAAAAAAAABU=eJyzPXPmbAMDA0P9ASAGMgA4GQVh</DataArray>
+<DataArray type="Float64" Name="f64" NumberOfComponents="1" format="binary">AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABg=eJyz3zkTBGY1MEDA/w8MSID9BQCsEwfu</DataArray>
+<DataArray type="Float32" Name="vec" NumberOfComponents="3" format="binary">AAAAAAAAAAIAAAAAAAAAIAAAAAAAAAAQAAAAAAAAAB8AAAAAAAAAFw==eJyzb2BgcGAAYiDhAGIvAOIDQPyAgcERKA4AWoQFgXiccxRgYLA9c+asnQ8Qz5w5CwAxOQch</DataArray>
+<DataArray type="Float64" Name="sym" NumberOfComponents="6" format="binary">AAAAAAAAAAYAAAAAAAAAIAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAKQAAAAAAAAApAAAAAAAAACgAAAAAAAAAKgAAAAAAAAApeJxjYIAAh1Cn09Hfma45hMWtvG0fzOqgZBLJXGN/GwB7xAlkeJw7EPxzz6l02dID4V5/Pn1d/fyAkSJDtQS3k0NQm2Vb54ITACHZEB14nHOIYD0XdZE/1cGa0adxT4jEgYDX4TrTWC8ciOidyCz65BYAypINcXicO+B4RbKDt9vQwS/iH2+P/GyHiIcqCfX2gQ5ujCv8mfUEAM+SC0J4nDvgNevsrIZHmw9E/L92sfkI7wEvhsJo1k+PHdyWCLarRPIAADKdEC54nHOIeJkufu+ghoPv8W+3rMuaDjjVmnV83HnlQMQ8lsfW3MsBDc8QYw==</DataArray>
+<DataArray type="Float64" Name="full" NumberOfComponents="9" format="binary">AAAAAAAAAAkAAAAAAAAAIAAAAAAAAAAAAAAAAAAAACYAAAAAAAAAKQAAAAAAAAApAAAAAAAAACkAAAAAAAAAKQAAAAAAAAApAAAAAAAAACkAAAAAAAAAKgAAAAAAAAAqeJxz8GQAgwMev8rZd2884+Dx8t6keJ6VBzzO2f5U5REDALUpDIp4nHPwWL6w/FLsnQMeZVLqXguSHDws93795yl5wP3T8nkmvZoA/BAPWXicc3Bf8G2W6czKA+4u58WiwpUc3O5FPmR/8fKAW+6RiLk/PQH5tg/meJxzcP3sEB5/4+EB13wW2cTgIAeXh14WjQxmB1y8ArOqtugCANxsDMV4nHNwXhXTK9tdfcCZcVPJxns5Dk4Bcy/Msaw84Dg9l8vb5h8A6fgOgHicc3C4VqRUz8V2wIGPqefnLA0Hu5p3ogEG3QdsLoSzrP7xFQDFdg2YeJxzsBb7u/7b3JYDloFLWwv09BzMG8Wd5Y0tD5guU5j75t8pAOjpDn54nHMwPjj5Wb/77wOGV9zXpIfIO+jv09nz/9GbA9pHd19dsXMaABghEip4nHNQP/Bvh+jyBweUN+55PefuQwd541b7i6Z/D4h93X8oWUkQAChoEUo=</DataArray>
+</PointData>
+<CellData>
+</CellData>
+</Piece>
+</UnstructuredGrid>
+</VTKFile>

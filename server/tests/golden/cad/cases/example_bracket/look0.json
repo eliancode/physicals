@@ -1,0 +1,10 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "image": {
+   "mime_type": "image/png",
+   "png": "look0.png"
+  }
+ }
+}

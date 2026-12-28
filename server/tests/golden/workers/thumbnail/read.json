@@ -1,0 +1,488 @@
+[
+  {
+    "project": "projects/standard.3mf",
+    "triangles": [
+      [
+        110.0,
+        100.0,
+        0.0,
+        110.0,
+        120.0,
+        0.0,
+        130.0,
+        100.0,
+        0.0
+      ],
+      [
+        110.0,
+        100.0,
+        0.0,
+        130.0,
+        100.0,
+        0.0,
+        110.0,
+        100.0,
+        20.0
+      ],
+      [
+        110.0,
+        100.0,
+        0.0,
+        110.0,
+        100.0,
+        20.0,
+        110.0,
+        120.0,
+        0.0
+      ],
+      [
+        130.0,
+        100.0,
+        0.0,
+        110.0,
+        120.0,
+        0.0,
+        110.0,
+        100.0,
+        20.0
+      ]
+    ]
+  },
+  {
+    "project": "projects/plain.3mf",
+    "triangles": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0
+      ],
+      [
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ]
+    ]
+  },
+  {
+    "project": "projects/transforms.3mf",
+    "triangles": [
+      [
+        30.0,
+        0.0,
+        0.0,
+        20.0,
+        0.0,
+        0.0,
+        30.0,
+        10.0,
+        0.0
+      ],
+      [
+        30.0,
+        0.0,
+        0.0,
+        30.0,
+        10.0,
+        0.0,
+        30.0,
+        0.0,
+        10.0
+      ],
+      [
+        30.0,
+        0.0,
+        0.0,
+        30.0,
+        0.0,
+        10.0,
+        20.0,
+        0.0,
+        0.0
+      ],
+      [
+        30.0,
+        10.0,
+        0.0,
+        20.0,
+        0.0,
+        0.0,
+        30.0,
+        0.0,
+        10.0
+      ],
+      [
+        0.125,
+        40.29999923706055,
+        0.0,
+        5.125,
+        50.29999923706055,
+        0.0,
+        10.125,
+        40.29999923706055,
+        0.0
+      ],
+      [
+        0.125,
+        40.29999923706055,
+        0.0,
+        10.125,
+        40.29999923706055,
+        0.0,
+        0.125,
+        42.79999923706055,
+        15.0
+      ],
+      [
+        0.125,
+        40.29999923706055,
+        0.0,
+        0.125,
+        42.79999923706055,
+        15.0,
+        5.125,
+        50.29999923706055,
+        0.0
+      ],
+      [
+        10.125,
+        40.29999923706055,
+        0.0,
+        5.125,
+        50.29999923706055,
+        0.0,
+        0.125,
+        42.79999923706055,
+        15.0
+      ],
+      [
+        -5.0,
+        -5.0,
+        0.0,
+        -5.0,
+        5.0,
+        0.0,
+        -15.0,
+        -5.0,
+        0.0
+      ],
+      [
+        -5.0,
+        -5.0,
+        0.0,
+        -15.0,
+        -5.0,
+        0.0,
+        -5.0,
+        -5.0,
+        10.0
+      ],
+      [
+        -5.0,
+        -5.0,
+        0.0,
+        -5.0,
+        -5.0,
+        10.0,
+        -5.0,
+        5.0,
+        0.0
+      ],
+      [
+        -15.0,
+        -5.0,
+        0.0,
+        -5.0,
+        5.0,
+        0.0,
+        -5.0,
+        -5.0,
+        10.0
+      ]
+    ]
+  },
+  {
+    "project": "projects/nested_components.3mf",
+    "triangles": [
+      [
+        13.0,
+        2.0,
+        3.0,
+        -17.0,
+        2.0,
+        3.0,
+        13.0,
+        12.0,
+        3.0
+      ],
+      [
+        13.0,
+        2.0,
+        3.0,
+        13.0,
+        12.0,
+        3.0,
+        13.0,
+        2.0,
+        13.0
+      ],
+      [
+        13.0,
+        2.0,
+        3.0,
+        13.0,
+        2.0,
+        13.0,
+        -17.0,
+        2.0,
+        3.0
+      ],
+      [
+        13.0,
+        12.0,
+        3.0,
+        -17.0,
+        2.0,
+        3.0,
+        13.0,
+        2.0,
+        13.0
+      ]
+    ]
+  },
+  {
+    "project": "projects/no_type_is_solid.3mf",
+    "triangles": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0
+      ],
+      [
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ]
+    ]
+  },
+  {
+    "project": "projects/nothing_printable.3mf",
+    "error": "the project 3MF has no mesh on the plate"
+  },
+  {
+    "project": "projects/only_modifier.3mf",
+    "error": "the project 3MF has no mesh on the plate"
+  },
+  {
+    "project": "projects/no_items.3mf",
+    "error": "the project 3MF has no mesh on the plate"
+  },
+  {
+    "project": "projects/missing_object.3mf",
+    "error": "the project 3MF has no object 9 in 3D/3dmodel.model"
+  },
+  {
+    "project": "projects/missing_file.3mf",
+    "error": "the project 3MF has no 3D/Objects/none.model"
+  },
+  {
+    "project": "projects/eight_deep.3mf",
+    "triangles": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0
+      ],
+      [
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ]
+    ]
+  },
+  {
+    "project": "projects/nine_deep.3mf",
+    "error": "the project 3MF nests its objects too deeply"
+  },
+  {
+    "project": "projects/circle.3mf",
+    "error": "the project 3MF nests its objects too deeply"
+  },
+  {
+    "project": "projects/no_such_vertex.3mf",
+    "error": "a triangle of the project 3MF has no such vertex"
+  },
+  {
+    "project": "projects/bad_vertex.3mf",
+    "error": "3D/3dmodel.model in the project 3MF is malformed: vertex"
+  },
+  {
+    "project": "projects/vertex_without_z.3mf",
+    "error": "3D/3dmodel.model in the project 3MF is malformed: vertex"
+  },
+  {
+    "project": "projects/bad_triangle.3mf",
+    "error": "3D/3dmodel.model in the project 3MF is malformed: triangle"
+  },
+  {
+    "project": "projects/spaced_numbers.3mf",
+    "triangles": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.5,
+        5.0
+      ]
+    ]
+  },
+  {
+    "project": "projects/non_finite_vertex.3mf",
+    "triangles": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        5.0
+      ]
+    ]
+  },
+  {
+    "project": "projects/short_transform.3mf",
+    "error": "3D/3dmodel.model in the project 3MF is malformed: item"
+  },
+  {
+    "project": "projects/item_without_id.3mf",
+    "error": "3D/3dmodel.model in the project 3MF is malformed: item"
+  },
+  {
+    "project": "projects/object_without_id.3mf",
+    "error": "3D/3dmodel.model in the project 3MF is malformed: object"
+  },
+  {
+    "project": "projects/malformed_xml.3mf",
+    "error": "3D/3dmodel.model in the project 3MF is malformed: ill-formed document: expected `</resources>`, but `</model>` was found"
+  },
+  {
+    "project": "projects/no_root_model.3mf",
+    "error": "the project 3MF has no 3D/3dmodel.model"
+  },
+  {
+    "project": "projects/not_a_zip.3mf",
+    "error": "the project 3MF is unreadable: invalid Zip archive: Could not find EOCD"
+  },
+  {
+    "project": "projects/does-not-exist.3mf",
+    "error": "no project 3MF: No such file or directory (os error 2)"
+  }
+]

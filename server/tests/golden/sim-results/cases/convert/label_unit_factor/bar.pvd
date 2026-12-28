@@ -1,0 +1,1 @@
+<VTKFile type="Collection"><Collection><DataSet timestep="0" file="s0.vtu"/><DataSet timestep="0.5" file="s1.vtu"/><DataSet timestep="1" file="s2.vtu"/></Collection></VTKFile>

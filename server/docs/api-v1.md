@@ -2,7 +2,7 @@
 
 Served by `physical-server` on `http://127.0.0.1:7878` (plus the tailnet address when `tailscale = true`). No auth: the
 tailnet and loopback are the trust boundary. The server never binds `0.0.0.0`. Shapes come from
-`crates/physical-types/src/api.rs` and `event.rs`; `physical-server print-schema` prints the JSON Schema.
+`src/types/types.h`; `physical-server print-schema` prints the JSON Schema.
 
 Two surfaces:
 
@@ -114,7 +114,7 @@ One endpoint: `POST http://127.0.0.1:7878/mcp`. The minimal MCP "Streamable HTTP
 - Tool results are text plus `structuredContent`. A refused call says which permission mode or capability would allow it
   and does nothing. Tool errors are readable messages, not transport errors.
 
-Tools (registered in `crates/physical-tools/src/tools/mod.rs`): `physical_briefing`, `list_devices`, `printer_status`,
+Tools (registered in `src/tools/registry.c`): `physical_briefing`, `list_devices`, `printer_status`,
 `printer_snapshot`, `export_time_lapse`, `queue_status`, `show_card`, `list_filament`, `list_presets`, `cad_build`,
 `cad_inspect`, `cad_look`, `slice_model`, `file_print_request`,
 `preview_data` (app-only), the print-control and filament tools (`start_print`, `unschedule_print`,

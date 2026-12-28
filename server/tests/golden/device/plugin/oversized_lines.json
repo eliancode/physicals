@@ -1,0 +1,153 @@
+{
+  "scenario": "oversized_lines",
+  "about": "10 MB lines. The reference has no line limit: the junk line is ignored, the long message is accepted.",
+  "plugin_args": [
+    "oversized"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 75
+    },
+    {
+      "t_ms": 75,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 75,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "status": {
+          "device_id": "dev_p",
+          "state": "idle",
+          "progress": null,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": null,
+          "bed_c": null,
+          "job_file": null,
+          "message": "10000000 characters"
+        }
+      },
+      "took_ms": 86
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 33,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 33,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 37,
+      "process": 1,
+      "ev": "out",
+      "len": 10000000,
+      "starts": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "t_ms": 55,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 55,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 60,
+      "process": 1,
+      "ev": "out",
+      "len": 10000000,
+      "starts": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "t_ms": 76,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    },
+    {
+      "t_ms": 76,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":3,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 80,
+      "process": 1,
+      "ev": "out",
+      "len": 10000000,
+      "starts": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "t_ms": 122,
+      "process": 1,
+      "ev": "out",
+      "len": 10000057,
+      "starts": "{\"id\":3,\"ok\":true,\"result\":{\"state\":\"idle\",\"message\":\"yyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    {
+      "t_ms": 263,
+      "process": 1,
+      "ev": "exit",
+      "reason": "stdin closed"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      true
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

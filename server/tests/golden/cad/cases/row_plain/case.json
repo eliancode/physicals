@@ -1,0 +1,45 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = Box(160, 20, 4)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "compare_row_drilled_row_plain",
+   "argv": [
+    "compare",
+    "--old",
+    "{CORPUS}/row_drilled/model/part.step",
+    "--new",
+    "{CORPUS}/row_plain/model/part.step"
+   ]
+  },
+  {
+   "id": "compare_row_plain_row_drilled",
+   "argv": [
+    "compare",
+    "--old",
+    "{CORPUS}/row_plain/model/part.step",
+    "--new",
+    "{CORPUS}/row_drilled/model/part.step"
+   ]
+  }
+ ]
+}

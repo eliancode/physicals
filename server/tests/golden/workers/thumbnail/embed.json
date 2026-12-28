@@ -1,0 +1,140 @@
+[
+  {
+    "machine": "{\"thumbnails\": [\"144x144\"]}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\n\n; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin 144x144 <LENGTH>\n<DATA>\n; thumbnail end\n; THUMBNAIL_BLOCK_END\nG28\n",
+    "pictures": [
+      {
+        "size": "144x144",
+        "rgba_sha256": "db993d9c424dfb79320737da19bc71c9f8378138419e73500d311ee1cc41d8c0"
+      }
+    ]
+  },
+  {
+    "machine": "{\"thumbnails\": [\"16x16/QOI\", \"64x48/PNG\"]}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\n\n; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin 64x48 <LENGTH>\n<DATA>\n; thumbnail end\n; THUMBNAIL_BLOCK_END\nG28\n",
+    "pictures": [
+      {
+        "size": "64x48",
+        "rgba_sha256": "6b8b6c4ffb9ea7be67d8d86f50690c46c873115b96d6e690b865319e5e8b8176"
+      }
+    ]
+  },
+  {
+    "machine": "{\"thumbnails\": \"23x11/PNG\"}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\n\n; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin 23x11 <LENGTH>\n<DATA>\n; thumbnail end\n; THUMBNAIL_BLOCK_END\nG28\n",
+    "pictures": [
+      {
+        "size": "23x11",
+        "rgba_sha256": "6b0c533482abe3d7ef327bec913d49f2acf99efb390d4717bcad5e52547beeaa"
+      }
+    ]
+  },
+  {
+    "machine": "{\"thumbnails\": \"48x48, 16x16/png ,8x8/JPG\"}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\n\n; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin 48x48 <LENGTH>\n<DATA>\n; thumbnail end\n; THUMBNAIL_BLOCK_END\n\n; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin 16x16 <LENGTH>\n<DATA>\n; thumbnail end\n; THUMBNAIL_BLOCK_END\nG28\n",
+    "pictures": [
+      {
+        "size": "48x48",
+        "rgba_sha256": "8331fc236c9dcbea0fdb9d4a3eabcf20b62d24fc3f8f4ec75bbb5a13b1f17371"
+      },
+      {
+        "size": "16x16",
+        "rgba_sha256": "6440ec06d53ba6b05c8c2ac794388ba867a15ccd5e6ee9b71e989028d91d5c68"
+      }
+    ]
+  },
+  {
+    "machine": "{\"thumbnails\": [\"0x16\", \"16x0\", \"axb\", \"16\", \"16x16x16\", \"-1x4\", \" 12x12 \", 7, \"+10x10\"]}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\n\n; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin 12x12 <LENGTH>\n<DATA>\n; thumbnail end\n; THUMBNAIL_BLOCK_END\n\n; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin 10x10 <LENGTH>\n<DATA>\n; thumbnail end\n; THUMBNAIL_BLOCK_END\nG28\n",
+    "pictures": [
+      {
+        "size": "12x12",
+        "rgba_sha256": "7f69d456b1ee727bc2eb8c94e2fbecde20beae767dd6c446d847f0edaa217632"
+      },
+      {
+        "size": "10x10",
+        "rgba_sha256": "c33373c3414362a15079c54a7ac5c84aad42d6804391b21964c728611de90862"
+      }
+    ]
+  },
+  {
+    "machine": "{\"thumbnails\": []}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "pictures": []
+  },
+  {
+    "machine": "{\"thumbnails\": 5}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "pictures": []
+  },
+  {
+    "machine": "{}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "pictures": []
+  },
+  {
+    "machine": "not json",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "error": "the machine preset: expected ident at line 1 column 2"
+  },
+  {
+    "machine": "{\"thumbnails\": [\"32x32\"]}",
+    "gcode": "G28\n",
+    "project": "projects/standard.3mf",
+    "error": "the G-code has no header block"
+  },
+  {
+    "machine": "{\"thumbnails\": [\"32x32\"]}",
+    "gcode": "; HEADER_BLOCK_END",
+    "project": "projects/standard.3mf",
+    "error": "the G-code has no header block"
+  },
+  {
+    "machine": "{\"thumbnails\": [\"32x32\"]}",
+    "gcode": "; HEADER_BLOCK_END\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/standard.3mf",
+    "out_without_data": "; HEADER_BLOCK_END\n\n; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin 32x32 <LENGTH>\n<DATA>\n; thumbnail end\n; THUMBNAIL_BLOCK_END\n; HEADER_BLOCK_END\nG28\n",
+    "pictures": [
+      {
+        "size": "32x32",
+        "rgba_sha256": "09a8e7c0249e810f437e3443a952423374928ab4faeab81c7ed3004c666fc88d"
+      }
+    ]
+  },
+  {
+    "machine": "{\"thumbnails\": [\"32x32\"]}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/not_a_zip.3mf",
+    "error": "the project 3MF is unreadable: invalid Zip archive: Could not find EOCD"
+  },
+  {
+    "machine": "{\"thumbnails\": [\"32x32\"]}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/nothing_printable.3mf",
+    "error": "the project 3MF has no mesh on the plate"
+  },
+  {
+    "machine": "{}",
+    "gcode": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "project": "projects/not_a_zip.3mf",
+    "out_without_data": "; HEADER_BLOCK_START\n; HEADER_BLOCK_END\nG28\n",
+    "pictures": []
+  }
+]

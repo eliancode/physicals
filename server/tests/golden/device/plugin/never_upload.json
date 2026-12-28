@@ -1,0 +1,223 @@
+{
+  "scenario": "never_upload",
+  "about": "upload has its own limit, upload_timeout_ms.",
+  "plugin_args": [
+    "never",
+    "upload"
+  ],
+  "plugin_config": {
+    "call_timeout_ms": 5000,
+    "upload_timeout_ms": 700,
+    "restart_backoff_ms": 200,
+    "inline_upload_max_bytes": 8
+  },
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 14
+    },
+    {
+      "t_ms": 14,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 14,
+      "do": {
+        "op": "upload",
+        "file_name": "a.gcode",
+        "len": 100
+      },
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: plugin did not answer `upload` within 700ms; restarting it"
+        }
+      },
+      "took_ms": 701
+    },
+    {
+      "t_ms": 716,
+      "do": {
+        "op": "sleep",
+        "ms": 800
+      },
+      "result": null,
+      "took_ms": 801
+    },
+    {
+      "t_ms": 1517,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "status": {
+          "device_id": "dev_p",
+          "state": "idle",
+          "progress": null,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": 25.0,
+          "bed_c": 25.0,
+          "job_file": null,
+          "message": "pid={PID_2}"
+        }
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 716,
+      "status": {
+        "device_id": "dev_p",
+        "state": "offline",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": null,
+        "bed_c": null,
+        "job_file": null,
+        "message": "plugin process exited"
+      }
+    },
+    {
+      "t_ms": 932,
+      "status": {
+        "device_id": "dev_p",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 25.0,
+        "job_file": null,
+        "message": "pid={PID_2}"
+      }
+    }
+  ],
+  "wire": [
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    },
+    {
+      "t_ms": 14,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":3,\"method\":\"upload\",\"params\":{\"file_name\":\"a.gcode\",\"size\":100,\"path\":\"{TEMP_PATH}\"}}"
+    },
+    {
+      "t_ms": 933,
+      "process": 2,
+      "ev": "start"
+    },
+    {
+      "t_ms": 933,
+      "process": 2,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 933,
+      "process": 2,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 933,
+      "process": 2,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 933,
+      "process": 2,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_2}\"}}"
+    },
+    {
+      "t_ms": 1518,
+      "process": 2,
+      "ev": "in",
+      "line": "{\"id\":3,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 1518,
+      "process": 2,
+      "ev": "out",
+      "line": "{\"id\":3,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":null,\"job_file\":null,\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_2}\"}}"
+    }
+  ],
+  "processes": {
+    "started": 2,
+    "alive_before_drop": [
+      false,
+      true
+    ],
+    "alive_after_drop": [
+      false,
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

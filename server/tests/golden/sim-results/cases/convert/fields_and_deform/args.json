@@ -1,0 +1,1 @@
+{"op":"convert","request":{"path":"bar.pvd","fields":[{"array":"T","component":"auto","label":null,"unit":null,"factor":1.0},{"array":"S","component":"von_mises","label":null,"unit":"MPa","factor":1.0}],"deform":"DISP","sections":[],"streamlines":null,"surface":true,"context":[],"max_steps":60}}

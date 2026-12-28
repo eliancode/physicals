@@ -1,0 +1,917 @@
+{
+  "ids": [
+    "calculix",
+    "chrono",
+    "code-aster",
+    "elmer",
+    "fenicsx",
+    "genesis",
+    "gmsh",
+    "meshio",
+    "mujoco",
+    "openfoam",
+    "pybullet",
+    "pyvista",
+    "scikit-fem",
+    "sfepy",
+    "su2",
+    "taichi",
+    "warp"
+  ],
+  "domains": [
+    "fea",
+    "thermal",
+    "cfd",
+    "motion",
+    "softbody",
+    "meshing",
+    "results"
+  ],
+  "result_formats": [
+    "frd",
+    "vtu",
+    "vtp",
+    "vtk",
+    "pvd",
+    "series",
+    "json",
+    "csv"
+  ],
+  "max_notes_chars": 1500,
+  "simulators": [
+    {
+      "id": "calculix",
+      "name": "CalculiX",
+      "version": "2.24",
+      "summary": "Structural and thermal finite element solver (Abaqus-style .inp input).",
+      "domains": [
+        "fea",
+        "thermal"
+      ],
+      "homepage": "http://www.calculix.de",
+      "license": "GPL-2.0",
+      "gpu": "none",
+      "approx_size_mb": 100,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "calculix ==2.24"
+      ],
+      "programs": [
+        "ccx"
+      ],
+      "system_programs": [
+        "ccx"
+      ],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "frd"
+        ],
+        "how": "Give show_simulation the job.frd that ccx writes next to job.inp."
+      },
+      "check": {
+        "program": "ccx",
+        "args": [
+          "-v"
+        ],
+        "expect": "2.24"
+      },
+      "usage": {
+        "notes": "Input: an Abaqus-style deck named job.inp (keywords *NODE, *ELEMENT, *MATERIAL, *STEP ... *END STEP).\nRun: run_simulation with program \"ccx\", args [\"-i\", \"job\"], cwd = the folder holding job.inp.\nThe -i value is the name WITHOUT .inp. \"ccx job.inp\" does not work.\nWrites in the same folder: job.dat (text results), job.frd (results for viewers), job.sta (step\nprogress), job.cvg (convergence history). Stdout is the log.\nPitfall: the exit code is not enough. Look for \"*ERROR\" lines in stdout and in job.sta.\nPitfall: a non-converging step prints \"*WARNING\" and \"increment ... cutback\"; check job.cvg.\n"
+      }
+    },
+    {
+      "id": "chrono",
+      "name": "Project Chrono",
+      "version": "10.0.0",
+      "summary": "Project Chrono multibody dynamics and soft bodies, driven from Python (pychrono).",
+      "domains": [
+        "motion",
+        "softbody"
+      ],
+      "homepage": "https://projectchrono.org",
+      "license": "BSD-3-Clause",
+      "gpu": "none",
+      "approx_size_mb": 1420,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "pychrono ==10.0.0",
+        "python 3.12.*"
+      ],
+      "programs": [
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "json"
+        ],
+        "how": "The script writes result.json in the card format: {\"format\":\"physical-sim-result\",\"version\":1,\"times\":[...],\"bodies\":[{\"name\":..,\"shape\":{\"type\":\"box\",\"size\":[..]},\"poses\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import glob, json, os, sys; import pychrono as chrono; chrono.ChSystemNSC().DoStepDynamics(0.001); meta = glob.glob(os.path.join(sys.prefix, 'conda-meta', 'pychrono-*.json'))[0]; print('pychrono', json.load(open(meta))['version'], 'step ok')"
+        ],
+        "expect": "pychrono 10.0.0 step ok"
+      },
+      "usage": {
+        "notes": "Input: a Python script that imports pychrono as chrono, builds a system and adds bodies and constraints.\nRun: run_simulation with program \"python\", args [\"simulate.py\"], cwd = the folder with the script.\nLoop: system = chrono.ChSystemNSC() (rigid contacts) or ChSystemSMC (penalty contacts), then\nsystem.SetGravitationalAcceleration(chrono.ChVector3d(0, 0, -9.81)) and system.DoStepDynamics(dt) once per step.\nRead body.GetPos() (a ChVector3d with x, y, z) and body.GetRot() (a ChQuaterniond with e0 e1 e2 e3) after each step.\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\nPitfall: the quaternion attributes are e0 e1 e2 e3 = w x y z, the same order as the result format.\nPitfall: the class names are ChVector3d and ChQuaterniond (lowercase d). ChQuaternionD does not exist.\nPitfall: units are SI. Keep dt small for stiff contacts and check that positions stay finite in the output.\n"
+      }
+    },
+    {
+      "id": "code-aster",
+      "name": "Code_Aster",
+      "version": "18.1.17",
+      "summary": "Code_Aster structural finite element solver (EDF), driven by a Python-like command file.",
+      "domains": [
+        "fea"
+      ],
+      "homepage": "https://www.code-aster.org",
+      "license": "GPL-3.0-or-later",
+      "gpu": "none",
+      "approx_size_mb": 850,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "code-aster ==18.1.17"
+      ],
+      "programs": [
+        "run_aster"
+      ],
+      "system_programs": [
+        "run_aster"
+      ],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu",
+          "vtk"
+        ],
+        "how": "Write results with IMPR_RESU(FORMAT=\"MED\"), convert the .med to .vtu with the meshio simulator, and give show_simulation the .vtu."
+      },
+      "check": {
+        "program": "run_aster",
+        "args": [
+          "--version"
+        ],
+        "expect": "18"
+      },
+      "usage": {
+        "notes": "Input: a command file case.comm (DEFI_GEOM, AFFE_MODELE, AFFE_MATERIAL, CALC_MECA_NON_LINE ...) and a\nmesh (.med, or convert one from gmsh with meshio), tied together by a case.export file that lists them.\nRun: run_simulation with program \"run_aster\", args [\"case.export\"], cwd = the folder with case.export.\nPaths inside case.export are relative to that folder.\nThe export file must declare the outputs, or none are written: \"F mess case.mess R 6\" and \"F resu case.resu.med R 80\".\nWrites: case.mess (the message log), case.resu.med (results, read with meshio or SALOME).\nPitfall: the exit code is not enough. Search case.mess for \"<F>\" lines; those are fatal errors.\nPitfall: a run of a command file without a .export file has no mesh and fails at the first command.\n"
+      }
+    },
+    {
+      "id": "elmer",
+      "name": "Elmer FEM",
+      "version": "26.2.1",
+      "summary": "Elmer finite element solver for structural, thermal and coupled problems, from source (ElmerSolver, ElmerGrid).",
+      "domains": [
+        "fea",
+        "thermal"
+      ],
+      "homepage": "https://www.elmerfem.org",
+      "license": "GPL-2.0-or-later",
+      "gpu": "none",
+      "approx_size_mb": 900,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "cmake",
+        "make",
+        "c-compiler",
+        "cxx-compiler",
+        "fortran-compiler",
+        "openblas"
+      ],
+      "programs": [
+        "ElmerSolver",
+        "ElmerGrid"
+      ],
+      "system_programs": [
+        "ElmerSolver"
+      ],
+      "pypi": [],
+      "source": {
+        "url": "https://github.com/ElmerCSC/elmerfem/releases/download/release-26.2.1/elmerfem-release-26.2.1.tar.gz",
+        "sha256": "729809851d07b0ee8d7aff636bc21745d65b35c94d90027f39958fb759ec1d31",
+        "build": [
+          [
+            "cmake",
+            "-S",
+            "{src}",
+            "-B",
+            "{build}",
+            "-DCMAKE_INSTALL_PREFIX={prefix}",
+            "-DCMAKE_PREFIX_PATH={prefix}",
+            "-DCMAKE_C_COMPILER={prefix}/bin/gcc",
+            "-DCMAKE_CXX_COMPILER={prefix}/bin/g++",
+            "-DCMAKE_Fortran_COMPILER={prefix}/bin/gfortran",
+            "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,{prefix}/lib",
+            "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,{prefix}/lib",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DBLA_VENDOR=OpenBLAS",
+            "-DWITH_MPI=OFF",
+            "-DWITH_OpenMP=ON",
+            "-DWITH_ELMERGUI=OFF",
+            "-DWITH_ElmerIce=OFF"
+          ],
+          [
+            "cmake",
+            "--build",
+            "{build}",
+            "-j",
+            "{jobs}"
+          ],
+          [
+            "cmake",
+            "--install",
+            "{build}"
+          ]
+        ],
+        "approx_build_minutes": 25
+      },
+      "results": {
+        "formats": [
+          "vtu",
+          "pvd"
+        ],
+        "how": "Add a ResultOutputSolver section with Output Format = vtu. ElmerSolver writes case_t*.vtu files and a .pvd index for time steps. Give show_simulation the .pvd, or one .vtu for a steady run."
+      },
+      "check": {
+        "program": "ElmerSolver",
+        "args": [
+          "-v"
+        ],
+        "expect": "Version:"
+      },
+      "usage": {
+        "notes": "Input: a solver input file (.sif) with Header, Simulation, Constants, Body, Material, Equation, Solver and Boundary\nCondition sections. The mesh is a directory of Elmer files (mesh.header, mesh.nodes, mesh.elements, mesh.boundary).\nMesh: program \"ElmerGrid\", args [\"14\", \"2\", \"part.msh\"] converts a Gmsh .msh to the Elmer mesh format (14 = Gmsh in, 2 = Elmer out).\nElmerGrid writes the mesh files into a folder named after the input (look with ls before you write the .sif).\nRun: run_simulation with program \"ElmerSolver\", args [\"case.sif\"], cwd = the folder with the .sif and the mesh.\nWrites: results files named in the .sif (Output Format = vtu gives .vtu and .pvd), plus the log on stdout.\nPitfall: the exit code can be 0 after a warning. Search stdout for \"Fatal\" and \"Error\" lines.\nPitfall: ElmerSolver reads ELMERSOLVER_STARTINFO when no file is given. Always pass the .sif explicitly.\nPitfall: the .sif names the mesh folder in Header / Mesh DB. Use a path relative to the cwd.\n"
+      }
+    },
+    {
+      "id": "fenicsx",
+      "name": "FEniCSx",
+      "version": "0.11.0",
+      "summary": "FEniCSx (dolfinx) finite element library for PDEs, driven from Python; MPI for parallel runs.",
+      "domains": [
+        "fea",
+        "thermal"
+      ],
+      "homepage": "https://fenicsproject.org",
+      "license": "LGPL-3.0-or-later",
+      "gpu": "none",
+      "approx_size_mb": 2050,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "fenics-dolfinx ==0.11.0",
+        "python 3.12.*",
+        "numpy",
+        "meshio",
+        "python-gmsh",
+        "mpich"
+      ],
+      "programs": [
+        "python",
+        "mpirun"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu",
+          "pvd"
+        ],
+        "how": "Write with dolfinx.io.VTKFile(comm, \"out/result.pvd\", \"w\").write_function(u, t); give show_simulation the .pvd (or one .vtu)."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import dolfinx; print(dolfinx.__version__)"
+        ],
+        "expect": "0.11"
+      },
+      "usage": {
+        "notes": "Input: a Python script that uses dolfinx (mesh, fem, io, plus ufl for the weak form).\nRun: run_simulation with program \"python\", args [\"solve.py\"], cwd = the folder with the script.\nParallel: program \"mpirun\", args [\"-n\", \"4\", \"python\", \"solve.py\"]. The mesh is partitioned by dolfinx.\nMeshes come from dolfinx.mesh.create_* or from a gmsh .msh file (the gmsh entry writes one).\nWrites what the script writes; the usual choice is XDMF (.xdmf with .h5) for ParaView.\nPitfall: \"python\" is this environment's Python. Plain system python has no dolfinx.\nPitfall: write output from rank 0 only in scripts that print or plot, or the logs interleave.\n"
+      }
+    },
+    {
+      "id": "genesis",
+      "name": "Genesis",
+      "version": "1.5.1",
+      "summary": "Genesis physics simulator with rigid and soft bodies, on CPU or GPU, driven from Python (genesis module).",
+      "domains": [
+        "motion",
+        "softbody"
+      ],
+      "homepage": "https://genesis-embodied-ai.github.io",
+      "license": "Apache-2.0",
+      "gpu": "optional",
+      "approx_size_mb": 6000,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "genesis-world ==1.5.1",
+        "python 3.12.*"
+      ],
+      "programs": [
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "json"
+        ],
+        "how": "The script writes result.json in the card format: {\"format\":\"physical-sim-result\",\"version\":1,\"times\":[...],\"bodies\":[{\"name\":..,\"shape\":{\"type\":\"box\",\"size\":[..]},\"poses\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import glob, json, os, sys; import genesis as gs; meta = glob.glob(os.path.join(sys.prefix, 'conda-meta', 'genesis-world-*.json'))[0]; print('genesis-world', json.load(open(meta))['version'], 'import ok')"
+        ],
+        "expect": "genesis-world 1.5.1 import ok"
+      },
+      "usage": {
+        "notes": "Input: a Python script that calls gs.init, creates gs.Scene(), adds entities with scene.add_entity(gs.morphs.Box(...))\nand calls scene.build() once.\nRun: run_simulation with program \"python\", args [\"simulate.py\"], cwd = the folder with the script.\nStart: gs.init(backend=gs.cpu) for a CPU run, or gs.gpu on a machine with a GPU.\nLoop: scene.step() once per time step. Read entity.get_pos() and entity.get_quat() after each step.\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\nPitfall: nothing steps before scene.build(). Add every entity before the build call.\nPitfall: quaternions are w x y z, the same order as the result format.\nPitfall: the first run compiles kernels and is slow. Later runs reuse the cache.\nPitfall: the environment is large (PyTorch). Expect several GB on disk.\n"
+      }
+    },
+    {
+      "id": "gmsh",
+      "name": "Gmsh",
+      "version": "4.15.2",
+      "summary": "Mesh generator: geometry from .geo files or Python, writes .msh meshes for solvers.",
+      "domains": [
+        "meshing"
+      ],
+      "homepage": "https://gmsh.info",
+      "license": "GPL-2.0-or-later",
+      "gpu": "none",
+      "approx_size_mb": 3450,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "gmsh ==4.15.2",
+        "python-gmsh ==4.15.2",
+        "python 3.12.*"
+      ],
+      "programs": [
+        "gmsh",
+        "python"
+      ],
+      "system_programs": [
+        "gmsh"
+      ],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtk",
+          "vtu"
+        ],
+        "how": "Export the mesh with gmsh -3 part.geo -format vtk -o part.vtk to view it; solvers take .msh or .inp."
+      },
+      "check": {
+        "program": "gmsh",
+        "args": [
+          "--version"
+        ],
+        "expect": "4.15"
+      },
+      "usage": {
+        "notes": "Input: a geometry file part.geo (Gmsh script language) or a Python script that uses the gmsh module.\nRun: run_simulation with program \"gmsh\", args [\"part.geo\", \"-3\", \"-o\", \"part.msh\"], cwd = the folder.\nUse \"-3\" for a 3D mesh and \"-2\" for a 2D one; without either, Gmsh only builds the geometry.\nWrites: the .msh file given to -o. Solvers read it: fenicsx and sfepy through meshio or gmshio.\nPitfall: \"-o\" must come with the output name; otherwise the mesh is not saved.\nPitfall: for meshes that some readers need as msh2, add args [\"-format\", \"msh2\"] before -o.\n"
+      }
+    },
+    {
+      "id": "meshio",
+      "name": "meshio",
+      "version": "5.3.5",
+      "summary": "meshio converts mesh files between formats (gmsh, vtk, vtu, xdmf, med, abaqus, su2 and more).",
+      "domains": [
+        "meshing",
+        "results"
+      ],
+      "homepage": "https://github.com/nschloe/meshio",
+      "license": "MIT",
+      "gpu": "none",
+      "approx_size_mb": 350,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "meshio ==5.3.5",
+        "python 3.12.*",
+        "h5py",
+        "netcdf4"
+      ],
+      "programs": [
+        "meshio",
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu",
+          "vtk"
+        ],
+        "how": "Convert the mesh with meshio convert in.msh out.vtu (no solver needed). Give show_simulation the .vtu (or .vtk) file."
+      },
+      "check": {
+        "program": "meshio",
+        "args": [
+          "--version"
+        ],
+        "expect": "5.3.5"
+      },
+      "usage": {
+        "notes": "Input: a mesh file in a format meshio reads (.msh from Gmsh, .vtk, .vtu, .xdmf, .med, .inp, .su2, .stl ...).\nConvert: run_simulation with program \"meshio\", args [\"convert\", \"part.msh\", \"part.vtu\"], cwd = the folder.\nThe formats come from the file extensions. Use --input-format (-i) or --output-format (-o) with the name when they are not enough.\nInspect: program \"meshio\", args [\"info\", \"part.msh\"] prints the cells and point data without writing.\nPython: program \"python\" with a script that calls meshio.read and meshio.write.\nWrites: the output file named on the command line. Nothing else.\nPitfall: .med and .xdmf (with .h5) need h5py, which is in this environment. Both were tested.\nPitfall: a broken mesh fails with \"Couldn't read file ... as either of ...\". Check the file with info before you blame the format.\n"
+      }
+    },
+    {
+      "id": "mujoco",
+      "name": "MuJoCo",
+      "version": "3.17.0",
+      "summary": "MuJoCo physics engine: rigid bodies, joints, contacts and actuators, driven from Python.",
+      "domains": [
+        "motion"
+      ],
+      "homepage": "https://github.com/deepmind/mujoco",
+      "license": "Apache-2.0",
+      "gpu": "none",
+      "approx_size_mb": 360,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "mujoco ==3.17.0",
+        "python 3.12.*"
+      ],
+      "programs": [
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "json"
+        ],
+        "how": "The script writes result.json in the card format: {\"format\":\"physical-sim-result\",\"version\":1,\"times\":[...],\"bodies\":[{\"name\":..,\"shape\":{\"type\":\"box\",\"size\":[..]},\"poses\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import mujoco; print(mujoco.__version__)"
+        ],
+        "expect": "3.17"
+      },
+      "usage": {
+        "notes": "Input: a Python script that builds the model from MJCF XML (mujoco.MjModel.from_xml_string or from_xml_path).\nRun: run_simulation with program \"python\", args [\"simulate.py\"], cwd = the folder with the script.\nLoop: data = mujoco.MjData(model); then mujoco.mj_step(model, data) once per time step. Read data.xpos\n(body positions) and data.xquat (body quaternions, w x y z) after each step. Body 0 is the world; your bodies start at 1.\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\nPitfall: importing mujoco without a display works for physics. Rendering (mujoco.Renderer) needs\nMUJOCO_GL=egl (or osmesa) set before the import, or it fails with a GL error.\nPitfall: units are SI (metres, kilograms, seconds). Set timestep in the MJCF option tag, not in code.\nPitfall: quaternions are w x y z, the same order as the result format. PyBullet and SciPy use x y z w.\n"
+      }
+    },
+    {
+      "id": "openfoam",
+      "name": "OpenFOAM",
+      "version": "2412",
+      "summary": "OpenFOAM v2412 CFD toolbox: run its meshing, solver and utility applications from the environment.",
+      "domains": [
+        "cfd"
+      ],
+      "homepage": "https://www.openfoam.com",
+      "license": "GPL-3.0-or-later",
+      "gpu": "none",
+      "approx_size_mb": 1000,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "openfoam ==2412"
+      ],
+      "programs": [
+        "*"
+      ],
+      "system_programs": [
+        "simpleFoam"
+      ],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu",
+          "vtk",
+          "series"
+        ],
+        "how": "After solving, run program \"foamToVTK\" (add \"-latestTime\" for the last step); give show_simulation the internal-mesh file under VTK/ (or the .vtm.series)."
+      },
+      "check": {
+        "program": "simpleFoam",
+        "args": [
+          "-help"
+        ],
+        "expect": "Usage"
+      },
+      "usage": {
+        "notes": "Input: a case folder with 0/ (initial fields), constant/ (mesh and properties), system/ (controlDict,\nfvSchemes, fvSolution, and blockMeshDict for a block mesh).\nEach application is its own run with cwd = the case folder, for example:\n  1. run_simulation program \"blockMesh\" (no args) to build the mesh from system/blockMeshDict\n  2. run_simulation program \"simpleFoam\" (no args) to solve\nWrites: time directories (1000/, 2000/ ...) with the fields, plus logs if you redirect stdout.\nPitfall: the cwd must be the case root. Otherwise \"cannot find file system/controlDict\".\nPitfall: the exit code can be 0 after a FOAM FATAL ERROR. Search stdout for \"FOAM FATAL\".\n"
+      }
+    },
+    {
+      "id": "pybullet",
+      "name": "PyBullet",
+      "version": "3.25",
+      "summary": "Bullet physics for rigid bodies, joints and contacts, driven from Python (pybullet).",
+      "domains": [
+        "motion"
+      ],
+      "homepage": "http://bulletphysics.org",
+      "license": "Zlib",
+      "gpu": "none",
+      "approx_size_mb": 570,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "pybullet ==3.25",
+        "python 3.12.*"
+      ],
+      "programs": [
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "json"
+        ],
+        "how": "The script writes result.json in the card format: {\"format\":\"physical-sim-result\",\"version\":1,\"times\":[...],\"bodies\":[{\"name\":..,\"shape\":{\"type\":\"box\",\"size\":[..]},\"poses\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import glob, json, os, sys; import pybullet as p; c = p.connect(p.DIRECT); p.stepSimulation(); p.disconnect(c); meta = glob.glob(os.path.join(sys.prefix, 'conda-meta', 'pybullet-*.json'))[0]; print('pybullet', json.load(open(meta))['version'], 'step ok')"
+        ],
+        "expect": "pybullet 3.25 step ok"
+      },
+      "usage": {
+        "notes": "Input: a Python script that connects to Bullet, loads or creates bodies and steps the world.\nRun: run_simulation with program \"python\", args [\"simulate.py\"], cwd = the folder with the script.\nStart: p.connect(p.DIRECT) for a headless run. p.GUI opens a window and fails without a display.\nLoop: p.setGravity(0, 0, -9.81), then p.stepSimulation() once per step. Read p.getBasePositionAndOrientation(id).\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\nPitfall: quaternions come back as x y z w. Convert to w x y z before writing result.json.\nPitfall: p.getAPIVersion() returns a number such as 202010061, not the package version. Use conda-meta for the version.\nPitfall: built-in URDF and mesh files are under pybullet_data.getDataPath(); other paths must be absolute.\n"
+      }
+    },
+    {
+      "id": "pyvista",
+      "name": "PyVista",
+      "version": "0.49.3",
+      "summary": "PyVista: Python interface to VTK for reading, plotting and screenshots of meshes and results.",
+      "domains": [
+        "meshing",
+        "results"
+      ],
+      "homepage": "https://docs.pyvista.org",
+      "license": "MIT",
+      "gpu": "none",
+      "approx_size_mb": 2600,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "pyvista ==0.49.3",
+        "python 3.12.*"
+      ],
+      "programs": [
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu",
+          "vtp",
+          "vtk",
+          "pvd"
+        ],
+        "how": "PyVista does not write the card data. Give show_simulation the VTK result file the solver wrote (.vtu, .pvd or .vtk), not a PNG screenshot."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import pyvista; print(pyvista.__version__)"
+        ],
+        "expect": "0.49"
+      },
+      "usage": {
+        "notes": "Input: VTK files (.vtu, .vtp, .vtk, .pvd) from a solver, or a mesh that meshio converted.\nRun: run_simulation with program \"python\", args [\"inspect.py\"], cwd = the folder with the script.\nHeadless: plotter = pv.Plotter(off_screen=True), then plotter.add_mesh(...) and plotter.show(screenshot=\"out.png\").\nNever call plot() or show() without off_screen=True: that opens a window and fails without a display.\nRead: mesh = pv.read(\"result.vtu\"); print(mesh.bounds, mesh.array_names).\nWrites: only what the script writes (PNG screenshots, or new VTK files).\nPitfall: with no display, VTK prints \"bad X server connection\" on stderr. The screenshot is still written, so check the file.\nPitfall: list the point and cell arrays (mesh.array_names) before you read one; a wrong name raises a KeyError.\n"
+      }
+    },
+    {
+      "id": "scikit-fem",
+      "name": "scikit-fem",
+      "version": "12.0.2",
+      "summary": "Light finite element library for Python: assemble and solve PDEs with NumPy and SciPy.",
+      "domains": [
+        "fea",
+        "thermal"
+      ],
+      "homepage": "https://scikit-fem.readthedocs.io",
+      "license": "BSD-3-Clause",
+      "gpu": "none",
+      "approx_size_mb": 3900,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "scikit-fem ==12.0.2",
+        "python 3.12.*",
+        "numpy",
+        "meshio",
+        "python-gmsh"
+      ],
+      "programs": [
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu",
+          "vtk"
+        ],
+        "how": "Save with mesh.save(\"result.vtu\", point_data={...}) (uses meshio); give show_simulation the .vtu."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import skfem; print(skfem.__version__)"
+        ],
+        "expect": "12.0"
+      },
+      "usage": {
+        "notes": "Input: a Python script that imports skfem (MeshTri, ElementTriP2, Basis, BilinearForm, solve).\nRun: run_simulation with program \"python\", args [\"solve.py\"], cwd = the folder with the script.\nMeshes: MeshTri/MeshTet constructors, or a gmsh .msh read with skfem.MeshTri.load or meshio.\nResults: write with meshio (.vtk or .xdmf) so ParaView or PyVista can open them.\nPitfall: \"python\" is this environment's Python; the system python has no skfem.\nPitfall: large meshes with direct solvers can use a lot of RAM. Start with a coarse mesh.\n"
+      }
+    },
+    {
+      "id": "sfepy",
+      "name": "SfePy",
+      "version": "2026.3",
+      "summary": "Finite element analysis of PDEs in Python, with problem description files run by sfepy-run.",
+      "domains": [
+        "fea",
+        "thermal"
+      ],
+      "homepage": "https://sfepy.org",
+      "license": "BSD-3-Clause",
+      "gpu": "none",
+      "approx_size_mb": 3600,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "sfepy ==2026.3",
+        "python 3.12.*",
+        "numpy",
+        "meshio",
+        "python-gmsh"
+      ],
+      "programs": [
+        "python",
+        "sfepy-run"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtk",
+          "vtu"
+        ],
+        "how": "SfePy writes <name>.vtk (or .h5 with output_format); give show_simulation the .vtk of the step to show."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import sfepy; print(sfepy.__version__)"
+        ],
+        "expect": "2026.3"
+      },
+      "usage": {
+        "notes": "Input: a problem description file (.py with the problem's regions, fields, variables, equations, solvers),\nor a Python script that builds the problem directly.\nRun: run_simulation with program \"sfepy-run\", args [\"problem.py\"], cwd = the folder with the file.\nFor a script: program \"python\", args [\"solve.py\"].\nMeshes: .mesh or .vtk files, or gmsh .msh read through meshio.\nWrites: results as .vtk files next to the problem file (set output_dir in the options to move them).\nPitfall: \"python\" is this environment's Python; the system python has no sfepy.\nPitfall: region and field names are case sensitive; a typo fails at setup, not at solve time.\n"
+      }
+    },
+    {
+      "id": "su2",
+      "name": "SU2",
+      "version": "8.5.0",
+      "summary": "SU2 multiphysics suite for CFD and adjoint design, driven by a configuration file.",
+      "domains": [
+        "cfd"
+      ],
+      "homepage": "https://su2code.github.io",
+      "license": "LGPL-2.1-or-later",
+      "gpu": "none",
+      "approx_size_mb": 550,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "su2 ==8.5.0"
+      ],
+      "programs": [
+        "SU2_CFD",
+        "SU2_DEF",
+        "SU2_SOL"
+      ],
+      "system_programs": [
+        "SU2_CFD"
+      ],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "vtu",
+          "vtk"
+        ],
+        "how": "Set OUTPUT_FILES= (RESTART, PARAVIEW) in the .cfg; SU2 writes flow.vtu. Give show_simulation flow.vtu."
+      },
+      "check": {
+        "program": "SU2_CFD",
+        "args": [
+          "--help"
+        ],
+        "expect": "SU2"
+      },
+      "usage": {
+        "notes": "Input: a configuration file (.cfg) with SOLVER, MESH_FILENAME, MARKER_* boundaries and the flow settings.\nThe mesh must be in SU2 format (.su2), 2D meshes with NDIME= 2. Gmsh writes .msh; meshio (in the scikit-fem,\nsfepy and fenicsx environments, not this one) writes .su2 from 2D cells.\nRun: run_simulation with program \"SU2_CFD\", args [\"config.cfg\"], cwd = the folder with the file.\nSU2_DEF deforms meshes and SU2_SOL writes solution files; they take the same config.\nWrites: history.csv (convergence per iteration), restart.dat (restart), and the surface and volume\noutput files named in the config (.vtu or .csv for ParaView).\nPitfall: the exit code is 0 even when the residuals did not converge. Check history.csv.\nPitfall: MARKER_* names must match the boundary names in the mesh file exactly.\n"
+      }
+    },
+    {
+      "id": "taichi",
+      "name": "Taichi",
+      "version": "1.7.4",
+      "summary": "Taichi parallel programming language for physics kernels in Python, on CPU or GPU.",
+      "domains": [
+        "motion",
+        "softbody"
+      ],
+      "homepage": "https://www.taichi-lang.org",
+      "license": "Apache-2.0",
+      "gpu": "optional",
+      "approx_size_mb": 300,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "python 3.12.*",
+        "numpy",
+        "colorama",
+        "dill",
+        "rich"
+      ],
+      "programs": [
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [
+        "taichi ==1.7.4"
+      ],
+      "source": null,
+      "results": {
+        "formats": [
+          "json"
+        ],
+        "how": "The script writes result.json in the card format: {\"format\":\"physical-sim-result\",\"version\":1,\"times\":[...],\"bodies\":[{\"name\":..,\"shape\":{\"type\":\"box\",\"size\":[..]},\"poses\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import taichi as ti; print('taichi', '.'.join(map(str, ti.__version__)))"
+        ],
+        "expect": "taichi 1.7.4"
+      },
+      "usage": {
+        "notes": "Input: a Python script that calls ti.init(arch=ti.cpu) and defines @ti.kernel functions over ti.field data.\nRun: run_simulation with program \"python\", args [\"simulate.py\"], cwd = the folder with the script.\nDevice: arch=ti.cpu always works. ti.gpu picks a GPU if there is one and falls back to the CPU otherwise.\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\nPitfall: the first kernel call compiles and takes seconds. Later calls are fast.\nPitfall: read fields with .to_numpy() before writing JSON. Field values are not plain Python numbers.\nPitfall: ti.init prints a banner. Parse result.json, not stdout, for the numbers.\n"
+      }
+    },
+    {
+      "id": "warp",
+      "name": "NVIDIA Warp",
+      "version": "1.20.0",
+      "summary": "NVIDIA Warp: Python kernels for simulation on CPU or GPU, with meshes, particles and soft bodies.",
+      "domains": [
+        "motion",
+        "softbody"
+      ],
+      "homepage": "https://github.com/NVIDIA/warp",
+      "license": "Apache-2.0",
+      "gpu": "optional",
+      "approx_size_mb": 730,
+      "platforms": [
+        "linux-64"
+      ],
+      "channels": [
+        "conda-forge"
+      ],
+      "specs": [
+        "warp-lang ==1.20.0",
+        "python 3.12.*"
+      ],
+      "programs": [
+        "python"
+      ],
+      "system_programs": [],
+      "pypi": [],
+      "source": null,
+      "results": {
+        "formats": [
+          "json"
+        ],
+        "how": "The script writes result.json in the card format: {\"format\":\"physical-sim-result\",\"version\":1,\"times\":[...],\"bodies\":[{\"name\":..,\"shape\":{\"type\":\"box\",\"size\":[..]},\"poses\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file."
+      },
+      "check": {
+        "program": "python",
+        "args": [
+          "-c",
+          "import warp as wp; print(wp.config.version)"
+        ],
+        "expect": "1.20"
+      },
+      "usage": {
+        "notes": "Input: a Python script with @wp.kernel functions and wp.array data, run in a loop of wp.launch calls.\nRun: run_simulation with program \"python\", args [\"simulate.py\"], cwd = the folder with the script.\nDevice: wp.set_device(\"cpu\") always works. \"cuda:0\" needs the GPU; check wp.get_cuda_device_count() first.\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\nPitfall: the first launch of each kernel compiles C++ code (about a second here). Warp caches it in ~/.cache/warp.\nPitfall: wp.init() prints the device list. Parse result.json, not stdout, for the numbers.\nPitfall: copy arrays to the host with .numpy() before writing. Device arrays are not readable from Python.\n"
+      }
+    }
+  ]
+}

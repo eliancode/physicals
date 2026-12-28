@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.frd` could not be read: line 24: node 1 of `EQ` has 7 values: expected a continuation line (` -2`)"}}
