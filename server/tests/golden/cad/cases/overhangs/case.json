@@ -1,0 +1,40 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(6, 130, 30, align=(Align.CENTER, Align.CENTER, Align.MIN))\nfor i in range(10):\n    result += Pos(3 + 4, -58 + 13 * i, 8 + i) * Box(8, 4 + 0.3 * i, 3, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(-3, 0, 30) * Rot(0, 0, 0) * extrude(make_face(Polyline((0, 0), (-20, 0), (0, 12), close=True)\n                                                        .moved(Location((0, 0, 0)))), 5)\nresult -= Pos(0, 0, 20) * Rot(0, 90, 0) * Cylinder(4, 40)\nresult -= Pos(0, 30, 20) * Rot(0, 90, 0) * Cylinder(8, 40)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"front\",\"iso_below\"]"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(6, 130, 30, align=(Align.CENTER, Align.CENTER, Align.MIN))\nfor i in range(10):\n    result += Pos(3 + 4, -58 + 13 * i, 8 + i) * Box(8, 4 + 0.3 * i, 3, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(-3, 0, 30) * Rot(0, 0, 0) * extrude(make_face(Polyline((0, 0), (-20, 0), (0, 12), close=True)\n                                                        .moved(Location((0, 0, 0)))), 5)\nresult -= Pos(0, 0, 20) * Rot(0, 90, 0) * Cylinder(4, 40)\nresult -= Pos(0, 30, 20) * Rot(0, 90, 0) * Cylinder(8, 40)\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

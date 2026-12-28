@@ -1,0 +1,48 @@
+{
+  "prefix": "{SCRATCH}/link/grow/env",
+  "packages": [
+    "fix-grow-1-0"
+  ],
+  "error": "failed to link fix-grow-1-0.conda / failed to link 'lib/grow.bin' / unexpected io operation while replacing placeholders / target prefix cannot be longer than the placeholder prefix (encoding 'utf-8')",
+  "env": [
+    {
+      "path": "CACHEDIR.TAG",
+      "type": "file",
+      "mode": "644",
+      "size": 183,
+      "sha256": "5fd8d0f0d1bc590ed69ecd369111ed0e01944ae48cf7da43e99e32db6a367699",
+      "content_hex": "5369676e61747572653a2038613437376635393764323864313732373839663036383836383036626335350a2320546869732066696c652069732061206361636865206469726563746f727920746167206372656174656420627920726174746c65722e0a2320466f7220696e666f726d6174696f6e2061626f7574206361636865206469726563746f727920746167732c207365653a0a230968747470733a2f2f62666f72642e696e666f2f63616368656469722f0a",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "conda-meta/history",
+      "type": "file",
+      "mode": "644",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime": "now"
+    },
+    {
+      "path": "lib",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "lib/grow.bin",
+      "type": "file",
+      "mode": "644",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_hex": "",
+      "mtime": "now"
+    }
+  ],
+  "conda_meta": {
+    "history": ""
+  }
+}

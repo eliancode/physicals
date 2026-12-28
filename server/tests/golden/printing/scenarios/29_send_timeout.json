@@ -1,0 +1,642 @@
+{
+  "name": "29_send_timeout",
+  "about": "a send that never ends is given up and frees the printer",
+  "config": {
+    "offline_grace_ms": 120000,
+    "start_grace_ms": 0,
+    "done_progress": 0.98,
+    "poll_interval_ms": 20,
+    "rescan_interval_ms": 20,
+    "queue_automation": true,
+    "queue_interval_ms": 5000,
+    "schedule_window_ms": 900000,
+    "stage_retry_ms": 60000,
+    "send_timeout_ms": 50
+  },
+  "printers": [
+    {
+      "bed_mm": [
+        256.0,
+        256.0,
+        256.0
+      ],
+      "nozzle_mm": 0.4,
+      "preset_family": "elegoo-cc2",
+      "materials": [
+        "PLA",
+        "PETG"
+      ],
+      "time_lapse": true
+    }
+  ],
+  "steps": [
+    {
+      "step": {
+        "op": "put_blob",
+        "save": "g_stuck",
+        "text": "G28\nG1 X10 Y10 E1 ; file stuck\n",
+        "name": "g_stuck.gcode"
+      },
+      "result": {
+        "ok": {
+          "sha256": "370d57f6a3cd5150b3fc77173b47dda31b5c3a3104df89ee5217daa2827f20ad",
+          "size": 31,
+          "name": "g_stuck.gcode",
+          "media_type": null
+        }
+      },
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "stuck",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g_stuck"
+      },
+      "result": {
+        "ok": {
+          "id": "preq_00000000000000000000000000000001",
+          "device_id": "dev_00000000000000000000000000000001",
+          "title": "Bracket",
+          "file_name": "bracket",
+          "note": "holds the thing",
+          "model": null,
+          "gcode": {
+            "sha256": "370d57f6a3cd5150b3fc77173b47dda31b5c3a3104df89ee5217daa2827f20ad",
+            "size": 31,
+            "name": "g_stuck.gcode",
+            "media_type": "text/x.gcode"
+          },
+          "summary": {
+            "weight_g": 42.5,
+            "time_s": 5400,
+            "layers": 120,
+            "material": "PLA",
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "preset_family": "elegoo-cc2",
+            "settings": {
+              "quality": "standard"
+            },
+            "size_mm": [
+              80.0,
+              80.0,
+              23.799999237060547
+            ]
+          },
+          "spool_id": null,
+          "time_lapse": false,
+          "state": "queued",
+          "created": 1800000000000,
+          "updated": 1800000000000,
+          "reason": null
+        }
+      },
+      "events": [
+        {
+          "seq": 1,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000001",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_00000000000000000000000000000001\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Bracket\",\"file_name\":\"bracket\",\"note\":\"holds the thing\",\"model\":null,\"gcode\":{\"sha256\":\"370d57f6a3cd5150b3fc77173b47dda31b5c3a3104df89ee5217daa2827f20ad\",\"size\":31,\"name\":\"g_stuck.gcode\",\"media_type\":\"text/x.gcode\"},\"summary\":{\"weight_g\":42.5,\"time_s\":5400,\"layers\":120,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{\"quality\":\"standard\"},\"size_mm\":[80.0,80.0,23.799999237060547]},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 2,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000001",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_00000000000000000000000000000001\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"agent\"}}"
+        }
+      ],
+      "view": {
+        "queue": [
+          "preq_00000000000000000000000000000001"
+        ],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [
+          {
+            "id": "preq_00000000000000000000000000000001",
+            "state": "queued",
+            "reason": null,
+            "file": "bracket.gcode"
+          }
+        ],
+        "spools": [],
+        "waiting_count": 1,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": "preq_00000000000000000000000000000001",
+            "queued": 1,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "put_blob",
+        "save": "g_next",
+        "text": "G28\nG1 X10 Y10 E1 ; file next\n",
+        "name": "g_next.gcode"
+      },
+      "result": {
+        "ok": {
+          "sha256": "df4efbdf6cdf21e2c72ee418400f5fec544f8acb0a2d339b68e0eb074b74542e",
+          "size": 30,
+          "name": "g_next.gcode",
+          "media_type": null
+        }
+      }
+    },
+    {
+      "step": {
+        "op": "file",
+        "save": "next",
+        "printer": 0,
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "material": "PLA",
+        "preset_family": "elegoo-cc2",
+        "settings": {
+          "quality": "standard"
+        },
+        "gcode": "$g_next"
+      },
+      "result": {
+        "ok": {
+          "id": "preq_00000000000000000000000000000002",
+          "device_id": "dev_00000000000000000000000000000001",
+          "title": "Bracket",
+          "file_name": "bracket-2",
+          "note": "holds the thing",
+          "model": null,
+          "gcode": {
+            "sha256": "df4efbdf6cdf21e2c72ee418400f5fec544f8acb0a2d339b68e0eb074b74542e",
+            "size": 30,
+            "name": "g_next.gcode",
+            "media_type": "text/x.gcode"
+          },
+          "summary": {
+            "weight_g": 42.5,
+            "time_s": 5400,
+            "layers": 120,
+            "material": "PLA",
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "preset_family": "elegoo-cc2",
+            "settings": {
+              "quality": "standard"
+            },
+            "size_mm": [
+              80.0,
+              80.0,
+              23.799999237060547
+            ]
+          },
+          "spool_id": null,
+          "time_lapse": false,
+          "state": "queued",
+          "created": 1800000000000,
+          "updated": 1800000000000,
+          "reason": null
+        }
+      },
+      "events": [
+        {
+          "seq": 3,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000002",
+          "type": "print_request_filed",
+          "v": 1,
+          "data": "{\"type\":\"print_request_filed\",\"request\":{\"id\":\"preq_00000000000000000000000000000002\",\"device_id\":\"dev_00000000000000000000000000000001\",\"title\":\"Bracket\",\"file_name\":\"bracket-2\",\"note\":\"holds the thing\",\"model\":null,\"gcode\":{\"sha256\":\"df4efbdf6cdf21e2c72ee418400f5fec544f8acb0a2d339b68e0eb074b74542e\",\"size\":30,\"name\":\"g_next.gcode\",\"media_type\":\"text/x.gcode\"},\"summary\":{\"weight_g\":42.5,\"time_s\":5400,\"layers\":120,\"material\":\"PLA\",\"nozzle_c\":220.0,\"bed_c\":60.0,\"preset_family\":\"elegoo-cc2\",\"settings\":{\"quality\":\"standard\"},\"size_mm\":[80.0,80.0,23.799999237060547]},\"spool_id\":null,\"time_lapse\":false,\"state\":\"drafted\",\"created\":1800000000000,\"updated\":1800000000000,\"reason\":null}}"
+        },
+        {
+          "seq": 4,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000002",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_00000000000000000000000000000002\",\"to\":\"queued\",\"reason\":null,\"by\":{\"kind\":\"agent\"}}"
+        }
+      ],
+      "view": {
+        "queue": [
+          "preq_00000000000000000000000000000001",
+          "preq_00000000000000000000000000000002"
+        ],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [
+          {
+            "id": "preq_00000000000000000000000000000002",
+            "state": "queued",
+            "reason": null,
+            "file": "bracket-2.gcode"
+          },
+          {
+            "id": "preq_00000000000000000000000000000001",
+            "state": "queued",
+            "reason": null,
+            "file": "bracket.gcode"
+          }
+        ],
+        "spools": [],
+        "waiting_count": 2,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": "preq_00000000000000000000000000000001",
+            "queued": 2,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "fake",
+        "printer": 0,
+        "upload": "hold"
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "start_request",
+        "id": "$stuck"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "sending the file to the printer failed: not done within 50ms"
+        }
+      },
+      "events": [
+        {
+          "seq": 5,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000001",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_00000000000000000000000000000001\",\"to\":\"armed\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 6,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000001",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_00000000000000000000000000000001\",\"to\":\"queued\",\"reason\":\"sending the file to the printer failed: not done within 50ms\",\"by\":{\"kind\":\"system\"}}"
+        }
+      ],
+      "view": {
+        "queue": [
+          "preq_00000000000000000000000000000001",
+          "preq_00000000000000000000000000000002"
+        ],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [
+          {
+            "id": "preq_00000000000000000000000000000002",
+            "state": "queued",
+            "reason": null,
+            "file": "bracket-2.gcode"
+          },
+          {
+            "id": "preq_00000000000000000000000000000001",
+            "state": "queued",
+            "reason": "sending the file to the printer failed: not done within 50ms",
+            "file": "bracket.gcode"
+          }
+        ],
+        "spools": [],
+        "waiting_count": 2,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": "preq_00000000000000000000000000000001",
+            "queued": 2,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          1
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "fake",
+        "printer": 0,
+        "upload": "ok"
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "start_request",
+        "id": "$next"
+      },
+      "result": {
+        "ok": {
+          "id": "preq_00000000000000000000000000000002",
+          "device_id": "dev_00000000000000000000000000000001",
+          "title": "Bracket",
+          "file_name": "bracket-2",
+          "note": "holds the thing",
+          "model": null,
+          "gcode": {
+            "sha256": "df4efbdf6cdf21e2c72ee418400f5fec544f8acb0a2d339b68e0eb074b74542e",
+            "size": 30,
+            "name": "g_next.gcode",
+            "media_type": "text/x.gcode"
+          },
+          "summary": {
+            "weight_g": 42.5,
+            "time_s": 5400,
+            "layers": 120,
+            "material": "PLA",
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "preset_family": "elegoo-cc2",
+            "settings": {
+              "quality": "standard"
+            },
+            "size_mm": [
+              80.0,
+              80.0,
+              23.799999237060547
+            ]
+          },
+          "spool_id": null,
+          "time_lapse": false,
+          "state": "running",
+          "created": 1800000000000,
+          "updated": 1800000000000,
+          "reason": null
+        }
+      },
+      "events": [
+        {
+          "seq": 7,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000002",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_00000000000000000000000000000002\",\"to\":\"armed\",\"reason\":null,\"by\":{\"kind\":\"person\"}}"
+        },
+        {
+          "seq": 8,
+          "ts": 1800000000000,
+          "stream": "preq:preq_00000000000000000000000000000002",
+          "type": "print_request_moved",
+          "v": 1,
+          "data": "{\"type\":\"print_request_moved\",\"request_id\":\"preq_00000000000000000000000000000002\",\"to\":\"running\",\"reason\":null,\"by\":{\"kind\":\"system\"}}"
+        }
+      ],
+      "device_calls": [
+        {
+          "printer": 0,
+          "call": "upload",
+          "file": "bracket-2.gcode",
+          "size": 30,
+          "sha256": "df4efbdf6cdf21e2c72ee418400f5fec544f8acb0a2d339b68e0eb074b74542e",
+          "ok": true
+        },
+        {
+          "printer": 0,
+          "call": "start",
+          "file": "bracket-2.gcode",
+          "level_bed": false,
+          "time_lapse": false,
+          "ok": true
+        }
+      ],
+      "view": {
+        "queue": [
+          "preq_00000000000000000000000000000001"
+        ],
+        "active": [
+          "preq_00000000000000000000000000000002"
+        ],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [
+          {
+            "id": "preq_00000000000000000000000000000002",
+            "state": "running",
+            "reason": null,
+            "file": "bracket-2.gcode"
+          },
+          {
+            "id": "preq_00000000000000000000000000000001",
+            "state": "queued",
+            "reason": "sending the file to the printer failed: not done within 50ms",
+            "file": "bracket.gcode"
+          }
+        ],
+        "spools": [],
+        "waiting_count": 1,
+        "availability": [
+          {
+            "state": "idle",
+            "available": false,
+            "current": "preq_00000000000000000000000000000002",
+            "next": "preq_00000000000000000000000000000001",
+            "queued": 1,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          2
+        ]
+      }
+    }
+  ],
+  "analyzer_calls": 2,
+  "final_queue": {
+    "queue": [
+      {
+        "id": "preq_00000000000000000000000000000001",
+        "device_id": "dev_00000000000000000000000000000001",
+        "title": "Bracket",
+        "file_name": "bracket",
+        "note": "holds the thing",
+        "model": null,
+        "gcode": {
+          "sha256": "370d57f6a3cd5150b3fc77173b47dda31b5c3a3104df89ee5217daa2827f20ad",
+          "size": 31,
+          "name": "g_stuck.gcode",
+          "media_type": "text/x.gcode"
+        },
+        "summary": {
+          "weight_g": 42.5,
+          "time_s": 5400,
+          "layers": 120,
+          "material": "PLA",
+          "nozzle_c": 220.0,
+          "bed_c": 60.0,
+          "preset_family": "elegoo-cc2",
+          "settings": {
+            "quality": "standard"
+          },
+          "size_mm": [
+            80.0,
+            80.0,
+            23.799999237060547
+          ]
+        },
+        "spool_id": null,
+        "time_lapse": false,
+        "state": "queued",
+        "created": 1800000000000,
+        "updated": 1800000000000,
+        "reason": "sending the file to the printer failed: not done within 50ms"
+      }
+    ],
+    "active": [
+      {
+        "id": "preq_00000000000000000000000000000002",
+        "device_id": "dev_00000000000000000000000000000001",
+        "title": "Bracket",
+        "file_name": "bracket-2",
+        "note": "holds the thing",
+        "model": null,
+        "gcode": {
+          "sha256": "df4efbdf6cdf21e2c72ee418400f5fec544f8acb0a2d339b68e0eb074b74542e",
+          "size": 30,
+          "name": "g_next.gcode",
+          "media_type": "text/x.gcode"
+        },
+        "summary": {
+          "weight_g": 42.5,
+          "time_s": 5400,
+          "layers": 120,
+          "material": "PLA",
+          "nozzle_c": 220.0,
+          "bed_c": 60.0,
+          "preset_family": "elegoo-cc2",
+          "settings": {
+            "quality": "standard"
+          },
+          "size_mm": [
+            80.0,
+            80.0,
+            23.799999237060547
+          ]
+        },
+        "spool_id": null,
+        "time_lapse": false,
+        "state": "running",
+        "created": 1800000000000,
+        "updated": 1800000000000,
+        "reason": null
+      }
+    ],
+    "scheduled": [],
+    "on_printer": []
+  },
+  "after_restart": {
+    "view": {
+      "queue": [
+        "preq_00000000000000000000000000000001"
+      ],
+      "active": [
+        "preq_00000000000000000000000000000002"
+      ],
+      "scheduled": [],
+      "on_printer": [],
+      "requests": [
+        {
+          "id": "preq_00000000000000000000000000000002",
+          "state": "running",
+          "reason": null,
+          "file": "bracket-2.gcode"
+        },
+        {
+          "id": "preq_00000000000000000000000000000001",
+          "state": "queued",
+          "reason": "sending the file to the printer failed: not done within 50ms",
+          "file": "bracket.gcode"
+        }
+      ],
+      "spools": [],
+      "waiting_count": 1,
+      "availability": [
+        {
+          "state": "idle",
+          "available": false,
+          "current": "preq_00000000000000000000000000000002",
+          "next": "preq_00000000000000000000000000000001",
+          "queued": 1,
+          "loaded_spool": null,
+          "attention": null
+        }
+      ],
+      "bed_uses": [
+        0
+      ]
+    },
+    "events": []
+  }
+}

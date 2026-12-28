@@ -1,0 +1,43 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "stl": "{WORK}/out/part.stl",
+  "bbox": {
+   "min": [
+    -37.179,
+    -15.0,
+    -10.765
+   ],
+   "max": [
+    38.0,
+    15.0,
+    16.0
+   ],
+   "size": [
+    75.179,
+    30.0,
+    26.765
+   ]
+  },
+  "volume_mm3": 6933.89764695739,
+  "area_mm2": 3759.0314476357084,
+  "solids": 4,
+  "valid": true,
+  "watertight": false,
+  "triangles": 41656,
+  "solid_mass_pla_g": 8.598033082227163,
+  "warnings": [
+   "STL mesh is not watertight: some edges are not shared by exactly two triangles",
+   "4 solids: the part is several disconnected bodies"
+  ],
+  "holes": [],
+  "cylinders": [],
+  "files": [
+   "part.step",
+   "part.stl"
+  ]
+ }
+}

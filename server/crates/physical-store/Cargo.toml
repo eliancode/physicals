@@ -21,3 +21,7 @@ sha2.workspace = true
 hex.workspace = true
 tokio-stream.workspace = true
 tempfile.workspace = true
+
+[dev-dependencies]
+# The server build turns these on for serde_json (through other crates); the golden generator must match it.
+serde_json = { workspace = true, features = ["preserve_order", "raw_value"] }

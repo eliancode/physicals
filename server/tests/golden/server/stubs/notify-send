@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Fake notify-send: logs its arguments, and answers with `notify.answer` (the pressed action) if that exists."""
+import json, os, sys
+home = os.environ["HOME"] + "/.."
+with open(home + "/notify.log", "a") as f:
+    f.write(json.dumps(sys.argv[1:]) + "\n")
+try:
+    with open(home + "/notify.answer") as f:
+        answer = f.read()
+except OSError:
+    answer = ""
+if "--wait" in sys.argv and answer:
+    os.remove(home + "/notify.answer")
+    print(answer.strip())

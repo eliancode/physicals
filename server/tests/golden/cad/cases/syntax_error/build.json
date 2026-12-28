@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "SyntaxError: '(' was never closed (part.py, line 2)",
+  "traceback_tail": "  File \"{WORKER}/cad_build.py\", line 1881, in run_build\n    report = build(source, args.out_dir.resolve(), name, printed, args.views, args.design)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"{WORKER}/cad_build.py\", line 1695, in build\n    shape, namespace = run_source(source, printed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"{WORKER}/cad_build.py\", line 123, in run_source\n    namespace = runpy.run_path(str(source), run_name=\"__main__\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 259, in _get_code_from_file\n  File \"{WORK}/src/part.py\", line 2\n    result = Box(10, 10\n                ^\nSyntaxError: '(' was never closed"
+ }
+}

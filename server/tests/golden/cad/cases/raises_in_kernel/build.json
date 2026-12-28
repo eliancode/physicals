@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "ValueError: Failed creating a fillet with radius of 4, try a smaller value or use max_fillet() to find the largest valid fillet radius",
+  "traceback_tail": "Traceback (most recent call last):\n  File \"{WORK}/src/part.py\", line 2, in <module>\n    result = fillet(Box(5, 5, 5).edges(), 4)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"{SITE}/build123d/operations_generic.py\", line 595, in fillet\n    new_part = target.fillet(radius, list(object_list))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"{SITE}/build123d/topology/three_d.py\", line 450, in fillet\n    raise ValueError(\nValueError: Failed creating a fillet with radius of 4, try a smaller value or use max_fillet() to find the largest valid fillet radius"
+ }
+}

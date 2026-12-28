@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="1.0" byte_order="BigEndian" header_type="UInt64" compressor="vtkZLibDataCompressor">
+<UnstructuredGrid>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="appended" offset="0"/>
+</Points>
+<Cells>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="appended" offset="124"/>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="appended" offset="192"/>
+<DataArray type="UInt8" Name="types" NumberOfComponents="1" format="appended" offset="252"/>
+</Cells>
+<PointData>
+<DataArray type="Int8" Name="i8" NumberOfComponents="1" format="appended" offset="308"/>
+<DataArray type="UInt8" Name="u8" NumberOfComponents="1" format="appended" offset="368"/>
+<DataArray type="Int16" Name="i16" NumberOfComponents="1" format="appended" offset="428"/>
+<DataArray type="UInt16" Name="u16" NumberOfComponents="1" format="appended" offset="492"/>
+<DataArray type="Int32" Name="i32" NumberOfComponents="1" format="appended" offset="556"/>
+<DataArray type="UInt32" Name="u32" NumberOfComponents="1" format="appended" offset="628"/>
+<DataArray type="Int64" Name="i64" NumberOfComponents="1" format="appended" offset="696"/>
+<DataArray type="UInt64" Name="u64" NumberOfComponents="1" format="appended" offset="772"/>
+<DataArray type="Float32" Name="f32" NumberOfComponents="1" format="appended" offset="840"/>
+<DataArray type="Float64" Name="f64" NumberOfComponents="1" format="appended" offset="912"/>
+<DataArray type="Float32" Name="vec" NumberOfComponents="3" format="appended" offset="988"/>
+<DataArray type="Float64" Name="sym" NumberOfComponents="6" format="appended" offset="1116"/>
+<DataArray type="Float64" Name="full" NumberOfComponents="9" format="appended" offset="1536"/>
+</PointData>
+<CellData>
+</CellData>
+</Piece>
+</UnstructuredGrid>
+<AppendedData encoding="base64">
+_AAAAAAAAAAMAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAPeJxjYMAO7D9AaAAIqAEweJxjYMAO7D9AaAAIqAEweJxjYMAO7D9AaAAIqAEwAAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABJ4nGNgQAGMUJoJSjMDAABGAAc=AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAIAAAAAAAAAAx4nGNgAAMWAAAMAAU=AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAABAAAAAAAAAAl4nOMCAAALAAs=AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAx4nGv4z1APAAWAAf8=AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAEAAAAAAAAAAx4nGNgbPgPAAIGAYE=AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAIAAAAAAAAABB4nGtg+P+Pgan+PwAQ+wP+AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAIAAAAAAAAABB4nGNgYGBsYPj/HwAFCgKAAAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAQAAAAAAAAABZ4nGtgYGD4////XyDFXA9kAAA52Qf6AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAQAAAAAAAAABF4nGNgAAPGBiDxHwgADg8Efg==AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABd4nPv/gAEM/kPAHwiPgaUeKgAA/kkRUQ==AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABN4nGNgQAGMDAoQxn8oAAAl7QgaAAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAQAAAAAAAAABV4nLM9c+ZsAwMDQ/0BIAYyADgZBWE=AAAAAAAAAAEAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABh4nLPfORMEZjUwQMD/DwxIgP0FAKwTB+4=AAAAAAAAAAIAAAAAAAAAIAAAAAAAAAAQAAAAAAAAAB8AAAAAAAAAF3ics29gYHBgAGIg4QBiLwDiA0D8gIHBESgOAFqEBYF4nHMUYGCwPXPmrJ0PEM+cOQsAMTkHIQ==AAAAAAAAAAYAAAAAAAAAIAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAKQAAAAAAAAApAAAAAAAAACgAAAAAAAAAKgAAAAAAAAApeJxjYIAAh1Cn09Hfma45hMWtvG0fzOqgZBLJXGN/GwB7xAlkeJw7EPxzz6l02dID4V5/Pn1d/fyAkSJDtQS3k0NQm2Vb54ITACHZEB14nHOIYD0XdZE/1cGa0adxT4jEgYDX4TrTWC8ciOidyCz65BYAypINcXicO+B4RbKDt9vQwS/iH2+P/GyHiIcqCfX2gQ5ujCv8mfUEAM+SC0J4nDvgNevsrIZHmw9E/L92sfkI7wEvhsJo1k+PHdyWCLarRPIAADKdEC54nHOIeJkufu+ghoPv8W+3rMuaDjjVmnV83HnlQMQ8lsfW3MsBDc8QYw==AAAAAAAAAAkAAAAAAAAAIAAAAAAAAAAAAAAAAAAAACYAAAAAAAAAKQAAAAAAAAApAAAAAAAAACkAAAAAAAAAKQAAAAAAAAApAAAAAAAAACkAAAAAAAAAKgAAAAAAAAAqeJxz8GQAgwMev8rZd2884+Dx8t6keJ6VBzzO2f5U5REDALUpDIp4nHPwWL6w/FLsnQMeZVLqXguSHDws93795yl5wP3T8nkmvZoA/BAPWXicc3Bf8G2W6czKA+4u58WiwpUc3O5FPmR/8fKAW+6RiLk/PQH5tg/meJxzcP3sEB5/4+EB13wW2cTgIAeXh14WjQxmB1y8ArOqtugCANxsDMV4nHNwXhXTK9tdfcCZcVPJxns5Dk4Bcy/Msaw84Dg9l8vb5h8A6fgOgHicc3C4VqRUz8V2wIGPqefnLA0Hu5p3ogEG3QdsLoSzrP7xFQDFdg2YeJxzsBb7u/7b3JYDloFLWwv09BzMG8Wd5Y0tD5guU5j75t8pAOjpDn54nHMwPjj5Wb/77wOGV9zXpIfIO+jv09nz/9GbA9pHd19dsXMaABghEip4nHNQP/Bvh+jyBweUN+55PefuQwd541b7i6Z/D4h93X8oWUkQAChoEUo=
+</AppendedData>
+</VTKFile>

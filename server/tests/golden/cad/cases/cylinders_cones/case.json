@@ -1,0 +1,42 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(60, 30, 3, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(-20, 0, 3) * Cylinder(5, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(-20, 0, 11) * Cylinder(3, 4, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(0, 0, 3) * Cone(8, 4, 10, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(20, 0, 3) * Cylinder(6, 10, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(20, 0, 3) * Sphere(4).moved(Location((0, 0, 10)))\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"iso\",\"front\"]",
+    "--design",
+    "{WORK}/design.json"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(60, 30, 3, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(-20, 0, 3) * Cylinder(5, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(-20, 0, 11) * Cylinder(3, 4, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(0, 0, 3) * Cone(8, 4, 10, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(20, 0, 3) * Cylinder(6, 10, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(20, 0, 3) * Sphere(4).moved(Location((0, 0, 10)))\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

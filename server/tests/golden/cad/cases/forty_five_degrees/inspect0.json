@@ -1,0 +1,117 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -10.0,
+    -5.0,
+    0.0
+   ],
+   "max": [
+    20.0,
+    0.0,
+    10.0
+   ],
+   "size": [
+    30.0,
+    5.0,
+    10.0
+   ]
+  },
+  "volume_mm3": 880.0,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-10 faces -X, 20 mm2",
+    "x=0 faces -X, 50 mm2"
+   ],
+   "y": [
+    "y=-5 faces -Y, 176 mm2",
+    "y=0 faces +Y, 176 mm2"
+   ],
+   "z": [
+    "z=0 faces -Z, 70 mm2",
+    "z=4 faces +Z, 45 mm2",
+    "z=10 faces +Z, 100 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 70.0,
+   "overhangs": [
+    {
+     "area_mm2": 32.0,
+     "kind": "slope under 45 degrees",
+     "min": [
+      -6.0,
+      -5.0,
+      0.0
+     ],
+     "max": [
+      -1.0,
+      0.0,
+      4.0
+     ]
+    }
+   ],
+   "thinnest_walls": [
+    {
+     "mm": 4.0,
+     "at": [
+      -9.78,
+      -4.72,
+      2.0
+     ]
+    },
+    {
+     "mm": 5.0,
+     "at": [
+      1.11,
+      -2.5,
+      9.44
+     ]
+    },
+    {
+     "mm": 5.0,
+     "at": [
+      -9.5,
+      -2.5,
+      3.78
+     ]
+    }
+   ]
+  },
+  "solids": [
+   {
+    "mm3": 750.0,
+    "min": [
+     0.0,
+     -5.0,
+     0.0
+    ],
+    "max": [
+     20.0,
+     0.0,
+     10.0
+    ]
+   },
+   {
+    "mm3": 130.0,
+    "min": [
+     -10.0,
+     -5.0,
+     0.0
+    ],
+    "max": [
+     -1.0,
+     0.0,
+     4.0
+    ]
+   }
+  ]
+ }
+}

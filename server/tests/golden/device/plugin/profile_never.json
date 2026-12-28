@@ -1,0 +1,63 @@
+{
+  "scenario": "profile_never",
+  "about": "No answer to profile.",
+  "plugin_args": [
+    "never",
+    "profile"
+  ],
+  "plugin_config": {
+    "call_timeout_ms": 500
+  },
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: plugin did not answer `profile` within 500ms; restarting it"
+        }
+      },
+      "took_ms": 520
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 19,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 19,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 19,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 19,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      false
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

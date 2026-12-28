@@ -1,0 +1,1 @@
+{"format":"physical-sim-result","version":1,"bodies":[{"name":"b","shape":{"type":"mesh","path":"/etc/x.stl"},"poses":[[0,0,0,1,0,0,0]]}]}

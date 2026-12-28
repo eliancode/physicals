@@ -1,0 +1,37 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = Box(20, 20, 20)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step",
+    "--against",
+    "{CORPUS}/hollow/model/part.step"
+   ]
+  },
+  {
+   "id": "inspect1",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step",
+    "--against",
+    "{CORPUS}/plate/model/part.step"
+   ]
+  }
+ ]
+}

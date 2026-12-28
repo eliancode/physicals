@@ -1,0 +1,2827 @@
+{
+  "default_config": "bed 256^3, nozzle 0.4, family fake, materials PLA PETG, prepare_ticks 2, print_ticks 10, total_layers 100, seconds_per_tick 60, targets 220/60, ambient 25",
+  "runs": {
+    "job": {
+      "about": "A whole job with pause, resume and stop.",
+      "config": {
+        "prepare_ticks": 2,
+        "print_ticks": 4,
+        "total_layers": 8
+      },
+      "info": {
+        "id": "dev_t",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "T",
+        "model": "Fake Printer"
+      },
+      "profile": {
+        "bed_mm": [
+          256.0,
+          256.0,
+          256.0
+        ],
+        "nozzle_mm": 0.4,
+        "preset_family": "fake",
+        "materials": [
+          "PLA",
+          "PETG"
+        ],
+        "time_lapse": false
+      },
+      "steps": [
+        {
+          "do": {
+            "op": "status"
+          },
+          "result": {
+            "status": {
+              "device_id": "dev_t",
+              "state": "idle",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": null,
+              "message": null
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: `a.gcode` was not uploaded to the printer"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "upload",
+            "file_name": "a.gcode",
+            "len": 3
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "pause"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: nothing is printing"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "resume"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: nothing is paused"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "stop"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: no job to stop"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 8,
+              "remaining_s": 360,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 8,
+            "remaining_s": 360,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: printer is Preparing, not ready for a job"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 8,
+            "remaining_s": 360,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 8,
+              "remaining_s": 360,
+              "nozzle_c": 122.5,
+              "bed_c": 42.5,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 8,
+            "remaining_s": 360,
+            "nozzle_c": 122.5,
+            "bed_c": 42.5,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "pause"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: nothing is printing"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 8,
+            "remaining_s": 360,
+            "nozzle_c": 122.5,
+            "bed_c": 42.5,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "stop"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "idle",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": null,
+              "message": "stopped"
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": "stopped"
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 8,
+              "remaining_s": 360,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 8,
+            "remaining_s": 360,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 2
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 8,
+              "remaining_s": 360,
+              "nozzle_c": 122.5,
+              "bed_c": 42.5,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.0,
+              "layer": 1,
+              "total_layers": 8,
+              "remaining_s": 240,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.0,
+            "layer": 1,
+            "total_layers": 8,
+            "remaining_s": 240,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.25,
+              "layer": 2,
+              "total_layers": 8,
+              "remaining_s": 180,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.25,
+            "layer": 2,
+            "total_layers": 8,
+            "remaining_s": 180,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "pause"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "paused",
+              "progress": 0.25,
+              "layer": 2,
+              "total_layers": 8,
+              "remaining_s": 180,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "paused",
+            "progress": 0.25,
+            "layer": 2,
+            "total_layers": 8,
+            "remaining_s": 180,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 3
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "paused",
+            "progress": 0.25,
+            "layer": 2,
+            "total_layers": 8,
+            "remaining_s": 180,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "pause"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: nothing is printing"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "paused",
+            "progress": 0.25,
+            "layer": 2,
+            "total_layers": 8,
+            "remaining_s": 180,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "resume"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.25,
+              "layer": 2,
+              "total_layers": 8,
+              "remaining_s": 180,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.25,
+            "layer": 2,
+            "total_layers": 8,
+            "remaining_s": 180,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "resume"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: nothing is paused"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.25,
+            "layer": 2,
+            "total_layers": 8,
+            "remaining_s": 180,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "run_to_completion",
+            "n": 100
+          },
+          "result": 3,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.5,
+              "layer": 4,
+              "total_layers": 8,
+              "remaining_s": 120,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.75,
+              "layer": 6,
+              "total_layers": 8,
+              "remaining_s": 60,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "finished",
+              "progress": 1.0,
+              "layer": 8,
+              "total_layers": 8,
+              "remaining_s": 0,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": 1.0,
+            "layer": 8,
+            "total_layers": 8,
+            "remaining_s": 0,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 2
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": 1.0,
+            "layer": 8,
+            "total_layers": 8,
+            "remaining_s": 0,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "stop"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: no job to stop"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": 1.0,
+            "layer": 8,
+            "total_layers": 8,
+            "remaining_s": 0,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 8,
+              "remaining_s": 360,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 8,
+            "remaining_s": 360,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 5
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 8,
+              "remaining_s": 360,
+              "nozzle_c": 122.5,
+              "bed_c": 42.5,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.0,
+              "layer": 1,
+              "total_layers": 8,
+              "remaining_s": 240,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.25,
+              "layer": 2,
+              "total_layers": 8,
+              "remaining_s": 180,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.5,
+              "layer": 4,
+              "total_layers": 8,
+              "remaining_s": 120,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.75,
+              "layer": 6,
+              "total_layers": 8,
+              "remaining_s": 60,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.75,
+            "layer": 6,
+            "total_layers": 8,
+            "remaining_s": 60,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "stop"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "idle",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": null,
+              "message": "stopped"
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": "stopped"
+          }
+        },
+        {
+          "do": {
+            "op": "status"
+          },
+          "result": {
+            "status": {
+              "device_id": "dev_t",
+              "state": "idle",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": null,
+              "message": "stopped"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": "stopped"
+          }
+        },
+        {
+          "do": {
+            "op": "snapshot"
+          },
+          "result": {
+            "error": {
+              "kind": "unsupported",
+              "text": "not supported: this printer has no camera the server can read"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": "stopped"
+          }
+        },
+        {
+          "do": {
+            "op": "time_lapse",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "error": {
+              "kind": "unsupported",
+              "text": "not supported: the server cannot get time-lapses from this printer"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": "stopped"
+          }
+        }
+      ],
+      "commands": [
+        "upload a.gcode",
+        "start a.gcode",
+        "stop",
+        "start a.gcode",
+        "pause",
+        "resume",
+        "start a.gcode",
+        "stop"
+      ],
+      "uploaded_files": [
+        "a.gcode"
+      ]
+    },
+    "states": {
+      "about": "fail and set_state.",
+      "config": {},
+      "info": {
+        "id": "dev_t",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "T",
+        "model": "Fake Printer"
+      },
+      "profile": {
+        "bed_mm": [
+          256.0,
+          256.0,
+          256.0
+        ],
+        "nozzle_mm": 0.4,
+        "preset_family": "fake",
+        "materials": [
+          "PLA",
+          "PETG"
+        ],
+        "time_lapse": false
+      },
+      "steps": [
+        {
+          "do": {
+            "op": "upload",
+            "file_name": "a.gcode",
+            "len": 3
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": 720,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 3
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": 720,
+              "nozzle_c": 122.5,
+              "bed_c": 42.5,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.0,
+              "layer": 1,
+              "total_layers": 100,
+              "remaining_s": 600,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            },
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.1,
+              "layer": 10,
+              "total_layers": 100,
+              "remaining_s": 540,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.1,
+            "layer": 10,
+            "total_layers": 100,
+            "remaining_s": 540,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "fail",
+            "message": "filament runout"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "error",
+              "progress": 0.1,
+              "layer": 10,
+              "total_layers": 100,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": "filament runout"
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "error",
+            "progress": 0.1,
+            "layer": 10,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": "filament runout"
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: printer is Error, not ready for a job"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "error",
+            "progress": 0.1,
+            "layer": 10,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": "filament runout"
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "error",
+            "progress": 0.1,
+            "layer": 10,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": "filament runout"
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "idle"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "idle",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "offline"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "offline",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "printing"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "paused"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "paused",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "paused",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "preparing"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "busy"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "busy",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "busy",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "finished"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "finished",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "error"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "error",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": "error"
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "error",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": "error"
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "idle"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "idle",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "finished"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "finished",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": 720,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "set_state",
+            "state": "offline"
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "offline",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "status"
+          },
+          "result": {
+            "status": {
+              "device_id": "dev_t",
+              "state": "offline",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": null,
+              "message": null
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "upload",
+            "file_name": "x.gcode",
+            "len": 3
+          },
+          "result": {
+            "error": {
+              "kind": "unreachable",
+              "text": "device unreachable: fake printer is offline"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "error": {
+              "kind": "unreachable",
+              "text": "device unreachable: fake printer is offline"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "pause"
+          },
+          "result": {
+            "error": {
+              "kind": "unreachable",
+              "text": "device unreachable: fake printer is offline"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "resume"
+          },
+          "result": {
+            "error": {
+              "kind": "unreachable",
+              "text": "device unreachable: fake printer is offline"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "stop"
+          },
+          "result": {
+            "error": {
+              "kind": "unreachable",
+              "text": "device unreachable: fake printer is offline"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "offline",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": null,
+            "message": null
+          }
+        }
+      ],
+      "commands": [
+        "upload a.gcode",
+        "start a.gcode",
+        "start a.gcode"
+      ],
+      "uploaded_files": [
+        "a.gcode"
+      ]
+    },
+    "injected_errors": {
+      "about": "An injected error fires once.",
+      "config": {},
+      "info": {
+        "id": "dev_t",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "T",
+        "model": "Fake Printer"
+      },
+      "profile": {
+        "bed_mm": [
+          256.0,
+          256.0,
+          256.0
+        ],
+        "nozzle_mm": 0.4,
+        "preset_family": "fake",
+        "materials": [
+          "PLA",
+          "PETG"
+        ],
+        "time_lapse": false
+      },
+      "steps": [
+        {
+          "do": {
+            "op": "inject_error",
+            "on": "status"
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "status"
+          },
+          "result": {
+            "error": {
+              "kind": "other",
+              "text": "device error: injected"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "status"
+          },
+          "result": {
+            "status": {
+              "device_id": "dev_t",
+              "state": "idle",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": null,
+              "message": null
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "inject_error",
+            "on": "upload"
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "upload",
+            "file_name": "a.gcode",
+            "len": 3
+          },
+          "result": {
+            "error": {
+              "kind": "other",
+              "text": "device error: injected"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "upload",
+            "file_name": "a.gcode",
+            "len": 3
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "inject_error",
+            "on": "start"
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "error": {
+              "kind": "other",
+              "text": "device error: injected"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 100,
+              "remaining_s": 720,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "inject_error",
+            "on": "pause"
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "pause"
+          },
+          "result": {
+            "error": {
+              "kind": "other",
+              "text": "device error: injected"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "pause"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: nothing is printing"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "inject_error",
+            "on": "resume"
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "resume"
+          },
+          "result": {
+            "error": {
+              "kind": "other",
+              "text": "device error: injected"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "resume"
+          },
+          "result": {
+            "error": {
+              "kind": "refused",
+              "text": "device refused: nothing is paused"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "inject_error",
+            "on": "stop"
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "stop"
+          },
+          "result": {
+            "error": {
+              "kind": "other",
+              "text": "device error: injected"
+            }
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 100,
+            "remaining_s": 720,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "stop"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "idle",
+              "progress": null,
+              "layer": null,
+              "total_layers": null,
+              "remaining_s": null,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": null,
+              "message": "stopped"
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": "stopped"
+          }
+        }
+      ],
+      "commands": [
+        "upload a.gcode",
+        "start a.gcode",
+        "stop"
+      ],
+      "uploaded_files": [
+        "a.gcode"
+      ]
+    },
+    "thirds": {
+      "about": "f32 progress and layer rounding.",
+      "config": {
+        "print_ticks": 3,
+        "total_layers": 7,
+        "seconds_per_tick": 1,
+        "prepare_ticks": 3
+      },
+      "info": {
+        "id": "dev_t",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "T",
+        "model": "Fake Printer"
+      },
+      "profile": {
+        "bed_mm": [
+          256.0,
+          256.0,
+          256.0
+        ],
+        "nozzle_mm": 0.4,
+        "preset_family": "fake",
+        "materials": [
+          "PLA",
+          "PETG"
+        ],
+        "time_lapse": false
+      },
+      "steps": [
+        {
+          "do": {
+            "op": "upload",
+            "file_name": "a.gcode",
+            "len": 3
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 7,
+              "remaining_s": 6,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 7,
+            "remaining_s": 6,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 7,
+              "remaining_s": 6,
+              "nozzle_c": 90.0,
+              "bed_c": 36.666668,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 7,
+            "remaining_s": 6,
+            "nozzle_c": 90.0,
+            "bed_c": 36.666668,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 7,
+              "remaining_s": 6,
+              "nozzle_c": 155.0,
+              "bed_c": 48.333336,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 7,
+            "remaining_s": 6,
+            "nozzle_c": 155.0,
+            "bed_c": 48.333336,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.0,
+              "layer": 1,
+              "total_layers": 7,
+              "remaining_s": 3,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.0,
+            "layer": 1,
+            "total_layers": 7,
+            "remaining_s": 3,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.33333334,
+              "layer": 3,
+              "total_layers": 7,
+              "remaining_s": 2,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.33333334,
+            "layer": 3,
+            "total_layers": 7,
+            "remaining_s": 2,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.6666667,
+              "layer": 5,
+              "total_layers": 7,
+              "remaining_s": 1,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.6666667,
+            "layer": 5,
+            "total_layers": 7,
+            "remaining_s": 1,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        }
+      ],
+      "commands": [
+        "upload a.gcode",
+        "start a.gcode"
+      ],
+      "uploaded_files": [
+        "a.gcode"
+      ]
+    },
+    "zeroes": {
+      "about": "0 ticks behave like 1; 0 layers.",
+      "config": {
+        "print_ticks": 0,
+        "prepare_ticks": 0,
+        "total_layers": 0
+      },
+      "info": {
+        "id": "dev_t",
+        "kind": "printer",
+        "driver": "fake",
+        "name": "T",
+        "model": "Fake Printer"
+      },
+      "profile": {
+        "bed_mm": [
+          256.0,
+          256.0,
+          256.0
+        ],
+        "nozzle_mm": 0.4,
+        "preset_family": "fake",
+        "materials": [
+          "PLA",
+          "PETG"
+        ],
+        "time_lapse": false
+      },
+      "steps": [
+        {
+          "do": {
+            "op": "upload",
+            "file_name": "a.gcode",
+            "len": 3
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "idle",
+            "progress": null,
+            "layer": null,
+            "total_layers": null,
+            "remaining_s": null,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": null,
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "start",
+            "file_name": "a.gcode"
+          },
+          "result": {
+            "ok": true
+          },
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "preparing",
+              "progress": 0.0,
+              "layer": 0,
+              "total_layers": 0,
+              "remaining_s": 120,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "preparing",
+            "progress": 0.0,
+            "layer": 0,
+            "total_layers": 0,
+            "remaining_s": 120,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "printing",
+              "progress": 0.0,
+              "layer": 1,
+              "total_layers": 0,
+              "remaining_s": 60,
+              "nozzle_c": 220.0,
+              "bed_c": 60.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "printing",
+            "progress": 0.0,
+            "layer": 1,
+            "total_layers": 0,
+            "remaining_s": 60,
+            "nozzle_c": 220.0,
+            "bed_c": 60.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [
+            {
+              "device_id": "dev_t",
+              "state": "finished",
+              "progress": 1.0,
+              "layer": 0,
+              "total_layers": 0,
+              "remaining_s": 0,
+              "nozzle_c": 25.0,
+              "bed_c": 25.0,
+              "job_file": "a.gcode",
+              "message": null
+            }
+          ],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": 1.0,
+            "layer": 0,
+            "total_layers": 0,
+            "remaining_s": 0,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": 1.0,
+            "layer": 0,
+            "total_layers": 0,
+            "remaining_s": 0,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": 1.0,
+            "layer": 0,
+            "total_layers": 0,
+            "remaining_s": 0,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        },
+        {
+          "do": {
+            "op": "advance",
+            "n": 1
+          },
+          "result": null,
+          "broadcasts": [],
+          "status_after": {
+            "device_id": "dev_t",
+            "state": "finished",
+            "progress": 1.0,
+            "layer": 0,
+            "total_layers": 0,
+            "remaining_s": 0,
+            "nozzle_c": 25.0,
+            "bed_c": 25.0,
+            "job_file": "a.gcode",
+            "message": null
+          }
+        }
+      ],
+      "commands": [
+        "upload a.gcode",
+        "start a.gcode"
+      ],
+      "uploaded_files": [
+        "a.gcode"
+      ]
+    }
+  },
+  "driver_connect": [
+    {
+      "config": null,
+      "result": {
+        "info": {
+          "id": "dev_a",
+          "kind": "printer",
+          "driver": "fake",
+          "name": "A",
+          "model": "Fake Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            256.0,
+            256.0,
+            256.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "fake",
+          "materials": [
+            "PLA",
+            "PETG"
+          ],
+          "time_lapse": false
+        }
+      }
+    },
+    {
+      "config": {},
+      "result": {
+        "info": {
+          "id": "dev_a",
+          "kind": "printer",
+          "driver": "fake",
+          "name": "A",
+          "model": "Fake Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            256.0,
+            256.0,
+            256.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "fake",
+          "materials": [
+            "PLA",
+            "PETG"
+          ],
+          "time_lapse": false
+        }
+      }
+    },
+    {
+      "config": {
+        "model": "Odd One",
+        "bed_mm": [
+          100,
+          100,
+          80
+        ],
+        "print_ticks": 3
+      },
+      "result": {
+        "info": {
+          "id": "dev_a",
+          "kind": "printer",
+          "driver": "fake",
+          "name": "A",
+          "model": "Odd One"
+        },
+        "profile": {
+          "bed_mm": [
+            100.0,
+            100.0,
+            80.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "fake",
+          "materials": [
+            "PLA",
+            "PETG"
+          ],
+          "time_lapse": false
+        }
+      }
+    },
+    {
+      "config": {
+        "unreachable": true
+      },
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: fake printer is switched off"
+        }
+      }
+    },
+    {
+      "config": {
+        "bed_mm": "big"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: bad fake printer config: invalid type: string \"big\", expected an array of length 3"
+        }
+      }
+    },
+    {
+      "config": {
+        "unknown": 1
+      },
+      "result": {
+        "info": {
+          "id": "dev_a",
+          "kind": "printer",
+          "driver": "fake",
+          "name": "A",
+          "model": "Fake Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            256.0,
+            256.0,
+            256.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "fake",
+          "materials": [
+            "PLA",
+            "PETG"
+          ],
+          "time_lapse": false
+        }
+      }
+    },
+    {
+      "config": [
+        1
+      ],
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: bad fake printer config: invalid type: sequence, expected struct DriverConfig"
+        }
+      }
+    }
+  ],
+  "driver_switched_off": {
+    "error": {
+      "kind": "unreachable",
+      "text": "device unreachable: fake printer is switched off"
+    }
+  }
+}

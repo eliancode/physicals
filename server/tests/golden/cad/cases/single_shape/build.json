@@ -1,0 +1,40 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "single_box",
+  "step": "{WORK}/out/single_box.step",
+  "stl": "{WORK}/out/single_box.stl",
+  "bbox": {
+   "min": [
+    -2.5,
+    -3.0,
+    -3.5
+   ],
+   "max": [
+    2.5,
+    3.0,
+    3.5
+   ],
+   "size": [
+    5.0,
+    6.0,
+    7.0
+   ]
+  },
+  "volume_mm3": 209.99999999999997,
+  "area_mm2": 213.99999999999997,
+  "solids": 1,
+  "valid": true,
+  "watertight": true,
+  "triangles": 12,
+  "solid_mass_pla_g": 0.26039999999999996,
+  "warnings": [],
+  "holes": [],
+  "cylinders": [],
+  "files": [
+   "single_box.step",
+   "single_box.stl"
+  ]
+ }
+}

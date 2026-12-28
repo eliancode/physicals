@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "timed out (the --timeout-s limit was reached)",
+  "traceback_tail": ""
+ }
+}

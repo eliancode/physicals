@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.vtu` could not be read: it is a VTK `StructuredGrid` file, and only UnstructuredGrid (.vtu) and PolyData (.vtp) are read"}}

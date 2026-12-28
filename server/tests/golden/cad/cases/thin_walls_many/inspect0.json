@@ -1,0 +1,96 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -30.0,
+    -10.0,
+    -5.0
+   ],
+   "max": [
+    30.0,
+    10.0,
+    5.0
+   ],
+   "size": [
+    60.0,
+    20.0,
+    10.0
+   ]
+  },
+  "volume_mm3": 3270.0,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-30 faces -X, 200 mm2",
+    "x=-29.75 faces +X, 155.2 mm2",
+    "x=-20.25 faces -X, 155.2 mm2",
+    "x=-19.725 faces +X, 155.2 mm2",
+    "x=-10.275 faces -X, 155.2 mm2",
+    "x=-9.7 faces +X, 155.2 mm2",
+    "x=-0.3 faces -X, 155.2 mm2",
+    "x=0.325 faces +X, 155.2 mm2",
+    "x=9.675 faces -X, 155.2 mm2",
+    "x=10.35 faces +X, 155.2 mm2",
+    "x=19.65 faces -X, 155.2 mm2",
+    "x=20.375 faces +X, 155.2 mm2",
+    "x=29.625 faces -X, 155.2 mm2",
+    "x=30 faces +X, 200 mm2"
+   ],
+   "y": [
+    "y=-10 faces -Y, 600 mm2",
+    "y=-9.7 faces +Y, 450 mm2",
+    "y=9.7 faces -Y, 450 mm2",
+    "y=10 faces +Y, 600 mm2"
+   ],
+   "z": [
+    "z=-5 faces -Z, 1200 mm2",
+    "z=-3 faces +Z, 1091.2 mm2",
+    "z=5 faces +Z, 108.8 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 1200.0,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 0.25,
+     "at": [
+      -29.88,
+      8.89,
+      -2.22
+     ]
+    },
+    {
+     "mm": 0.3,
+     "at": [
+      -26.67,
+      -9.85,
+      -2.22
+     ]
+    },
+    {
+     "mm": 0.3,
+     "at": [
+      -13.33,
+      -9.85,
+      -2.22
+     ]
+    },
+    {
+     "mm": 0.3,
+     "at": [
+      -6.67,
+      -9.85,
+      -2.22
+     ]
+    }
+   ]
+  }
+ }
+}

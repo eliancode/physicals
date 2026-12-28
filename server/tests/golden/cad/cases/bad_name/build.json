@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "invalid --name '../x': use letters, digits, '_', '-', '.'",
+  "traceback_tail": ""
+ }
+}

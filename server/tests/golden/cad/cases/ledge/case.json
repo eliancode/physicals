@@ -1,0 +1,57 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nresult = Box(10, 10, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\nresult += Pos(10, 0, 15) * Box(12, 10, 2)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step",
+    "--compare-to",
+    "{CORPUS}/post/model/part.step"
+   ]
+  },
+  {
+   "id": "compare_post_ledge",
+   "argv": [
+    "compare",
+    "--old",
+    "{CORPUS}/post/model/part.step",
+    "--new",
+    "{CORPUS}/ledge/model/part.step"
+   ]
+  },
+  {
+   "id": "compare_ledge_post",
+   "argv": [
+    "compare",
+    "--old",
+    "{CORPUS}/ledge/model/part.step",
+    "--new",
+    "{CORPUS}/post/model/part.step"
+   ]
+  },
+  {
+   "id": "compare_ledge_ledge",
+   "argv": [
+    "compare",
+    "--old",
+    "{CORPUS}/ledge/model/part.step",
+    "--new",
+    "{CORPUS}/ledge/model/part.step"
+   ]
+  }
+ ]
+}

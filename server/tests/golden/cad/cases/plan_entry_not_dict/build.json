@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "`moves` entry 2 is int: every entry must be a dict",
+  "traceback_tail": ""
+ }
+}

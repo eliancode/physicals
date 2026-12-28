@@ -1,0 +1,1 @@
+{"dataset":{"points":[[0.0,0.0,0.0],[1.0,0.0,0.0],[1.0,1.0,0.0],[0.0,1.0,0.0]],"cell_types":[3,5,5],"cell_offsets":[0,2,5,8],"connectivity":[0,3,0,1,2,0,2,3],"polyhedra":{},"steps":[{"time":0.0,"point_data":[],"cell_data":[]}]}}

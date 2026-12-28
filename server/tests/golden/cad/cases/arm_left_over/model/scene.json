@@ -1,0 +1,74 @@
+{
+ "kinds": [
+  {
+   "name": "post",
+   "count": 1,
+   "colour": null
+  },
+  {
+   "name": "arm",
+   "count": 1,
+   "colour": null
+  },
+  {
+   "name": "rod",
+   "count": 1,
+   "colour": null
+  }
+ ],
+ "instances": [
+  {
+   "kind": 0,
+   "place": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": 1,
+   "place": [
+    0.0,
+    0.0,
+    40.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": 2,
+   "place": [
+    0.0,
+    0.0,
+    60.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "plans": {
+  "moves": [],
+  "steps": [
+   {
+    "text": "Stand it up.",
+    "instances": [
+     0
+    ]
+   }
+  ],
+  "buy": [],
+  "tools": []
+ },
+ "plan_warnings": [
+  "in no step: 1 x arm, 1 x rod"
+ ],
+ "print_as": {}
+}

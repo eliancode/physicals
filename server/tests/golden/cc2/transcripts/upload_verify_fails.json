@@ -1,0 +1,1725 @@
+{
+  "scenario": "upload_verify_fails",
+  "about": "The PUT succeeds but the size check does not: wrong size, float size, no size, not a number, error code, no answer.",
+  "serial": "F012AB",
+  "driver_config": {
+    "host": "127.0.0.1",
+    "serial": "F012AB",
+    "mqtt_port": "{MQTT_PORT}",
+    "http_port": "{HTTP_PORT}",
+    "camera_port": "{CAMERA_PORT}",
+    "access_code_file": "file holding \"SECRET-7731\\n\"",
+    "poll_interval_ms": 60000,
+    "request_timeout_ms": 1000
+  },
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": "connect",
+      "result": {
+        "ok": true,
+        "took_ms": 0
+      }
+    },
+    {
+      "t_ms": 301,
+      "do": {
+        "fake_set": {
+          "files": {
+            "short.gcode": 100,
+            "part.gcode": 2500
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 301,
+      "do": {
+        "upload": {
+          "file_name": "short.gcode",
+          "len": 2500,
+          "byte_i": "i % 251"
+        }
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: the printer stored 100 bytes of short.gcode, we sent 2500"
+        }
+      }
+    },
+    {
+      "t_ms": 301,
+      "do": {
+        "fake_set": {
+          "file_detail": {
+            "size": 2500.0
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 301,
+      "do": {
+        "upload": {
+          "file_name": "part.gcode",
+          "len": 2500,
+          "byte_i": "i % 251"
+        }
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "t_ms": 301,
+      "do": {
+        "fake_set": {
+          "file_detail": {
+            "size": 2499.8
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "upload": {
+          "file_name": "part.gcode",
+          "len": 2500,
+          "byte_i": "i % 251"
+        }
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: the printer stored 2499.8 bytes of part.gcode, we sent 2500"
+        }
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "fake_set": {
+          "file_detail": {
+            "size": "2500"
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "upload": {
+          "file_name": "part.gcode",
+          "len": 2500,
+          "byte_i": "i % 251"
+        }
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: the printer did not report a size for part.gcode; the upload could not be verified"
+        }
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "fake_set": {
+          "file_detail": {}
+        }
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "upload": {
+          "file_name": "part.gcode",
+          "len": 2500,
+          "byte_i": "i % 251"
+        }
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: the printer did not report a size for part.gcode; the upload could not be verified"
+        }
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "fake_set": {
+          "file_detail": null
+        }
+      }
+    },
+    {
+      "t_ms": 303,
+      "do": {
+        "upload": {
+          "file_name": "missing.gcode",
+          "len": 2500,
+          "byte_i": "i % 251"
+        }
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: the printer answered method 1046 with error 1021 (print file not found)"
+        }
+      }
+    },
+    {
+      "t_ms": 303,
+      "do": {
+        "fake_set": {
+          "silent": [
+            1046
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "upload": {
+          "file_name": "short.gcode",
+          "len": 100,
+          "byte_i": "i % 251"
+        }
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: the upload finished but could not be verified: the printer did not answer method 1046 within 1s"
+        }
+      }
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 0,
+      "status": {
+        "device_id": "dev_cc2",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 24.0,
+        "job_file": null,
+        "message": null
+      }
+    }
+  ],
+  "frames": [
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "102b00044d51545404c2001e000a30636c696133323463320006656c65676f6f000b5345435245542d37373331",
+      "decoded": {
+        "type": "CONNECT",
+        "protocol": "MQTT",
+        "level": 4,
+        "connect_flags": 194,
+        "keep_alive_s": 30,
+        "client_id": "{CLIENT_ID_1}",
+        "username": "elegoo",
+        "password": "SECRET-7731"
+      },
+      "varies": [
+        {
+          "offset": 14,
+          "len": 10,
+          "what": "client_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "20020000",
+      "decoded": {
+        "type": "CONNACK",
+        "session_present": 0,
+        "return_code": 0
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "822a00010025656c65676f6f2f4630313241422f30636c696133323463322f6170695f726573706f6e736501",
+      "decoded": {
+        "type": "SUBSCRIBE",
+        "packet_id": 1,
+        "filters": [
+          {
+            "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+            "qos": 1
+          }
+        ]
+      },
+      "varies": [
+        {
+          "offset": 20,
+          "len": 10,
+          "what": "client_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "9003000101",
+      "decoded": {
+        "type": "SUBACK",
+        "packet_id": 1,
+        "return_codes": [
+          1
+        ]
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "823500020030656c65676f6f2f4630313241422f616233633334393865373633323530662f72656769737465725f726573706f6e736501",
+      "decoded": {
+        "type": "SUBSCRIBE",
+        "packet_id": 2,
+        "filters": [
+          {
+            "topic": "elegoo/F012AB/{REQUEST_ID_1}/register_response",
+            "qos": 1
+          }
+        ]
+      },
+      "varies": [
+        {
+          "offset": 20,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "9003000201",
+      "decoded": {
+        "type": "SUBACK",
+        "packet_id": 2,
+        "return_codes": [
+          1
+        ]
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "3258001a656c65676f6f2f4630313241422f6170695f726567697374657200037b22636c69656e745f6964223a2230636c69613332346332222c22726571756573745f6964223a2261623363333439386537363332353066227d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/api_register",
+        "packet_id": 3,
+        "payload": {
+          "client_id": "{CLIENT_ID_1}",
+          "request_id": "{REQUEST_ID_1}"
+        }
+      },
+      "varies": [
+        {
+          "offset": 46,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 72,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020003",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 3
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30590030656c65676f6f2f4630313241422f616233633334393865373633323530662f72656769737465725f726573706f6e73657b22636c69656e745f6964223a2230636c69613332346332222c226572726f72223a226f6b227d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{REQUEST_ID_1}/register_response",
+        "payload": {
+          "client_id": "{CLIENT_ID_1}",
+          "error": "ok"
+        }
+      },
+      "varies": [
+        {
+          "offset": 66,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 18,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696133323463322f6170695f7265717565737400047b226964223a3438353838362c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 4,
+        "payload": {
+          "id": "{ID_1}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020004",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 4
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696133323463322f6170695f726573706f6e73657b226964223a3438353838362c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_1}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 301,
+      "channel": "http",
+      "conn": 0,
+      "dir": "c2s",
+      "hex_is": "head only",
+      "hex": "505554202f75706c6f616420485454502f312e310d0a486f73743a203132372e302e302e313a33333432330d0a557365722d4167656e743a20706879736963616c2d746f6f6c730d0a4163636570743a206170706c69636174696f6e2f6a736f6e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f6f637465742d73747265616d0d0a436f6e74656e742d4c656e6774683a20323530300d0a436f6e74656e742d52616e67653a20627974657320302d323439392f323530300d0a582d46696c652d4e616d653a2073686f72742e67636f64650d0a582d46696c652d4d44353a2062616262643964363364636139396362386434636330353462613730383239640d0a582d546f6b656e3a205345435245542d373733310d0a436f6e6e656374696f6e3a206b6565702d616c6976650d0a0d0a",
+      "decoded": {
+        "start_line": "PUT /upload HTTP/1.1",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1:{HTTP_PORT}"
+          ],
+          [
+            "User-Agent",
+            "physical-tools"
+          ],
+          [
+            "Accept",
+            "application/json"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Length",
+            "2500"
+          ],
+          [
+            "Content-Range",
+            "bytes 0-2499/2500"
+          ],
+          [
+            "X-File-Name",
+            "short.gcode"
+          ],
+          [
+            "X-File-MD5",
+            "babbd9d63dca99cb8d4cc054ba70829d"
+          ],
+          [
+            "X-Token",
+            "SECRET-7731"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ]
+        ],
+        "body_len": 2500,
+        "body_md5": "babbd9d63dca99cb8d4cc054ba70829d"
+      },
+      "varies": [
+        {
+          "offset": 38,
+          "len": 5,
+          "what": "HTTP_PORT"
+        }
+      ]
+    },
+    {
+      "t_ms": 301,
+      "channel": "http",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a636f6e74656e742d747970653a20746578742f706c61696e3b20636861727365743d7574662d380d0a636f6e74656e742d6c656e6774683a2031360d0a0d0a7b226572726f725f636f6465223a307d",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "content-type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "content-length",
+            "16"
+          ]
+        ],
+        "body_len": 16,
+        "body_md5": "36192430bb3c77a50f4d6cd2164d5183",
+        "body_text": "{\"error_code\":0}"
+      }
+    },
+    {
+      "t_ms": 301,
+      "channel": "http",
+      "conn": 0,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 301,
+      "channel": "http",
+      "conn": 0,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 301,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "327f0024656c65676f6f2f4630313241422f30636c696133323463322f6170695f7265717565737400057b226964223a3438353838372c226d6574686f64223a313034362c22706172616d73223a7b2273746f726167655f6d65646961223a226c6f63616c222c2266696c656e616d65223a2273686f72742e67636f6465227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 5,
+        "payload": {
+          "id": "{ID_2}",
+          "method": 1046,
+          "params": {
+            "storage_media": "local",
+            "filename": "short.gcode"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 301,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020005",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 5
+      }
+    },
+    {
+      "t_ms": 301,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30670025656c65676f6f2f4630313241422f30636c696133323463322f6170695f726573706f6e73657b226964223a3438353838372c226d6574686f64223a313034362c22726573756c74223a7b2273697a65223a3130302c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_2}",
+          "method": 1046,
+          "result": {
+            "size": 100,
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 301,
+      "channel": "http",
+      "conn": 1,
+      "dir": "c2s",
+      "hex_is": "head only",
+      "hex": "505554202f75706c6f616420485454502f312e310d0a486f73743a203132372e302e302e313a33333432330d0a557365722d4167656e743a20706879736963616c2d746f6f6c730d0a4163636570743a206170706c69636174696f6e2f6a736f6e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f6f637465742d73747265616d0d0a436f6e74656e742d4c656e6774683a20323530300d0a436f6e74656e742d52616e67653a20627974657320302d323439392f323530300d0a582d46696c652d4e616d653a20706172742e67636f64650d0a582d46696c652d4d44353a2062616262643964363364636139396362386434636330353462613730383239640d0a582d546f6b656e3a205345435245542d373733310d0a436f6e6e656374696f6e3a206b6565702d616c6976650d0a0d0a",
+      "decoded": {
+        "start_line": "PUT /upload HTTP/1.1",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1:{HTTP_PORT}"
+          ],
+          [
+            "User-Agent",
+            "physical-tools"
+          ],
+          [
+            "Accept",
+            "application/json"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Length",
+            "2500"
+          ],
+          [
+            "Content-Range",
+            "bytes 0-2499/2500"
+          ],
+          [
+            "X-File-Name",
+            "part.gcode"
+          ],
+          [
+            "X-File-MD5",
+            "babbd9d63dca99cb8d4cc054ba70829d"
+          ],
+          [
+            "X-Token",
+            "SECRET-7731"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ]
+        ],
+        "body_len": 2500,
+        "body_md5": "babbd9d63dca99cb8d4cc054ba70829d"
+      },
+      "varies": [
+        {
+          "offset": 38,
+          "len": 5,
+          "what": "HTTP_PORT"
+        }
+      ]
+    },
+    {
+      "t_ms": 301,
+      "channel": "http",
+      "conn": 1,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a636f6e74656e742d747970653a20746578742f706c61696e3b20636861727365743d7574662d380d0a636f6e74656e742d6c656e6774683a2031360d0a0d0a7b226572726f725f636f6465223a307d",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "content-type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "content-length",
+            "16"
+          ]
+        ],
+        "body_len": 16,
+        "body_md5": "36192430bb3c77a50f4d6cd2164d5183",
+        "body_text": "{\"error_code\":0}"
+      }
+    },
+    {
+      "t_ms": 301,
+      "channel": "http",
+      "conn": 1,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 301,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "327e0024656c65676f6f2f4630313241422f30636c696133323463322f6170695f7265717565737400067b226964223a3438353838382c226d6574686f64223a313034362c22706172616d73223a7b2273746f726167655f6d65646961223a226c6f63616c222c2266696c656e616d65223a22706172742e67636f6465227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 6,
+        "payload": {
+          "id": "{ID_3}",
+          "method": 1046,
+          "params": {
+            "storage_media": "local",
+            "filename": "part.gcode"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 301,
+      "channel": "http",
+      "conn": 1,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 301,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020006",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 6
+      }
+    },
+    {
+      "t_ms": 301,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "306a0025656c65676f6f2f4630313241422f30636c696133323463322f6170695f726573706f6e73657b226964223a3438353838382c226d6574686f64223a313034362c22726573756c74223a7b2273697a65223a323530302e302c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_3}",
+          "method": 1046,
+          "result": {
+            "size": 2500.0,
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 2,
+      "dir": "c2s",
+      "hex_is": "head only",
+      "hex": "505554202f75706c6f616420485454502f312e310d0a486f73743a203132372e302e302e313a33333432330d0a557365722d4167656e743a20706879736963616c2d746f6f6c730d0a4163636570743a206170706c69636174696f6e2f6a736f6e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f6f637465742d73747265616d0d0a436f6e74656e742d4c656e6774683a20323530300d0a436f6e74656e742d52616e67653a20627974657320302d323439392f323530300d0a582d46696c652d4e616d653a20706172742e67636f64650d0a582d46696c652d4d44353a2062616262643964363364636139396362386434636330353462613730383239640d0a582d546f6b656e3a205345435245542d373733310d0a436f6e6e656374696f6e3a206b6565702d616c6976650d0a0d0a",
+      "decoded": {
+        "start_line": "PUT /upload HTTP/1.1",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1:{HTTP_PORT}"
+          ],
+          [
+            "User-Agent",
+            "physical-tools"
+          ],
+          [
+            "Accept",
+            "application/json"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Length",
+            "2500"
+          ],
+          [
+            "Content-Range",
+            "bytes 0-2499/2500"
+          ],
+          [
+            "X-File-Name",
+            "part.gcode"
+          ],
+          [
+            "X-File-MD5",
+            "babbd9d63dca99cb8d4cc054ba70829d"
+          ],
+          [
+            "X-Token",
+            "SECRET-7731"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ]
+        ],
+        "body_len": 2500,
+        "body_md5": "babbd9d63dca99cb8d4cc054ba70829d"
+      },
+      "varies": [
+        {
+          "offset": 38,
+          "len": 5,
+          "what": "HTTP_PORT"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 2,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a636f6e74656e742d747970653a20746578742f706c61696e3b20636861727365743d7574662d380d0a636f6e74656e742d6c656e6774683a2031360d0a0d0a7b226572726f725f636f6465223a307d",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "content-type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "content-length",
+            "16"
+          ]
+        ],
+        "body_len": 16,
+        "body_md5": "36192430bb3c77a50f4d6cd2164d5183",
+        "body_text": "{\"error_code\":0}"
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 2,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "327e0024656c65676f6f2f4630313241422f30636c696133323463322f6170695f7265717565737400077b226964223a3438353838392c226d6574686f64223a313034362c22706172616d73223a7b2273746f726167655f6d65646961223a226c6f63616c222c2266696c656e616d65223a22706172742e67636f6465227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 7,
+        "payload": {
+          "id": "{ID_4}",
+          "method": 1046,
+          "params": {
+            "storage_media": "local",
+            "filename": "part.gcode"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 2,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020007",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 7
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "306a0025656c65676f6f2f4630313241422f30636c696133323463322f6170695f726573706f6e73657b226964223a3438353838392c226d6574686f64223a313034362c22726573756c74223a7b2273697a65223a323439392e382c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_4}",
+          "method": 1046,
+          "result": {
+            "size": 2499.8,
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 3,
+      "dir": "c2s",
+      "hex_is": "head only",
+      "hex": "505554202f75706c6f616420485454502f312e310d0a486f73743a203132372e302e302e313a33333432330d0a557365722d4167656e743a20706879736963616c2d746f6f6c730d0a4163636570743a206170706c69636174696f6e2f6a736f6e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f6f637465742d73747265616d0d0a436f6e74656e742d4c656e6774683a20323530300d0a436f6e74656e742d52616e67653a20627974657320302d323439392f323530300d0a582d46696c652d4e616d653a20706172742e67636f64650d0a582d46696c652d4d44353a2062616262643964363364636139396362386434636330353462613730383239640d0a582d546f6b656e3a205345435245542d373733310d0a436f6e6e656374696f6e3a206b6565702d616c6976650d0a0d0a",
+      "decoded": {
+        "start_line": "PUT /upload HTTP/1.1",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1:{HTTP_PORT}"
+          ],
+          [
+            "User-Agent",
+            "physical-tools"
+          ],
+          [
+            "Accept",
+            "application/json"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Length",
+            "2500"
+          ],
+          [
+            "Content-Range",
+            "bytes 0-2499/2500"
+          ],
+          [
+            "X-File-Name",
+            "part.gcode"
+          ],
+          [
+            "X-File-MD5",
+            "babbd9d63dca99cb8d4cc054ba70829d"
+          ],
+          [
+            "X-Token",
+            "SECRET-7731"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ]
+        ],
+        "body_len": 2500,
+        "body_md5": "babbd9d63dca99cb8d4cc054ba70829d"
+      },
+      "varies": [
+        {
+          "offset": 38,
+          "len": 5,
+          "what": "HTTP_PORT"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 3,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a636f6e74656e742d747970653a20746578742f706c61696e3b20636861727365743d7574662d380d0a636f6e74656e742d6c656e6774683a2031360d0a0d0a7b226572726f725f636f6465223a307d",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "content-type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "content-length",
+            "16"
+          ]
+        ],
+        "body_len": 16,
+        "body_md5": "36192430bb3c77a50f4d6cd2164d5183",
+        "body_text": "{\"error_code\":0}"
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 3,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "327e0024656c65676f6f2f4630313241422f30636c696133323463322f6170695f7265717565737400087b226964223a3438353839302c226d6574686f64223a313034362c22706172616d73223a7b2273746f726167655f6d65646961223a226c6f63616c222c2266696c656e616d65223a22706172742e67636f6465227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 8,
+        "payload": {
+          "id": "{ID_5}",
+          "method": 1046,
+          "params": {
+            "storage_media": "local",
+            "filename": "part.gcode"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020008",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 8
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "306a0025656c65676f6f2f4630313241422f30636c696133323463322f6170695f726573706f6e73657b226964223a3438353839302c226d6574686f64223a313034362c22726573756c74223a7b2273697a65223a2232353030222c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_5}",
+          "method": 1046,
+          "result": {
+            "size": "2500",
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 3,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 4,
+      "dir": "c2s",
+      "hex_is": "head only",
+      "hex": "505554202f75706c6f616420485454502f312e310d0a486f73743a203132372e302e302e313a33333432330d0a557365722d4167656e743a20706879736963616c2d746f6f6c730d0a4163636570743a206170706c69636174696f6e2f6a736f6e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f6f637465742d73747265616d0d0a436f6e74656e742d4c656e6774683a20323530300d0a436f6e74656e742d52616e67653a20627974657320302d323439392f323530300d0a582d46696c652d4e616d653a20706172742e67636f64650d0a582d46696c652d4d44353a2062616262643964363364636139396362386434636330353462613730383239640d0a582d546f6b656e3a205345435245542d373733310d0a436f6e6e656374696f6e3a206b6565702d616c6976650d0a0d0a",
+      "decoded": {
+        "start_line": "PUT /upload HTTP/1.1",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1:{HTTP_PORT}"
+          ],
+          [
+            "User-Agent",
+            "physical-tools"
+          ],
+          [
+            "Accept",
+            "application/json"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Length",
+            "2500"
+          ],
+          [
+            "Content-Range",
+            "bytes 0-2499/2500"
+          ],
+          [
+            "X-File-Name",
+            "part.gcode"
+          ],
+          [
+            "X-File-MD5",
+            "babbd9d63dca99cb8d4cc054ba70829d"
+          ],
+          [
+            "X-Token",
+            "SECRET-7731"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ]
+        ],
+        "body_len": 2500,
+        "body_md5": "babbd9d63dca99cb8d4cc054ba70829d"
+      },
+      "varies": [
+        {
+          "offset": 38,
+          "len": 5,
+          "what": "HTTP_PORT"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 4,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a636f6e74656e742d747970653a20746578742f706c61696e3b20636861727365743d7574662d380d0a636f6e74656e742d6c656e6774683a2031360d0a0d0a7b226572726f725f636f6465223a307d",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "content-type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "content-length",
+            "16"
+          ]
+        ],
+        "body_len": 16,
+        "body_md5": "36192430bb3c77a50f4d6cd2164d5183",
+        "body_text": "{\"error_code\":0}"
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 4,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 4,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "327e0024656c65676f6f2f4630313241422f30636c696133323463322f6170695f7265717565737400097b226964223a3438353839312c226d6574686f64223a313034362c22706172616d73223a7b2273746f726167655f6d65646961223a226c6f63616c222c2266696c656e616d65223a22706172742e67636f6465227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 9,
+        "payload": {
+          "id": "{ID_6}",
+          "method": 1046,
+          "params": {
+            "storage_media": "local",
+            "filename": "part.gcode"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020009",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 9
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "305c0025656c65676f6f2f4630313241422f30636c696133323463322f6170695f726573706f6e73657b226964223a3438353839312c226d6574686f64223a313034362c22726573756c74223a7b226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_6}",
+          "method": 1046,
+          "result": {
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 5,
+      "dir": "c2s",
+      "hex_is": "head only",
+      "hex": "505554202f75706c6f616420485454502f312e310d0a486f73743a203132372e302e302e313a33333432330d0a557365722d4167656e743a20706879736963616c2d746f6f6c730d0a4163636570743a206170706c69636174696f6e2f6a736f6e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f6f637465742d73747265616d0d0a436f6e74656e742d4c656e6774683a20323530300d0a436f6e74656e742d52616e67653a20627974657320302d323439392f323530300d0a582d46696c652d4e616d653a206d697373696e672e67636f64650d0a582d46696c652d4d44353a2062616262643964363364636139396362386434636330353462613730383239640d0a582d546f6b656e3a205345435245542d373733310d0a436f6e6e656374696f6e3a206b6565702d616c6976650d0a0d0a",
+      "decoded": {
+        "start_line": "PUT /upload HTTP/1.1",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1:{HTTP_PORT}"
+          ],
+          [
+            "User-Agent",
+            "physical-tools"
+          ],
+          [
+            "Accept",
+            "application/json"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Length",
+            "2500"
+          ],
+          [
+            "Content-Range",
+            "bytes 0-2499/2500"
+          ],
+          [
+            "X-File-Name",
+            "missing.gcode"
+          ],
+          [
+            "X-File-MD5",
+            "babbd9d63dca99cb8d4cc054ba70829d"
+          ],
+          [
+            "X-Token",
+            "SECRET-7731"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ]
+        ],
+        "body_len": 2500,
+        "body_md5": "babbd9d63dca99cb8d4cc054ba70829d"
+      },
+      "varies": [
+        {
+          "offset": 38,
+          "len": 5,
+          "what": "HTTP_PORT"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "http",
+      "conn": 5,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a636f6e74656e742d747970653a20746578742f706c61696e3b20636861727365743d7574662d380d0a636f6e74656e742d6c656e6774683a2031360d0a0d0a7b226572726f725f636f6465223a307d",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "content-type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "content-length",
+            "16"
+          ]
+        ],
+        "body_len": 16,
+        "body_md5": "36192430bb3c77a50f4d6cd2164d5183",
+        "body_text": "{\"error_code\":0}"
+      }
+    },
+    {
+      "t_ms": 303,
+      "channel": "http",
+      "conn": 5,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 303,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "3281010024656c65676f6f2f4630313241422f30636c696133323463322f6170695f72657175657374000a7b226964223a3438353839322c226d6574686f64223a313034362c22706172616d73223a7b2273746f726167655f6d65646961223a226c6f63616c222c2266696c656e616d65223a226d697373696e672e67636f6465227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 10,
+        "payload": {
+          "id": "{ID_7}",
+          "method": 1046,
+          "params": {
+            "storage_media": "local",
+            "filename": "missing.gcode"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 49,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 303,
+      "channel": "http",
+      "conn": 5,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 303,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002000a",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 10
+      }
+    },
+    {
+      "t_ms": 303,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "305f0025656c65676f6f2f4630313241422f30636c696133323463322f6170695f726573706f6e73657b226964223a3438353839322c226d6574686f64223a313034362c22726573756c74223a7b226572726f725f636f6465223a313032317d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_7}",
+          "method": 1046,
+          "result": {
+            "error_code": 1021
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 303,
+      "channel": "http",
+      "conn": 6,
+      "dir": "c2s",
+      "hex": "505554202f75706c6f616420485454502f312e310d0a486f73743a203132372e302e302e313a33333432330d0a557365722d4167656e743a20706879736963616c2d746f6f6c730d0a4163636570743a206170706c69636174696f6e2f6a736f6e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f6f637465742d73747265616d0d0a436f6e74656e742d4c656e6774683a203130300d0a436f6e74656e742d52616e67653a20627974657320302d39392f3130300d0a582d46696c652d4e616d653a2073686f72742e67636f64650d0a582d46696c652d4d44353a2037616365646431613834613463666362366537613136303033323432393435650d0a582d546f6b656e3a205345435245542d373733310d0a436f6e6e656374696f6e3a206b6565702d616c6976650d0a0d0a000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60616263",
+      "decoded": {
+        "start_line": "PUT /upload HTTP/1.1",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1:{HTTP_PORT}"
+          ],
+          [
+            "User-Agent",
+            "physical-tools"
+          ],
+          [
+            "Accept",
+            "application/json"
+          ],
+          [
+            "Content-Type",
+            "application/octet-stream"
+          ],
+          [
+            "Content-Length",
+            "100"
+          ],
+          [
+            "Content-Range",
+            "bytes 0-99/100"
+          ],
+          [
+            "X-File-Name",
+            "short.gcode"
+          ],
+          [
+            "X-File-MD5",
+            "7acedd1a84a4cfcb6e7a16003242945e"
+          ],
+          [
+            "X-Token",
+            "SECRET-7731"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ]
+        ],
+        "body_len": 100,
+        "body_md5": "7acedd1a84a4cfcb6e7a16003242945e",
+        "body_text": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abc"
+      },
+      "varies": [
+        {
+          "offset": 38,
+          "len": 5,
+          "what": "HTTP_PORT"
+        }
+      ]
+    },
+    {
+      "t_ms": 303,
+      "channel": "http",
+      "conn": 6,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a636f6e74656e742d747970653a20746578742f706c61696e3b20636861727365743d7574662d380d0a636f6e74656e742d6c656e6774683a2031360d0a0d0a7b226572726f725f636f6465223a307d",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "content-type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "content-length",
+            "16"
+          ]
+        ],
+        "body_len": 16,
+        "body_md5": "36192430bb3c77a50f4d6cd2164d5183",
+        "body_text": "{\"error_code\":0}"
+      }
+    },
+    {
+      "t_ms": 303,
+      "channel": "http",
+      "conn": 6,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 303,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "327f0024656c65676f6f2f4630313241422f30636c696133323463322f6170695f72657175657374000b7b226964223a3438353839332c226d6574686f64223a313034362c22706172616d73223a7b2273746f726167655f6d65646961223a226c6f63616c222c2266696c656e616d65223a2273686f72742e67636f6465227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 11,
+        "payload": {
+          "id": "{ID_8}",
+          "method": 1046,
+          "params": {
+            "storage_media": "local",
+            "filename": "short.gcode"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 303,
+      "channel": "http",
+      "conn": 6,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 303,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002000b",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 11
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "closed": true
+    }
+  ]
+}

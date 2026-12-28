@@ -1,0 +1,35 @@
+{
+ "files": {
+  "out/parts/old.stl": ""
+ },
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\npost = Box(10, 10, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\npost.label = \"post\"\narm = Box(30, 6, 6, align=(Align.MIN, Align.CENTER, Align.MIN))\narm.label = \"arm\"\nplaced = Pos(0, 0, 40) * arm\nrod = Pos(0, 0, 60) * Cylinder(1, 40)\nrod.label = \"rod\"\nsteps = [{\"add\": post, \"text\": \"Stand it up.\"}]\nresult = Compound(children=[post, placed, rod])"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "clashes",
+   "argv": [
+    "clashes",
+    "--folder",
+    "{CASE}/model/clashes"
+   ]
+  }
+ ]
+}

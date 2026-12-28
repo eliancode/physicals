@@ -1,0 +1,75 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -30.0,
+    -15.0,
+    0.0
+   ],
+   "max": [
+    30.0,
+    15.0,
+    17.0
+   ],
+   "size": [
+    60.0,
+    30.0,
+    17.0
+   ]
+  },
+  "volume_mm3": 8579.29,
+  "valid": true,
+  "holes": [],
+  "cylinders": [
+   "12 mm, 10 long: C1 x=20 y=0 z=3..13",
+   "6 mm, 12 long (from the -Z end: 10 mm for 8, then 6 mm for 4): C2 x=-20 y=0 z=3..15",
+   "cone 16 to 8 mm, 10 long: C3 x=0 y=0 z=3..13"
+  ],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-30 faces -X, 90 mm2",
+    "x=30 faces +X, 90 mm2"
+   ],
+   "y": [
+    "y=-15 faces -Y, 180 mm2",
+    "y=15 faces +Y, 180 mm2"
+   ],
+   "z": [
+    "z=0 faces -Z, 1800 mm2",
+    "z=3 faces +Z, 1407.3 mm2",
+    "z=11 faces +Z, 50.3 mm2",
+    "z=13 faces +Z, 113.1 mm2",
+    "z=15 faces +Z, 28.3 mm2"
+   ]
+  },
+  "other_faces": {
+   "cone": 1,
+   "sphere": 1
+  },
+  "as_printed": {
+   "bed_contact_mm2": 1800.0,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 3.0,
+     "at": [
+      -26.67,
+      -13.33,
+      1.5
+     ]
+    },
+    {
+     "mm": 6.0,
+     "at": [
+      -20.0,
+      0.0,
+      11.22
+     ]
+    }
+   ]
+  }
+ }
+}

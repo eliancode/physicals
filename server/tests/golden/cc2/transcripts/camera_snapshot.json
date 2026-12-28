@@ -1,0 +1,464 @@
+{
+  "scenario": "camera_snapshot",
+  "about": "snapshot() twice: one GET each, first frame, then the driver closes.",
+  "serial": "F012AB",
+  "driver_config": {
+    "host": "127.0.0.1",
+    "serial": "F012AB",
+    "mqtt_port": "{MQTT_PORT}",
+    "http_port": "{HTTP_PORT}",
+    "camera_port": "{CAMERA_PORT}",
+    "access_code_file": "file holding \"SECRET-7731\\n\"",
+    "poll_interval_ms": 60000,
+    "request_timeout_ms": 1000
+  },
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": "connect",
+      "result": {
+        "ok": true,
+        "took_ms": 0
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": "snapshot",
+      "result": {
+        "jpeg_hex": "ffd8ffdb00040102ffd9"
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": "snapshot",
+      "result": {
+        "jpeg_hex": "ffd8ffdb00040102ffd9"
+      }
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 0,
+      "status": {
+        "device_id": "dev_cc2",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 24.0,
+        "job_file": null,
+        "message": null
+      }
+    }
+  ],
+  "frames": [
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "102b00044d51545404c2001e000a30636c693731633565310006656c65676f6f000b5345435245542d37373331",
+      "decoded": {
+        "type": "CONNECT",
+        "protocol": "MQTT",
+        "level": 4,
+        "connect_flags": 194,
+        "keep_alive_s": 30,
+        "client_id": "{CLIENT_ID_1}",
+        "username": "elegoo",
+        "password": "SECRET-7731"
+      },
+      "varies": [
+        {
+          "offset": 14,
+          "len": 10,
+          "what": "client_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "20020000",
+      "decoded": {
+        "type": "CONNACK",
+        "session_present": 0,
+        "return_code": 0
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "822a00010025656c65676f6f2f4630313241422f30636c693731633565312f6170695f726573706f6e736501",
+      "decoded": {
+        "type": "SUBSCRIBE",
+        "packet_id": 1,
+        "filters": [
+          {
+            "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+            "qos": 1
+          }
+        ]
+      },
+      "varies": [
+        {
+          "offset": 20,
+          "len": 10,
+          "what": "client_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "9003000101",
+      "decoded": {
+        "type": "SUBACK",
+        "packet_id": 1,
+        "return_codes": [
+          1
+        ]
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "823500020030656c65676f6f2f4630313241422f393961316338313334343939653436332f72656769737465725f726573706f6e736501",
+      "decoded": {
+        "type": "SUBSCRIBE",
+        "packet_id": 2,
+        "filters": [
+          {
+            "topic": "elegoo/F012AB/{REQUEST_ID_1}/register_response",
+            "qos": 1
+          }
+        ]
+      },
+      "varies": [
+        {
+          "offset": 20,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "9003000201",
+      "decoded": {
+        "type": "SUBACK",
+        "packet_id": 2,
+        "return_codes": [
+          1
+        ]
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "3258001a656c65676f6f2f4630313241422f6170695f726567697374657200037b22636c69656e745f6964223a2230636c69373163356531222c22726571756573745f6964223a2239396131633831333434393965343633227d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/api_register",
+        "packet_id": 3,
+        "payload": {
+          "client_id": "{CLIENT_ID_1}",
+          "request_id": "{REQUEST_ID_1}"
+        }
+      },
+      "varies": [
+        {
+          "offset": 46,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 72,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020003",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 3
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30590030656c65676f6f2f4630313241422f393961316338313334343939653436332f72656769737465725f726573706f6e73657b22636c69656e745f6964223a2230636c69373163356531222c226572726f72223a226f6b227d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{REQUEST_ID_1}/register_response",
+        "payload": {
+          "client_id": "{CLIENT_ID_1}",
+          "error": "ok"
+        }
+      },
+      "varies": [
+        {
+          "offset": 66,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 18,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c693731633565312f6170695f7265717565737400047b226964223a3836353934392c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 4,
+        "payload": {
+          "id": "{ID_1}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020004",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 4
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c693731633565312f6170695f726573706f6e73657b226964223a3836353934392c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_1}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "camera",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "474554202f3f616374696f6e3d736e617073686f7420485454502f312e300d0a486f73743a203132372e302e302e310d0a4163636570743a20696d6167652f6a7065670d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a",
+      "decoded": {
+        "start_line": "GET /?action=snapshot HTTP/1.0",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1"
+          ],
+          [
+            "Accept",
+            "image/jpeg"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "body_len": 0,
+        "body_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "camera",
+      "conn": 0,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "camera",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "Content-Type",
+            "multipart/x-mixed-replace; boundary=frame"
+          ]
+        ],
+        "body_len": 109,
+        "body_md5": "257c7b90fe70d5d0b9e27f794f004888",
+        "body_hex": "2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "camera",
+      "conn": 0,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "camera",
+      "conn": 1,
+      "dir": "c2s",
+      "hex": "474554202f3f616374696f6e3d736e617073686f7420485454502f312e300d0a486f73743a203132372e302e302e310d0a4163636570743a20696d6167652f6a7065670d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a",
+      "decoded": {
+        "start_line": "GET /?action=snapshot HTTP/1.0",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1"
+          ],
+          [
+            "Accept",
+            "image/jpeg"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "body_len": 0,
+        "body_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "camera",
+      "conn": 1,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "camera",
+      "conn": 1,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a436f6e74656e742d547970653a206d756c7469706172742f782d6d697865642d7265706c6163653b20626f756e646172793d6672616d650d0a0d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "Content-Type",
+            "multipart/x-mixed-replace; boundary=frame"
+          ]
+        ],
+        "body_len": 109,
+        "body_md5": "257c7b90fe70d5d0b9e27f794f004888",
+        "body_hex": "2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a436f6e74656e742d4c656e6774683a2031300d0a0d0affd8ffdb00040102ffd90d0a2d2d6672616d650d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ff"
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "camera",
+      "conn": 1,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "closed": true
+    }
+  ]
+}

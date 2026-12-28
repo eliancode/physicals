@@ -1,0 +1,749 @@
+{
+ "bad_usage": {
+  "build": {
+   "error": "usage: physical-cad build --source /abs/part.c --out-dir /abs/dir, or inspect, look or compare"
+  }
+ },
+ "missing_source": {
+  "build": {
+   "error": "source file not found: {WORK}/src/nope.c"
+  }
+ },
+ "not_a_py_file": {
+  "build": {
+   "error": "source must be a .c file: {WORK}/src/part.txt"
+  }
+ },
+ "no_result": {
+  "build": {
+   "error": "no `part` function in part.c: write `Shape part(void)` that returns the finished shape"
+  }
+ },
+ "nothing_defined": {
+  "build": {
+   "error": "no `part` function in part.c: write `Shape part(void)` that returns the finished shape"
+  }
+ },
+ "result_not_a_shape": {
+  "build": {
+   "error": "part.c:3: `part` must be `Shape part(void)`: it takes nothing and returns the finished shape",
+   "traceback_tail": "part.c:3: `part` must be `Shape part(void)`: it takes nothing and returns the finished shape"
+  }
+ },
+ "syntax_error": {
+  "build": {
+   "error": "part.c:4: the `(` of box( is never closed: a `)` is missing",
+   "traceback_tail": "part.c:4: the `(` of box( is never closed: a `)` is missing"
+  }
+ },
+ "sys_exit": {
+  "build": {
+   "error": "the part called exit(3)",
+   "traceback_tail": ""
+  }
+ },
+ "timeout": {
+  "build": {
+   "error": "it took over 1 s in `part()`, before its first call of cad.h"
+  }
+ },
+ "raises": {
+  "build": {
+   "error": "part.c:3: bad radius 3",
+   "traceback_tail": "part.c:3: bad radius 3"
+  }
+ },
+ "plate_fails_after_good": {
+  "build": {
+   "error": "part.c:6: the slot must be 6.2 wide",
+   "traceback_tail": "part.c:6: the slot must be 6.2 wide"
+  }
+ },
+ "raises_in_kernel": {
+  "build": {
+   "error": "part.c:5: fillet: 4 mm is too much for one of these 12 edges. Use a smaller radius, or take fewer edges at once",
+   "traceback_tail": "part.c:5: fillet: 4 mm is too much for one of these 12 edges. Use a smaller radius, or take fewer edges at once"
+  }
+ },
+ "bowtie_invalid": {
+  "build": {
+   "exit": 1,
+   "ok": false,
+   "error": "part.c:3: polygon: the outline crosses or touches itself: the side from (0, 0, 0) to (10, 10, 0) meets the side from (10, 0, 0) to (0, 10, 0); give the corners in order around the shape",
+   "traceback_tail": "part.c:3: polygon: the outline crosses or touches itself: the side from (0, 0, 0) to (10, 10, 0) meets the side from (10, 0, 0) to (0, 10, 0); give the corners in order around the shape"
+  },
+  "build_plain": {
+   "exit": 1,
+   "ok": false,
+   "error": "part.c:3: polygon: the outline crosses or touches itself: the side from (0, 0, 0) to (10, 10, 0) meets the side from (10, 0, 0) to (0, 10, 0); give the corners in order around the shape",
+   "traceback_tail": "part.c:3: polygon: the outline crosses or touches itself: the side from (0, 0, 0) to (10, 10, 0) meets the side from (10, 0, 0) to (0, 10, 0); give the corners in order around the shape"
+  }
+ },
+ "plan_added_twice": {
+  "build": {
+   "error": "part.c:7: step 2: 'arm' was already added in step 1"
+  }
+ },
+ "plan_bad_during": {
+  "build": {
+   "error": "part.c:8: during: it is the share of the motion the line takes, such as during(0, 0.5), not during(0.6, 0.2)",
+   "traceback_tail": "part.c:8: during: it is the share of the motion the line takes, such as during(0, 0.5), not during(0.6, 0.2)"
+  }
+ },
+ "plan_bad_turn": {
+  "build": {
+   "error": "part.c:7: turns: degrees is nan, not a number; look for a division by zero",
+   "traceback_tail": "part.c:7: turns: degrees is nan, not a number; look for a division by zero"
+  }
+ },
+ "plan_buy_count": {
+  "build": {
+   "error": "part.c:6: buy: the count is -1; 0 means one for every part with that label",
+   "traceback_tail": "part.c:6: buy: the count is -1; 0 means one for every part with that label"
+  }
+ },
+ "plan_empty_file_name": {
+  "build": {
+   "error": "part.c:4: the labels '+++' and '' make the same file name; rename one"
+  }
+ },
+ "plan_file_name_clash": {
+  "build": {
+   "error": "part.c:5: the labels 'arm' and 'Arm!' make the same file name; rename one"
+  }
+ },
+ "plan_frames_many_parts": {
+  "build": {
+   "error": "part.c:8: motion \"Go\": follows() places one part; this names 2"
+  }
+ },
+ "plan_frames_one": {
+  "build": {
+   "error": "part.c:8: motion \"Go\": follows() needs 2 to 200 places"
+  }
+ },
+ "plan_long_label": {
+  "build": {
+   "error": "part.c:4: the label 'ppppppppppppppppppppppppppppppppppppppppp' is over 40 characters"
+  }
+ },
+ "plan_long_text": {
+  "build": {
+   "error": "part.c:8: step 1: the text needs one line of 1 to 160 characters, not 161"
+  }
+ },
+ "plan_no_axis": {
+  "build": {
+   "error": "part.c:7: too few arguments: turns(Shape part, degrees, V at, V axis)",
+   "traceback_tail": "part.c:7: too few arguments: turns(Shape part, degrees, V at, V axis)"
+  }
+ },
+ "plan_no_name": {
+  "build": {
+   "error": "part.c:6: motion: it needs a name in quotes",
+   "traceback_tail": "part.c:6: motion: it needs a name in quotes"
+  }
+ },
+ "plan_no_part": {
+  "build": {
+   "error": "part.c:7: motion \"Go\" needs a part: the shape that is in the group, or every(\"label\")"
+  }
+ },
+ "plan_no_turn": {
+  "build": {
+   "error": "part.c:6: motion \"Go\": no part moves in it; say which with turns(), slides() or follows() after it"
+  }
+ },
+ "plan_not_a_child": {
+  "build": {
+   "error": "part.c:7: step 1: that shape is not a part of the design (one labelled or moved after it was put in the group is another shape). Use the shape that is in the group, or every(\"label\"); the labels are post, arm"
+  }
+ },
+ "plan_print_as_label": {
+  "build": {
+   "error": "part.c:6: print_as(): 'leg' is not a label in the design (post, arm)"
+  }
+ },
+ "plan_print_as_type": {
+  "build": {
+   "error": "part.c:6: print_as(name, x, y, z) got a V where it takes a double",
+   "traceback_tail": "part.c:6: print_as(name, x, y, z) got a V where it takes a double"
+  }
+ },
+ "plan_too_many_moves": {
+  "build": {
+   "error": "part.c:7: 9 motions: at most 8"
+  }
+ },
+ "plan_two_labels": {
+  "build": {
+   "error": "part.c:5: two different parts are both labelled 'arm': give each its own label, or place copies of one shape with move()"
+  }
+ },
+ "plan_unknown_label": {
+  "build": {
+   "error": "part.c:7: motion \"Go\": every('leg') names no part of the design. Use every(\"label\") with one of its labels (post, arm) or the shape that is in the group"
+  }
+ },
+ "plan_zero_axis": {
+  "build": {
+   "error": "part.c:7: turns: axis is (0, 0, 0), which is no direction",
+   "traceback_tail": "part.c:7: turns: axis is (0, 0, 0), which is no direction"
+  }
+ },
+ "too_many_parts": {
+  "build": {
+   "error": "part.c:13: 301 parts: a design may have 300"
+  }
+ },
+ "small_box": {
+  "look4": {
+   "error": "usage: physical-cad build --source /abs/part.c --out-dir /abs/dir, or inspect, look or compare"
+  }
+ },
+ "arm_clash": {
+  "build": {
+   "warnings": [
+    "wall: it would print standing up, 60 mm tall on 40 x 4 mm; lay it down with `print_as(\"wall\", 0, 90, 0);`"
+   ]
+  },
+  "build_plain": {
+   "warnings": [
+    "wall: it would print standing up, 60 mm tall on 40 x 4 mm; lay it down with `print_as(\"wall\", 0, 90, 0);`"
+   ]
+  },
+  "design": {
+   "warnings": [
+    "wall: it would print standing up, 60 mm tall on 40 x 4 mm; lay it down with `print_as(\"wall\", 0, 90, 0);`",
+    "Swing: arm and wall collide from 57% of the move, up to 153.4 mm3 at (9.18, 25, 43)"
+   ]
+  }
+ },
+ "arm_left_over": {
+  "build": {
+   "warnings": [
+    "rod: it would print standing up, 40 mm tall on 2 x 2 mm; lay it down with `print_as(\"rod\", 0, 90, 0);`",
+    "in no step: 1 x arm, 1 x rod",
+    "left from an earlier build, not part of this one: parts/old.stl"
+   ]
+  }
+ },
+ "arm_no_clash": {
+  "build": {
+   "warnings": [
+    "wall: it would print standing up, 60 mm tall on 40 x 4 mm; lay it down with `print_as(\"wall\", 0, 90, 0);`"
+   ]
+  }
+ },
+ "arm_then_single": {
+  "build": {
+   "change": {
+    "volume_mm3": [
+     6160.0,
+     4000.0
+    ],
+    "material_added": [],
+    "material_removed": [
+     {
+      "mm3": 1080.0,
+      "min": [
+       0.0,
+       -3.0,
+       40.0
+      ],
+      "max": [
+       30.0,
+       3.0,
+       46.0
+      ]
+     },
+     {
+      "mm3": 1080.0,
+      "min": [
+       0.0,
+       17.0,
+       0.0
+      ],
+      "max": [
+       30.0,
+       23.0,
+       6.0
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "part_round": {
+  "build": {
+   "holes": [
+    "10 mm part-round (287 deg) through, 8 long: H1 x=8 y=0 z=0..8",
+    "12 mm part-round (181 deg) through, 8 long: H2 x=35 y=0 z=0..8",
+    "6 mm part-round (179 deg) through, 8 long: H3 x=-11 y=0 z=0..8",
+    "6 mm part-round (180 deg) through, 8 long: H4 x=-25 y=0 z=0..8"
+   ]
+  }
+ },
+ "design_cannot_be_written": {
+  "build": {
+   "note": {
+    "re": "no design card: it could not be drawn \\(.*no/such/dir/design\\.json.*\\)"
+   }
+  }
+ },
+ "overhangs": {
+  "read_back": {
+   "as_printed": {
+    "bed_contact_mm2": 780.0,
+    "overhangs": [
+     {
+      "area_mm2": 120.0,
+      "kind": "flat ceiling",
+      "min": [
+       -23.0,
+       0.0,
+       30.0
+      ],
+      "max": [
+       -3.0,
+       12.0,
+       30.0
+      ]
+     },
+     {
+      "area_mm2": 71.9,
+      "kind": "slope under 45 degrees",
+      "min": [
+       -3.0,
+       24.51,
+       25.82
+      ],
+      "max": [
+       3.0,
+       35.44,
+       27.99
+      ]
+     },
+     {
+      "area_mm2": 53.6,
+      "kind": "flat ceiling",
+      "min": [
+       3.0,
+       55.65,
+       17.0
+      ],
+      "max": [
+       11.0,
+       62.35,
+       17.0
+      ]
+     },
+     {
+      "area_mm2": 51.2,
+      "kind": "flat ceiling",
+      "min": [
+       3.0,
+       42.8,
+       16.0
+      ],
+      "max": [
+       11.0,
+       49.2,
+       16.0
+      ]
+     },
+     {
+      "area_mm2": 46.4,
+      "kind": "flat ceiling",
+      "min": [
+       3.0,
+       17.1,
+       14.0
+      ],
+      "max": [
+       11.0,
+       22.9,
+       14.0
+      ]
+     },
+     {
+      "area_mm2": 44.0,
+      "kind": "flat ceiling",
+      "min": [
+       3.0,
+       4.25,
+       13.0
+      ],
+      "max": [
+       11.0,
+       9.75,
+       13.0
+      ]
+     },
+     {
+      "area_mm2": 41.6,
+      "kind": "flat ceiling",
+      "min": [
+       3.0,
+       -8.6,
+       12.0
+      ],
+      "max": [
+       11.0,
+       -3.4,
+       12.0
+      ]
+     },
+     {
+      "area_mm2": 39.2,
+      "kind": "flat ceiling",
+      "min": [
+       3.0,
+       -21.45,
+       11.0
+      ],
+      "max": [
+       11.0,
+       -16.55,
+       11.0
+      ]
+     }
+    ],
+    "more_overhangs": 3,
+    "thinnest_walls": [
+     {
+      "mm": 2.824,
+      "at": [
+       -2.12,
+       33.6,
+       28.7
+      ]
+     },
+     {
+      "mm": 3.0,
+      "at": [
+       3.5,
+       17.44,
+       15.5
+      ]
+     },
+     {
+      "mm": 3.0,
+      "at": [
+       3.5,
+       43.2,
+       17.5
+      ]
+     },
+     {
+      "mm": 3.0,
+      "at": [
+       3.5,
+       4.59,
+       14.5
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "assembly_full": {
+  "design": {
+   "moves": [
+    {
+     "name": "Lift and turn",
+     "parts": [
+      {
+       "instances": [
+        1,
+        2,
+        3
+       ],
+       "during": [
+        0.0,
+        0.5
+       ],
+       "slide": [
+        0.0,
+        0.0,
+        20.0
+       ]
+      },
+      {
+       "instances": [
+        1
+       ],
+       "during": [
+        0.5,
+        1.0
+       ],
+       "turn": 45.0,
+       "at": [
+        0.0,
+        0.0,
+        40.0
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "instances": [
+        2,
+        3
+       ],
+       "during": [
+        0.0,
+        1.0
+       ],
+       "turn": 180.0,
+       "at": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "instances": [
+        2,
+        3
+       ],
+       "during": [
+        0.0,
+        1.0
+       ],
+       "slide": [
+        0.0,
+        0.0,
+        5.0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Frames",
+     "parts": [
+      {
+       "instances": [
+        0
+       ],
+       "during": [
+        0.0,
+        1.0
+       ],
+       "frames": [
+        [
+         0.0,
+         0.0,
+         0.0,
+         1.0,
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         -5.0,
+         0.92388,
+         0.0,
+         0.0,
+         0.382683
+        ],
+        [
+         0.0,
+         0.0,
+         0.0,
+         -0.173648,
+         0.0,
+         0.0,
+         0.984808
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "example_hinged_box": {
+  "build": {
+   "parts": [
+    {
+     "name": "box",
+     "count": 1,
+     "size": [
+      70.0,
+      56.0,
+      28.0
+     ],
+     "volume_mm3": 23730.15,
+     "solid_mass_pla_g": 29.43,
+     "holes": [
+      "2 x 3.3 mm through, 20.133 long: H1 y=28 z=25 x=-32..-11.87; H2 y=28 z=25 x=11.87..32",
+      "6.2 mm blind, opens +Z, 2 long: H3 x=0 y=-18.6 z=23..25"
+     ],
+     "rounded_corners": {
+      "outside R3": 6,
+      "inside R3.4": 1
+     },
+     "stl": "{WORK}/out/parts/box.stl"
+    },
+    {
+     "name": "lid",
+     "count": 1,
+     "size": [
+      70.0,
+      56.0,
+      6.0
+     ],
+     "volume_mm3": 10894.84,
+     "solid_mass_pla_g": 13.51,
+     "holes": [
+      "3.3 mm through, 22.933 long: H1 y=-28 z=3 x=-11.47..11.47",
+      "6.2 mm blind, opens +Z, 2 long: H2 x=0 y=18.6 z=1..3"
+     ],
+     "rounded_corners": {
+      "outside R3": 5,
+      "inside R3.4": 2
+     },
+     "stl": "{WORK}/out/parts/lid.stl"
+    },
+    {
+     "name": "hinge pin",
+     "count": 1,
+     "size": [
+      64.0,
+      3.0,
+      3.0
+     ],
+     "volume_mm3": 452.39,
+     "solid_mass_pla_g": 0.56,
+     "cylinders": [
+      "3 mm, 64 long: C1 y=0 z=0 x=0..64"
+     ],
+     "stl": "{WORK}/out/parts/hinge-pin.stl"
+    },
+    {
+     "name": "6 x 2 mm magnet",
+     "count": 2,
+     "size": [
+      6.0,
+      6.0,
+      2.0
+     ],
+     "bought": true
+    }
+   ]
+  },
+  "stl": {
+   "parts/hinge-pin.stl": {
+    "min": [
+     0,
+     -1.5,
+     -1.5
+    ],
+    "max": [
+     64,
+     1.5,
+     1.5
+    ]
+   }
+  },
+  "design": {
+   "instances": [
+    {
+     "kind": 0,
+     "place": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": 1,
+     "place": [
+      0.0,
+      0.0,
+      28.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": 2,
+     "place": [
+      -32.0,
+      28.0,
+      25.0,
+      0.707107,
+      0.0,
+      0.707107,
+      0.0
+     ]
+    },
+    {
+     "kind": 3,
+     "place": [
+      0.0,
+      -18.6,
+      23.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": 3,
+     "place": [
+      0.0,
+      -18.6,
+      25.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "kinds": {
+    "box": {
+     "face_names": "any order"
+    },
+    "lid": {
+     "face_names": "any order"
+    },
+    "hinge pin": {
+     "raised": 32,
+     "face_names": [
+      "round 3 mm along Z x=0 y=0",
+      "flat z=64 facing +Z",
+      "flat z=0 facing -Z"
+     ]
+    },
+    "6 x 2 mm magnet": {
+     "raised": 1,
+     "face_names": [
+      "round 6 mm along Z x=0 y=0",
+      "flat z=2 facing +Z",
+      "flat z=0 facing -Z"
+     ]
+    }
+   }
+  }
+ }
+}

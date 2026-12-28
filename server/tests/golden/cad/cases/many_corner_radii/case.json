@@ -1,0 +1,25 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = [Pos(14 * i, 0, 0) * fillet(Box(10, 10, 5).edges().filter_by(Axis.Z), 0.5 + 0.25 * i) for i in range(14)]\nresult = Compound(children=result)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

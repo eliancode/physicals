@@ -1,0 +1,17 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.txt": "from build123d import *\nresult = Box(1, 1, 1)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.txt",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  }
+ ]
+}

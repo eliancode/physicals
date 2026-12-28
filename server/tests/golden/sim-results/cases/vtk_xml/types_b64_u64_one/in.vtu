@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="1.0" byte_order="LittleEndian" header_type="UInt64">
+<UnstructuredGrid>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="appended" offset="0"/>
+</Points>
+<Cells>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="appended" offset="140"/>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="appended" offset="196"/>
+<DataArray type="UInt8" Name="types" NumberOfComponents="1" format="appended" offset="220"/>
+</Cells>
+<PointData>
+<DataArray type="Int8" Name="i8" NumberOfComponents="1" format="appended" offset="232"/>
+<DataArray type="UInt8" Name="u8" NumberOfComponents="1" format="appended" offset="248"/>
+<DataArray type="Int16" Name="i16" NumberOfComponents="1" format="appended" offset="264"/>
+<DataArray type="UInt16" Name="u16" NumberOfComponents="1" format="appended" offset="288"/>
+<DataArray type="Int32" Name="i32" NumberOfComponents="1" format="appended" offset="312"/>
+<DataArray type="UInt32" Name="u32" NumberOfComponents="1" format="appended" offset="344"/>
+<DataArray type="Int64" Name="i64" NumberOfComponents="1" format="appended" offset="376"/>
+<DataArray type="UInt64" Name="u64" NumberOfComponents="1" format="appended" offset="432"/>
+<DataArray type="Float32" Name="f32" NumberOfComponents="1" format="appended" offset="488"/>
+<DataArray type="Float64" Name="f64" NumberOfComponents="1" format="appended" offset="520"/>
+<DataArray type="Float32" Name="vec" NumberOfComponents="3" format="appended" offset="576"/>
+<DataArray type="Float64" Name="sym" NumberOfComponents="6" format="appended" offset="652"/>
+<DataArray type="Float64" Name="full" NumberOfComponents="9" format="appended" offset="920"/>
+</PointData>
+<CellData>
+</CellData>
+</Piece>
+</UnstructuredGrid>
+<AppendedData encoding="base64">
+_YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8=IAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAgAAAAAAAAADAAAAAAAAAA==CAAAAAAAAAAEAAAAAAAAAA==AQAAAAAAAAAKBAAAAAAAAACA/wB/BAAAAAAAAAAAAYD/CAAAAAAAAAAAgP7/AgD/fw==CAAAAAAAAAAAAAEAAID//w==EAAAAAAAAAAAAACA/f///wMAAAD///9/EAAAAAAAAAAAAAAAAQAAAAAAAID/////IAAAAAAAAAAAAAAAAADg//z/////////BAAAAAAAAAD/////////fw==IAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAIAD//////////w==EAAAAAAAAADNzMw9AAAAgAAAwH8AAIB/IAAAAAAAAACamZmZmZm5PwAAAAAAAACAAAAAAAAA8P/oBwAAAAAAAA==MAAAAAAAAAAAAIA/AAAAQAAAQEAAAIBAAACgQAAAwEAAAOBAAAAAQQAAEEHNzMw9zcxMPpqZmT4=wAAAAAAAAAAAAAAAAAAAANYC91vLQlVABVM/26leVkDbP3wDWTQiQHUdZ8q8+VPA56v18vxKV8BCCxh7ACEywMigiYY5hlJAZQ/RWs4FWEAYVLyBTAE7QNAFlixX61DA2uQVA5GNWMAxiw2IGdRBwJsfjA3+WE5AUT9/YCThWEAQLgNPqAFGQLPigJrNmkrADcSD0db/WMDj8gVbcQBKwAxZJIcRpEZAKMHeF2fpWECCdjva9sdNQNS58Yg2fULApws74wSeWMA=IAEAAAAAAAAAAAAAAABJQMyxuwd3+kjAqQxfkt7pSEAWDCX5Pc5IwNxd0nehp0hAYqBKJxp2SMAZSf71vTlIQCmNNJ6n8kfAeZk1mvagR0AiV1oWz0RHwOnoB+FZ3kZASfmdWMRtRsDh2F9XQPNFQFJTYR0Eb0XANgCBOErhREAttHpqUUpEwHuLHY1cqkNAbN6xdLIBQ8B5OZzQnVBCQP48Swptl0HABgp/InLWQEAomvmMAg5AwIswUBXufD5A9firBFfQPMCEnfav/RY7QC4ucIWlUTnAOTMfQxeBN0DK/uydIKY1wPtHj+aTwTNAH1RnrEfUMcDs4v+8LL4vQJa5qNW7xSvA4KcVuP7AJ0Dh3ZzrvLEjwP010T+FMx9AESJjwr/1FsA=
+</AppendedData>
+</VTKFile>

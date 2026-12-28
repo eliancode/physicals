@@ -1,0 +1,109 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -140.0,
+    -20.0,
+    -1.5
+   ],
+   "max": [
+    140.0,
+    20.0,
+    1.5
+   ],
+   "size": [
+    280.0,
+    40.0,
+    3.0
+   ]
+  },
+  "volume_mm3": 32099.48,
+  "valid": true,
+  "holes": [
+   "2 mm through, 3 long: H1 x=-130 y=0 z=-1.5..1.5",
+   "2.2 mm through, 3 long: H2 x=-120 y=0 z=-1.5..1.5",
+   "2.4 mm through, 3 long: H3 x=-110 y=0 z=-1.5..1.5",
+   "2.6 mm through, 3 long: H4 x=-100 y=0 z=-1.5..1.5",
+   "2.8 mm through, 3 long: H5 x=-90 y=0 z=-1.5..1.5",
+   "3 mm through, 3 long: H6 x=-80 y=0 z=-1.5..1.5",
+   "3.2 mm through, 3 long: H7 x=-70 y=0 z=-1.5..1.5",
+   "3.4 mm through, 3 long: H8 x=-60 y=0 z=-1.5..1.5",
+   "3.6 mm through, 3 long: H9 x=-50 y=0 z=-1.5..1.5",
+   "3.8 mm through, 3 long: H10 x=-40 y=0 z=-1.5..1.5",
+   "4 mm through, 3 long: H11 x=-30 y=0 z=-1.5..1.5",
+   "4.2 mm through, 3 long: H12 x=-20 y=0 z=-1.5..1.5",
+   "4.4 mm through, 3 long: H13 x=-10 y=0 z=-1.5..1.5",
+   "4.6 mm through, 3 long: H14 x=0 y=0 z=-1.5..1.5",
+   "4.8 mm through, 3 long: H15 x=10 y=0 z=-1.5..1.5",
+   "5 mm through, 3 long: H16 x=20 y=0 z=-1.5..1.5",
+   "5.2 mm through, 3 long: H17 x=30 y=0 z=-1.5..1.5",
+   "5.4 mm through, 3 long: H18 x=40 y=0 z=-1.5..1.5",
+   "5.6 mm through, 3 long: H19 x=50 y=0 z=-1.5..1.5",
+   "5.8 mm through, 3 long: H20 x=60 y=0 z=-1.5..1.5",
+   "6 mm through, 3 long: H21 x=70 y=0 z=-1.5..1.5",
+   "6.2 mm through, 3 long: H22 x=80 y=0 z=-1.5..1.5",
+   "6.4 mm through, 3 long: H23 x=90 y=0 z=-1.5..1.5",
+   "6.6 mm through, 3 long: H24 x=100 y=0 z=-1.5..1.5",
+   "6.8 mm through, 3 long: H25 x=110 y=0 z=-1.5..1.5",
+   "7 mm through, 3 long: H26 x=120 y=0 z=-1.5..1.5",
+   "7.2 mm through, 3 long: H27 x=130 y=0 z=-1.5..1.5"
+  ],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-140 faces -X, 120 mm2",
+    "x=140 faces +X, 120 mm2"
+   ],
+   "y": [
+    "y=-20 faces -Y, 840 mm2",
+    "y=20 faces +Y, 840 mm2"
+   ],
+   "z": [
+    "z=-1.5 faces -Z, 10699.8 mm2",
+    "z=1.5 faces +Z, 10699.8 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 10700.7,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 2.9,
+     "at": [
+      124.95,
+      0.0,
+      -1.33
+     ]
+    },
+    {
+     "mm": 3.0,
+     "at": [
+      -124.44,
+      -17.78,
+      0.0
+     ]
+    },
+    {
+     "mm": 3.1,
+     "at": [
+      114.95,
+      0.0,
+      -1.33
+     ]
+    },
+    {
+     "mm": 3.3,
+     "at": [
+      104.95,
+      0.0,
+      -1.33
+     ]
+    }
+   ]
+  }
+ }
+}

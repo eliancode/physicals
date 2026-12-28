@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`r.json` could not be read: particles `p` need the same number of x, y, z triples in every step"}}

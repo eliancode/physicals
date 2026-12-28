@@ -1,0 +1,17 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\ndef check(x):\n    raise ValueError(f'bad radius {x}')\n\ncheck(3)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  }
+ ]
+}

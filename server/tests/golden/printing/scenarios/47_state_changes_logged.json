@@ -1,0 +1,339 @@
+{
+  "name": "47_state_changes_logged",
+  "about": "changes of state are logged, progress ticks are not",
+  "config": {
+    "offline_grace_ms": 120000,
+    "start_grace_ms": 0,
+    "done_progress": 0.98,
+    "poll_interval_ms": 20,
+    "rescan_interval_ms": 20,
+    "queue_automation": true,
+    "queue_interval_ms": 5000,
+    "schedule_window_ms": 900000,
+    "stage_retry_ms": 60000,
+    "send_timeout_ms": 180000
+  },
+  "printers": [
+    {
+      "bed_mm": [
+        256.0,
+        256.0,
+        256.0
+      ],
+      "nozzle_mm": 0.4,
+      "preset_family": "elegoo-cc2",
+      "materials": [
+        "PLA",
+        "PETG"
+      ],
+      "time_lapse": true
+    }
+  ],
+  "steps": [
+    {
+      "step": {
+        "op": "report",
+        "printer": 0,
+        "state": "idle",
+        "progress": null
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 1,
+          "ts": 1800000000000,
+          "stream": "dev:dev_00000000000000000000000000000001",
+          "type": "device_state_changed",
+          "v": 1,
+          "data": "{\"type\":\"device_state_changed\",\"status\":{\"device_id\":\"dev_00000000000000000000000000000001\",\"state\":\"idle\",\"ts\":1800000000000,\"progress\":null,\"layer\":null,\"total_layers\":null,\"remaining_s\":null,\"nozzle_c\":null,\"bed_c\":null,\"job_file\":null,\"message\":null}}"
+        }
+      ],
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "idle",
+            "available": true,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "report",
+        "printer": 0,
+        "state": "idle",
+        "progress": null
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "report",
+        "printer": 0,
+        "state": "printing",
+        "progress": 0.1
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 2,
+          "ts": 1800000000000,
+          "stream": "dev:dev_00000000000000000000000000000001",
+          "type": "device_state_changed",
+          "v": 1,
+          "data": "{\"type\":\"device_state_changed\",\"status\":{\"device_id\":\"dev_00000000000000000000000000000001\",\"state\":\"printing\",\"ts\":1800000000000,\"progress\":0.10000000149011612,\"layer\":null,\"total_layers\":null,\"remaining_s\":null,\"nozzle_c\":null,\"bed_c\":null,\"job_file\":null,\"message\":null}}"
+        }
+      ],
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "printing",
+            "available": false,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          1
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "report",
+        "printer": 0,
+        "state": "printing",
+        "progress": 0.2
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "report",
+        "printer": 0,
+        "state": "printing",
+        "progress": 0.3
+      },
+      "result": {
+        "ok": null
+      }
+    },
+    {
+      "step": {
+        "op": "report",
+        "printer": 0,
+        "state": "paused",
+        "progress": 0.3
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 3,
+          "ts": 1800000000000,
+          "stream": "dev:dev_00000000000000000000000000000001",
+          "type": "device_state_changed",
+          "v": 1,
+          "data": "{\"type\":\"device_state_changed\",\"status\":{\"device_id\":\"dev_00000000000000000000000000000001\",\"state\":\"paused\",\"ts\":1800000000000,\"progress\":0.30000001192092896,\"layer\":null,\"total_layers\":null,\"remaining_s\":null,\"nozzle_c\":null,\"bed_c\":null,\"job_file\":null,\"message\":null}}"
+        }
+      ],
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "paused",
+            "available": false,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          1
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "restart"
+      },
+      "result": {
+        "ok": null
+      },
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "paused",
+            "available": false,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          0
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "report",
+        "printer": 0,
+        "state": "paused"
+      },
+      "result": {
+        "ok": null
+      },
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "paused",
+            "available": false,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          1
+        ]
+      }
+    },
+    {
+      "step": {
+        "op": "report",
+        "printer": 0,
+        "state": "busy"
+      },
+      "result": {
+        "ok": null
+      },
+      "events": [
+        {
+          "seq": 4,
+          "ts": 1800000000000,
+          "stream": "dev:dev_00000000000000000000000000000001",
+          "type": "device_state_changed",
+          "v": 1,
+          "data": "{\"type\":\"device_state_changed\",\"status\":{\"device_id\":\"dev_00000000000000000000000000000001\",\"state\":\"busy\",\"ts\":1800000000000,\"progress\":null,\"layer\":null,\"total_layers\":null,\"remaining_s\":null,\"nozzle_c\":null,\"bed_c\":null,\"job_file\":null,\"message\":null}}"
+        }
+      ],
+      "view": {
+        "queue": [],
+        "active": [],
+        "scheduled": [],
+        "on_printer": [],
+        "requests": [],
+        "spools": [],
+        "waiting_count": 0,
+        "availability": [
+          {
+            "state": "busy",
+            "available": false,
+            "current": null,
+            "next": null,
+            "queued": 0,
+            "loaded_spool": null,
+            "attention": null
+          }
+        ],
+        "bed_uses": [
+          1
+        ]
+      }
+    }
+  ],
+  "analyzer_calls": 0,
+  "final_queue": {
+    "queue": [],
+    "active": [],
+    "scheduled": [],
+    "on_printer": []
+  },
+  "after_restart": {
+    "view": {
+      "queue": [],
+      "active": [],
+      "scheduled": [],
+      "on_printer": [],
+      "requests": [],
+      "spools": [],
+      "waiting_count": 0,
+      "availability": [
+        {
+          "state": "busy",
+          "available": false,
+          "current": null,
+          "next": null,
+          "queued": 0,
+          "loaded_spool": null,
+          "attention": null
+        }
+      ],
+      "bed_uses": [
+        0
+      ]
+    },
+    "events": []
+  }
+}

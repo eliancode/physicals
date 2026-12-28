@@ -1,0 +1,61 @@
+{
+  "scenario": "info_refused",
+  "about": "The plugin refuses the handshake.",
+  "plugin_args": [
+    "info",
+    "{\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"bad credentials\"}}"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: bad credentials"
+        }
+      },
+      "took_ms": 24
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"bad credentials\"}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "exit",
+      "reason": "stdin closed"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      false
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

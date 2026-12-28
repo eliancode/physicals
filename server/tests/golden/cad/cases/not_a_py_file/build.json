@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "source must be a .py file: {WORK}/src/part.txt",
+  "traceback_tail": ""
+ }
+}

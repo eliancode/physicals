@@ -1,0 +1,199 @@
+{
+  "scenario": "register_never_answered",
+  "about": "Nothing answers registration (wrong serial): connect() gives up after first_attempt_wait, 8 s.",
+  "serial": "F012AB",
+  "driver_config": {
+    "host": "127.0.0.1",
+    "serial": "OTHERSN",
+    "mqtt_port": "{MQTT_PORT}",
+    "http_port": "{HTTP_PORT}",
+    "camera_port": "{CAMERA_PORT}",
+    "access_code_file": "file holding \"SECRET-7731\\n\"",
+    "poll_interval_ms": 60000,
+    "request_timeout_ms": 1000
+  },
+  "steps": [
+    {
+      "t_ms": 8001,
+      "do": "connect",
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: the printer at 127.0.0.1 did not connect within 8s"
+        },
+        "took_ms": 8001
+      }
+    }
+  ],
+  "status_events": [],
+  "frames": [
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "102b00044d51545404c2001e000a30636c693438326439340006656c65676f6f000b5345435245542d37373331",
+      "decoded": {
+        "type": "CONNECT",
+        "protocol": "MQTT",
+        "level": 4,
+        "connect_flags": 194,
+        "keep_alive_s": 30,
+        "client_id": "{CLIENT_ID_1}",
+        "username": "elegoo",
+        "password": "SECRET-7731"
+      },
+      "varies": [
+        {
+          "offset": 14,
+          "len": 10,
+          "what": "client_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "20020000",
+      "decoded": {
+        "type": "CONNACK",
+        "session_present": 0,
+        "return_code": 0
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "822b00010026656c65676f6f2f4f54484552534e2f30636c693438326439342f6170695f726573706f6e736501",
+      "decoded": {
+        "type": "SUBSCRIBE",
+        "packet_id": 1,
+        "filters": [
+          {
+            "topic": "elegoo/OTHERSN/{CLIENT_ID_1}/api_response",
+            "qos": 1
+          }
+        ]
+      },
+      "varies": [
+        {
+          "offset": 21,
+          "len": 10,
+          "what": "client_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "9003000101",
+      "decoded": {
+        "type": "SUBACK",
+        "packet_id": 1,
+        "return_codes": [
+          1
+        ]
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "823600020031656c65676f6f2f4f54484552534e2f623766623362363530616161323136362f72656769737465725f726573706f6e736501",
+      "decoded": {
+        "type": "SUBSCRIBE",
+        "packet_id": 2,
+        "filters": [
+          {
+            "topic": "elegoo/OTHERSN/{REQUEST_ID_1}/register_response",
+            "qos": 1
+          }
+        ]
+      },
+      "varies": [
+        {
+          "offset": 21,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "9003000201",
+      "decoded": {
+        "type": "SUBACK",
+        "packet_id": 2,
+        "return_codes": [
+          1
+        ]
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "3259001b656c65676f6f2f4f54484552534e2f6170695f726567697374657200037b22636c69656e745f6964223a2230636c69343832643934222c22726571756573745f6964223a2262376662336236353061616132313636227d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/OTHERSN/api_register",
+        "packet_id": 3,
+        "payload": {
+          "client_id": "{CLIENT_ID_1}",
+          "request_id": "{REQUEST_ID_1}"
+        }
+      },
+      "varies": [
+        {
+          "offset": 47,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 73,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020003",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 3
+      }
+    },
+    {
+      "t_ms": 8001,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 8001,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "closed": true
+    }
+  ]
+}

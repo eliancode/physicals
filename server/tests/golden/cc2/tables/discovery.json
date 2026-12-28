@@ -1,0 +1,243 @@
+{
+  "default_port": 52700,
+  "parse_reply": [
+    {
+      "reply": "{\"id\":0,\"result\":{\"sn\":\"F012AB\",\"ip\":\"192.168.1.50\",\"host_name\":\"CC2-1\",\"machine_model\":\"Centauri Carbon 2\",\"protocol_version\":\"1.0.0\",\"token_status\":1,\"lan_status\":1}}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "192.168.1.50",
+        "serial": "F012AB",
+        "name": "CC2-1",
+        "machine": "Centauri Carbon 2",
+        "protocol": "1.0.0",
+        "needs_access_code": true,
+        "lan_only": true
+      }
+    },
+    {
+      "reply": "{\"result\":{}}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": null,
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":null}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": null,
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":\"x\"}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": null,
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":[]}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": null,
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":{\"sn\":\"a/b\"}}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": "a/b",
+        "name": null,
+        "machine": null,
+        "protocol": null,
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":{\"sn\":5,\"ip\":7,\"protocol_version\":2,\"token_status\":1.0,\"lan_status\":\"1\"}}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": "2",
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":{\"protocol_version\":1.5,\"token_status\":0,\"lan_status\":0}}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": "1.5",
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":{\"protocol_version\":null}}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": null,
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":{\"protocol_version\":{\"a\":1}}}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": "{\"a\":1}",
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{\"result\":{\"protocol_version\":true}}",
+      "from": "127.0.0.1",
+      "parsed": {
+        "ip": "127.0.0.1",
+        "serial": null,
+        "name": null,
+        "machine": null,
+        "protocol": "true",
+        "needs_access_code": false,
+        "lan_only": false
+      }
+    },
+    {
+      "reply": "{}",
+      "from": "127.0.0.1",
+      "parsed": null
+    },
+    {
+      "reply": "[1]",
+      "from": "127.0.0.1",
+      "parsed": null
+    },
+    {
+      "reply": "not json",
+      "from": "127.0.0.1",
+      "parsed": null
+    },
+    {
+      "reply": "",
+      "from": "127.0.0.1",
+      "parsed": null
+    }
+  ],
+  "probe": [
+    {
+      "case": "one good reply",
+      "request_hex": "7b226964223a302c226d6574686f64223a373030307d",
+      "request_text": "{\"id\":0,\"method\":7000}",
+      "replies": [
+        "{\"id\":0,\"result\":{\"sn\":\"F012AB\",\"ip\":\"192.168.1.50\",\"host_name\":\"CC2-1\",\"machine_model\":\"Centauri Carbon 2\",\"protocol_version\":\"1.0.0\",\"token_status\":1,\"lan_status\":1}}"
+      ],
+      "result": {
+        "serial": "F012AB"
+      },
+      "took_ms": 0
+    },
+    {
+      "case": "junk then a good reply",
+      "request_hex": "7b226964223a302c226d6574686f64223a373030307d",
+      "request_text": "{\"id\":0,\"method\":7000}",
+      "replies": [
+        "junk",
+        "{\"id\":0,\"result\":{\"sn\":\"F012AB\",\"ip\":\"192.168.1.50\",\"host_name\":\"CC2-1\",\"machine_model\":\"Centauri Carbon 2\",\"protocol_version\":\"1.0.0\",\"token_status\":1,\"lan_status\":1}}"
+      ],
+      "result": {
+        "serial": "F012AB"
+      },
+      "took_ms": 0
+    },
+    {
+      "case": "a reply without a serial: the first parsable reply ends the wait",
+      "request_hex": "7b226964223a302c226d6574686f64223a373030307d",
+      "request_text": "{\"id\":0,\"method\":7000}",
+      "replies": [
+        "{\"result\":{}}",
+        "{\"id\":0,\"result\":{\"sn\":\"F012AB\",\"ip\":\"192.168.1.50\",\"host_name\":\"CC2-1\",\"machine_model\":\"Centauri Carbon 2\",\"protocol_version\":\"1.0.0\",\"token_status\":1,\"lan_status\":1}}"
+      ],
+      "result": {
+        "error": "the printer at 127.0.0.1 did not answer discovery on UDP {DISCOVERY_PORT}: is it on, on the same network (not the guest Wi-Fi) and in LAN-only mode? Or set `serial` in the config"
+      },
+      "took_ms": 0
+    },
+    {
+      "case": "unusable serial",
+      "request_hex": "7b226964223a302c226d6574686f64223a373030307d",
+      "request_text": "{\"id\":0,\"method\":7000}",
+      "replies": [
+        "{\"result\":{\"sn\":\"a/b\"}}"
+      ],
+      "result": {
+        "error": "the printer at 127.0.0.1 reported an unusable serial number"
+      },
+      "took_ms": 0
+    },
+    {
+      "case": "65 characters",
+      "request_hex": "7b226964223a302c226d6574686f64223a373030307d",
+      "request_text": "{\"id\":0,\"method\":7000}",
+      "replies": [
+        "{\"result\":{\"sn\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}}"
+      ],
+      "result": {
+        "error": "the printer at 127.0.0.1 reported an unusable serial number"
+      },
+      "took_ms": 0
+    },
+    {
+      "case": "silence (wait 2000 ms)",
+      "request_hex": "7b226964223a302c226d6574686f64223a373030307d",
+      "request_text": "{\"id\":0,\"method\":7000}",
+      "replies": [],
+      "result": {
+        "error": "the printer at 127.0.0.1 did not answer discovery on UDP {DISCOVERY_PORT}: is it on, on the same network (not the guest Wi-Fi) and in LAN-only mode? Or set `serial` in the config"
+      },
+      "took_ms": 2000
+    }
+  ],
+  "unresolvable_host": "cannot resolve no-such-host.invalid: failed to lookup address information: Name or service not known"
+}

@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "`moves` entry 1 `name`: needs one line of 1 to 40 characters, not 0",
+  "traceback_tail": ""
+ }
+}

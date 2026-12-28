@@ -1,0 +1,10 @@
+[
+{"argv": ["print-log", "--config", "@server.toml"], "exit": 0, "kind": "cli", "stderr": "", "stdout": "The print log is off, so prints are not recorded. To keep a record on this computer, and nowhere else, add this to <TMP>/server.toml and restart the server:\n\n[print_log]\nenabled = true\n", "step": "off"},
+{"argv": ["print-log", "--json", "--config", "@server.toml"], "exit": 0, "kind": "cli", "stderr": "", "stdout": {"$json": []}, "step": "off, json"},
+{"argv": ["print-log"], "exit": 0, "kind": "cli", "stderr": "", "stdout": "The print log is off, so prints are not recorded. To keep a record on this computer, and nowhere else, add this to <TMP>/xdg/physical-tools/server.toml and restart the server:\n\n[print_log]\nenabled = true\n", "step": "no config file"},
+{"argv": ["print-log", "--config", "@nope.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: cannot read config <TMP>/nope.toml: No such file or directory (os error 2)\n", "stdout": "", "step": "missing config"},
+{"argv": ["print-log", "--config", "@server.toml"], "exit": 0, "kind": "cli", "stderr": "", "stdout": "The print log is on, and no print has been recorded yet.\n", "step": "on and empty"},
+{"argv": ["print-log", "--config", "@server.toml"], "exit": 0, "kind": "cli", "stderr": "", "stdout": "The print log is on, and no print has been recorded yet.\n", "step": "junk lines"},
+{"argv": ["print-log", "--json", "--config", "@server.toml"], "exit": 0, "kind": "cli", "stderr": "", "stdout": {"$json": []}, "step": "junk lines, json"},
+{"argv": ["print-log", "--config", "@server.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: cannot read the print log <TMP>/data/print-log.jsonl: Is a directory (os error 21)\n", "stdout": "", "step": "unreadable"}
+]

@@ -26,3 +26,5 @@ uuid.workspace = true
 [dev-dependencies]
 axum.workspace = true
 tempfile.workspace = true
+# The server build turns this on (rattler_shell), so the golden recorder must too: it fixes the key order on the wire.
+serde_json = { workspace = true, features = ["preserve_order"] }

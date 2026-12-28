@@ -1,0 +1,15 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {},
+   "argv": [
+    "--source",
+    "{WORK}/src/nope.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+  "validate_file_name": [
+    {
+      "name": "part.gcode",
+      "ok": true
+    },
+    {
+      "name": "part-12_a (1).gcode",
+      "ok": true
+    },
+    {
+      "name": "A+b.gcode",
+      "ok": true
+    },
+    {
+      "name": "a",
+      "ok": true
+    },
+    {
+      "name": "a.",
+      "ok": true
+    },
+    {
+      "name": "a..b",
+      "ok": true
+    },
+    {
+      "name": "-a",
+      "ok": true
+    },
+    {
+      "name": "(",
+      "ok": true
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": ""
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \".hidden\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": ".hidden"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"..\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": ".."
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"a/b.gcode\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "a/b.gcode"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"..\\\\x\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "..\\x"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"ä.gcode\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "ä.gcode"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"a\\r\\nX: y\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "a\r\nX: y"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"a\\\"b\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "a\"b"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"a&b\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "a&b"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"a,b\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "a,b"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"a\\tb\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "a\tb"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \" a\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": " a"
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"a \": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "a "
+    },
+    {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "ok": true
+    },
+    {
+      "error": {
+        "kind": "refused",
+        "text": "device refused: unusable file name \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+      },
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  ],
+  "chunk_bytes": 1048576,
+  "chunk_ranges": [
+    {
+      "total": 0,
+      "ranges": []
+    },
+    {
+      "total": 1,
+      "ranges": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "total": 17,
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ]
+    },
+    {
+      "total": 1048575,
+      "ranges": [
+        [
+          0,
+          1048574
+        ]
+      ]
+    },
+    {
+      "total": 1048576,
+      "ranges": [
+        [
+          0,
+          1048575
+        ]
+      ]
+    },
+    {
+      "total": 1048577,
+      "ranges": [
+        [
+          0,
+          1048575
+        ],
+        [
+          1048576,
+          1048576
+        ]
+      ]
+    },
+    {
+      "total": 2097152,
+      "ranges": [
+        [
+          0,
+          1048575
+        ],
+        [
+          1048576,
+          2097151
+        ]
+      ]
+    },
+    {
+      "total": 2097157,
+      "ranges": [
+        [
+          0,
+          1048575
+        ],
+        [
+          1048576,
+          2097151
+        ],
+        [
+          2097152,
+          2097156
+        ]
+      ]
+    },
+    {
+      "total": 2500000,
+      "ranges": [
+        [
+          0,
+          1048575
+        ],
+        [
+          1048576,
+          2097151
+        ],
+        [
+          2097152,
+          2499999
+        ]
+      ]
+    }
+  ],
+  "md5": [
+    {
+      "len": 0,
+      "byte_i": "i % 251",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "len": 3,
+      "byte_i": "i % 251",
+      "md5": "b95f67f61ebb03619622d798f45fc2d3"
+    },
+    {
+      "len": 3000,
+      "byte_i": "i % 251",
+      "md5": "a216503cb86d01a23e71e047d4ccf001"
+    },
+    {
+      "len": 2097152,
+      "byte_i": "i % 251",
+      "md5": "22b5d52b7d06e1b2b44f0fe3162e90e2"
+    },
+    {
+      "len": 2500000,
+      "byte_i": "i % 251",
+      "md5": "e4ba78c2ad1363c0febf13fe03f60abb"
+    }
+  ],
+  "start_params": [
+    {
+      "level_bed": false,
+      "time_lapse": false,
+      "params": {
+        "storage_media": "local",
+        "filename": "part.gcode",
+        "config": {
+          "delay_video": false,
+          "printer_check": false,
+          "print_layout": "A",
+          "bedlevel_force": false,
+          "slot_map": []
+        }
+      }
+    },
+    {
+      "level_bed": true,
+      "time_lapse": false,
+      "params": {
+        "storage_media": "local",
+        "filename": "part.gcode",
+        "config": {
+          "delay_video": false,
+          "printer_check": true,
+          "print_layout": "A",
+          "bedlevel_force": false,
+          "slot_map": []
+        }
+      }
+    },
+    {
+      "level_bed": false,
+      "time_lapse": true,
+      "params": {
+        "storage_media": "local",
+        "filename": "part.gcode",
+        "config": {
+          "delay_video": true,
+          "printer_check": false,
+          "print_layout": "A",
+          "bedlevel_force": false,
+          "slot_map": []
+        }
+      }
+    },
+    {
+      "level_bed": true,
+      "time_lapse": true,
+      "params": {
+        "storage_media": "local",
+        "filename": "part.gcode",
+        "config": {
+          "delay_video": true,
+          "printer_check": true,
+          "print_layout": "A",
+          "bedlevel_force": false,
+          "slot_map": []
+        }
+      }
+    }
+  ],
+  "profile": {
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "nozzle_mm": 0.4,
+    "preset_family": "elegoo-cc2",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "time_lapse": true
+  },
+  "device_info": {
+    "id": "dev_cc2",
+    "kind": "printer",
+    "driver": "elegoo-cc2",
+    "name": "cc2",
+    "model": "Elegoo Centauri Carbon 2"
+  }
+}

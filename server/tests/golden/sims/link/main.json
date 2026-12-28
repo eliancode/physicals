@@ -1,0 +1,1429 @@
+{
+  "prefix": "{SCRATCH}/link/main/env",
+  "packages": [
+    "fix-base-1.0-h0_0",
+    "python-3.12.1-h0_0",
+    "fix-noarch-1.0-pyh0_0",
+    "fix-legacy-0.1-0"
+  ],
+  "error": null,
+  "env": [
+    {
+      "path": "CACHEDIR.TAG",
+      "type": "file",
+      "mode": "644",
+      "size": 183,
+      "sha256": "5fd8d0f0d1bc590ed69ecd369111ed0e01944ae48cf7da43e99e32db6a367699",
+      "content_hex": "5369676e61747572653a2038613437376635393764323864313732373839663036383836383036626335350a2320546869732066696c652069732061206361636865206469726563746f727920746167206372656174656420627920726174746c65722e0a2320466f7220696e666f726d6174696f6e2061626f7574206361636865206469726563746f727920746167732c207365653a0a230968747470733a2f2f62666f72642e696e666f2f63616368656469722f0a",
+      "mtime": "now"
+    },
+    {
+      "path": "bin",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "bin/.fix-base-post-link.sh",
+      "type": "file",
+      "mode": "755",
+      "size": 35,
+      "sha256": "acea4e0c0c66f35b275ceb9f4759a0abf3bde91e0abb2aa379bf422e4933380f",
+      "content_hex": "6563686f2072616e203e2022245052454649582f706f73742d6c696e6b2d72616e220a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/bin/.fix-base-post-link.sh",
+      "mtime": 1600000000
+    },
+    {
+      "path": "bin/abs-outside",
+      "type": "symlink",
+      "target": "/usr/bin/env",
+      "mtime": 1600000000
+    },
+    {
+      "path": "bin/dangling",
+      "type": "symlink",
+      "target": "nowhere",
+      "mtime": 1600000000
+    },
+    {
+      "path": "bin/dirlink",
+      "type": "symlink",
+      "target": "../share",
+      "mtime": 1600000000
+    },
+    {
+      "path": "bin/fix-ep",
+      "type": "file",
+      "mode": "775",
+      "size": 240,
+      "sha256": "d4cadc60959f7eb17dc621336abbf3a7f2301f6c4864f04ca1127f166df133d3",
+      "content_hex": "23212f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f62696e2f707974686f6e332e31320a23202d2a2d20636f64696e673a207574662d38202d2a2d0a696d706f72742072650a696d706f7274207379730a0a66726f6d206669786d6f6420696d706f7274206d61696e0a0a6966205f5f6e616d655f5f203d3d20275f5f6d61696e5f5f273a0a097379732e617267765b305d203d2072652e737562287227282d7363726970745c2e7079773f7c5c2e657865293f24272c2027272c207379732e617267765b305d290a097379732e65786974286d61696e2829290a",
+      "mtime": "now"
+    },
+    {
+      "path": "bin/fix-ep2",
+      "type": "file",
+      "mode": "775",
+      "size": 246,
+      "sha256": "3cda8f8594ee748fdffb76c8e121223b8c23be3e1f8b610b389c99ed429f844a",
+      "content_hex": "23212f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f62696e2f707974686f6e332e31320a23202d2a2d20636f64696e673a207574662d38202d2a2d0a696d706f72742072650a696d706f7274207379730a0a66726f6d206669786d6f642e73756220696d706f7274204170700a0a6966205f5f6e616d655f5f203d3d20275f5f6d61696e5f5f273a0a097379732e617267765b305d203d2072652e737562287227282d7363726970745c2e7079773f7c5c2e657865293f24272c2027272c207379732e617267765b305d290a097379732e65786974284170702e72756e2829290a",
+      "mtime": "now"
+    },
+    {
+      "path": "bin/fix-script",
+      "type": "file",
+      "mode": "755",
+      "size": 61,
+      "sha256": "91bfaf11a0a55b80a36bfe7e8a3442b662ffa64176cbd0dc74f62a28c06f980d",
+      "content_hex": "23212f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f62696e2f707974686f6e0a7072696e7428290a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "bin/legacy-link",
+      "type": "symlink",
+      "target": "legacy-sh",
+      "mtime": 1600000000
+    },
+    {
+      "path": "bin/legacy-sh",
+      "type": "file",
+      "mode": "755",
+      "size": 49,
+      "sha256": "5c2a400b8633cc1711fa6e061a06bb70160c236fcb40bebdb8fb47a58d2459fb",
+      "content_hex": "23212f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f62696e2f73680a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "bin/python",
+      "type": "symlink",
+      "target": "python3.12",
+      "mtime": 1600000000
+    },
+    {
+      "path": "bin/python3.12",
+      "type": "file",
+      "mode": "755",
+      "size": 27,
+      "sha256": "3e578c10431662b823279ff8f83b6fa0a0f90301278b26b7d58777d33997a3bd",
+      "content_hex": "23212f62696e2f73680a6563686f2066616b6520707974686f6e0a",
+      "hardlink_of_pkgs": "python-3.12.1-h0_0/bin/python3.12",
+      "mtime": 1600000000
+    },
+    {
+      "path": "bin/rel-link",
+      "type": "symlink",
+      "target": "../share/plain.txt",
+      "mtime": 1600000000
+    },
+    {
+      "path": "bin/tool-bash",
+      "type": "file",
+      "mode": "755",
+      "size": 99,
+      "sha256": "06c3219ece0a436295ae0b6140696d1da50a084d3d1980be00733b6e8484e533",
+      "content_hex": "23212f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f62696e2f62617368202d650a6563686f202f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e760a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "bin/tool-env",
+      "type": "file",
+      "mode": "755",
+      "size": 64,
+      "sha256": "54036ea2f9153ef4ff70a5fe779e980f791abf94abb0cbaec35049a26dcebf4c",
+      "content_hex": "23212f7573722f62696e2f656e7620707974686f6e0a23202f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e760a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "bin/tool-nonewline",
+      "type": "file",
+      "mode": "755",
+      "size": 50,
+      "sha256": "57a77bac8791cba2a95163ae7041d0ad97a01973b4da376a3b1243e5c52d64a7",
+      "content_hex": "23212f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f62696e2f7065726c",
+      "mtime": 1600000001
+    },
+    {
+      "path": "bin/tool-py",
+      "type": "file",
+      "mode": "755",
+      "size": 116,
+      "sha256": "c448cf77662326140896a179db54d2f51655f3b79ae38bd7f2e64dc133a71dfd",
+      "content_hex": "23212f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f62696e2f707974686f6e332e3132202d450a696d706f7274206f730a50203d20272f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e76270a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "bin/tool-space",
+      "type": "file",
+      "mode": "755",
+      "size": 99,
+      "sha256": "a23f3313e7238195b6d560c76a4cac198878009f867b28486384eef03e9b6bea",
+      "content_hex": "2321202f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f62696e2f707974686f6e202d73202f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e760a780a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "conda-meta",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "conda-meta/fix-base-1.0-h0_0.json",
+      "type": "file",
+      "mode": "600",
+      "size": 10107,
+      "sha256": "58626ceeeb910678ff0ae0cab4c19abc40cc2ff7479cb63722cc18e285609720",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta/fix-legacy-0.1-0.json",
+      "type": "file",
+      "mode": "600",
+      "size": 2753,
+      "sha256": "65f7cf62547c2cbc19daed420cfba93be904435ac7e4336506d8f9a0c0641c45",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta/fix-noarch-1.0-pyh0_0.json",
+      "type": "file",
+      "mode": "600",
+      "size": 3064,
+      "sha256": "7a384808f2886c9fdbfe666fb210b19b5352d825b716b5ef83410ff0084a8dbc",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta/history",
+      "type": "file",
+      "mode": "644",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta/python-3.12.1-h0_0.json",
+      "type": "file",
+      "mode": "600",
+      "size": 1045,
+      "sha256": "592d86a512a6b77386262256ac7e2bfc1ee669b5ab788bf5cb6d6e8019b59120",
+      "mtime": "now"
+    },
+    {
+      "path": "etc",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "etc/conda",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "etc/conda/activate.d",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "etc/conda/activate.d/a_first.sh",
+      "type": "file",
+      "mode": "644",
+      "size": 109,
+      "sha256": "85616705cca15810132d1fe103c4b8e7eec0a564c465c2ec987f8d73df1b5952",
+      "content_hex": "6578706f7274204649585f4f524445523d610a6578706f7274204649585f5052454649585f5345454e3d2224434f4e44415f505245464958220a6578706f727420504154483d2224434f4e44415f5052454649582f65787472613a2450415448220a756e736574205445524d0a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/etc/conda/activate.d/a_first.sh",
+      "mtime": 1600000000
+    },
+    {
+      "path": "etc/conda/activate.d/b_second.sh",
+      "type": "file",
+      "mode": "644",
+      "size": 61,
+      "sha256": "65b3c9cfdd3260fc32736de8cacb67f60e9307419cd7d2180b827ef217aace0e",
+      "content_hex": "6578706f7274204649585f4f524445523d22247b4649585f4f524445527d62220a6578706f7274204649585f534545533d22244649585f484f4d45220a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/etc/conda/activate.d/b_second.sh",
+      "mtime": 1600000000
+    },
+    {
+      "path": "etc/conda/activate.d/c_other.csh",
+      "type": "file",
+      "mode": "644",
+      "size": 17,
+      "sha256": "fe37bdc7fe05e0ec9185b20e60238747f8e12556f40eee01ccb8f259972adcd2",
+      "content_hex": "736574656e76204e4f545f52554e20310a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/etc/conda/activate.d/c_other.csh",
+      "mtime": 1600000000
+    },
+    {
+      "path": "etc/conda/env_vars.d",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "etc/conda/env_vars.d/fix.json",
+      "type": "file",
+      "mode": "644",
+      "size": 79,
+      "sha256": "35eecafbd5ced8afef9897438a441b21ac13cb5141c9078bfbba976c1fe532f5",
+      "content_hex": "7b224649585f484f4d45223a20227365742d62792d656e762d766172732e64222c20224669785f4d69786564223a20226120622024484f4d45205c22715c22222c20224649585f4e554d223a20337d",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/etc/conda/env_vars.d/fix.json",
+      "mtime": 1600000000
+    },
+    {
+      "path": "etc/conf-none.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 22,
+      "sha256": "c9775959ed3ead2105e09c7aa20c90766528c68dacc74705f522fcd24f3c0cd9",
+      "content_hex": "6e6f20706c616365686f6c64657220696e736964650a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "etc/conf-utf16.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 476,
+      "sha256": "f1cb846383f169548a99fe9b7ba0535edb1367e7ba5a715584eb36dc39742c36",
+      "content_hex": "61002f0074006d0070002f0070006800790073006900630061006c002d0067006f006c00640065006e002d00730069006d0073002f006c0069006e006b002f006d00610069006e002f0065006e0076002f0078000a00002f0074006d0070002f0070006800790073006900630061006c002d0067006f006c00640065006e002d00730069006d0073002f006c0069006e006b002f006d00610069006e002f0065006e00762f000000740000006d000000700000002f000000700000006800000079000000730000006900000063000000610000006c0000002d000000670000006f0000006c00000064000000650000006e0000002d00000073000000690000006d000000730000002f0000006c000000690000006e0000006b0000002f0000006d00000061000000690000006e0000002f000000650000006e000000760000000000002f000000740000006d000000700000002f000000700000006800000079000000730000006900000063000000610000006c0000002d000000670000006f0000006c00000064000000650000006e0000002d00000073000000690000006d000000730000002f0000006c000000690000006e0000006b0000002f0000006d00000061000000690000006e0000002f000000650000006e00000076",
+      "mtime": 1600000001
+    },
+    {
+      "path": "etc/conf.txt",
+      "type": "file",
+      "mode": "640",
+      "size": 180,
+      "sha256": "7b62837ce72eaf638d77cee62569b5bf2d55986395f601e44a72027ae4f7574f",
+      "content_hex": "7072656669783d2f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e760a7477696365202f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f613a2f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f6220656e640a2f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e76",
+      "mtime": 1600000001
+    },
+    {
+      "path": "etc/legacy.conf",
+      "type": "file",
+      "mode": "644",
+      "size": 47,
+      "sha256": "2e34e2af6a1f936382342f72c57a156c9916c8e070d8719ff8a14ba8015e1bea",
+      "content_hex": "706174683d2f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f780a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "lib",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "lib/bin.dat",
+      "type": "file",
+      "mode": "755",
+      "size": 1052,
+      "sha256": "6ce66dc34c2d5be2ccd69895f9bc995dedd9876e911765a98064cca45f2a0e1f",
+      "content_hex": "7f454c4601022f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f6c69623a2f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f6c69623634000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d69642f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e7600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007461696c002f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f656f66000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mtime": 1600000001
+    },
+    {
+      "path": "lib/legacy.bin",
+      "type": "file",
+      "mode": "644",
+      "size": 259,
+      "sha256": "8792d1c05e9533b5b790e679dc43eee5640ac67684dcbc9c2e6b5a868e54cc62",
+      "content_hex": "002f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e762f6c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mtime": 1600000001
+    },
+    {
+      "path": "lib/python3.12",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "lib/python3.12/site-packages",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "lib/python3.12/site-packages/fixmod",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "lib/python3.12/site-packages/fixmod/__init__.py",
+      "type": "file",
+      "mode": "644",
+      "size": 21,
+      "sha256": "cde0429ba5478089419b8a36797f74089554914623c732054e04dd6eb2e49afd",
+      "content_hex": "646566206d61696e28293a0a20202020706173730a",
+      "hardlink_of_pkgs": "fix-noarch-1.0-pyh0_0/site-packages/fixmod/__init__.py",
+      "mtime": 1600000000
+    },
+    {
+      "path": "lib/python3.12/site-packages/fixmod/data.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 40,
+      "sha256": "ae250bb3602403b033191a4ea3bed8f98667b948c01fff3eae0fda321881fe5e",
+      "content_hex": "2f746d702f706879736963616c2d676f6c64656e2d73696d732f6c696e6b2f6d61696e2f656e760a",
+      "mtime": 1600000001
+    },
+    {
+      "path": "lib/wide.dat",
+      "type": "file",
+      "mode": "644",
+      "size": 2067,
+      "sha256": "5448dfe938a8bd83128ad0a09ecab2ee20ff7337b4f4abeb70aef5acc4b2b764",
+      "content_hex": "01002f0074006d0070002f0070006800790073006900630061006c002d0067006f006c00640065006e002d00730069006d0073002f006c0069006e006b002f006d00610069006e002f0065006e0076002f0077003a002f0074006d0070002f0070006800790073006900630061006c002d0067006f006c00640065006e002d00730069006d0073002f006c0069006e006b002f006d00610069006e002f0065006e007600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000058592f000000740000006d000000700000002f000000700000006800000079000000730000006900000063000000610000006c0000002d000000670000006f0000006c00000064000000650000006e0000002d00000073000000690000006d000000730000002f0000006c000000690000006e0000006b0000002f0000006d00000061000000690000006e0000002f000000650000006e000000760000002f0000007a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000656e64",
+      "mtime": 1600000001
+    },
+    {
+      "path": "share",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "share/fix-noarch",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "share/fix-noarch/readme",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd",
+      "content_hex": "720a",
+      "hardlink_of_pkgs": "fix-noarch-1.0-pyh0_0/share/fix-noarch/readme",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/group.sh",
+      "type": "file",
+      "mode": "775",
+      "size": 10,
+      "sha256": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf",
+      "content_hex": "23212f62696e2f73680a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/share/group.sh",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/legacy-nolink",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0",
+      "content_hex": "6e0a",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/legacy.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 7,
+      "sha256": "777d90290a75129dbd33a5ac590f4633ec91d0eb381213761c728004961c3320",
+      "content_hex": "6c65676163790a",
+      "hardlink_of_pkgs": "fix-legacy-0.1-0/share/legacy.txt",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/nolink.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 19,
+      "sha256": "456649021a79ba40a4b8a4ba8277f95cb0d677a268db80c7858d6874aac30bad",
+      "content_hex": "636f706965642c206e6f74206c696e6b65640a",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/plain.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 6,
+      "sha256": "dacf36547c7774a0a170806363b5d412991fbc0d6260b2c00b1d3a80a816c23f",
+      "content_hex": "706c61696e0a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/share/tarlink.txt",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/private.txt",
+      "type": "file",
+      "mode": "600",
+      "size": 2,
+      "sha256": "fd6641673e7f3bf6e80e4bc5401fcb2821a1e117206c8e1c65cef23a58dc37ff",
+      "content_hex": "700a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/share/private.txt",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/setuid",
+      "type": "file",
+      "mode": "755",
+      "size": 2,
+      "sha256": "cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556",
+      "content_hex": "730a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/share/setuid",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/tarlink.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 6,
+      "sha256": "dacf36547c7774a0a170806363b5d412991fbc0d6260b2c00b1d3a80a816c23f",
+      "content_hex": "706c61696e0a",
+      "hardlink_of_pkgs": "fix-base-1.0-h0_0/share/tarlink.txt",
+      "mtime": 1600000000
+    }
+  ],
+  "conda_meta": {
+    "fix-base-1.0-h0_0.json": {
+      "build": "h0_0",
+      "build_number": 0,
+      "depends": [],
+      "name": "fix-base",
+      "sha256": "f6933fadbb06675eef86cbfeaa6b11b33a6fa02ec6980c97fe1b1fadeac984b7",
+      "size": 3099,
+      "subdir": "linux-64",
+      "version": "1.0",
+      "fn": "fix-base-1.0-h0_0.conda",
+      "url": "file://{SCRATCH}/link/packages/fix-base-1.0-h0_0.conda",
+      "channel": "https://example.invalid/fixture/",
+      "extracted_package_dir": "{SCRATCH}/link/main/pkgs/fix-base-1.0-h0_0",
+      "requested_specs": [],
+      "files": [
+        "bin/.fix-base-post-link.sh",
+        "bin/abs-outside",
+        "bin/dangling",
+        "bin/dirlink",
+        "bin/rel-link",
+        "bin/tool-bash",
+        "bin/tool-env",
+        "bin/tool-nonewline",
+        "bin/tool-py",
+        "bin/tool-space",
+        "etc/conda/activate.d/a_first.sh",
+        "etc/conda/activate.d/b_second.sh",
+        "etc/conda/activate.d/c_other.csh",
+        "etc/conda/env_vars.d/fix.json",
+        "etc/conf-none.txt",
+        "etc/conf-utf16.txt",
+        "etc/conf.txt",
+        "lib/bin.dat",
+        "lib/wide.dat",
+        "share/group.sh",
+        "share/nolink.txt",
+        "share/plain.txt",
+        "share/private.txt",
+        "share/setuid",
+        "share/tarlink.txt"
+      ],
+      "paths_data": {
+        "paths_version": 1,
+        "paths": [
+          {
+            "_path": "bin/.fix-base-post-link.sh",
+            "path_type": "hardlink",
+            "sha256": "acea4e0c0c66f35b275ceb9f4759a0abf3bde91e0abb2aa379bf422e4933380f",
+            "size_in_bytes": 35
+          },
+          {
+            "_path": "bin/abs-outside",
+            "path_type": "softlink",
+            "size_in_bytes": 12
+          },
+          {
+            "_path": "bin/dangling",
+            "path_type": "softlink",
+            "size_in_bytes": 7
+          },
+          {
+            "_path": "bin/dirlink",
+            "path_type": "softlink",
+            "size_in_bytes": 8
+          },
+          {
+            "_path": "bin/rel-link",
+            "path_type": "softlink",
+            "size_in_bytes": 18
+          },
+          {
+            "_path": "bin/tool-bash",
+            "path_type": "hardlink",
+            "sha256": "8a0630e7f01462fa6ffdcd407699aaa7e3237c0f0e29308371eb5b5ad69b989c",
+            "sha256_in_prefix": "06c3219ece0a436295ae0b6140696d1da50a084d3d1980be00733b6e8484e533",
+            "size_in_bytes": 99,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "bin/tool-env",
+            "path_type": "hardlink",
+            "sha256": "d7b7d5cb27e4ea13858172569f9a7761ee6b3981e5a503dd49f3f6a447e3d353",
+            "sha256_in_prefix": "54036ea2f9153ef4ff70a5fe779e980f791abf94abb0cbaec35049a26dcebf4c",
+            "size_in_bytes": 64,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "bin/tool-nonewline",
+            "path_type": "hardlink",
+            "sha256": "a203075d02c559670ea0c2608d4d8755c0b6c640bc89db1e87fde4ebe6a6ed48",
+            "sha256_in_prefix": "57a77bac8791cba2a95163ae7041d0ad97a01973b4da376a3b1243e5c52d64a7",
+            "size_in_bytes": 50,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "bin/tool-py",
+            "path_type": "hardlink",
+            "sha256": "3eb329ae0cce71931f860ab4a53844dd6e5c317306a128f619e3194b123dc083",
+            "sha256_in_prefix": "c448cf77662326140896a179db54d2f51655f3b79ae38bd7f2e64dc133a71dfd",
+            "size_in_bytes": 116,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "bin/tool-space",
+            "path_type": "hardlink",
+            "sha256": "98ed640b5efc579c0bbf5bcc86d92b8feb9b15af2c8f789c236a5eb431042ea4",
+            "sha256_in_prefix": "a23f3313e7238195b6d560c76a4cac198878009f867b28486384eef03e9b6bea",
+            "size_in_bytes": 99,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "etc/conda/activate.d/a_first.sh",
+            "path_type": "hardlink",
+            "sha256": "85616705cca15810132d1fe103c4b8e7eec0a564c465c2ec987f8d73df1b5952",
+            "size_in_bytes": 109
+          },
+          {
+            "_path": "etc/conda/activate.d/b_second.sh",
+            "path_type": "hardlink",
+            "sha256": "65b3c9cfdd3260fc32736de8cacb67f60e9307419cd7d2180b827ef217aace0e",
+            "size_in_bytes": 61
+          },
+          {
+            "_path": "etc/conda/activate.d/c_other.csh",
+            "path_type": "hardlink",
+            "sha256": "fe37bdc7fe05e0ec9185b20e60238747f8e12556f40eee01ccb8f259972adcd2",
+            "size_in_bytes": 17
+          },
+          {
+            "_path": "etc/conda/env_vars.d/fix.json",
+            "path_type": "hardlink",
+            "sha256": "35eecafbd5ced8afef9897438a441b21ac13cb5141c9078bfbba976c1fe532f5",
+            "size_in_bytes": 79
+          },
+          {
+            "_path": "etc/conf-none.txt",
+            "path_type": "hardlink",
+            "sha256": "c9775959ed3ead2105e09c7aa20c90766528c68dacc74705f522fcd24f3c0cd9",
+            "size_in_bytes": 22,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "etc/conf-utf16.txt",
+            "path_type": "hardlink",
+            "sha256": "9b7d90c58351b9900c577ed84c5694f43fc314dfd6046fc34a1ac80606cc9e95",
+            "sha256_in_prefix": "f1cb846383f169548a99fe9b7ba0535edb1367e7ba5a715584eb36dc39742c36",
+            "size_in_bytes": 476,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "etc/conf.txt",
+            "path_type": "hardlink",
+            "sha256": "d3dd6d67fa6eaca48d55b65341e90a8c8a677ccb34e03b36e6442abde809cff4",
+            "sha256_in_prefix": "7b62837ce72eaf638d77cee62569b5bf2d55986395f601e44a72027ae4f7574f",
+            "size_in_bytes": 180,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "lib/bin.dat",
+            "path_type": "hardlink",
+            "sha256": "d9a8b1492ab69d7cd7349009e048a29237a34ccb874299e09405d148c3a30ebf",
+            "sha256_in_prefix": "6ce66dc34c2d5be2ccd69895f9bc995dedd9876e911765a98064cca45f2a0e1f",
+            "size_in_bytes": 1052,
+            "file_mode": "binary",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "lib/wide.dat",
+            "path_type": "hardlink",
+            "sha256": "7edfbfbc95245cfdff7f0d83ce15ebccd566fedca34fb8923584cf8ac0b1eaee",
+            "sha256_in_prefix": "5448dfe938a8bd83128ad0a09ecab2ee20ff7337b4f4abeb70aef5acc4b2b764",
+            "size_in_bytes": 2067,
+            "file_mode": "binary",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "share/group.sh",
+            "path_type": "hardlink",
+            "sha256": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf",
+            "size_in_bytes": 10
+          },
+          {
+            "_path": "share/nolink.txt",
+            "path_type": "hardlink",
+            "no_link": true,
+            "sha256": "456649021a79ba40a4b8a4ba8277f95cb0d677a268db80c7858d6874aac30bad",
+            "size_in_bytes": 19
+          },
+          {
+            "_path": "share/plain.txt",
+            "path_type": "hardlink",
+            "sha256": "dacf36547c7774a0a170806363b5d412991fbc0d6260b2c00b1d3a80a816c23f",
+            "size_in_bytes": 6
+          },
+          {
+            "_path": "share/private.txt",
+            "path_type": "hardlink",
+            "sha256": "fd6641673e7f3bf6e80e4bc5401fcb2821a1e117206c8e1c65cef23a58dc37ff",
+            "size_in_bytes": 2
+          },
+          {
+            "_path": "share/setuid",
+            "path_type": "hardlink",
+            "sha256": "cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556",
+            "size_in_bytes": 2
+          },
+          {
+            "_path": "share/tarlink.txt",
+            "path_type": "hardlink",
+            "sha256": "dacf36547c7774a0a170806363b5d412991fbc0d6260b2c00b1d3a80a816c23f",
+            "size_in_bytes": 6
+          }
+        ]
+      },
+      "link": {
+        "source": "{SCRATCH}/link/main/pkgs/fix-base-1.0-h0_0",
+        "type": 1
+      }
+    },
+    "fix-legacy-0.1-0.json": {
+      "build": "0",
+      "build_number": 0,
+      "depends": [],
+      "name": "fix-legacy",
+      "sha256": "3fce96cde2866af2294395c9b7f75917dc52b7b94d4ddb6a510aa5a7f536ab0e",
+      "size": 585,
+      "subdir": "linux-64",
+      "version": "0.1",
+      "fn": "fix-legacy-0.1-0.tar.bz2",
+      "url": "file://{SCRATCH}/link/packages/fix-legacy-0.1-0.tar.bz2",
+      "channel": "https://example.invalid/fixture/",
+      "extracted_package_dir": "{SCRATCH}/link/main/pkgs/fix-legacy-0.1-0",
+      "requested_specs": [],
+      "files": [
+        "bin/legacy-link",
+        "bin/legacy-sh",
+        "etc/legacy.conf",
+        "lib/legacy.bin",
+        "share/legacy-nolink",
+        "share/legacy.txt"
+      ],
+      "paths_data": {
+        "paths_version": 1,
+        "paths": [
+          {
+            "_path": "bin/legacy-link",
+            "path_type": "softlink",
+            "size_in_bytes": 9
+          },
+          {
+            "_path": "bin/legacy-sh",
+            "path_type": "hardlink",
+            "sha256_in_prefix": "5c2a400b8633cc1711fa6e061a06bb70160c236fcb40bebdb8fb47a58d2459fb",
+            "size_in_bytes": 49,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "etc/legacy.conf",
+            "path_type": "hardlink",
+            "sha256_in_prefix": "2e34e2af6a1f936382342f72c57a156c9916c8e070d8719ff8a14ba8015e1bea",
+            "size_in_bytes": 47,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3"
+          },
+          {
+            "_path": "lib/legacy.bin",
+            "path_type": "hardlink",
+            "sha256_in_prefix": "8792d1c05e9533b5b790e679dc43eee5640ac67684dcbc9c2e6b5a868e54cc62",
+            "size_in_bytes": 259,
+            "file_mode": "binary",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "share/legacy-nolink",
+            "path_type": "hardlink",
+            "no_link": true,
+            "sha256_in_prefix": "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0",
+            "size_in_bytes": 2
+          },
+          {
+            "_path": "share/legacy.txt",
+            "path_type": "hardlink",
+            "sha256_in_prefix": "777d90290a75129dbd33a5ac590f4633ec91d0eb381213761c728004961c3320",
+            "size_in_bytes": 7
+          }
+        ]
+      },
+      "link": {
+        "source": "{SCRATCH}/link/main/pkgs/fix-legacy-0.1-0",
+        "type": 1
+      }
+    },
+    "fix-noarch-1.0-pyh0_0.json": {
+      "build": "pyh0_0",
+      "build_number": 0,
+      "depends": [
+        "python"
+      ],
+      "name": "fix-noarch",
+      "noarch": "python",
+      "sha256": "08c9311ecd5b588db51829b618a503ad6801bbe5c3000c972979e81b249fb9ee",
+      "size": 1407,
+      "subdir": "noarch",
+      "version": "1.0",
+      "fn": "fix-noarch-1.0-pyh0_0.conda",
+      "url": "file://{SCRATCH}/link/packages/fix-noarch-1.0-pyh0_0.conda",
+      "channel": "https://example.invalid/fixture/",
+      "extracted_package_dir": "{SCRATCH}/link/main/pkgs/fix-noarch-1.0-pyh0_0",
+      "requested_specs": [],
+      "files": [
+        "bin/fix-ep",
+        "bin/fix-ep2",
+        "bin/fix-script",
+        "lib/python3.12/site-packages/fixmod/__init__.py",
+        "lib/python3.12/site-packages/fixmod/data.txt",
+        "share/fix-noarch/readme"
+      ],
+      "paths_data": {
+        "paths_version": 1,
+        "paths": [
+          {
+            "_path": "bin/fix-ep",
+            "path_type": "unix_python_entry_point",
+            "sha256": "d4cadc60959f7eb17dc621336abbf3a7f2301f6c4864f04ca1127f166df133d3",
+            "size_in_bytes": 240
+          },
+          {
+            "_path": "bin/fix-ep2",
+            "path_type": "unix_python_entry_point",
+            "sha256": "3cda8f8594ee748fdffb76c8e121223b8c23be3e1f8b610b389c99ed429f844a",
+            "size_in_bytes": 246
+          },
+          {
+            "_path": "bin/fix-script",
+            "path_type": "hardlink",
+            "sha256": "4f3ba5bd28e40303c72b8a754b8af7b2bbbad1a48cf0cd9684eb53bc74bce39b",
+            "sha256_in_prefix": "91bfaf11a0a55b80a36bfe7e8a3442b662ffa64176cbd0dc74f62a28c06f980d",
+            "size_in_bytes": 61,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "lib/python3.12/site-packages/fixmod/__init__.py",
+            "path_type": "hardlink",
+            "sha256": "cde0429ba5478089419b8a36797f74089554914623c732054e04dd6eb2e49afd",
+            "size_in_bytes": 21
+          },
+          {
+            "_path": "lib/python3.12/site-packages/fixmod/data.txt",
+            "path_type": "hardlink",
+            "sha256": "21335f5c1a63252b284f4ff29c2a8097c876f4cc59ac3ca149131edc5dde620d",
+            "sha256_in_prefix": "ae250bb3602403b033191a4ea3bed8f98667b948c01fff3eae0fda321881fe5e",
+            "size_in_bytes": 40,
+            "file_mode": "text",
+            "prefix_placeholder": "/opt/anaconda1anaconda2anaconda3_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl"
+          },
+          {
+            "_path": "share/fix-noarch/readme",
+            "path_type": "hardlink",
+            "sha256": "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd",
+            "size_in_bytes": 2
+          }
+        ]
+      },
+      "link": {
+        "source": "{SCRATCH}/link/main/pkgs/fix-noarch-1.0-pyh0_0",
+        "type": 1
+      }
+    },
+    "history": "",
+    "python-3.12.1-h0_0.json": {
+      "build": "h0_0",
+      "build_number": 0,
+      "depends": [],
+      "name": "python",
+      "sha256": "89fa10b5be189d34b708bd74b4baff32ae6e42789b9008d50ae641ae9e9bf693",
+      "size": 930,
+      "subdir": "linux-64",
+      "version": "3.12.1",
+      "fn": "python-3.12.1-h0_0.conda",
+      "url": "file://{SCRATCH}/link/packages/python-3.12.1-h0_0.conda",
+      "channel": "https://example.invalid/fixture/",
+      "extracted_package_dir": "{SCRATCH}/link/main/pkgs/python-3.12.1-h0_0",
+      "requested_specs": [],
+      "files": [
+        "bin/python",
+        "bin/python3.12"
+      ],
+      "paths_data": {
+        "paths_version": 1,
+        "paths": [
+          {
+            "_path": "bin/python",
+            "path_type": "softlink",
+            "size_in_bytes": 10
+          },
+          {
+            "_path": "bin/python3.12",
+            "path_type": "hardlink",
+            "sha256": "3e578c10431662b823279ff8f83b6fa0a0f90301278b26b7d58777d33997a3bd",
+            "size_in_bytes": 27
+          }
+        ]
+      },
+      "link": {
+        "source": "{SCRATCH}/link/main/pkgs/python-3.12.1-h0_0",
+        "type": 1
+      }
+    }
+  },
+  "pkgs": [
+    {
+      "path": ".cache.lock",
+      "type": "file",
+      "mode": "644",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_hex": ""
+    },
+    {
+      "path": "fix-base-1.0-h0_0",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/.fix-base-post-link.sh",
+      "type": "file",
+      "mode": "755",
+      "size": 35,
+      "sha256": "acea4e0c0c66f35b275ceb9f4759a0abf3bde91e0abb2aa379bf422e4933380f"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/abs-outside",
+      "type": "symlink",
+      "target": "/usr/bin/env"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/dangling",
+      "type": "symlink",
+      "target": "nowhere"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/dirlink",
+      "type": "symlink",
+      "target": "../share"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/rel-link",
+      "type": "symlink",
+      "target": "../share/plain.txt"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/tool-bash",
+      "type": "file",
+      "mode": "755",
+      "size": 531,
+      "sha256": "8a0630e7f01462fa6ffdcd407699aaa7e3237c0f0e29308371eb5b5ad69b989c"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/tool-env",
+      "type": "file",
+      "mode": "755",
+      "size": 280,
+      "sha256": "d7b7d5cb27e4ea13858172569f9a7761ee6b3981e5a503dd49f3f6a447e3d353"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/tool-nonewline",
+      "type": "file",
+      "mode": "755",
+      "size": 266,
+      "sha256": "a203075d02c559670ea0c2608d4d8755c0b6c640bc89db1e87fde4ebe6a6ed48"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/tool-py",
+      "type": "file",
+      "mode": "755",
+      "size": 548,
+      "sha256": "3eb329ae0cce71931f860ab4a53844dd6e5c317306a128f619e3194b123dc083"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/bin/tool-space",
+      "type": "file",
+      "mode": "755",
+      "size": 531,
+      "sha256": "98ed640b5efc579c0bbf5bcc86d92b8feb9b15af2c8f789c236a5eb431042ea4"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conda",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conda/activate.d",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conda/activate.d/a_first.sh",
+      "type": "file",
+      "mode": "644",
+      "size": 109,
+      "sha256": "85616705cca15810132d1fe103c4b8e7eec0a564c465c2ec987f8d73df1b5952"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conda/activate.d/b_second.sh",
+      "type": "file",
+      "mode": "644",
+      "size": 61,
+      "sha256": "65b3c9cfdd3260fc32736de8cacb67f60e9307419cd7d2180b827ef217aace0e"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conda/activate.d/c_other.csh",
+      "type": "file",
+      "mode": "644",
+      "size": 17,
+      "sha256": "fe37bdc7fe05e0ec9185b20e60238747f8e12556f40eee01ccb8f259972adcd2"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conda/env_vars.d",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conda/env_vars.d/fix.json",
+      "type": "file",
+      "mode": "644",
+      "size": 79,
+      "sha256": "35eecafbd5ced8afef9897438a441b21ac13cb5141c9078bfbba976c1fe532f5"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conf-none.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 22,
+      "sha256": "c9775959ed3ead2105e09c7aa20c90766528c68dacc74705f522fcd24f3c0cd9"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conf-utf16.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 3068,
+      "sha256": "9b7d90c58351b9900c577ed84c5694f43fc314dfd6046fc34a1ac80606cc9e95"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/etc/conf.txt",
+      "type": "file",
+      "mode": "640",
+      "size": 1044,
+      "sha256": "d3dd6d67fa6eaca48d55b65341e90a8c8a677ccb34e03b36e6442abde809cff4"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/info",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/info/about.json",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/info/index.json",
+      "type": "file",
+      "mode": "644",
+      "size": 141,
+      "sha256": "cb265a7fcdfe91eaa847694af0316f1e2b865d5c4252d87dbb858ee5baab39fe"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/info/paths.json",
+      "type": "file",
+      "mode": "644",
+      "size": 7528,
+      "sha256": "628e4cefd6e6102e45a4e3274194393235ce3fd7f4feb8bb84b2c0556f71cb17"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/lib",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/lib/bin.dat",
+      "type": "file",
+      "mode": "755",
+      "size": 1052,
+      "sha256": "d9a8b1492ab69d7cd7349009e048a29237a34ccb874299e09405d148c3a30ebf"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/lib/wide.dat",
+      "type": "file",
+      "mode": "644",
+      "size": 2067,
+      "sha256": "7edfbfbc95245cfdff7f0d83ce15ebccd566fedca34fb8923584cf8ac0b1eaee"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/share",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/share/group.sh",
+      "type": "file",
+      "mode": "775",
+      "size": 10,
+      "sha256": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/share/nolink.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 19,
+      "sha256": "456649021a79ba40a4b8a4ba8277f95cb0d677a268db80c7858d6874aac30bad"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/share/plain.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 6,
+      "sha256": "dacf36547c7774a0a170806363b5d412991fbc0d6260b2c00b1d3a80a816c23f"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/share/private.txt",
+      "type": "file",
+      "mode": "600",
+      "size": 2,
+      "sha256": "fd6641673e7f3bf6e80e4bc5401fcb2821a1e117206c8e1c65cef23a58dc37ff"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/share/setuid",
+      "type": "file",
+      "mode": "755",
+      "size": 2,
+      "sha256": "cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/share/tarlink.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 6,
+      "sha256": "dacf36547c7774a0a170806363b5d412991fbc0d6260b2c00b1d3a80a816c23f"
+    },
+    {
+      "path": "fix-base-1.0-h0_0/share/unlisted.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 18,
+      "sha256": "12cae7534a20b3082ae86053aea2f9fc03b12aacf216a1926dfc85e88dc64235"
+    },
+    {
+      "path": "fix-base-1.0-h0_0.lock",
+      "type": "file",
+      "mode": "644",
+      "size": 40,
+      "sha256": "baa2ad6122f3b936cab4f7fb0bb9b3d19c8ece61699b0a4492119a12b562bb84",
+      "content_hex": "0000000000000002f6933fadbb06675eef86cbfeaa6b11b33a6fa02ec6980c97fe1b1fadeac984b7"
+    },
+    {
+      "path": "fix-legacy-0.1-0",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-legacy-0.1-0/bin",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-legacy-0.1-0/bin/legacy-link",
+      "type": "symlink",
+      "target": "legacy-sh"
+    },
+    {
+      "path": "fix-legacy-0.1-0/bin/legacy-sh",
+      "type": "file",
+      "mode": "755",
+      "size": 265,
+      "sha256": "f89bc12aadebb48d96f258264dec732c9ae6c79c279cf722638bc93bce01020c"
+    },
+    {
+      "path": "fix-legacy-0.1-0/etc",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-legacy-0.1-0/etc/legacy.conf",
+      "type": "file",
+      "mode": "644",
+      "size": 40,
+      "sha256": "36040babc6a65bb598061a2d8885eea0c0d34dcd9c0d114662b6da4f76895b91"
+    },
+    {
+      "path": "fix-legacy-0.1-0/info",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-legacy-0.1-0/info/about.json",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "fix-legacy-0.1-0/info/files",
+      "type": "file",
+      "mode": "644",
+      "size": 98,
+      "sha256": "23a76d972397e1942d714d174172c1a843e7721a3ccd1f4958a87f091664fe51"
+    },
+    {
+      "path": "fix-legacy-0.1-0/info/has_prefix",
+      "type": "file",
+      "mode": "644",
+      "size": 569,
+      "sha256": "7f06cba2c78b6417bb739f5ff7b05ac4c9018be655d60efb8ee6b03dc87a26cd"
+    },
+    {
+      "path": "fix-legacy-0.1-0/info/index.json",
+      "type": "file",
+      "mode": "644",
+      "size": 140,
+      "sha256": "7e78e77d4637bd62655d4456ee7a60f150bd7479f2449d11083dc692a8bd62b2"
+    },
+    {
+      "path": "fix-legacy-0.1-0/info/no_link",
+      "type": "file",
+      "mode": "644",
+      "size": 20,
+      "sha256": "2e968c00efec728758401e64b92d0eb13239263db2a1737e993edd35a028094e"
+    },
+    {
+      "path": "fix-legacy-0.1-0/lib",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-legacy-0.1-0/lib/legacy.bin",
+      "type": "file",
+      "mode": "644",
+      "size": 259,
+      "sha256": "82cc7ca8fa779680767a44b27d4b8dbc2bc53f02e83c5092c982e070d7e53426"
+    },
+    {
+      "path": "fix-legacy-0.1-0/share",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-legacy-0.1-0/share/legacy-nolink",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0"
+    },
+    {
+      "path": "fix-legacy-0.1-0/share/legacy.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 7,
+      "sha256": "777d90290a75129dbd33a5ac590f4633ec91d0eb381213761c728004961c3320"
+    },
+    {
+      "path": "fix-legacy-0.1-0.lock",
+      "type": "file",
+      "mode": "644",
+      "size": 40,
+      "sha256": "9407364c244281b77e41f7d95d5503ec2435b042bf6acf992fe8c582029fcb74",
+      "content_hex": "00000000000000023fce96cde2866af2294395c9b7f75917dc52b7b94d4ddb6a510aa5a7f536ab0e"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/info",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/info/about.json",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/info/index.json",
+      "type": "file",
+      "mode": "644",
+      "size": 181,
+      "sha256": "a97754d20fbe4f2b88733f3fda12e647cab7cef7054b10da183a9a8228891695"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/info/link.json",
+      "type": "file",
+      "mode": "644",
+      "size": 135,
+      "sha256": "4dabc547f45aa78d6560e2d7cb1bfb0d0a17fb08932749d1e3af3e232ccedfe4"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/info/paths.json",
+      "type": "file",
+      "mode": "644",
+      "size": 1471,
+      "sha256": "cecf81571db3e6ceb2e0078e7b04d4f6073ee5e8763559e7cefa50eb92ec9351"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/python-scripts",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/python-scripts/fix-script",
+      "type": "file",
+      "mode": "755",
+      "size": 277,
+      "sha256": "4f3ba5bd28e40303c72b8a754b8af7b2bbbad1a48cf0cd9684eb53bc74bce39b"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/share",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/share/fix-noarch",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/share/fix-noarch/readme",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/site-packages",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/site-packages/fixmod",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/site-packages/fixmod/__init__.py",
+      "type": "file",
+      "mode": "644",
+      "size": 21,
+      "sha256": "cde0429ba5478089419b8a36797f74089554914623c732054e04dd6eb2e49afd"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0/site-packages/fixmod/data.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 256,
+      "sha256": "21335f5c1a63252b284f4ff29c2a8097c876f4cc59ac3ca149131edc5dde620d"
+    },
+    {
+      "path": "fix-noarch-1.0-pyh0_0.lock",
+      "type": "file",
+      "mode": "644",
+      "size": 40,
+      "sha256": "815a213e3b48f4e84fa2dd60c820e269cc685038adf40649c06af8f8cd4eedc0",
+      "content_hex": "000000000000000208c9311ecd5b588db51829b618a503ad6801bbe5c3000c972979e81b249fb9ee"
+    },
+    {
+      "path": "python-3.12.1-h0_0",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "python-3.12.1-h0_0/bin",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "python-3.12.1-h0_0/bin/python",
+      "type": "symlink",
+      "target": "python3.12"
+    },
+    {
+      "path": "python-3.12.1-h0_0/bin/python3.12",
+      "type": "file",
+      "mode": "755",
+      "size": 27,
+      "sha256": "3e578c10431662b823279ff8f83b6fa0a0f90301278b26b7d58777d33997a3bd"
+    },
+    {
+      "path": "python-3.12.1-h0_0/info",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "python-3.12.1-h0_0/info/about.json",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "python-3.12.1-h0_0/info/index.json",
+      "type": "file",
+      "mode": "644",
+      "size": 142,
+      "sha256": "5beaa809615f0a6d972d5ddb70f3eda8500e2f36f215154469daeaa975e73771"
+    },
+    {
+      "path": "python-3.12.1-h0_0/info/paths.json",
+      "type": "file",
+      "mode": "644",
+      "size": 300,
+      "sha256": "031dc7bec9a359837819f9b5428a32b8e236c37aca15cc6657ed34f0a7a46860"
+    },
+    {
+      "path": "python-3.12.1-h0_0.lock",
+      "type": "file",
+      "mode": "644",
+      "size": 40,
+      "sha256": "c25beb5266ea55e686dee8974259c12366848159c99950a275380e3a90010887",
+      "content_hex": "000000000000000289fa10b5be189d34b708bd74b4baff32ae6e42789b9008d50ae641ae9e9bf693"
+    }
+  ],
+  "activated_env": {
+    "CONDA_PREFIX": "{SCRATCH}/link/main/env",
+    "CONDA_SHLVL": "1",
+    "FIX_HOME": "set-by-env-vars.d",
+    "FIX_ORDER": "ab",
+    "FIX_PREFIX_SEEN": "{SCRATCH}/link/main/env",
+    "FIX_SEES": "set-by-env-vars.d",
+    "Fix_Mixed": "a b /home/golden \"q\"",
+    "HOME": "/home/golden",
+    "LANG": "C.UTF-8",
+    "PATH": "{SCRATCH}/link/main/env/extra:{SCRATCH}/link/main/env/bin:/usr/local/bin:/usr/bin:/bin",
+    "SHELL": "/bin/sh",
+    "TERM": "dumb"
+  },
+  "activation_script": "export PATH=\"{SCRATCH}/link/main/env/bin:${PATH}\"\nexport CONDA_SHLVL=1\nexport CONDA_PREFIX={SCRATCH}/link/main/env\nexport FIX_HOME=set-by-env-vars.d\nexport Fix_Mixed=\"a b $HOME \\\"q\\\"\"\n. {SCRATCH}/link/main/env/etc/conda/activate.d/a_first.sh\n. {SCRATCH}/link/main/env/etc/conda/activate.d/b_second.sh\n"
+}

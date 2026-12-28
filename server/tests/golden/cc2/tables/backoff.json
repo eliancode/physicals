@@ -1,0 +1,51 @@
+{
+  "about": "Connection attempts with default timings (backoff 1 s doubling to 30 s). Attempts 0 and 8 succeed; each success is then cut. The delay is reset by every session that reached Up.",
+  "attempts_ms": [
+    0,
+    1001,
+    3003,
+    7003,
+    15004,
+    31006,
+    61007,
+    91008
+  ],
+  "link_changes": [
+    {
+      "t_ms": 0,
+      "link": "Up"
+    },
+    {
+      "t_ms": 1,
+      "link": "Down { why: \"connection to the printer lost: network is gone\", refused: false }"
+    },
+    {
+      "t_ms": 1001,
+      "link": "Down { why: \"no route to host\", refused: false }"
+    },
+    {
+      "t_ms": 3003,
+      "link": "Down { why: \"no route to host\", refused: false }"
+    },
+    {
+      "t_ms": 7004,
+      "link": "Down { why: \"no route to host\", refused: false }"
+    },
+    {
+      "t_ms": 15004,
+      "link": "Down { why: \"no route to host\", refused: false }"
+    },
+    {
+      "t_ms": 31006,
+      "link": "Down { why: \"no route to host\", refused: false }"
+    },
+    {
+      "t_ms": 61007,
+      "link": "Down { why: \"no route to host\", refused: false }"
+    },
+    {
+      "t_ms": 91008,
+      "link": "Down { why: \"no route to host\", refused: false }"
+    }
+  ]
+}

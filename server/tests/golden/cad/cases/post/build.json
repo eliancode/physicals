@@ -1,0 +1,40 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "stl": "{WORK}/out/part.stl",
+  "bbox": {
+   "min": [
+    -5.0,
+    -5.0,
+    0.0
+   ],
+   "max": [
+    5.0,
+    5.0,
+    20.0
+   ],
+   "size": [
+    10.0,
+    10.0,
+    20.0
+   ]
+  },
+  "volume_mm3": 1999.9999999999995,
+  "area_mm2": 999.9999999999999,
+  "solids": 1,
+  "valid": true,
+  "watertight": true,
+  "triangles": 12,
+  "solid_mass_pla_g": 2.4799999999999995,
+  "warnings": [],
+  "holes": [],
+  "cylinders": [],
+  "files": [
+   "part.step",
+   "part.stl"
+  ]
+ }
+}

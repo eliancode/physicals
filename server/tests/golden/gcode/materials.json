@@ -1,0 +1,130 @@
+{
+  "filament_diameter_mm": 1.75,
+  "default_density": 1.24,
+  "preview_bed_mm": [
+    256.0,
+    256.0
+  ],
+  "materials": [
+    {
+      "name": "PLA",
+      "nozzle_c": [
+        190.0,
+        240.0
+      ],
+      "bed_c": [
+        25.0,
+        70.0
+      ],
+      "density": 1.24,
+      "needs_fan": true,
+      "from_layer": 2,
+      "max_fan": 1.0
+    },
+    {
+      "name": "PETG",
+      "nozzle_c": [
+        220.0,
+        270.0
+      ],
+      "bed_c": [
+        55.0,
+        90.0
+      ],
+      "density": 1.27,
+      "needs_fan": true,
+      "from_layer": 4,
+      "max_fan": 1.0
+    },
+    {
+      "name": "ABS",
+      "nozzle_c": [
+        240.0,
+        280.0
+      ],
+      "bed_c": [
+        80.0,
+        110.0
+      ],
+      "density": 1.04,
+      "needs_fan": false,
+      "from_layer": 4,
+      "max_fan": 0.9
+    },
+    {
+      "name": "ASA",
+      "nozzle_c": [
+        240.0,
+        280.0
+      ],
+      "bed_c": [
+        80.0,
+        110.0
+      ],
+      "density": 1.07,
+      "needs_fan": false,
+      "from_layer": 4,
+      "max_fan": 0.9
+    },
+    {
+      "name": "TPU",
+      "nozzle_c": [
+        200.0,
+        250.0
+      ],
+      "bed_c": [
+        25.0,
+        65.0
+      ],
+      "density": 1.21,
+      "needs_fan": true,
+      "from_layer": 2,
+      "max_fan": 1.0
+    },
+    {
+      "name": "PLA-CF",
+      "nozzle_c": [
+        190.0,
+        240.0
+      ],
+      "bed_c": [
+        35.0,
+        75.0
+      ],
+      "density": 1.3,
+      "needs_fan": true,
+      "from_layer": 2,
+      "max_fan": 1.0
+    },
+    {
+      "name": "PETG-CF",
+      "nozzle_c": [
+        230.0,
+        280.0
+      ],
+      "bed_c": [
+        55.0,
+        90.0
+      ],
+      "density": 1.3,
+      "needs_fan": true,
+      "from_layer": 4,
+      "max_fan": 1.0
+    },
+    {
+      "name": "PA-CF",
+      "nozzle_c": [
+        260.0,
+        300.0
+      ],
+      "bed_c": [
+        60.0,
+        110.0
+      ],
+      "density": 1.3,
+      "needs_fan": false,
+      "from_layer": 4,
+      "max_fan": 0.9
+    }
+  ]
+}

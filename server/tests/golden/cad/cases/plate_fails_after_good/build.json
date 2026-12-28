@@ -1,0 +1,13 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "AssertionError: the slot must be 6.2 wide",
+  "traceback_tail": "Traceback (most recent call last):\n  File \"{WORK}/src/part.py\", line 10, in <module>\n    assert False, 'the slot must be 6.2 wide'\n           ^^^^^\nAssertionError: the slot must be 6.2 wide",
+  "output": "width 60.0",
+  "files": [
+   "part.step",
+   "part.stl"
+  ]
+ }
+}

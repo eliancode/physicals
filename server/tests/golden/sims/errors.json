@@ -1,0 +1,98 @@
+[
+  {
+    "variant": "unknown_simulator",
+    "message": "`nastran` is not in the simulator catalog. Known simulators: calculix, chrono, code-aster, elmer, fenicsx, genesis, gmsh, meshio, mujoco, openfoam, pybullet, pyvista, scikit-fem, sfepy, su2, taichi, warp. Call `list_simulators` to see them with their status."
+  },
+  {
+    "variant": "not_installed",
+    "message": "`calculix` is not installed. Install it with `install_simulator {\"simulator\":\"calculix\"}` (about 100 MB) or `physical-server sim install calculix`, then run again."
+  },
+  {
+    "variant": "broken",
+    "message": "`x` is broken: REASON. Reinstall it with `install_simulator {\"simulator\":\"x\",\"force\":true}`."
+  },
+  {
+    "variant": "busy",
+    "message": "`x` is WHAT."
+  },
+  {
+    "variant": "busy_generic_lock",
+    "message": "`x` is being installed or used by a run; wait for it, or cancel the run with `cancel_simulation`."
+  },
+  {
+    "variant": "not_enough_disk",
+    "message": "Not enough disk space: the install needs 200 MB free (twice the simulator's size) and the disk holding the store has 5 MB free. Free disk space, or point `[sims] dir` in server.toml at a bigger disk, then install again."
+  },
+  {
+    "variant": "unsupported_platform",
+    "message": "This machine (unknown) cannot run `x`. It supports: linux-64, osx-64. Pick a simulator that lists this platform."
+  },
+  {
+    "variant": "already_installed",
+    "message": "`x` is already installed. Run it with `run_simulation`, or reinstall with `install_simulator` and `force` set to true."
+  },
+  {
+    "variant": "check_failed",
+    "message": "The smoke check of `x` failed, so the install did not complete and `x` is broken. Last lines of the check output:\nL1\nL2\nReinstall with `install_simulator` and `force` set to true after the cause is fixed."
+  },
+  {
+    "variant": "solve",
+    "message": "Solving the conda environment failed: DETAIL. Check the specs in the simulator's catalog file."
+  },
+  {
+    "variant": "download",
+    "message": "Fetching or linking the packages failed: DETAIL. Run `install_simulator` again; downloads already made are kept in the cache."
+  },
+  {
+    "variant": "pypi",
+    "message": "Installing the PyPI packages failed: DETAIL. Fix the entry's `pypi` or `specs` and install again."
+  },
+  {
+    "variant": "build",
+    "message": "Building `x` from source failed at step 2 (`make -j8`). Last lines of the build log:\nT\nThe whole log is in /l."
+  },
+  {
+    "variant": "invalid_request",
+    "message": "The run request is not valid: DETAIL"
+  },
+  {
+    "variant": "program_not_allowed",
+    "message": "`rm` is not a program that `x` allows to run. Allowed: a, b. Call `simulator_info` for its usage notes, then run one of the allowed programs."
+  },
+  {
+    "variant": "program_not_found",
+    "message": "`a` is not in the environment of `x`. Its bin/ has: b, c. Check the program name; if the environment is incomplete, reinstall with `install_simulator` and `force` set to true."
+  },
+  {
+    "variant": "program_not_found_empty",
+    "message": "`a` is not in the environment of `x`. Its bin/ has: nothing. Check the program name; if the environment is incomplete, reinstall with `install_simulator` and `force` set to true."
+  },
+  {
+    "variant": "too_many_runs",
+    "message": "The server already runs 2 simulation(s) at once (run_a, run_b). Wait for one to finish with `simulation_status`, or stop one with `cancel_simulation`, then start this run again."
+  },
+  {
+    "variant": "run_not_found",
+    "message": "There is no run `run_a`. Call `simulation_status` without a run id to list the recent runs."
+  },
+  {
+    "variant": "run_not_running",
+    "message": "Run `run_a` has already ended (failed), so there is nothing to cancel. Its result is in `simulation_status`."
+  },
+  {
+    "variant": "catalog",
+    "message": "The built-in simulator catalog is invalid: DETAIL"
+  },
+  {
+    "variant": "data",
+    "message": "The data in WHAT is not valid: DETAIL"
+  },
+  {
+    "variant": "io",
+    "message": "WHAT: Permission denied (os error 13). Check that the store directory is writable by this user."
+  },
+  {
+    "variant": "io_at",
+    "message": "Cannot use `/a/b`: Permission denied (os error 13). Check that the store directory is writable by this user."
+  }
+]

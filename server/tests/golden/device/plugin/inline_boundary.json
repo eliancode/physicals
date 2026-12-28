@@ -1,0 +1,172 @@
+{
+  "scenario": "inline_boundary",
+  "about": "The default inline limit: 262144 bytes travel in the request, 262145 by path.",
+  "plugin_args": [
+    "mock"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 18
+    },
+    {
+      "t_ms": 18,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 18,
+      "do": {
+        "op": "upload",
+        "file_name": "a.gcode",
+        "len": 262144
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 3
+    },
+    {
+      "t_ms": 22,
+      "do": {
+        "op": "upload",
+        "file_name": "b.gcode",
+        "len": 262145
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 22,
+      "do": {
+        "op": "upload",
+        "file_name": "e.gcode",
+        "len": 0
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 18,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 18,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 18,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 19,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 19,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "len": 349615,
+      "starts": "{\"id\":3,\"method\":\"upload\",\"params\":{\"file_name\":\"a.gcode\",\"size\":262144,\"data_b6"
+    },
+    {
+      "t_ms": 22,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":3,\"ok\":true,\"result\":{}}"
+    },
+    {
+      "t_ms": 22,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":4,\"method\":\"upload\",\"params\":{\"file_name\":\"b.gcode\",\"size\":262145,\"path\":\"{TEMP_PATH}\"}}"
+    },
+    {
+      "t_ms": 23,
+      "process": 1,
+      "ev": "note",
+      "temp_file_mode": "0o600",
+      "temp_file_size": 262145
+    },
+    {
+      "t_ms": 23,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":4,\"ok\":true,\"result\":{}}"
+    },
+    {
+      "t_ms": 23,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":5,\"method\":\"upload\",\"params\":{\"file_name\":\"e.gcode\",\"size\":0,\"data_b64\":\"\"}}"
+    },
+    {
+      "t_ms": 23,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":5,\"ok\":true,\"result\":{}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      true
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

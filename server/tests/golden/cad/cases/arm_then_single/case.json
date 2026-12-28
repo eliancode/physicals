@@ -1,0 +1,37 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "before0",
+   "write": {
+    "src/part.py": "from build123d import *\n\npost = Box(10, 10, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\npost.label = \"post\"\narm = Box(30, 6, 6, align=(Align.MIN, Align.CENTER, Align.MIN))\narm.label = \"arm\"\nplaced = Pos(0, 0, 40) * arm\nresult = Compound(children=[post, placed, Pos(0, 20, 0) * arm])"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\npost = Box(10, 10, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\npost.label = \"post\"\narm = Box(30, 6, 6, align=(Align.MIN, Align.CENTER, Align.MIN))\narm.label = \"arm\"\nplaced = Pos(0, 0, 40) * arm\nresult = post"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

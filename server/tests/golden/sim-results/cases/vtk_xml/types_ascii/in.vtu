@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="1.0" byte_order="LittleEndian" header_type="UInt32">
+<UnstructuredGrid>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="ascii">0 0 0 1 0 0 0 1 0 0 0 1</DataArray>
+</Points>
+<Cells>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="ascii">0 1 2 3</DataArray>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="ascii">4</DataArray>
+<DataArray type="UInt8" Name="types" NumberOfComponents="1" format="ascii">10</DataArray>
+</Cells>
+<PointData>
+<DataArray type="Int8" Name="i8" NumberOfComponents="1" format="ascii">-128 -1 0 127</DataArray>
+<DataArray type="UInt8" Name="u8" NumberOfComponents="1" format="ascii">0 1 128 255</DataArray>
+<DataArray type="Int16" Name="i16" NumberOfComponents="1" format="ascii">-32768 -2 2 32767</DataArray>
+<DataArray type="UInt16" Name="u16" NumberOfComponents="1" format="ascii">0 1 32768 65535</DataArray>
+<DataArray type="Int32" Name="i32" NumberOfComponents="1" format="ascii">-2147483648 -3 3 2147483647</DataArray>
+<DataArray type="UInt32" Name="u32" NumberOfComponents="1" format="ascii">0 1 2147483648 4294967295</DataArray>
+<DataArray type="Int64" Name="i64" NumberOfComponents="1" format="ascii">-9007199254740992 -4 4 9223372036854776000</DataArray>
+<DataArray type="UInt64" Name="u64" NumberOfComponents="1" format="ascii">0 1 9007199254740992 18446744073709552000</DataArray>
+<DataArray type="Float32" Name="f32" NumberOfComponents="1" format="ascii">0.1 -0 NaN inf</DataArray>
+<DataArray type="Float64" Name="f64" NumberOfComponents="1" format="ascii">0.1 -0 -inf 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</DataArray>
+<DataArray type="Float32" Name="vec" NumberOfComponents="3" format="ascii">1 2 3 4 5 6 7 8 9 0.1 0.2 0.3</DataArray>
+<DataArray type="Float64" Name="sym" NumberOfComponents="6" format="ascii">0 85.04366206285644 89.47911721405042 9.102241619984786 -79.90214786596137 -93.17168878547055 -18.12891358696948 74.09726108017196 96.09071989456204 27.00507365081657 -67.67719568873076 -98.21197583330232 -35.65702915822329 60.695253079814584 99.5178452723169 44.012948872139646 -53.209399521763224 -99.99748647563702 -52.00345933714359 45.281784909007996 99.64691731217738 59.56222083953345 -36.97822677424452 -98.46904831663288</DataArray>
+<DataArray type="Float64" Name="full" NumberOfComponents="9" format="ascii">50 -49.95675751366397 49.827104851160875 -49.611266272630175 49.30961511394318 -48.92267314094421 48.451109646952496 -47.89574029508578 47.257525707408554 -46.537569803344255 45.737117890226564 -44.85755450929225 43.900401040840514 -42.8673130727026 41.760077536572155 -40.58060961715123 39.33094943945522 -38.01325854001047 36.629816128045555 -35.18301514314406 33.67535811617931 -32.109452840686856 30.488007862165016 -28.81382779310748 27.089808461865246 -25.3189319037321 23.504261202923974 -21.64893519435899 19.756163034420734 -17.829218650080403 15.871435075985083 -13.886198689314181 11.87694335235932 -9.847144472979325 7.80031299318716 -5.73998931627331</DataArray>
+</PointData>
+<CellData>
+</CellData>
+</Piece>
+</UnstructuredGrid>
+</VTKFile>

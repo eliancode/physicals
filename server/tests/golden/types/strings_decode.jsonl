@@ -1,0 +1,34 @@
+{"input_hex":"225c753030343122","string_hex":"41","value":"\"A\""}
+{"input_hex":"225c753030653922","string_hex":"c3a9","value":"\"é\""}
+{"input_hex":"225c753030453922","string_hex":"c3a9","value":"\"é\""}
+{"input_hex":"225c2f22","string_hex":"2f","value":"\"/\""}
+{"input_hex":"225c625c665c6e5c725c745c225c5c22","string_hex":"080c0a0d09225c","value":"\"\\b\\f\\n\\r\\t\\\"\\\\\""}
+{"input_hex":"225c753030303022","string_hex":"00","value":"\"\\u0000\""}
+{"input_hex":"225c753030376622","string_hex":"7f","value":"\"\""}
+{"input_hex":"225c75643833645c756464613822","string_hex":"f09f96a8","value":"\"🖨\""}
+{"input_hex":"225c75443833445c754444413822","string_hex":"f09f96a8","value":"\"🖨\""}
+{"input_hex":"225c756438303022","string_error":"unexpected end of hex escape at line 1 column 8","value_error":"unexpected end of hex escape at line 1 column 8"}
+{"input_hex":"225c756463303022","string_error":"lone leading surrogate in hex escape at line 1 column 7","value_error":"lone leading surrogate in hex escape at line 1 column 7"}
+{"input_hex":"225c756466666622","string_error":"lone leading surrogate in hex escape at line 1 column 7","value_error":"lone leading surrogate in hex escape at line 1 column 7"}
+{"input_hex":"225c75643830307822","string_error":"unexpected end of hex escape at line 1 column 8","value_error":"unexpected end of hex escape at line 1 column 8"}
+{"input_hex":"225c75643830305c6e22","string_error":"unexpected end of hex escape at line 1 column 9","value_error":"unexpected end of hex escape at line 1 column 9"}
+{"input_hex":"225c75643830305c753030343122","string_error":"lone leading surrogate in hex escape at line 1 column 13","value_error":"lone leading surrogate in hex escape at line 1 column 13"}
+{"input_hex":"225c75643830305c756438303022","string_error":"lone leading surrogate in hex escape at line 1 column 13","value_error":"lone leading surrogate in hex escape at line 1 column 13"}
+{"input_hex":"225c75646330305c756438303022","string_error":"lone leading surrogate in hex escape at line 1 column 7","value_error":"lone leading surrogate in hex escape at line 1 column 7"}
+{"input_hex":"225c75313222","string_error":"EOF while parsing a string at line 1 column 6","value_error":"EOF while parsing a string at line 1 column 6"}
+{"input_hex":"225c753132336722","string_error":"invalid escape at line 1 column 7","value_error":"invalid escape at line 1 column 7"}
+{"input_hex":"225c757a7a7a7a22","string_error":"invalid escape at line 1 column 7","value_error":"invalid escape at line 1 column 7"}
+{"input_hex":"225c78343122","string_error":"invalid escape at line 1 column 3","value_error":"invalid escape at line 1 column 3"}
+{"input_hex":"225c2722","string_error":"invalid escape at line 1 column 3","value_error":"invalid escape at line 1 column 3"}
+{"input_hex":"225c","string_error":"EOF while parsing a string at line 1 column 2","value_error":"EOF while parsing a string at line 1 column 2"}
+{"input_hex":"22616263","string_error":"EOF while parsing a string at line 1 column 4","value_error":"EOF while parsing a string at line 1 column 4"}
+{"input_hex":"22610a6222","string_error":"control character (\\u0000-\\u001F) found while parsing a string at line 2 column 0","value_error":"control character (\\u0000-\\u001F) found while parsing a string at line 2 column 0"}
+{"input_hex":"2261096222","string_error":"control character (\\u0000-\\u001F) found while parsing a string at line 1 column 3","value_error":"control character (\\u0000-\\u001F) found while parsing a string at line 1 column 3"}
+{"input_hex":"2261006222","string_error":"control character (\\u0000-\\u001F) found while parsing a string at line 1 column 3","value_error":"control character (\\u0000-\\u001F) found while parsing a string at line 1 column 3"}
+{"input_hex":"22617f6222","string_hex":"617f62","value":"\"ab\""}
+{"input_hex":"22ff22","string_error":"invalid unicode code point at line 1 column 2","value_error":"invalid unicode code point at line 1 column 2"}
+{"input_hex":"22c0af22","string_error":"invalid unicode code point at line 1 column 2","value_error":"invalid unicode code point at line 1 column 2"}
+{"input_hex":"22eda08022","string_error":"invalid unicode code point at line 1 column 2","value_error":"invalid unicode code point at line 1 column 2"}
+{"input_hex":"22e28222","string_error":"invalid unicode code point at line 1 column 2","value_error":"invalid unicode code point at line 1 column 2"}
+{"input_hex":"22f490808022","string_error":"invalid unicode code point at line 1 column 2","value_error":"invalid unicode code point at line 1 column 2"}
+{"input_hex":"22f09f96a822","string_hex":"f09f96a8","value":"\"🖨\""}

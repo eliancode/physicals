@@ -1,0 +1,40 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nA = 1\nB = -2.5  # minus\nC = 3 + 4\nD = True\nE = 'x'\n_F = 6\nG = H = 7\nI: int = 8\nJ = 0x10  ##  hex, with a long note nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\nK = 1_000 # ü\nS0 = 0\nS1 = 1\nS2 = 2\nS3 = 3\nS4 = 4\nS5 = 5\nS6 = 6\nS7 = 7\nS8 = 8\nS9 = 9\nS10 = 10\nS11 = 11\nS12 = 12\nS13 = 13\nS14 = 14\nS15 = 15\nS16 = 16\nS17 = 17\nS18 = 18\nS19 = 19\nS20 = 20\nS21 = 21\nS22 = 22\nS23 = 23\nS24 = 24\nS25 = 25\nS26 = 26\nS27 = 27\nS28 = 28\nS29 = 29\nS30 = 30\nS31 = 31\nresult = Box(1, 2, 3)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--design",
+    "{WORK}/design.json"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\nA = 1\nB = -2.5  # minus\nC = 3 + 4\nD = True\nE = 'x'\n_F = 6\nG = H = 7\nI: int = 8\nJ = 0x10  ##  hex, with a long note nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\nK = 1_000 # ü\nS0 = 0\nS1 = 1\nS2 = 2\nS3 = 3\nS4 = 4\nS5 = 5\nS6 = 6\nS7 = 7\nS8 = 8\nS9 = 9\nS10 = 10\nS11 = 11\nS12 = 12\nS13 = 13\nS14 = 14\nS15 = 15\nS16 = 16\nS17 = 17\nS18 = 18\nS19 = 19\nS20 = 20\nS21 = 21\nS22 = 22\nS23 = 23\nS24 = 24\nS25 = 25\nS26 = 26\nS27 = 27\nS28 = 28\nS29 = 29\nS30 = 30\nS31 = 31\nresult = Box(1, 2, 3)\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

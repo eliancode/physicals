@@ -1,0 +1,11 @@
+[
+{"argv": ["run", "--config", "@server.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: cannot listen on 127.0.0.1:<PORT>: Address already in use (os error 98)\n", "step": "port in use"},
+{"argv": ["run", "--config", "@server.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: tailscale = true: `tailscale ip -4` printed \"nonsense\", not an IPv4 address\n", "step": "tailscale nonsense"},
+{"argv": ["run", "--config", "@server.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: tailscale = true: `tailscale ip -4` failed: not logged in\n", "step": "tailscale fails"},
+{"argv": ["run", "--config", "@server.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: tailscale = true: cannot run `tailscale ip -4`: No such file or directory (os error 2)\n", "step": "tailscale missing"},
+{"argv": ["run", "--config", "@nope.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: cannot read config <TMP>/nope.toml: No such file or directory (os error 2)\n", "step": "missing config"},
+{"argv": ["run"], "env": {"PHYSICAL_CONFIG": "<TMP>/nope.toml"}, "exit": 1, "kind": "cli", "stderr": "physical-server: cannot read config <TMP>/nope.toml: No such file or directory (os error 2)\n", "step": "missing config by environment"},
+{"argv": ["run", "--config", "@project"], "exit": 1, "kind": "cli", "stderr": "physical-server: cannot read config <TMP>/project: Is a directory (os error 21)\n", "step": "config is a folder"},
+{"argv": ["run", "--config", "@server.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: data directory: cannot create /proc/nope: No such file or directory (os error 2)\n", "step": "data folder not writable"},
+{"argv": ["run", "--config", "@server.toml"], "exit": 1, "kind": "cli", "stderr": "physical-server: storage error: sqlite: file is not a database\n", "step": "event log is not a database"}
+]

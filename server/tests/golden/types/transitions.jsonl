@@ -1,0 +1,9 @@
+{"state":"drafted","terminal":false,"can_become":["queued","cancelled"]}
+{"state":"queued","terminal":false,"can_become":["armed","cancelled"]}
+{"state":"armed","terminal":false,"can_become":["queued","running","failed","cancelled"]}
+{"state":"running","terminal":false,"can_become":["done","failed","cancelled"]}
+{"state":"done","terminal":true,"can_become":[]}
+{"state":"failed","terminal":true,"can_become":[]}
+{"state":"declined","terminal":true,"can_become":[]}
+{"state":"cancelled","terminal":true,"can_become":[]}
+{"state":"expired","terminal":true,"can_become":[]}

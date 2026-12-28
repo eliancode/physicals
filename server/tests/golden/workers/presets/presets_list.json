@@ -1,0 +1,1469 @@
+[
+  {
+    "family": "anycubic-kobra-2-pro",
+    "model": "Anycubic Kobra 2 Pro",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "optimal",
+      "standard",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "anycubic-kobra-3-max",
+    "model": "Anycubic Kobra 3 Max",
+    "bed_mm": [
+      426.0,
+      420.0,
+      501.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "anycubic-kobra-s1",
+    "model": "Anycubic Kobra S1",
+    "bed_mm": [
+      250.0,
+      250.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "standard"
+    ]
+  },
+  {
+    "family": "bambu-a1",
+    "model": "Bambu Lab A1",
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "bambu-a1-mini",
+    "model": "Bambu Lab A1 mini",
+    "bed_mm": [
+      180.0,
+      180.0,
+      180.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "bambu-h2d",
+    "model": "Bambu Lab H2D",
+    "bed_mm": [
+      350.0,
+      320.0,
+      325.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft"
+    ]
+  },
+  {
+    "family": "bambu-h2s",
+    "model": "Bambu Lab H2S",
+    "bed_mm": [
+      340.0,
+      320.0,
+      340.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "bambu-p1p",
+    "model": "Bambu Lab P1P",
+    "bed_mm": [
+      256.0,
+      256.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "bambu-p1s",
+    "model": "Bambu Lab P1S",
+    "bed_mm": [
+      256.0,
+      256.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "bambu-p2s",
+    "model": "Bambu Lab P2S",
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "bambu-x1c",
+    "model": "Bambu Lab X1 Carbon",
+    "bed_mm": [
+      256.0,
+      256.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "bambu-x1e",
+    "model": "Bambu Lab X1E",
+    "bed_mm": [
+      256.0,
+      256.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "creality-ender3-v2",
+    "model": "Creality Ender-3 V2",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "creality-ender3-v3",
+    "model": "Creality Ender-3 V3",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "creality-ender3-v3-ke",
+    "model": "Creality Ender-3 V3 KE",
+    "bed_mm": [
+      220.0,
+      220.0,
+      245.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "creality-ender3-v3-se",
+    "model": "Creality Ender-3 V3 SE",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "creality-hi",
+    "model": "Creality Hi",
+    "bed_mm": [
+      260.0,
+      260.0,
+      300.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "creality-k1",
+    "model": "Creality K1",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "creality-k1-max",
+    "model": "Creality K1 Max",
+    "bed_mm": [
+      300.0,
+      300.0,
+      300.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "creality-k1c",
+    "model": "Creality K1C",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "creality-k2-plus",
+    "model": "Creality K2 Plus",
+    "bed_mm": [
+      350.0,
+      350.0,
+      350.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "creality-k2-pro",
+    "model": "Creality K2 Pro",
+    "bed_mm": [
+      300.0,
+      300.0,
+      300.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "elegoo-cc",
+    "model": "Elegoo Centauri Carbon",
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "elegoo-cc2",
+    "model": "Elegoo Centauri Carbon 2",
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "elegoo-neptune3-pro",
+    "model": "Elegoo Neptune 3 Pro",
+    "bed_mm": [
+      230.0,
+      230.0,
+      280.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "elegoo-neptune4-max",
+    "model": "Elegoo Neptune 4 Max",
+    "bed_mm": [
+      426.0,
+      426.0,
+      480.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "elegoo-neptune4-pro",
+    "model": "Elegoo Neptune 4 Pro",
+    "bed_mm": [
+      230.0,
+      230.0,
+      265.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "flashforge-ad5m",
+    "model": "Flashforge Adventurer 5M",
+    "bed_mm": [
+      220.0,
+      220.0,
+      220.0
+    ],
+    "bed_origin": [
+      -110.0,
+      -110.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "flashforge-ad5m-pro",
+    "model": "Flashforge Adventurer 5M Pro",
+    "bed_mm": [
+      220.0,
+      220.0,
+      220.0
+    ],
+    "bed_origin": [
+      -110.0,
+      -110.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "flashforge-ad5x",
+    "model": "Flashforge AD5X",
+    "bed_mm": [
+      220.0,
+      220.0,
+      220.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "optimal",
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "prusa-core-one",
+    "model": "Prusa CORE One",
+    "bed_mm": [
+      250.0,
+      220.0,
+      270.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength"
+    ]
+  },
+  {
+    "family": "prusa-core-one-l",
+    "model": "Prusa CORE One L",
+    "bed_mm": [
+      300.0,
+      300.0,
+      331.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength"
+    ]
+  },
+  {
+    "family": "prusa-mini",
+    "model": "Prusa MINI IS",
+    "bed_mm": [
+      180.0,
+      180.0,
+      180.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard"
+    ]
+  },
+  {
+    "family": "prusa-mk3.5",
+    "model": "Prusa MK3.5",
+    "bed_mm": [
+      250.0,
+      210.0,
+      210.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard"
+    ]
+  },
+  {
+    "family": "prusa-mk3s",
+    "model": "Prusa MK3S",
+    "bed_mm": [
+      250.0,
+      210.0,
+      210.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "prusa-mk4",
+    "model": "Prusa MK4",
+    "bed_mm": [
+      250.0,
+      210.0,
+      220.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "prusa-mk4s",
+    "model": "Prusa MK4S",
+    "bed_mm": [
+      250.0,
+      210.0,
+      220.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength"
+    ]
+  },
+  {
+    "family": "prusa-xl",
+    "model": "Prusa XL",
+    "bed_mm": [
+      360.0,
+      360.0,
+      360.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft"
+    ]
+  },
+  {
+    "family": "qidi-plus4",
+    "model": "Qidi X-Plus 4",
+    "bed_mm": [
+      305.0,
+      305.0,
+      280.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "qidi-q1-pro",
+    "model": "Qidi Q1 Pro",
+    "bed_mm": [
+      245.0,
+      245.0,
+      240.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "qidi-q2",
+    "model": "Qidi Q2",
+    "bed_mm": [
+      270.0,
+      270.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "qidi-xmax3",
+    "model": "Qidi X-Max 3",
+    "bed_mm": [
+      325.0,
+      325.0,
+      315.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "ratrig-vcore4-300",
+    "model": "RatRig V-Core 4 300",
+    "bed_mm": [
+      300.0,
+      300.0,
+      300.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "standard",
+      "draft"
+    ]
+  },
+  {
+    "family": "sovol-sv06-ace",
+    "model": "Sovol SV06 ACE",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "standard",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "sovol-sv08",
+    "model": "Sovol SV08",
+    "bed_mm": [
+      350.0,
+      350.0,
+      345.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "TPU"
+    ],
+    "qualities": [
+      "optimal",
+      "standard"
+    ]
+  },
+  {
+    "family": "sovol-zero",
+    "model": "Sovol Zero",
+    "bed_mm": [
+      152.39999389648438,
+      152.39999389648438,
+      152.39999389648438
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "standard",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "voron-0.1",
+    "model": "Voron 0.1",
+    "bed_mm": [
+      120.0,
+      120.0,
+      120.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "voron-2.4-300",
+    "model": "Voron 2.4 300",
+    "bed_mm": [
+      300.0,
+      300.0,
+      275.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "voron-2.4-350",
+    "model": "Voron 2.4 350",
+    "bed_mm": [
+      350.0,
+      350.0,
+      325.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  },
+  {
+    "family": "voron-trident-300",
+    "model": "Voron Trident 300",
+    "bed_mm": [
+      300.0,
+      300.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ]
+  }
+]

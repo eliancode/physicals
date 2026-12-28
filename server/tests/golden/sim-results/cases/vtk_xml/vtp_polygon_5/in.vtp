@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<VTKFile type="PolyData" version="1.0" byte_order="LittleEndian" header_type="UInt32">
+<PolyData>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="ascii">0 0 0 1 0 0 1 1 0 0 1 0</DataArray>
+</Points>
+<Polys>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="ascii">0 1 2 3 0</DataArray>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="ascii">5</DataArray>
+</Polys>
+<PointData>
+<DataArray type="Float32" Name="p" NumberOfComponents="1" format="ascii">0.25 0.5 0.75 1</DataArray>
+</PointData>
+<CellData>
+</CellData>
+</Piece>
+</PolyData>
+</VTKFile>

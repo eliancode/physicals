@@ -1,0 +1,133 @@
+{
+  "elmer_steps_unexpanded": [
+    [
+      "cmake",
+      "-S",
+      "{src}",
+      "-B",
+      "{build}",
+      "-DCMAKE_INSTALL_PREFIX={prefix}",
+      "-DCMAKE_PREFIX_PATH={prefix}",
+      "-DCMAKE_C_COMPILER={prefix}/bin/gcc",
+      "-DCMAKE_CXX_COMPILER={prefix}/bin/g++",
+      "-DCMAKE_Fortran_COMPILER={prefix}/bin/gfortran",
+      "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,{prefix}/lib",
+      "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,{prefix}/lib",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBLA_VENDOR=OpenBLAS",
+      "-DWITH_MPI=OFF",
+      "-DWITH_OpenMP=ON",
+      "-DWITH_ELMERGUI=OFF",
+      "-DWITH_ElmerIce=OFF"
+    ],
+    [
+      "cmake",
+      "--build",
+      "{build}",
+      "-j",
+      "{jobs}"
+    ],
+    [
+      "cmake",
+      "--install",
+      "{build}"
+    ]
+  ],
+  "cases": [
+    {
+      "name": "succeeds_tar_gz_single_top_folder",
+      "archive": "demo-1.0.tar.gz",
+      "build": [
+        [
+          "cp",
+          "{src}/hello.sh",
+          "{prefix}/bin/hello"
+        ],
+        [
+          "sh",
+          "-c",
+          "echo jobs={jobs} build={build} src={src}; echo to-stderr >&2; pwd"
+        ],
+        [
+          "mytool",
+          "from-env-bin"
+        ]
+      ],
+      "receipt_package": {
+        "name": "demo",
+        "version": "1.0",
+        "build": "source",
+        "url": "https://example.invalid/demo-1.0.tar.gz"
+      },
+      "error": null,
+      "build_log_path": "installs/demo.build.log",
+      "build_log": "\n==> step 1: cp {SCRATCH}/source/store/build/demo/src/demo-1.0/hello.sh {SCRATCH}/source/store/envs/demo/bin/hello\n\n==> step 2: sh -c echo jobs={JOBS} build={SCRATCH}/source/store/build/demo/build src={SCRATCH}/source/store/build/demo/src/demo-1.0; echo to-stderr >&2; pwd\njobs={JOBS} build={SCRATCH}/source/store/build/demo/build src={SCRATCH}/source/store/build/demo/src/demo-1.0\nto-stderr\n{SCRATCH}/source/store/build/demo/build\n\n==> step 3: mytool from-env-bin\nmytool from-env-bin\n",
+      "build_dir_left": false,
+      "store_build_folder_left": true
+    },
+    {
+      "name": "succeeds_zip",
+      "archive": "demo-1.0.zip",
+      "build": [
+        [
+          "sh",
+          "-c",
+          "ls {src}"
+        ]
+      ],
+      "receipt_package": {
+        "name": "demo",
+        "version": "1.0",
+        "build": "source",
+        "url": "https://example.invalid/demo-1.0.zip"
+      },
+      "error": null,
+      "build_log_path": "installs/demo.build.log",
+      "build_log": "\n==> step 1: sh -c ls {SCRATCH}/source/store/build/demo/src/demo-1.0\nREADME\nhello.sh\n",
+      "build_dir_left": false,
+      "store_build_folder_left": true
+    },
+    {
+      "name": "step_fails",
+      "archive": "demo-1.0.tar.gz",
+      "build": [
+        [
+          "sh",
+          "-c",
+          "echo one"
+        ],
+        [
+          "sh",
+          "-c",
+          "seq 1 50; echo broken >&2; exit 3"
+        ],
+        [
+          "sh",
+          "-c",
+          "echo never"
+        ]
+      ],
+      "receipt_package": null,
+      "error": "Building `demo` from source failed at step 2 (`sh -c seq 1 50; echo broken >&2; exit 3`). Last lines of the build log:\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\nbroken\nThe whole log is in {SCRATCH}/source/store/installs/demo.build.log.",
+      "build_log_path": "installs/demo.build.log",
+      "build_log": "\n==> step 1: sh -c echo one\none\n\n==> step 2: sh -c seq 1 50; echo broken >&2; exit 3\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\nbroken\n",
+      "build_dir_left": false,
+      "store_build_folder_left": true
+    },
+    {
+      "name": "program_missing",
+      "archive": "demo-1.0.tar.gz",
+      "build": [
+        [
+          "no-such-program-xyz"
+        ]
+      ],
+      "receipt_package": null,
+      "error": "Building `demo` from source failed at step 1 (`no-such-program-xyz`). Last lines of the build log:\ncannot start `no-such-program-xyz`: No such file or directory (os error 2)\nThe whole log is in {SCRATCH}/source/store/installs/demo.build.log.",
+      "build_log_path": "installs/demo.build.log",
+      "build_log": "\n==> step 1: no-such-program-xyz\n",
+      "build_dir_left": false,
+      "store_build_folder_left": true
+    }
+  ]
+}

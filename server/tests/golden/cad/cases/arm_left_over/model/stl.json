@@ -1,0 +1,66 @@
+{
+ "part-plate.stl": {
+  "triangles": 524,
+  "min": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max": [
+   54.0,
+   10.0,
+   40.0
+  ],
+  "volume_mm3": 5205.612,
+  "watertight": true,
+  "sha256": "80930161f093dc1adc50fdb77ec95b455f13c0db9f88f08a18b042b37058af1d"
+ },
+ "parts/arm.stl": {
+  "triangles": 12,
+  "min": [
+   0.0,
+   -3.0,
+   0.0
+  ],
+  "max": [
+   30.0,
+   3.0,
+   6.0
+  ],
+  "volume_mm3": 1080.0,
+  "watertight": true,
+  "sha256": "c0ac7bd0eb4b161bba10684137f8a39fd5dd352343e3cf1e71e291afdb10449c"
+ },
+ "parts/post.stl": {
+  "triangles": 12,
+  "min": [
+   -5.0,
+   -5.0,
+   0.0
+  ],
+  "max": [
+   5.0,
+   5.0,
+   40.0
+  ],
+  "volume_mm3": 4000.0,
+  "watertight": true,
+  "sha256": "1d2d7867d98b13e41b7c37937d9429d4589b9ab99e4673a0bc33e4e2873319f6"
+ },
+ "parts/rod.stl": {
+  "triangles": 500,
+  "min": [
+   -1.0,
+   -0.9997,
+   -20.0
+  ],
+  "max": [
+   1.0,
+   0.9997,
+   20.0
+  ],
+  "volume_mm3": 125.612,
+  "watertight": true,
+  "sha256": "c813bdf8cc4feb4b5ec25aefdbcddb207b61f4aa1fa2dbe3fea1abb7a5bd38df"
+ }
+}

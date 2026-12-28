@@ -1,0 +1,7 @@
+{"db":"bad-json.sqlite","read_all_0_100":{"error":"storage error: row 2: invalid JSON body: key must be a string at line 1 column 2"},"read_all_0_1":{"seqs":[1]},"head_seq":2}
+{"db":"empty-body.sqlite","read_all_0_100":{"error":"storage error: row 2: invalid JSON body: EOF while parsing a value at line 1 column 0"},"read_all_0_1":{"seqs":[1]},"head_seq":2}
+{"db":"negative-v.sqlite","read_all_0_100":{"error":"storage error: row 2: bad version -1"},"read_all_0_1":{"seqs":[1]},"head_seq":2}
+{"db":"huge-v.sqlite","read_all_0_100":{"error":"storage error: row 2: bad version 4294967296"},"read_all_0_1":{"seqs":[1]},"head_seq":2}
+{"db":"text-ts.sqlite","read_all_0_100":{"error":"storage error: sqlite: Invalid column type Text at index: 1, name: ts"},"read_all_0_1":{"seqs":[1]},"head_seq":2}
+{"db":"blob-data.sqlite","read_all_0_100":{"error":"storage error: sqlite: Invalid column type Blob at index: 5, name: data"},"read_all_0_1":{"seqs":[1]},"head_seq":2}
+{"db":"newer.sqlite","open_error":"storage error: database schema version 2 is newer than this build supports (1)"}

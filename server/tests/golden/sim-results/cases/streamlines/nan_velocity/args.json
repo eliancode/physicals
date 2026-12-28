@@ -1,0 +1,1 @@
+{"op":"streamlines","file":"in.vtu","mesh":"box_hex","velocity":"nan_at_first","drop_last_velocity":false,"seeds":[[1.5,0.5,0.5],[0.1,0.05,0.02]],"max_steps":10,"step_fraction":0.3,"both_directions":true}

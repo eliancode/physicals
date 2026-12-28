@@ -1,0 +1,27 @@
+{
+ "files": {
+  "src/sizes.py": "SIDE = 7\n"
+ },
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\nfrom sizes import SIDE\nresult = Box(SIDE, SIDE, SIDE)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

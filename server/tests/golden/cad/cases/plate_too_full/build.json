@@ -1,0 +1,51 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "bbox": {
+   "min": [
+    -75.0,
+    -75.0,
+    -1.5
+   ],
+   "max": [
+    75.0,
+    75.0,
+    21.5
+   ],
+   "size": [
+    150.0,
+    150.0,
+    23.0
+   ]
+  },
+  "volume_mm3": 202500.0,
+  "solid_mass_pla_g": 251.1,
+  "warnings": [],
+  "parts": [
+   {
+    "name": "slab",
+    "count": 3,
+    "size": [
+     150.0,
+     150.0,
+     3.0
+    ],
+    "volume_mm3": 67500.0,
+    "solid_mass_pla_g": 83.7,
+    "stl": "{WORK}/out/parts/slab.stl"
+   }
+  ],
+  "plate": {
+   "note": "3 printed pieces do not fit on one 256 mm bed: print them in groups"
+  },
+  "clashes": [],
+  "files": [
+   "part.step",
+   "parts",
+   "parts/slab.stl"
+  ]
+ }
+}

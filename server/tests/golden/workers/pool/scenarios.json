@@ -1,0 +1,1325 @@
+[
+  {
+    "name": "wire_format",
+    "backoff_base_ms": 250,
+    "backoff_max_ms": 30000,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "line",
+          "params": {
+            "b": 1,
+            "a": [
+              true,
+              null,
+              1.5,
+              "ä\n\"x\""
+            ]
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "{\"id\":1,\"method\":\"line\",\"params\":{\"b\":1,\"a\":[true,null,1.5,\"ä\\n\\\"x\\\"\"]}}"
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "line",
+          "params": null,
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "{\"id\":2,\"method\":\"line\",\"params\":null}"
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "line",
+          "params": 7,
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "{\"id\":3,\"method\":\"line\",\"params\":7}"
+        }
+      }
+    ]
+  },
+  {
+    "name": "replies",
+    "backoff_base_ms": 250,
+    "backoff_max_ms": 30000,
+    "steps": [
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": false,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": {
+            "hello": "world"
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": {
+            "hello": "world"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "fail",
+          "params": {
+            "message": "no"
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "reported",
+            "text": "worker reported: no"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": true
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "nope",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "reported",
+            "text": "worker reported: unknown method nope"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "raw",
+          "params": {
+            "error": null,
+            "result": 1
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": 1
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "raw",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": null
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "raw",
+          "params": {
+            "error": {
+              "code": 5,
+              "why": "x"
+            }
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "reported",
+            "text": "worker reported: {\"code\":5,\"why\":\"x\"}"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "raw",
+          "params": {
+            "error": 0,
+            "result": 1
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "reported",
+            "text": "worker reported: 0"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "raw",
+          "params": {
+            "error": false
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "reported",
+            "text": "worker reported: false"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "raw",
+          "params": {
+            "error": ""
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "reported",
+            "text": "worker reported: "
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "garbage",
+          "params": null,
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "after garbage"
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "many_in_flight_answered_out_of_order",
+    "backoff_base_ms": 250,
+    "backoff_max_ms": 30000,
+    "steps": [
+      {
+        "step": {
+          "op": "spawn",
+          "as": "slow",
+          "call": {
+            "op": "call",
+            "worker": "stub",
+            "method": "later",
+            "params": {
+              "seconds": 0.4,
+              "n": 1
+            },
+            "timeout_ms": 20000
+          }
+        },
+        "result": null
+      },
+      {
+        "step": {
+          "op": "spawn",
+          "as": "fast",
+          "call": {
+            "op": "call",
+            "worker": "stub",
+            "method": "later",
+            "params": {
+              "seconds": 0.05,
+              "n": 2
+            },
+            "timeout_ms": 20000
+          }
+        },
+        "result": null
+      },
+      {
+        "step": {
+          "op": "join",
+          "task": "fast"
+        },
+        "result": {
+          "ok": {
+            "seconds": 0.05,
+            "n": 2
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "join",
+          "task": "slow"
+        },
+        "result": {
+          "ok": {
+            "seconds": 0.4,
+            "n": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "timeout_kills_the_group",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "spawn",
+          "params": {
+            "pidfile": "$DIR/child.pid"
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "spawned"
+        }
+      },
+      {
+        "step": {
+          "op": "child_alive",
+          "pidfile": "child.pid"
+        },
+        "result": true
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "sleep",
+          "params": {
+            "seconds": 30
+          },
+          "timeout_ms": 300
+        },
+        "result": {
+          "error": {
+            "kind": "timeout",
+            "text": "worker timed out after 300ms"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": false,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "child_alive",
+          "pidfile": "child.pid"
+        },
+        "result": false
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": false
+        }
+      }
+    ]
+  },
+  {
+    "name": "timeout_fails_the_other_calls",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      },
+      {
+        "step": {
+          "op": "spawn",
+          "as": "other",
+          "call": {
+            "op": "call",
+            "worker": "stub",
+            "method": "sleep",
+            "params": {
+              "seconds": 30
+            },
+            "timeout_ms": 20000
+          }
+        },
+        "result": null
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": 1,
+          "timeout_ms": 300
+        },
+        "result": {
+          "error": {
+            "kind": "timeout",
+            "text": "worker timed out after 300ms"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "join",
+          "task": "other"
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub was killed after a call timed out"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      }
+    ]
+  },
+  {
+    "name": "timeout_not_reading_stdin",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "spawn",
+          "as": "busy",
+          "call": {
+            "op": "call",
+            "worker": "stub",
+            "method": "sleep",
+            "params": {
+              "seconds": 30
+            },
+            "timeout_ms": 2000
+          }
+        },
+        "result": null
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": null,
+          "timeout_ms": 300,
+          "params_bytes": 4000000
+        },
+        "result": {
+          "error": {
+            "kind": "timeout",
+            "text": "worker timed out after 300ms"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "join",
+          "task": "busy"
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub was killed after a call timed out"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      }
+    ]
+  },
+  {
+    "name": "crash",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": false,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": false
+        }
+      }
+    ]
+  },
+  {
+    "name": "crash_with_stderr_tail",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "stderr",
+          "params": {
+            "lines": 3
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "logged"
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {
+            "code": 7
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 7); last stderr: stderr line 1 | stderr line 2 | stderr line 3"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {
+            "lines": 25,
+            "code": 0
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 0); last stderr: stderr line 6 | stderr line 7 | stderr line 8 | stderr line 9 | stderr line 10 | stderr line 11 | stderr line 12 | stderr line 13 | stderr line 14 | stderr line 15 | stderr line 16 | stderr line 17 | stderr line 18 | stderr line 19 | stderr line 20 | stderr line 21 | stderr line 22 | stderr line 23 | stderr line 24 | stderr line 25"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "signal",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "signal",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (signal: 9 (SIGKILL))"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "closed_stdout_is_a_crash",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "close_stdout",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (signal: 9 (SIGKILL))"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      }
+    ]
+  },
+  {
+    "name": "crash_fails_every_call_in_flight",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "spawn",
+          "as": "a",
+          "call": {
+            "op": "call",
+            "worker": "stub",
+            "method": "later",
+            "params": {
+              "seconds": 30
+            },
+            "timeout_ms": 20000
+          }
+        },
+        "result": null
+      },
+      {
+        "step": {
+          "op": "spawn",
+          "as": "b",
+          "call": {
+            "op": "call",
+            "worker": "stub",
+            "method": "later",
+            "params": {
+              "seconds": 30
+            },
+            "timeout_ms": 20000
+          }
+        },
+        "result": null
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "join",
+          "task": "a"
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "join",
+          "task": "b"
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "crash_kills_the_group",
+    "backoff_base_ms": 10,
+    "backoff_max_ms": 50,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "spawn_and_crash",
+          "params": {
+            "pidfile": "$DIR/child.pid"
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "child_alive",
+          "pidfile": "child.pid"
+        },
+        "result": false
+      }
+    ]
+  },
+  {
+    "name": "backoff_doubles_and_is_capped",
+    "backoff_base_ms": 200,
+    "backoff_max_ms": 600,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000,
+          "min_ms": 200
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000,
+          "min_ms": 400
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000,
+          "min_ms": 600
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000,
+          "min_ms": 600
+        },
+        "result": {
+          "ok": "again"
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000,
+          "min_ms": 200
+        },
+        "result": {
+          "ok": "again"
+        }
+      }
+    ]
+  },
+  {
+    "name": "reported_error_does_not_reset_backoff",
+    "backoff_base_ms": 200,
+    "backoff_max_ms": 5000,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "fail",
+          "params": {
+            "message": "x"
+          },
+          "timeout_ms": 20000,
+          "min_ms": 200
+        },
+        "result": {
+          "error": {
+            "kind": "reported",
+            "text": "worker reported: x"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000,
+          "min_ms": 400
+        },
+        "result": {
+          "ok": "again"
+        }
+      }
+    ]
+  },
+  {
+    "name": "timeout_during_backoff",
+    "backoff_base_ms": 2000,
+    "backoff_max_ms": 2000,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "crash",
+          "params": {},
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "crashed",
+            "text": "worker crashed: worker stub exited (exit status: 3)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": 1,
+          "timeout_ms": 200
+        },
+        "result": {
+          "error": {
+            "kind": "timeout",
+            "text": "worker timed out after 200ms"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000,
+          "min_ms": 1500
+        },
+        "result": {
+          "ok": "again"
+        }
+      }
+    ]
+  },
+  {
+    "name": "timeout_is_not_a_crash",
+    "backoff_base_ms": 3000,
+    "backoff_max_ms": 3000,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "sleep",
+          "params": {
+            "seconds": 30
+          },
+          "timeout_ms": 300
+        },
+        "result": {
+          "error": {
+            "kind": "timeout",
+            "text": "worker timed out after 300ms"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      }
+    ]
+  },
+  {
+    "name": "unavailable",
+    "backoff_base_ms": 250,
+    "backoff_max_ms": 30000,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "nobody",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "unavailable",
+            "text": "worker nobody is not available: no worker by that name is configured (configured: bad_cwd, empty, ghost, plain, stub)"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "ghost",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "unavailable",
+            "text": "worker ghost is not available: `/nonexistent/physical-worker-binary` was not found (No such file or directory (os error 2))"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "empty",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "unavailable",
+            "text": "worker empty is not available: its command is empty"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "plain",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "unavailable",
+            "text": "worker plain is not available: `$DIR/stub_worker.py` is not executable (Permission denied (os error 13))"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "bad_cwd",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "error": {
+            "kind": "unavailable",
+            "text": "worker bad_cwd is not available: `python3` was not found (No such file or directory (os error 2))"
+          }
+        }
+      },
+      {
+        "step": {
+          "op": "names"
+        },
+        "result": [
+          "bad_cwd",
+          "empty",
+          "ghost",
+          "plain",
+          "stub"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "register_replaces_and_kills",
+    "backoff_base_ms": 250,
+    "backoff_max_ms": 30000,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "register",
+          "worker": "stub"
+        },
+        "result": null
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": false,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "echo",
+          "params": "again",
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "again"
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": false
+        }
+      }
+    ]
+  },
+  {
+    "name": "drop_kills_the_group",
+    "backoff_base_ms": 250,
+    "backoff_max_ms": 30000,
+    "steps": [
+      {
+        "step": {
+          "op": "call",
+          "worker": "stub",
+          "method": "spawn",
+          "params": {
+            "pidfile": "$DIR/child.pid"
+          },
+          "timeout_ms": 20000
+        },
+        "result": {
+          "ok": "spawned"
+        }
+      },
+      {
+        "step": {
+          "op": "pid",
+          "worker": "stub"
+        },
+        "result": {
+          "running": true,
+          "same_as_last_running": false
+        }
+      },
+      {
+        "step": {
+          "op": "drop"
+        },
+        "result": {
+          "worker_alive": false
+        }
+      },
+      {
+        "step": {
+          "op": "child_alive",
+          "pidfile": "child.pid"
+        },
+        "result": false
+      }
+    ]
+  }
+]

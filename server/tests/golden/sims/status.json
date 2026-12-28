@@ -1,0 +1,174 @@
+[
+  {
+    "name": "nothing",
+    "env_dir_exists": false,
+    "files": [],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"not_installed\",\"system_copy\":null}"
+  },
+  {
+    "name": "env_without_receipt",
+    "env_dir_exists": true,
+    "files": [],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"broken\",\"reason\":\"the environment has no receipt, so its install was interrupted or failed\",\"system_copy\":null}"
+  },
+  {
+    "name": "receipt_garbage",
+    "env_dir_exists": true,
+    "files": [
+      {
+        "path": "envs/calculix/.physical-sim.json",
+        "content": "{oops"
+      }
+    ],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"broken\",\"reason\":\"the receipt cannot be read (The data in the receipt `{SCRATCH}/status/envs/calculix/.physical-sim.json` is not valid: key must be a string at line 1 column 2)\",\"system_copy\":null}"
+  },
+  {
+    "name": "receipt_wrong_shape",
+    "env_dir_exists": true,
+    "files": [
+      {
+        "path": "envs/calculix/.physical-sim.json",
+        "content": "{}"
+      }
+    ],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"broken\",\"reason\":\"the receipt cannot be read (The data in the receipt `{SCRATCH}/status/envs/calculix/.physical-sim.json` is not valid: missing field `id` at line 1 column 2)\",\"system_copy\":null}"
+  },
+  {
+    "name": "receipt_of_other_id",
+    "env_dir_exists": true,
+    "files": [
+      {
+        "path": "envs/calculix/.physical-sim.json",
+        "content": "{\n  \"id\": \"gmsh\",\n  \"catalog_version\": \"2.24\",\n  \"specs\": [\n    \"calculix ==2.24\"\n  ],\n  \"packages\": [\n    {\n      \"name\": \"calculix\",\n      \"version\": \"2.24\",\n      \"build\": \"h1\",\n      \"url\": \"https://example.invalid/calculix.conda\",\n      \"sha256\": \"ab\"\n    }\n  ],\n  \"installed_at\": \"2026-12-08T10:00:00.123456789+00:00\",\n  \"check_output\": \"CalculiX Version 2.24\",\n  \"size_bytes\": 42,\n  \"exclusive_bytes\": 7\n}"
+      }
+    ],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"broken\",\"reason\":\"the receipt belongs to `gmsh`\",\"system_copy\":null}"
+  },
+  {
+    "name": "installed",
+    "env_dir_exists": true,
+    "files": [
+      {
+        "path": "envs/calculix/.physical-sim.json",
+        "content": "{\n  \"id\": \"calculix\",\n  \"catalog_version\": \"2.24\",\n  \"specs\": [\n    \"calculix ==2.24\"\n  ],\n  \"packages\": [\n    {\n      \"name\": \"calculix\",\n      \"version\": \"2.24\",\n      \"build\": \"h1\",\n      \"url\": \"https://example.invalid/calculix.conda\",\n      \"sha256\": \"ab\"\n    }\n  ],\n  \"installed_at\": \"2026-12-08T10:00:00.123456789+00:00\",\n  \"check_output\": \"CalculiX Version 2.24\",\n  \"size_bytes\": 42,\n  \"exclusive_bytes\": 7\n}"
+      }
+    ],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"installed\",\"version\":\"2.24\",\"installed_at\":\"2026-12-08T10:00:00.123456789+00:00\",\"size_bytes\":42,\"system_copy\":null}"
+  },
+  {
+    "name": "installed_receipt_without_exclusive_bytes",
+    "env_dir_exists": true,
+    "files": [
+      {
+        "path": "envs/calculix/.physical-sim.json",
+        "content": "{\n  \"id\": \"calculix\",\n  \"catalog_version\": \"2.24\",\n  \"specs\": [\n    \"calculix ==2.24\"\n  ],\n  \"packages\": [\n    {\n      \"name\": \"calculix\",\n      \"version\": \"2.24\",\n      \"build\": \"h1\",\n      \"url\": \"https://example.invalid/calculix.conda\",\n      \"sha256\": \"ab\"\n    }\n  ],\n  \"installed_at\": \"2026-12-08T10:00:00.123456789+00:00\",\n  \"check_output\": \"CalculiX Version 2.24\",\n  \"size_bytes\": 42\n}"
+      }
+    ],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"installed\",\"version\":\"2.24\",\"installed_at\":\"2026-12-08T10:00:00.123456789+00:00\",\"size_bytes\":42,\"system_copy\":null}"
+  },
+  {
+    "name": "outdated_version",
+    "env_dir_exists": true,
+    "files": [
+      {
+        "path": "envs/calculix/.physical-sim.json",
+        "content": "{\n  \"id\": \"calculix\",\n  \"catalog_version\": \"2.23\",\n  \"specs\": [\n    \"calculix ==2.23\"\n  ],\n  \"packages\": [\n    {\n      \"name\": \"calculix\",\n      \"version\": \"2.23\",\n      \"build\": \"h1\",\n      \"url\": \"https://example.invalid/calculix.conda\",\n      \"sha256\": \"ab\"\n    }\n  ],\n  \"installed_at\": \"2026-12-08T10:00:00.123456789+00:00\",\n  \"check_output\": \"CalculiX Version 2.24\",\n  \"size_bytes\": 42,\n  \"exclusive_bytes\": 7\n}"
+      }
+    ],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"outdated\",\"installed_version\":\"2.23\",\"catalog_version\":\"2.24\",\"system_copy\":null}"
+  },
+  {
+    "name": "outdated_specs",
+    "env_dir_exists": true,
+    "files": [
+      {
+        "path": "envs/calculix/.physical-sim.json",
+        "content": "{\n  \"id\": \"calculix\",\n  \"catalog_version\": \"2.24\",\n  \"specs\": [\n    \"calculix ==2.24\",\n    \"numpy\"\n  ],\n  \"packages\": [\n    {\n      \"name\": \"calculix\",\n      \"version\": \"2.24\",\n      \"build\": \"h1\",\n      \"url\": \"https://example.invalid/calculix.conda\",\n      \"sha256\": \"ab\"\n    }\n  ],\n  \"installed_at\": \"2026-12-08T10:00:00.123456789+00:00\",\n  \"check_output\": \"CalculiX Version 2.24\",\n  \"size_bytes\": 42,\n  \"exclusive_bytes\": 7\n}"
+      }
+    ],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"outdated\",\"installed_version\":\"2.24\",\"catalog_version\":\"2.24\",\"system_copy\":null}"
+  },
+  {
+    "name": "installing",
+    "env_dir_exists": false,
+    "files": [
+      {
+        "path": "progress/calculix.json",
+        "content": "{\"phase\":\"downloading\",\"packages_total\":3,\"packages_done\":1,\"bytes_total\":100,\"bytes_done\":40,\"started_at\":\"2026-12-08T10:00:00+00:00\",\"updated_at\":\"2026-12-08T10:00:05+00:00\",\"pid\":4242}"
+      }
+    ],
+    "lock_file": true,
+    "exclusive_lock_held": true,
+    "status_json": "{\"status\":\"installing\",\"progress\":{\"phase\":\"downloading\",\"packages_total\":3,\"packages_done\":1,\"bytes_total\":100,\"bytes_done\":40,\"started_at\":\"2026-12-08T10:00:00+00:00\",\"updated_at\":\"2026-12-08T10:00:05+00:00\",\"pid\":4242},\"system_copy\":null}"
+  },
+  {
+    "name": "installing_with_unreadable_progress",
+    "env_dir_exists": false,
+    "files": [
+      {
+        "path": "progress/calculix.json",
+        "content": "{"
+      }
+    ],
+    "lock_file": true,
+    "exclusive_lock_held": true,
+    "status_json": "{\"status\":\"installing\",\"progress\":null,\"system_copy\":null}"
+  },
+  {
+    "name": "progress_but_lock_free",
+    "env_dir_exists": false,
+    "files": [
+      {
+        "path": "progress/calculix.json",
+        "content": "{\"phase\":\"downloading\",\"packages_total\":3,\"packages_done\":1,\"bytes_total\":100,\"bytes_done\":40,\"started_at\":\"2026-12-08T10:00:00+00:00\",\"updated_at\":\"2026-12-08T10:00:05+00:00\",\"pid\":4242}"
+      }
+    ],
+    "lock_file": true,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"not_installed\",\"system_copy\":null}"
+  },
+  {
+    "name": "progress_without_lock_file",
+    "env_dir_exists": false,
+    "files": [
+      {
+        "path": "progress/calculix.json",
+        "content": "{\"phase\":\"downloading\",\"packages_total\":3,\"packages_done\":1,\"bytes_total\":100,\"bytes_done\":40,\"started_at\":\"2026-12-08T10:00:00+00:00\",\"updated_at\":\"2026-12-08T10:00:05+00:00\",\"pid\":4242}"
+      }
+    ],
+    "lock_file": false,
+    "exclusive_lock_held": false,
+    "status_json": "{\"status\":\"not_installed\",\"system_copy\":null}"
+  },
+  {
+    "name": "lock_held_without_progress",
+    "env_dir_exists": false,
+    "files": [],
+    "lock_file": true,
+    "exclusive_lock_held": true,
+    "status_json": "{\"status\":\"not_installed\",\"system_copy\":null}"
+  },
+  {
+    "name": "system_copy",
+    "setup": "PATH = store/envs/calculix/bin : a (ccx mode 644) : b (ccx mode 755)",
+    "status_json": "{\"status\":\"broken\",\"reason\":\"the environment has no receipt, so its install was interrupted or failed\",\"system_copy\":\"{ROOT}/b/ccx\"}"
+  }
+]

@@ -1,0 +1,25 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(80, 30, 4, align=Align.MIN)\nfor i in range(14):\n    result -= Pos(0.8 + 5.5 * i, -1, -1) * Box(2.4, 32, 8, align=Align.MIN)\nresult = Pos(0, 0, 3.2) * result\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

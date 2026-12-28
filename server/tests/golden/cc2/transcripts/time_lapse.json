@@ -1,0 +1,2881 @@
+{
+  "scenario": "time_lapse",
+  "about": "time_lapse(\"part.gcode\"): status (1002), history (1036), render (1051), download over HTTP.",
+  "serial": "F012AB",
+  "driver_config": {
+    "host": "127.0.0.1",
+    "serial": "F012AB",
+    "mqtt_port": "{MQTT_PORT}",
+    "http_port": "{HTTP_PORT}",
+    "camera_port": "{CAMERA_PORT}",
+    "access_code_file": "file holding \"SECRET-7731\\n\"",
+    "poll_interval_ms": 60000,
+    "request_timeout_ms": 1000
+  },
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": "connect",
+      "result": {
+        "ok": true,
+        "took_ms": 0
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "time_lapse": "not_recorded"
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "fake_set": {
+          "history": [
+            {
+              "task_name": "other.gcode",
+              "begin_time": 1,
+              "time_lapse_video_status": 2,
+              "time_lapse_video_url": "/other.mp4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "time_lapse": "not_recorded"
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "fake_set": {
+          "history": [
+            {
+              "task_name": "part.gcode",
+              "begin_time": 1,
+              "time_lapse_video_status": 2,
+              "time_lapse_video_url": "/old.mp4"
+            },
+            {
+              "task_name": "part.gcode",
+              "begin_time": 9,
+              "time_lapse_video_status": 1,
+              "time_lapse_video_url": "/new.mp4"
+            },
+            {
+              "task_name": "part.gcode",
+              "begin_time": 5,
+              "time_lapse_video_status": 0,
+              "time_lapse_video_url": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "time_lapse": "rendering"
+      }
+    },
+    {
+      "t_ms": 302,
+      "do": {
+        "fake_set": {
+          "silent": [
+            1051
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "time_lapse": "rendering"
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "fake_set": {
+          "silent": [],
+          "errors": {
+            "1051": 1019
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: the printer answered method 1051 with error 1019 (could not make the time-lapse video)"
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "fake_set": {
+          "errors": {},
+          "status": {
+            "machine_status": {
+              "status": 12,
+              "sub_status": 3020
+            }
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "time_lapse": "rendering"
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "fake_set": {
+          "status": {
+            "machine_status": {
+              "status": 2,
+              "sub_status": 2402,
+              "exception_status": []
+            },
+            "print_status": {
+              "filename": "other.gcode",
+              "progress": 10.0,
+              "current_layer": 10,
+              "total_layer": 100,
+              "remaining_time_sec": 1200,
+              "state": "printing"
+            },
+            "extruder": {
+              "temperature": 220.0,
+              "target": 220
+            },
+            "heater_bed": {
+              "temperature": 60.0,
+              "target": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: the printer is busy; get the time-lapse when it is idle"
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "fake_set": {
+          "status": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "fake_set": {
+          "history": [
+            {
+              "task_name": "part.gcode",
+              "begin_time": 9,
+              "time_lapse_video_status": 2,
+              "time_lapse_video_url": "/new.mp4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "time_lapse": "ready",
+        "video_text": "video /new.mp4 SECRET-7731"
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "fake_set": {
+          "history": [
+            {
+              "task_name": "part.gcode",
+              "begin_time": 9,
+              "time_lapse_video_status": 3,
+              "time_lapse_video_url": "/new.mp4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: the printer could not make the time-lapse video"
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "fake_set": {
+          "history": [
+            {
+              "task_name": "part.gcode",
+              "begin_time": 9,
+              "time_lapse_video_status": 7,
+              "time_lapse_video_url": "/new.mp4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: the printer reports an unknown time-lapse state 7"
+        }
+      }
+    },
+    {
+      "t_ms": 1304,
+      "do": {
+        "fake_set": {
+          "history": [
+            {
+              "task_name": "part.gcode",
+              "begin_time": 9,
+              "time_lapse_video_status": 0,
+              "time_lapse_video_url": "/new.mp4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 1305,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "time_lapse": "not_recorded"
+      }
+    },
+    {
+      "t_ms": 1305,
+      "do": {
+        "fake_set": {
+          "history": [
+            {
+              "task_name": "part.gcode"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "t_ms": 1305,
+      "do": {
+        "time_lapse": "part.gcode"
+      },
+      "result": {
+        "time_lapse": "not_recorded"
+      }
+    },
+    {
+      "t_ms": 1305,
+      "do": {
+        "time_lapse": "a/b"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: unusable file name \"a/b\": use up to 128 ASCII letters, digits and ._-+() (no path, no leading dot)"
+        }
+      }
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 0,
+      "status": {
+        "device_id": "dev_cc2",
+        "state": "idle",
+        "progress": null,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 24.0,
+        "job_file": null,
+        "message": null
+      }
+    }
+  ],
+  "frames": [
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "102b00044d51545404c2001e000a30636c696132336564300006656c65676f6f000b5345435245542d37373331",
+      "decoded": {
+        "type": "CONNECT",
+        "protocol": "MQTT",
+        "level": 4,
+        "connect_flags": 194,
+        "keep_alive_s": 30,
+        "client_id": "{CLIENT_ID_1}",
+        "username": "elegoo",
+        "password": "SECRET-7731"
+      },
+      "varies": [
+        {
+          "offset": 14,
+          "len": 10,
+          "what": "client_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "20020000",
+      "decoded": {
+        "type": "CONNACK",
+        "session_present": 0,
+        "return_code": 0
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "822a00010025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e736501",
+      "decoded": {
+        "type": "SUBSCRIBE",
+        "packet_id": 1,
+        "filters": [
+          {
+            "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+            "qos": 1
+          }
+        ]
+      },
+      "varies": [
+        {
+          "offset": 20,
+          "len": 10,
+          "what": "client_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "9003000101",
+      "decoded": {
+        "type": "SUBACK",
+        "packet_id": 1,
+        "return_codes": [
+          1
+        ]
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "823500020030656c65676f6f2f4630313241422f623766303335366236626561616537652f72656769737465725f726573706f6e736501",
+      "decoded": {
+        "type": "SUBSCRIBE",
+        "packet_id": 2,
+        "filters": [
+          {
+            "topic": "elegoo/F012AB/{REQUEST_ID_1}/register_response",
+            "qos": 1
+          }
+        ]
+      },
+      "varies": [
+        {
+          "offset": 20,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "9003000201",
+      "decoded": {
+        "type": "SUBACK",
+        "packet_id": 2,
+        "return_codes": [
+          1
+        ]
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "3258001a656c65676f6f2f4630313241422f6170695f726567697374657200037b22636c69656e745f6964223a2230636c69613233656430222c22726571756573745f6964223a2262376630333536623662656161653765227d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/api_register",
+        "packet_id": 3,
+        "payload": {
+          "client_id": "{CLIENT_ID_1}",
+          "request_id": "{REQUEST_ID_1}"
+        }
+      },
+      "varies": [
+        {
+          "offset": 46,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 72,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020003",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 3
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30590030656c65676f6f2f4630313241422f623766303335366236626561616537652f72656769737465725f726573706f6e73657b22636c69656e745f6964223a2230636c69613233656430222c226572726f72223a226f6b227d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{REQUEST_ID_1}/register_response",
+        "payload": {
+          "client_id": "{CLIENT_ID_1}",
+          "error": "ok"
+        }
+      },
+      "varies": [
+        {
+          "offset": 66,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 18,
+          "len": 16,
+          "what": "request_id"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400047b226964223a3638353536342c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 4,
+        "payload": {
+          "id": "{ID_1}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020004",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 4
+      }
+    },
+    {
+      "t_ms": 0,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353536342c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_1}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400057b226964223a3638353536352c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 5,
+        "payload": {
+          "id": "{ID_2}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020005",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 5
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353536352c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_2}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400067b226964223a3638353536362c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 6,
+        "payload": {
+          "id": "{ID_3}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020006",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 6
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30730025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353536362c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_3}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400077b226964223a3638353536372c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 7,
+        "payload": {
+          "id": "{ID_4}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020007",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 7
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353536372c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_4}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400087b226964223a3638353536382c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 8,
+        "payload": {
+          "id": "{ID_5}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020008",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 8
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30dd010025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353536382c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a226f746865722e67636f6465222c22626567696e5f74696d65223a312c2274696d655f6c617073655f766964656f5f737461747573223a322c2274696d655f6c617073655f766964656f5f75726c223a222f6f746865722e6d7034227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_5}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "other.gcode",
+                "begin_time": 1,
+                "time_lapse_video_status": 2,
+                "time_lapse_video_url": "/other.mp4"
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400097b226964223a3638353536392c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 9,
+        "payload": {
+          "id": "{ID_6}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020009",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 9
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353536392c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_6}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374000a7b226964223a3638353537302c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 10,
+        "payload": {
+          "id": "{ID_7}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002000a",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 10
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30a2030025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537302c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a312c2274696d655f6c617073655f766964656f5f737461747573223a322c2274696d655f6c617073655f766964656f5f75726c223a222f6f6c642e6d7034227d2c7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a392c2274696d655f6c617073655f766964656f5f737461747573223a312c2274696d655f6c617073655f766964656f5f75726c223a222f6e65772e6d7034227d2c7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a352c2274696d655f6c617073655f766964656f5f737461747573223a302c2274696d655f6c617073655f766964656f5f75726c223a22227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_7}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "part.gcode",
+                "begin_time": 1,
+                "time_lapse_video_status": 2,
+                "time_lapse_video_url": "/old.mp4"
+              },
+              {
+                "task_name": "part.gcode",
+                "begin_time": 9,
+                "time_lapse_video_status": 1,
+                "time_lapse_video_url": "/new.mp4"
+              },
+              {
+                "task_name": "part.gcode",
+                "begin_time": 5,
+                "time_lapse_video_status": 0,
+                "time_lapse_video_url": ""
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "325f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374000b7b226964223a3638353537312c226d6574686f64223a313035312c22706172616d73223a7b2275726c223a222f6e65772e6d7034227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 11,
+        "payload": {
+          "id": "{ID_8}",
+          "method": 1051,
+          "params": {
+            "url": "/new.mp4"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002000b",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 11
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "305c0025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537312c226d6574686f64223a313035312c22726573756c74223a7b226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_8}",
+          "method": 1051,
+          "result": {
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374000c7b226964223a3638353537322c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 12,
+        "payload": {
+          "id": "{ID_9}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002000c",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 12
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537322c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_9}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374000d7b226964223a3638353537332c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 13,
+        "payload": {
+          "id": "{ID_10}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002000d",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 13
+      }
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30a2030025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537332c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a312c2274696d655f6c617073655f766964656f5f737461747573223a322c2274696d655f6c617073655f766964656f5f75726c223a222f6f6c642e6d7034227d2c7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a392c2274696d655f6c617073655f766964656f5f737461747573223a312c2274696d655f6c617073655f766964656f5f75726c223a222f6e65772e6d7034227d2c7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a352c2274696d655f6c617073655f766964656f5f737461747573223a302c2274696d655f6c617073655f766964656f5f75726c223a22227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_10}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "part.gcode",
+                "begin_time": 1,
+                "time_lapse_video_status": 2,
+                "time_lapse_video_url": "/old.mp4"
+              },
+              {
+                "task_name": "part.gcode",
+                "begin_time": 9,
+                "time_lapse_video_status": 1,
+                "time_lapse_video_url": "/new.mp4"
+              },
+              {
+                "task_name": "part.gcode",
+                "begin_time": 5,
+                "time_lapse_video_status": 0,
+                "time_lapse_video_url": ""
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "325f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374000e7b226964223a3638353537342c226d6574686f64223a313035312c22706172616d73223a7b2275726c223a222f6e65772e6d7034227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 14,
+        "payload": {
+          "id": "{ID_11}",
+          "method": 1051,
+          "params": {
+            "url": "/new.mp4"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 302,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002000e",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 14
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374000f7b226964223a3638353537352c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 15,
+        "payload": {
+          "id": "{ID_12}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002000f",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 15
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537352c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_12}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400107b226964223a3638353537362c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 16,
+        "payload": {
+          "id": "{ID_13}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020010",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 16
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30a2030025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537362c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a312c2274696d655f6c617073655f766964656f5f737461747573223a322c2274696d655f6c617073655f766964656f5f75726c223a222f6f6c642e6d7034227d2c7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a392c2274696d655f6c617073655f766964656f5f737461747573223a312c2274696d655f6c617073655f766964656f5f75726c223a222f6e65772e6d7034227d2c7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a352c2274696d655f6c617073655f766964656f5f737461747573223a302c2274696d655f6c617073655f766964656f5f75726c223a22227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_13}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "part.gcode",
+                "begin_time": 1,
+                "time_lapse_video_status": 2,
+                "time_lapse_video_url": "/old.mp4"
+              },
+              {
+                "task_name": "part.gcode",
+                "begin_time": 9,
+                "time_lapse_video_status": 1,
+                "time_lapse_video_url": "/new.mp4"
+              },
+              {
+                "task_name": "part.gcode",
+                "begin_time": 5,
+                "time_lapse_video_status": 0,
+                "time_lapse_video_url": ""
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "325f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400117b226964223a3638353537372c226d6574686f64223a313035312c22706172616d73223a7b2275726c223a222f6e65772e6d7034227d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 17,
+        "payload": {
+          "id": "{ID_14}",
+          "method": 1051,
+          "params": {
+            "url": "/new.mp4"
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020011",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 17
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "305f0025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537372c226d6574686f64223a313035312c22726573756c74223a7b226572726f725f636f6465223a313031397d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_14}",
+          "method": 1051,
+          "result": {
+            "error_code": 1019
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 47,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400127b226964223a3638353537382c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 18,
+        "payload": {
+          "id": "{ID_15}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020012",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 18
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "308d010025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537382c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a31322c227375625f737461747573223a333032307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_15}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 12,
+              "sub_status": 3020
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400137b226964223a3638353537392c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 19,
+        "payload": {
+          "id": "{ID_16}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020013",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 19
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "308a030025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353537392c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a322c227375625f737461747573223a323430322c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b2266696c656e616d65223a226f746865722e67636f6465222c2270726f6772657373223a31302e302c2263757272656e745f6c61796572223a31302c22746f74616c5f6c61796572223a3130302c2272656d61696e696e675f74696d655f736563223a313230302c227374617465223a227072696e74696e67227d2c226578747275646572223a7b2274656d7065726174757265223a3232302e302c22746172676574223a3232307d2c226865617465725f626564223a7b2274656d7065726174757265223a36302e302c22746172676574223a36307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_16}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 2,
+              "sub_status": 2402,
+              "exception_status": []
+            },
+            "print_status": {
+              "filename": "other.gcode",
+              "progress": 10.0,
+              "current_layer": 10,
+              "total_layer": 100,
+              "remaining_time_sec": 1200,
+              "state": "printing"
+            },
+            "extruder": {
+              "temperature": 220.0,
+              "target": 220
+            },
+            "heater_bed": {
+              "temperature": 60.0,
+              "target": 60
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400147b226964223a3638353538302c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 20,
+        "payload": {
+          "id": "{ID_17}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020014",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 20
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538302c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_17}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400157b226964223a3638353538312c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 21,
+        "payload": {
+          "id": "{ID_18}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020015",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 21
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30da010025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538312c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a392c2274696d655f6c617073655f766964656f5f737461747573223a322c2274696d655f6c617073655f766964656f5f75726c223a222f6e65772e6d7034227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_18}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "part.gcode",
+                "begin_time": 9,
+                "time_lapse_video_status": 2,
+                "time_lapse_video_url": "/new.mp4"
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "http",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "474554202f646f776e6c6f61643f582d546f6b656e3d5345435245542d373733312666696c655f6e616d653d2f6e65772e6d703420485454502f312e310d0a486f73743a203132372e302e302e313a34323236390d0a557365722d4167656e743a20706879736963616c2d746f6f6c730d0a436f6e6e656374696f6e3a20636c6f73650d0a0d0a",
+      "decoded": {
+        "start_line": "GET /download?X-Token=SECRET-7731&file_name=/new.mp4 HTTP/1.1",
+        "headers": [
+          [
+            "Host",
+            "127.0.0.1:{HTTP_PORT}"
+          ],
+          [
+            "User-Agent",
+            "physical-tools"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "body_len": 0,
+        "body_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "varies": [
+        {
+          "offset": 79,
+          "len": 5,
+          "what": "HTTP_PORT"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "http",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "485454502f312e3120323030204f4b0d0a636f6e74656e742d747970653a20746578742f706c61696e3b20636861727365743d7574662d380d0a636f6e74656e742d6c656e6774683a2032360d0a0d0a766964656f202f6e65772e6d7034205345435245542d37373331",
+      "decoded": {
+        "start_line": "HTTP/1.1 200 OK",
+        "headers": [
+          [
+            "content-type",
+            "text/plain; charset=utf-8"
+          ],
+          [
+            "content-length",
+            "26"
+          ]
+        ],
+        "body_len": 26,
+        "body_md5": "7b5263151f9490d0777d539cd340aa1c",
+        "body_text": "video /new.mp4 SECRET-7731"
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "http",
+      "conn": 0,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 1304,
+      "channel": "http",
+      "conn": 0,
+      "dir": "s2c",
+      "closed": true
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400167b226964223a3638353538322c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 22,
+        "payload": {
+          "id": "{ID_19}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020016",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 22
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538322c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_19}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400177b226964223a3638353538332c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 23,
+        "payload": {
+          "id": "{ID_20}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020017",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 23
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30da010025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538332c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a392c2274696d655f6c617073655f766964656f5f737461747573223a332c2274696d655f6c617073655f766964656f5f75726c223a222f6e65772e6d7034227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_20}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "part.gcode",
+                "begin_time": 9,
+                "time_lapse_video_status": 3,
+                "time_lapse_video_url": "/new.mp4"
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400187b226964223a3638353538342c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 24,
+        "payload": {
+          "id": "{ID_21}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020018",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 24
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538342c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_21}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f7265717565737400197b226964223a3638353538352c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 25,
+        "payload": {
+          "id": "{ID_22}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "40020019",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 25
+      }
+    },
+    {
+      "t_ms": 1304,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30da010025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538352c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a392c2274696d655f6c617073655f766964656f5f737461747573223a372c2274696d655f6c617073655f766964656f5f75726c223a222f6e65772e6d7034227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_22}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "part.gcode",
+                "begin_time": 9,
+                "time_lapse_video_status": 7,
+                "time_lapse_video_url": "/new.mp4"
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374001a7b226964223a3638353538362c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 26,
+        "payload": {
+          "id": "{ID_23}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002001a",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 26
+      }
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538362c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_23}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374001b7b226964223a3638353538372c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 27,
+        "payload": {
+          "id": "{ID_24}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002001b",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 27
+      }
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "30da010025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538372c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a22706172742e67636f6465222c22626567696e5f74696d65223a392c2274696d655f6c617073655f766964656f5f737461747573223a302c2274696d655f6c617073655f766964656f5f75726c223a222f6e65772e6d7034227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_24}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "part.gcode",
+                "begin_time": 9,
+                "time_lapse_video_status": 0,
+                "time_lapse_video_url": "/new.mp4"
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374001c7b226964223a3638353538382c226d6574686f64223a313030322c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 28,
+        "payload": {
+          "id": "{ID_25}",
+          "method": 1002,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002001c",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 28
+      }
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "3089020025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538382c226d6574686f64223a313030322c22726573756c74223a7b226d616368696e655f737461747573223a7b22737461747573223a312c227375625f737461747573223a302c22657863657074696f6e5f737461747573223a5b5d7d2c227072696e745f737461747573223a7b7d2c226578747275646572223a7b2274656d7065726174757265223a32352e302c22746172676574223a307d2c226865617465725f626564223a7b2274656d7065726174757265223a32342e302c22746172676574223a307d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_25}",
+          "method": 1002,
+          "result": {
+            "machine_status": {
+              "status": 1,
+              "sub_status": 0,
+              "exception_status": []
+            },
+            "print_status": {},
+            "extruder": {
+              "temperature": 25.0,
+              "target": 0
+            },
+            "heater_bed": {
+              "temperature": 24.0,
+              "target": 0
+            },
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "hex": "324f0024656c65676f6f2f4630313241422f30636c696132336564302f6170695f72657175657374001d7b226964223a3638353538392c226d6574686f64223a313033362c22706172616d73223a7b7d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 1,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_request",
+        "packet_id": 29,
+        "payload": {
+          "id": "{ID_26}",
+          "method": 1036,
+          "params": {}
+        }
+      },
+      "varies": [
+        {
+          "offset": 18,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "4002001d",
+      "decoded": {
+        "type": "PUBACK",
+        "packet_id": 29
+      }
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "hex": "308d010025656c65676f6f2f4630313241422f30636c696132336564302f6170695f726573706f6e73657b226964223a3638353538392c226d6574686f64223a313033362c22726573756c74223a7b22686973746f72795f7461736b5f6c697374223a5b7b227461736b5f6e616d65223a22706172742e67636f6465227d5d2c226572726f725f636f6465223a307d7d",
+      "decoded": {
+        "type": "PUBLISH",
+        "qos": 0,
+        "retain": 0,
+        "dup": 0,
+        "topic": "elegoo/F012AB/{CLIENT_ID_1}/api_response",
+        "payload": {
+          "id": "{ID_26}",
+          "method": 1036,
+          "result": {
+            "history_task_list": [
+              {
+                "task_name": "part.gcode"
+              }
+            ],
+            "error_code": 0
+          }
+        }
+      },
+      "varies": [
+        {
+          "offset": 19,
+          "len": 10,
+          "what": "client_id"
+        },
+        {
+          "offset": 48,
+          "len": 6,
+          "what": "request number"
+        }
+      ]
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "c2s",
+      "closed": true
+    },
+    {
+      "t_ms": 1305,
+      "channel": "mqtt",
+      "conn": 0,
+      "dir": "s2c",
+      "closed": true
+    }
+  ]
+}

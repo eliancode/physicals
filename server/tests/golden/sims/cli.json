@@ -1,0 +1,823 @@
+[
+ {
+  "name": "help_sim",
+  "args": [
+   "sim",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Simulation engines: list, install, uninstall, verify and clean the store\n\nUsage: physical-server sim <COMMAND>\n\nCommands:\n  list       List the simulators with their status. Installed ones show their size on disk\n  info       Show everything the catalog says about one simulator, with its status, receipt and last install\n  install    Install simulators from conda-forge. Asks before each one unless `--yes` is set\n  uninstall  Remove installed simulators. Asks unless `--yes` is set\n  verify     Run the smoke check of an installed simulator again\n  run        Run a program of an installed simulator in a folder and follow its output until it ends. Ctrl-C cancels it. Options go before the program; everything after the program is passed to it, so `-parallel` works\n  runs       List recent runs, newest first\n  status     Show one run: its state, the files it changed, the last lines of its logs and where the logs are\n  cancel     Stop a running run. It gets SIGTERM, then SIGKILL after 10 s\n  gc         Empty the package cache and the repodata cache. Installed simulators are not affected\n  result     Read a result file as the simulation card would and say what it holds: steps, fields with their ranges, the surfaces and lines, bodies, particles, plots. Reads .vtu .vtp .vtk .pvd .series .frd, the JSON result format and .csv\n  help       Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help  Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_list",
+  "args": [
+   "sim",
+   "list",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "List the simulators with their status. Installed ones show their size on disk\n\nUsage: physical-server sim list [OPTIONS]\n\nOptions:\n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n      --domain <DOMAIN>  Only simulators whose domains include this one, for example `fea`\n      --installed        Only simulators with an environment on disk (installed, outdated or broken)\n      --json             Print JSON instead of the table\n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_info",
+  "args": [
+   "sim",
+   "info",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Show everything the catalog says about one simulator, with its status, receipt and last install\n\nUsage: physical-server sim info [OPTIONS] <ID>\n\nArguments:\n  <ID>  \n\nOptions:\n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n      --json             \n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_install",
+  "args": [
+   "sim",
+   "install",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Install simulators from conda-forge. Asks before each one unless `--yes` is set\n\nUsage: physical-server sim install [OPTIONS] <IDS>...\n\nArguments:\n  <IDS>...  \n\nOptions:\n      --force            Reinstall simulators that are already installed\n      --yes              Do not ask. Required when stdin is not a terminal\n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_uninstall",
+  "args": [
+   "sim",
+   "uninstall",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Remove installed simulators. Asks unless `--yes` is set\n\nUsage: physical-server sim uninstall [OPTIONS] <IDS>...\n\nArguments:\n  <IDS>...  \n\nOptions:\n      --yes              \n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_verify",
+  "args": [
+   "sim",
+   "verify",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Run the smoke check of an installed simulator again\n\nUsage: physical-server sim verify [OPTIONS] <ID>\n\nArguments:\n  <ID>  \n\nOptions:\n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_run",
+  "args": [
+   "sim",
+   "run",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Run a program of an installed simulator in a folder and follow its output until it ends. Ctrl-C cancels it. Options go before the program; everything after the program is passed to it, so `-parallel` works\n\nUsage: physical-server sim run [OPTIONS] --question <QUESTION> --decision <DECISION> --assumptions <ASSUMPTIONS> <ID> <PROGRAM> [ARGS]...\n\nArguments:\n  <ID>       Simulator id, for example `calculix`\n  <PROGRAM>  A program of the simulator, for example `ccx`\n  [ARGS]...  Arguments for the program\n\nOptions:\n      --cwd <CWD>                  Working folder. Defaults to the current folder\n      --timeout <TIMEOUT>          Time limit in seconds (at most 86400). The run is stopped when it is reached [default: 600]\n      --question <QUESTION>        What the run should find out (at most 200 characters). Every run says why it exists\n      --decision <DECISION>        What changes depending on the answer (at most 200 characters)\n      --assumptions <ASSUMPTIONS>  Load, fixation and material values the model uses (at most 400 characters)\n      --detach                     Start the run and return at once. `sim status <run_id>` shows its result later\n      --config <CONFIG>            Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n  -h, --help                       Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_runs",
+  "args": [
+   "sim",
+   "runs",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "List recent runs, newest first\n\nUsage: physical-server sim runs [OPTIONS]\n\nOptions:\n      --all              Every run, not just the most recent 20\n      --json             \n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_status",
+  "args": [
+   "sim",
+   "status",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Show one run: its state, the files it changed, the last lines of its logs and where the logs are\n\nUsage: physical-server sim status [OPTIONS] <RUN_ID>\n\nArguments:\n  <RUN_ID>  \n\nOptions:\n      --json             \n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_cancel",
+  "args": [
+   "sim",
+   "cancel",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Stop a running run. It gets SIGTERM, then SIGKILL after 10 s\n\nUsage: physical-server sim cancel [OPTIONS] <RUN_ID>\n\nArguments:\n  <RUN_ID>  \n\nOptions:\n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_gc",
+  "args": [
+   "sim",
+   "gc",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Empty the package cache and the repodata cache. Installed simulators are not affected\n\nUsage: physical-server sim gc [OPTIONS]\n\nOptions:\n      --config <CONFIG>  Config file. Defaults to $PHYSICAL_CONFIG, then ~/.config/physical-tools/server.toml\n  -h, --help             Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "help_result",
+  "args": [
+   "sim",
+   "result",
+   "--help"
+  ],
+  "exit": 0,
+  "stdout": "Read a result file as the simulation card would and say what it holds: steps, fields with their ranges, the surfaces and lines, bodies, particles, plots. Reads .vtu .vtp .vtk .pvd .series .frd, the JSON result format and .csv\n\nUsage: physical-server sim result [OPTIONS] <PATH>\n\nArguments:\n  <PATH>  \n\nOptions:\n      --field <FIELD>  A field to read, as `array` or `array:component` (component: magnitude, von_mises, max_principal, min_principal or an index). Repeat for more. Omitted: chosen from the file\n      --json           \n  -h, --help           Print help\n",
+  "stderr": ""
+ },
+ {
+  "name": "list",
+  "args": [
+   "sim",
+   "list"
+  ],
+  "exit": 0,
+  "stdout": "ID          NAME            VERSION  DOMAINS          STATUS         SIZE      GPU\ncalculix    CalculiX        2.24     fea,thermal      not_installed  ~100 MB   none\nchrono      Project Chrono  10.0.0   motion,softbody  not_installed  ~1420 MB  none\ncode-aster  Code_Aster      18.1.17  fea              not_installed  ~850 MB   none\nelmer       Elmer FEM       26.2.1   fea,thermal      not_installed  ~900 MB   none\nfenicsx     FEniCSx         0.11.0   fea,thermal      not_installed  ~2050 MB  none\ngenesis     Genesis         1.5.1    motion,softbody  not_installed  ~6000 MB  optional\ngmsh        Gmsh            4.15.2   meshing          not_installed  ~3450 MB  none\nmeshio      meshio          5.3.5    meshing,results  not_installed  ~350 MB   none\nmujoco      MuJoCo          3.17.0   motion           not_installed  ~360 MB   none\nopenfoam    OpenFOAM        2412     cfd              not_installed  ~1000 MB  none\npybullet    PyBullet        3.25     motion           not_installed  ~570 MB   none\npyvista     PyVista         0.49.3   meshing,results  not_installed  ~2600 MB  none\nscikit-fem  scikit-fem      12.0.2   fea,thermal      not_installed  ~3900 MB  none\nsfepy       SfePy           2026.3   fea,thermal      not_installed  ~3600 MB  none\nsu2         SU2             8.5.0    cfd              not_installed  ~550 MB   none\ntaichi      Taichi          1.7.4    motion,softbody  not_installed  ~300 MB   optional\nwarp        NVIDIA Warp     1.20.0   motion,softbody  not_installed  ~730 MB   optional\nstore: 0.0 MB on disk (envs + cache, shared files counted once)\n",
+  "stderr": ""
+ },
+ {
+  "name": "list_json",
+  "args": [
+   "sim",
+   "list",
+   "--json"
+  ],
+  "exit": 0,
+  "stdout": "[\n  {\n    \"id\": \"calculix\",\n    \"name\": \"CalculiX\",\n    \"version\": \"2.24\",\n    \"summary\": \"Structural and thermal finite element solver (Abaqus-style .inp input).\",\n    \"domains\": [\n      \"fea\",\n      \"thermal\"\n    ],\n    \"homepage\": \"http://www.calculix.de\",\n    \"license\": \"GPL-2.0\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 100,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"calculix ==2.24\"\n    ],\n    \"programs\": [\n      \"ccx\"\n    ],\n    \"system_programs\": [\n      \"ccx\"\n    ],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"frd\"\n      ],\n      \"how\": \"Give show_simulation the job.frd that ccx writes next to job.inp.\"\n    },\n    \"check\": {\n      \"program\": \"ccx\",\n      \"args\": [\n        \"-v\"\n      ],\n      \"expect\": \"2.24\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: an Abaqus-style deck named job.inp (keywords *NODE, *ELEMENT, *MATERIAL, *STEP ... *END STEP).\\nRun: run_simulation with program \\\"ccx\\\", args [\\\"-i\\\", \\\"job\\\"], cwd = the folder holding job.inp.\\nThe -i value is the name WITHOUT .inp. \\\"ccx job.inp\\\" does not work.\\nWrites in the same folder: job.dat (text results), job.frd (results for viewers), job.sta (step\\nprogress), job.cvg (convergence history). Stdout is the log.\\nPitfall: the exit code is not enough. Look for \\\"*ERROR\\\" lines in stdout and in job.sta.\\nPitfall: a non-converging step prints \\\"*WARNING\\\" and \\\"increment ... cutback\\\"; check job.cvg.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"chrono\",\n    \"name\": \"Project Chrono\",\n    \"version\": \"10.0.0\",\n    \"summary\": \"Project Chrono multibody dynamics and soft bodies, driven from Python (pychrono).\",\n    \"domains\": [\n      \"motion\",\n      \"softbody\"\n    ],\n    \"homepage\": \"https://projectchrono.org\",\n    \"license\": \"BSD-3-Clause\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 1420,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"pychrono ==10.0.0\",\n      \"python 3.12.*\"\n    ],\n    \"programs\": [\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"json\"\n      ],\n      \"how\": \"The script writes result.json in the card format: {\\\"format\\\":\\\"physical-sim-result\\\",\\\"version\\\":1,\\\"times\\\":[...],\\\"bodies\\\":[{\\\"name\\\":..,\\\"shape\\\":{\\\"type\\\":\\\"box\\\",\\\"size\\\":[..]},\\\"poses\\\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import glob, json, os, sys; import pychrono as chrono; chrono.ChSystemNSC().DoStepDynamics(0.001); meta = glob.glob(os.path.join(sys.prefix, 'conda-meta', 'pychrono-*.json'))[0]; print('pychrono', json.load(open(meta))['version'], 'step ok')\"\n      ],\n      \"expect\": \"pychrono 10.0.0 step ok\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a Python script that imports pychrono as chrono, builds a system and adds bodies and constraints.\\nRun: run_simulation with program \\\"python\\\", args [\\\"simulate.py\\\"], cwd = the folder with the script.\\nLoop: system = chrono.ChSystemNSC() (rigid contacts) or ChSystemSMC (penalty contacts), then\\nsystem.SetGravitationalAcceleration(chrono.ChVector3d(0, 0, -9.81)) and system.DoStepDynamics(dt) once per step.\\nRead body.GetPos() (a ChVector3d with x, y, z) and body.GetRot() (a ChQuaterniond with e0 e1 e2 e3) after each step.\\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\\nPitfall: the quaternion attributes are e0 e1 e2 e3 = w x y z, the same order as the result format.\\nPitfall: the class names are ChVector3d and ChQuaterniond (lowercase d). ChQuaternionD does not exist.\\nPitfall: units are SI. Keep dt small for stiff contacts and check that positions stay finite in the output.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"code-aster\",\n    \"name\": \"Code_Aster\",\n    \"version\": \"18.1.17\",\n    \"summary\": \"Code_Aster structural finite element solver (EDF), driven by a Python-like command file.\",\n    \"domains\": [\n      \"fea\"\n    ],\n    \"homepage\": \"https://www.code-aster.org\",\n    \"license\": \"GPL-3.0-or-later\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 850,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"code-aster ==18.1.17\"\n    ],\n    \"programs\": [\n      \"run_aster\"\n    ],\n    \"system_programs\": [\n      \"run_aster\"\n    ],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"vtk\"\n      ],\n      \"how\": \"Write results with IMPR_RESU(FORMAT=\\\"MED\\\"), convert the .med to .vtu with the meshio simulator, and give show_simulation the .vtu.\"\n    },\n    \"check\": {\n      \"program\": \"run_aster\",\n      \"args\": [\n        \"--version\"\n      ],\n      \"expect\": \"18\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a command file case.comm (DEFI_GEOM, AFFE_MODELE, AFFE_MATERIAL, CALC_MECA_NON_LINE ...) and a\\nmesh (.med, or convert one from gmsh with meshio), tied together by a case.export file that lists them.\\nRun: run_simulation with program \\\"run_aster\\\", args [\\\"case.export\\\"], cwd = the folder with case.export.\\nPaths inside case.export are relative to that folder.\\nThe export file must declare the outputs, or none are written: \\\"F mess case.mess R 6\\\" and \\\"F resu case.resu.med R 80\\\".\\nWrites: case.mess (the message log), case.resu.med (results, read with meshio or SALOME).\\nPitfall: the exit code is not enough. Search case.mess for \\\"<F>\\\" lines; those are fatal errors.\\nPitfall: a run of a command file without a .export file has no mesh and fails at the first command.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"elmer\",\n    \"name\": \"Elmer FEM\",\n    \"version\": \"26.2.1\",\n    \"summary\": \"Elmer finite element solver for structural, thermal and coupled problems, from source (ElmerSolver, ElmerGrid).\",\n    \"domains\": [\n      \"fea\",\n      \"thermal\"\n    ],\n    \"homepage\": \"https://www.elmerfem.org\",\n    \"license\": \"GPL-2.0-or-later\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 900,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"cmake\",\n      \"make\",\n      \"c-compiler\",\n      \"cxx-compiler\",\n      \"fortran-compiler\",\n      \"openblas\"\n    ],\n    \"programs\": [\n      \"ElmerSolver\",\n      \"ElmerGrid\"\n    ],\n    \"system_programs\": [\n      \"ElmerSolver\"\n    ],\n    \"pypi\": [],\n    \"source\": {\n      \"url\": \"https://github.com/ElmerCSC/elmerfem/releases/download/release-26.2.1/elmerfem-release-26.2.1.tar.gz\",\n      \"sha256\": \"729809851d07b0ee8d7aff636bc21745d65b35c94d90027f39958fb759ec1d31\",\n      \"build\": [\n        [\n          \"cmake\",\n          \"-S\",\n          \"{src}\",\n          \"-B\",\n          \"{build}\",\n          \"-DCMAKE_INSTALL_PREFIX={prefix}\",\n          \"-DCMAKE_PREFIX_PATH={prefix}\",\n          \"-DCMAKE_C_COMPILER={prefix}/bin/gcc\",\n          \"-DCMAKE_CXX_COMPILER={prefix}/bin/g++\",\n          \"-DCMAKE_Fortran_COMPILER={prefix}/bin/gfortran\",\n          \"-DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,{prefix}/lib\",\n          \"-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,{prefix}/lib\",\n          \"-DCMAKE_BUILD_TYPE=Release\",\n          \"-DBLA_VENDOR=OpenBLAS\",\n          \"-DWITH_MPI=OFF\",\n          \"-DWITH_OpenMP=ON\",\n          \"-DWITH_ELMERGUI=OFF\",\n          \"-DWITH_ElmerIce=OFF\"\n        ],\n        [\n          \"cmake\",\n          \"--build\",\n          \"{build}\",\n          \"-j\",\n          \"{jobs}\"\n        ],\n        [\n          \"cmake\",\n          \"--install\",\n          \"{build}\"\n        ]\n      ],\n      \"approx_build_minutes\": 25\n    },\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"pvd\"\n      ],\n      \"how\": \"Add a ResultOutputSolver section with Output Format = vtu. ElmerSolver writes case_t*.vtu files and a .pvd index for time steps. Give show_simulation the .pvd, or one .vtu for a steady run.\"\n    },\n    \"check\": {\n      \"program\": \"ElmerSolver\",\n      \"args\": [\n        \"-v\"\n      ],\n      \"expect\": \"Version:\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a solver input file (.sif) with Header, Simulation, Constants, Body, Material, Equation, Solver and Boundary\\nCondition sections. The mesh is a directory of Elmer files (mesh.header, mesh.nodes, mesh.elements, mesh.boundary).\\nMesh: program \\\"ElmerGrid\\\", args [\\\"14\\\", \\\"2\\\", \\\"part.msh\\\"] converts a Gmsh .msh to the Elmer mesh format (14 = Gmsh in, 2 = Elmer out).\\nElmerGrid writes the mesh files into a folder named after the input (look with ls before you write the .sif).\\nRun: run_simulation with program \\\"ElmerSolver\\\", args [\\\"case.sif\\\"], cwd = the folder with the .sif and the mesh.\\nWrites: results files named in the .sif (Output Format = vtu gives .vtu and .pvd), plus the log on stdout.\\nPitfall: the exit code can be 0 after a warning. Search stdout for \\\"Fatal\\\" and \\\"Error\\\" lines.\\nPitfall: ElmerSolver reads ELMERSOLVER_STARTINFO when no file is given. Always pass the .sif explicitly.\\nPitfall: the .sif names the mesh folder in Header / Mesh DB. Use a path relative to the cwd.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"fenicsx\",\n    \"name\": \"FEniCSx\",\n    \"version\": \"0.11.0\",\n    \"summary\": \"FEniCSx (dolfinx) finite element library for PDEs, driven from Python; MPI for parallel runs.\",\n    \"domains\": [\n      \"fea\",\n      \"thermal\"\n    ],\n    \"homepage\": \"https://fenicsproject.org\",\n    \"license\": \"LGPL-3.0-or-later\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 2050,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"fenics-dolfinx ==0.11.0\",\n      \"python 3.12.*\",\n      \"numpy\",\n      \"meshio\",\n      \"python-gmsh\",\n      \"mpich\"\n    ],\n    \"programs\": [\n      \"python\",\n      \"mpirun\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"pvd\"\n      ],\n      \"how\": \"Write with dolfinx.io.VTKFile(comm, \\\"out/result.pvd\\\", \\\"w\\\").write_function(u, t); give show_simulation the .pvd (or one .vtu).\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import dolfinx; print(dolfinx.__version__)\"\n      ],\n      \"expect\": \"0.11\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a Python script that uses dolfinx (mesh, fem, io, plus ufl for the weak form).\\nRun: run_simulation with program \\\"python\\\", args [\\\"solve.py\\\"], cwd = the folder with the script.\\nParallel: program \\\"mpirun\\\", args [\\\"-n\\\", \\\"4\\\", \\\"python\\\", \\\"solve.py\\\"]. The mesh is partitioned by dolfinx.\\nMeshes come from dolfinx.mesh.create_* or from a gmsh .msh file (the gmsh entry writes one).\\nWrites what the script writes; the usual choice is XDMF (.xdmf with .h5) for ParaView.\\nPitfall: \\\"python\\\" is this environment's Python. Plain system python has no dolfinx.\\nPitfall: write output from rank 0 only in scripts that print or plot, or the logs interleave.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"genesis\",\n    \"name\": \"Genesis\",\n    \"version\": \"1.5.1\",\n    \"summary\": \"Genesis physics simulator with rigid and soft bodies, on CPU or GPU, driven from Python (genesis module).\",\n    \"domains\": [\n      \"motion\",\n      \"softbody\"\n    ],\n    \"homepage\": \"https://genesis-embodied-ai.github.io\",\n    \"license\": \"Apache-2.0\",\n    \"gpu\": \"optional\",\n    \"approx_size_mb\": 6000,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"genesis-world ==1.5.1\",\n      \"python 3.12.*\"\n    ],\n    \"programs\": [\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"json\"\n      ],\n      \"how\": \"The script writes result.json in the card format: {\\\"format\\\":\\\"physical-sim-result\\\",\\\"version\\\":1,\\\"times\\\":[...],\\\"bodies\\\":[{\\\"name\\\":..,\\\"shape\\\":{\\\"type\\\":\\\"box\\\",\\\"size\\\":[..]},\\\"poses\\\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import glob, json, os, sys; import genesis as gs; meta = glob.glob(os.path.join(sys.prefix, 'conda-meta', 'genesis-world-*.json'))[0]; print('genesis-world', json.load(open(meta))['version'], 'import ok')\"\n      ],\n      \"expect\": \"genesis-world 1.5.1 import ok\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a Python script that calls gs.init, creates gs.Scene(), adds entities with scene.add_entity(gs.morphs.Box(...))\\nand calls scene.build() once.\\nRun: run_simulation with program \\\"python\\\", args [\\\"simulate.py\\\"], cwd = the folder with the script.\\nStart: gs.init(backend=gs.cpu) for a CPU run, or gs.gpu on a machine with a GPU.\\nLoop: scene.step() once per time step. Read entity.get_pos() and entity.get_quat() after each step.\\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\\nPitfall: nothing steps before scene.build(). Add every entity before the build call.\\nPitfall: quaternions are w x y z, the same order as the result format.\\nPitfall: the first run compiles kernels and is slow. Later runs reuse the cache.\\nPitfall: the environment is large (PyTorch). Expect several GB on disk.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"gmsh\",\n    \"name\": \"Gmsh\",\n    \"version\": \"4.15.2\",\n    \"summary\": \"Mesh generator: geometry from .geo files or Python, writes .msh meshes for solvers.\",\n    \"domains\": [\n      \"meshing\"\n    ],\n    \"homepage\": \"https://gmsh.info\",\n    \"license\": \"GPL-2.0-or-later\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 3450,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"gmsh ==4.15.2\",\n      \"python-gmsh ==4.15.2\",\n      \"python 3.12.*\"\n    ],\n    \"programs\": [\n      \"gmsh\",\n      \"python\"\n    ],\n    \"system_programs\": [\n      \"gmsh\"\n    ],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtk\",\n        \"vtu\"\n      ],\n      \"how\": \"Export the mesh with gmsh -3 part.geo -format vtk -o part.vtk to view it; solvers take .msh or .inp.\"\n    },\n    \"check\": {\n      \"program\": \"gmsh\",\n      \"args\": [\n        \"--version\"\n      ],\n      \"expect\": \"4.15\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a geometry file part.geo (Gmsh script language) or a Python script that uses the gmsh module.\\nRun: run_simulation with program \\\"gmsh\\\", args [\\\"part.geo\\\", \\\"-3\\\", \\\"-o\\\", \\\"part.msh\\\"], cwd = the folder.\\nUse \\\"-3\\\" for a 3D mesh and \\\"-2\\\" for a 2D one; without either, Gmsh only builds the geometry.\\nWrites: the .msh file given to -o. Solvers read it: fenicsx and sfepy through meshio or gmshio.\\nPitfall: \\\"-o\\\" must come with the output name; otherwise the mesh is not saved.\\nPitfall: for meshes that some readers need as msh2, add args [\\\"-format\\\", \\\"msh2\\\"] before -o.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"meshio\",\n    \"name\": \"meshio\",\n    \"version\": \"5.3.5\",\n    \"summary\": \"meshio converts mesh files between formats (gmsh, vtk, vtu, xdmf, med, abaqus, su2 and more).\",\n    \"domains\": [\n      \"meshing\",\n      \"results\"\n    ],\n    \"homepage\": \"https://github.com/nschloe/meshio\",\n    \"license\": \"MIT\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 350,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"meshio ==5.3.5\",\n      \"python 3.12.*\",\n      \"h5py\",\n      \"netcdf4\"\n    ],\n    \"programs\": [\n      \"meshio\",\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"vtk\"\n      ],\n      \"how\": \"Convert the mesh with meshio convert in.msh out.vtu (no solver needed). Give show_simulation the .vtu (or .vtk) file.\"\n    },\n    \"check\": {\n      \"program\": \"meshio\",\n      \"args\": [\n        \"--version\"\n      ],\n      \"expect\": \"5.3.5\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a mesh file in a format meshio reads (.msh from Gmsh, .vtk, .vtu, .xdmf, .med, .inp, .su2, .stl ...).\\nConvert: run_simulation with program \\\"meshio\\\", args [\\\"convert\\\", \\\"part.msh\\\", \\\"part.vtu\\\"], cwd = the folder.\\nThe formats come from the file extensions. Use --input-format (-i) or --output-format (-o) with the name when they are not enough.\\nInspect: program \\\"meshio\\\", args [\\\"info\\\", \\\"part.msh\\\"] prints the cells and point data without writing.\\nPython: program \\\"python\\\" with a script that calls meshio.read and meshio.write.\\nWrites: the output file named on the command line. Nothing else.\\nPitfall: .med and .xdmf (with .h5) need h5py, which is in this environment. Both were tested.\\nPitfall: a broken mesh fails with \\\"Couldn't read file ... as either of ...\\\". Check the file with info before you blame the format.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"mujoco\",\n    \"name\": \"MuJoCo\",\n    \"version\": \"3.17.0\",\n    \"summary\": \"MuJoCo physics engine: rigid bodies, joints, contacts and actuators, driven from Python.\",\n    \"domains\": [\n      \"motion\"\n    ],\n    \"homepage\": \"https://github.com/deepmind/mujoco\",\n    \"license\": \"Apache-2.0\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 360,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"mujoco ==3.17.0\",\n      \"python 3.12.*\"\n    ],\n    \"programs\": [\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"json\"\n      ],\n      \"how\": \"The script writes result.json in the card format: {\\\"format\\\":\\\"physical-sim-result\\\",\\\"version\\\":1,\\\"times\\\":[...],\\\"bodies\\\":[{\\\"name\\\":..,\\\"shape\\\":{\\\"type\\\":\\\"box\\\",\\\"size\\\":[..]},\\\"poses\\\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import mujoco; print(mujoco.__version__)\"\n      ],\n      \"expect\": \"3.17\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a Python script that builds the model from MJCF XML (mujoco.MjModel.from_xml_string or from_xml_path).\\nRun: run_simulation with program \\\"python\\\", args [\\\"simulate.py\\\"], cwd = the folder with the script.\\nLoop: data = mujoco.MjData(model); then mujoco.mj_step(model, data) once per time step. Read data.xpos\\n(body positions) and data.xquat (body quaternions, w x y z) after each step. Body 0 is the world; your bodies start at 1.\\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\\nPitfall: importing mujoco without a display works for physics. Rendering (mujoco.Renderer) needs\\nMUJOCO_GL=egl (or osmesa) set before the import, or it fails with a GL error.\\nPitfall: units are SI (metres, kilograms, seconds). Set timestep in the MJCF option tag, not in code.\\nPitfall: quaternions are w x y z, the same order as the result format. PyBullet and SciPy use x y z w.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"openfoam\",\n    \"name\": \"OpenFOAM\",\n    \"version\": \"2412\",\n    \"summary\": \"OpenFOAM v2412 CFD toolbox: run its meshing, solver and utility applications from the environment.\",\n    \"domains\": [\n      \"cfd\"\n    ],\n    \"homepage\": \"https://www.openfoam.com\",\n    \"license\": \"GPL-3.0-or-later\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 1000,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"openfoam ==2412\"\n    ],\n    \"programs\": [\n      \"*\"\n    ],\n    \"system_programs\": [\n      \"simpleFoam\"\n    ],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"vtk\",\n        \"series\"\n      ],\n      \"how\": \"After solving, run program \\\"foamToVTK\\\" (add \\\"-latestTime\\\" for the last step); give show_simulation the internal-mesh file under VTK/ (or the .vtm.series).\"\n    },\n    \"check\": {\n      \"program\": \"simpleFoam\",\n      \"args\": [\n        \"-help\"\n      ],\n      \"expect\": \"Usage\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a case folder with 0/ (initial fields), constant/ (mesh and properties), system/ (controlDict,\\nfvSchemes, fvSolution, and blockMeshDict for a block mesh).\\nEach application is its own run with cwd = the case folder, for example:\\n  1. run_simulation program \\\"blockMesh\\\" (no args) to build the mesh from system/blockMeshDict\\n  2. run_simulation program \\\"simpleFoam\\\" (no args) to solve\\nWrites: time directories (1000/, 2000/ ...) with the fields, plus logs if you redirect stdout.\\nPitfall: the cwd must be the case root. Otherwise \\\"cannot find file system/controlDict\\\".\\nPitfall: the exit code can be 0 after a FOAM FATAL ERROR. Search stdout for \\\"FOAM FATAL\\\".\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"pybullet\",\n    \"name\": \"PyBullet\",\n    \"version\": \"3.25\",\n    \"summary\": \"Bullet physics for rigid bodies, joints and contacts, driven from Python (pybullet).\",\n    \"domains\": [\n      \"motion\"\n    ],\n    \"homepage\": \"http://bulletphysics.org\",\n    \"license\": \"Zlib\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 570,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"pybullet ==3.25\",\n      \"python 3.12.*\"\n    ],\n    \"programs\": [\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"json\"\n      ],\n      \"how\": \"The script writes result.json in the card format: {\\\"format\\\":\\\"physical-sim-result\\\",\\\"version\\\":1,\\\"times\\\":[...],\\\"bodies\\\":[{\\\"name\\\":..,\\\"shape\\\":{\\\"type\\\":\\\"box\\\",\\\"size\\\":[..]},\\\"poses\\\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import glob, json, os, sys; import pybullet as p; c = p.connect(p.DIRECT); p.stepSimulation(); p.disconnect(c); meta = glob.glob(os.path.join(sys.prefix, 'conda-meta', 'pybullet-*.json'))[0]; print('pybullet', json.load(open(meta))['version'], 'step ok')\"\n      ],\n      \"expect\": \"pybullet 3.25 step ok\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a Python script that connects to Bullet, loads or creates bodies and steps the world.\\nRun: run_simulation with program \\\"python\\\", args [\\\"simulate.py\\\"], cwd = the folder with the script.\\nStart: p.connect(p.DIRECT) for a headless run. p.GUI opens a window and fails without a display.\\nLoop: p.setGravity(0, 0, -9.81), then p.stepSimulation() once per step. Read p.getBasePositionAndOrientation(id).\\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\\nPitfall: quaternions come back as x y z w. Convert to w x y z before writing result.json.\\nPitfall: p.getAPIVersion() returns a number such as 202010061, not the package version. Use conda-meta for the version.\\nPitfall: built-in URDF and mesh files are under pybullet_data.getDataPath(); other paths must be absolute.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"pyvista\",\n    \"name\": \"PyVista\",\n    \"version\": \"0.49.3\",\n    \"summary\": \"PyVista: Python interface to VTK for reading, plotting and screenshots of meshes and results.\",\n    \"domains\": [\n      \"meshing\",\n      \"results\"\n    ],\n    \"homepage\": \"https://docs.pyvista.org\",\n    \"license\": \"MIT\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 2600,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"pyvista ==0.49.3\",\n      \"python 3.12.*\"\n    ],\n    \"programs\": [\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"vtp\",\n        \"vtk\",\n        \"pvd\"\n      ],\n      \"how\": \"PyVista does not write the card data. Give show_simulation the VTK result file the solver wrote (.vtu, .pvd or .vtk), not a PNG screenshot.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import pyvista; print(pyvista.__version__)\"\n      ],\n      \"expect\": \"0.49\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: VTK files (.vtu, .vtp, .vtk, .pvd) from a solver, or a mesh that meshio converted.\\nRun: run_simulation with program \\\"python\\\", args [\\\"inspect.py\\\"], cwd = the folder with the script.\\nHeadless: plotter = pv.Plotter(off_screen=True), then plotter.add_mesh(...) and plotter.show(screenshot=\\\"out.png\\\").\\nNever call plot() or show() without off_screen=True: that opens a window and fails without a display.\\nRead: mesh = pv.read(\\\"result.vtu\\\"); print(mesh.bounds, mesh.array_names).\\nWrites: only what the script writes (PNG screenshots, or new VTK files).\\nPitfall: with no display, VTK prints \\\"bad X server connection\\\" on stderr. The screenshot is still written, so check the file.\\nPitfall: list the point and cell arrays (mesh.array_names) before you read one; a wrong name raises a KeyError.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"scikit-fem\",\n    \"name\": \"scikit-fem\",\n    \"version\": \"12.0.2\",\n    \"summary\": \"Light finite element library for Python: assemble and solve PDEs with NumPy and SciPy.\",\n    \"domains\": [\n      \"fea\",\n      \"thermal\"\n    ],\n    \"homepage\": \"https://scikit-fem.readthedocs.io\",\n    \"license\": \"BSD-3-Clause\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 3900,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"scikit-fem ==12.0.2\",\n      \"python 3.12.*\",\n      \"numpy\",\n      \"meshio\",\n      \"python-gmsh\"\n    ],\n    \"programs\": [\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"vtk\"\n      ],\n      \"how\": \"Save with mesh.save(\\\"result.vtu\\\", point_data={...}) (uses meshio); give show_simulation the .vtu.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import skfem; print(skfem.__version__)\"\n      ],\n      \"expect\": \"12.0\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a Python script that imports skfem (MeshTri, ElementTriP2, Basis, BilinearForm, solve).\\nRun: run_simulation with program \\\"python\\\", args [\\\"solve.py\\\"], cwd = the folder with the script.\\nMeshes: MeshTri/MeshTet constructors, or a gmsh .msh read with skfem.MeshTri.load or meshio.\\nResults: write with meshio (.vtk or .xdmf) so ParaView or PyVista can open them.\\nPitfall: \\\"python\\\" is this environment's Python; the system python has no skfem.\\nPitfall: large meshes with direct solvers can use a lot of RAM. Start with a coarse mesh.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"sfepy\",\n    \"name\": \"SfePy\",\n    \"version\": \"2026.3\",\n    \"summary\": \"Finite element analysis of PDEs in Python, with problem description files run by sfepy-run.\",\n    \"domains\": [\n      \"fea\",\n      \"thermal\"\n    ],\n    \"homepage\": \"https://sfepy.org\",\n    \"license\": \"BSD-3-Clause\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 3600,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"sfepy ==2026.3\",\n      \"python 3.12.*\",\n      \"numpy\",\n      \"meshio\",\n      \"python-gmsh\"\n    ],\n    \"programs\": [\n      \"python\",\n      \"sfepy-run\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtk\",\n        \"vtu\"\n      ],\n      \"how\": \"SfePy writes <name>.vtk (or .h5 with output_format); give show_simulation the .vtk of the step to show.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import sfepy; print(sfepy.__version__)\"\n      ],\n      \"expect\": \"2026.3\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a problem description file (.py with the problem's regions, fields, variables, equations, solvers),\\nor a Python script that builds the problem directly.\\nRun: run_simulation with program \\\"sfepy-run\\\", args [\\\"problem.py\\\"], cwd = the folder with the file.\\nFor a script: program \\\"python\\\", args [\\\"solve.py\\\"].\\nMeshes: .mesh or .vtk files, or gmsh .msh read through meshio.\\nWrites: results as .vtk files next to the problem file (set output_dir in the options to move them).\\nPitfall: \\\"python\\\" is this environment's Python; the system python has no sfepy.\\nPitfall: region and field names are case sensitive; a typo fails at setup, not at solve time.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"su2\",\n    \"name\": \"SU2\",\n    \"version\": \"8.5.0\",\n    \"summary\": \"SU2 multiphysics suite for CFD and adjoint design, driven by a configuration file.\",\n    \"domains\": [\n      \"cfd\"\n    ],\n    \"homepage\": \"https://su2code.github.io\",\n    \"license\": \"LGPL-2.1-or-later\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 550,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"su2 ==8.5.0\"\n    ],\n    \"programs\": [\n      \"SU2_CFD\",\n      \"SU2_DEF\",\n      \"SU2_SOL\"\n    ],\n    \"system_programs\": [\n      \"SU2_CFD\"\n    ],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"vtk\"\n      ],\n      \"how\": \"Set OUTPUT_FILES= (RESTART, PARAVIEW) in the .cfg; SU2 writes flow.vtu. Give show_simulation flow.vtu.\"\n    },\n    \"check\": {\n      \"program\": \"SU2_CFD\",\n      \"args\": [\n        \"--help\"\n      ],\n      \"expect\": \"SU2\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a configuration file (.cfg) with SOLVER, MESH_FILENAME, MARKER_* boundaries and the flow settings.\\nThe mesh must be in SU2 format (.su2), 2D meshes with NDIME= 2. Gmsh writes .msh; meshio (in the scikit-fem,\\nsfepy and fenicsx environments, not this one) writes .su2 from 2D cells.\\nRun: run_simulation with program \\\"SU2_CFD\\\", args [\\\"config.cfg\\\"], cwd = the folder with the file.\\nSU2_DEF deforms meshes and SU2_SOL writes solution files; they take the same config.\\nWrites: history.csv (convergence per iteration), restart.dat (restart), and the surface and volume\\noutput files named in the config (.vtu or .csv for ParaView).\\nPitfall: the exit code is 0 even when the residuals did not converge. Check history.csv.\\nPitfall: MARKER_* names must match the boundary names in the mesh file exactly.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"taichi\",\n    \"name\": \"Taichi\",\n    \"version\": \"1.7.4\",\n    \"summary\": \"Taichi parallel programming language for physics kernels in Python, on CPU or GPU.\",\n    \"domains\": [\n      \"motion\",\n      \"softbody\"\n    ],\n    \"homepage\": \"https://www.taichi-lang.org\",\n    \"license\": \"Apache-2.0\",\n    \"gpu\": \"optional\",\n    \"approx_size_mb\": 300,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"python 3.12.*\",\n      \"numpy\",\n      \"colorama\",\n      \"dill\",\n      \"rich\"\n    ],\n    \"programs\": [\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [\n      \"taichi ==1.7.4\"\n    ],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"json\"\n      ],\n      \"how\": \"The script writes result.json in the card format: {\\\"format\\\":\\\"physical-sim-result\\\",\\\"version\\\":1,\\\"times\\\":[...],\\\"bodies\\\":[{\\\"name\\\":..,\\\"shape\\\":{\\\"type\\\":\\\"box\\\",\\\"size\\\":[..]},\\\"poses\\\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import taichi as ti; print('taichi', '.'.join(map(str, ti.__version__)))\"\n      ],\n      \"expect\": \"taichi 1.7.4\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a Python script that calls ti.init(arch=ti.cpu) and defines @ti.kernel functions over ti.field data.\\nRun: run_simulation with program \\\"python\\\", args [\\\"simulate.py\\\"], cwd = the folder with the script.\\nDevice: arch=ti.cpu always works. ti.gpu picks a GPU if there is one and falls back to the CPU otherwise.\\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\\nPitfall: the first kernel call compiles and takes seconds. Later calls are fast.\\nPitfall: read fields with .to_numpy() before writing JSON. Field values are not plain Python numbers.\\nPitfall: ti.init prints a banner. Parse result.json, not stdout, for the numbers.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"warp\",\n    \"name\": \"NVIDIA Warp\",\n    \"version\": \"1.20.0\",\n    \"summary\": \"NVIDIA Warp: Python kernels for simulation on CPU or GPU, with meshes, particles and soft bodies.\",\n    \"domains\": [\n      \"motion\",\n      \"softbody\"\n    ],\n    \"homepage\": \"https://github.com/NVIDIA/warp\",\n    \"license\": \"Apache-2.0\",\n    \"gpu\": \"optional\",\n    \"approx_size_mb\": 730,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"warp-lang ==1.20.0\",\n      \"python 3.12.*\"\n    ],\n    \"programs\": [\n      \"python\"\n    ],\n    \"system_programs\": [],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"json\"\n      ],\n      \"how\": \"The script writes result.json in the card format: {\\\"format\\\":\\\"physical-sim-result\\\",\\\"version\\\":1,\\\"times\\\":[...],\\\"bodies\\\":[{\\\"name\\\":..,\\\"shape\\\":{\\\"type\\\":\\\"box\\\",\\\"size\\\":[..]},\\\"poses\\\":[[x,y,z,qw,qx,qy,qz],...]}]}. Give show_simulation that file.\"\n    },\n    \"check\": {\n      \"program\": \"python\",\n      \"args\": [\n        \"-c\",\n        \"import warp as wp; print(wp.config.version)\"\n      ],\n      \"expect\": \"1.20\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a Python script with @wp.kernel functions and wp.array data, run in a loop of wp.launch calls.\\nRun: run_simulation with program \\\"python\\\", args [\\\"simulate.py\\\"], cwd = the folder with the script.\\nDevice: wp.set_device(\\\"cpu\\\") always works. \\\"cuda:0\\\" needs the GPU; check wp.get_cuda_device_count() first.\\nWrites: only what the script writes. Write result.json yourself (format in the results notes).\\nPitfall: the first launch of each kernel compiles C++ code (about a second here). Warp caches it in ~/.cache/warp.\\nPitfall: wp.init() prints the device list. Parse result.json, not stdout, for the numbers.\\nPitfall: copy arrays to the host with .numpy() before writing. Device arrays are not readable from Python.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"not_installed\",\n      \"system_copy\": null\n    }\n  }\n]\n",
+  "stderr": ""
+ },
+ {
+  "name": "list_domain_fea",
+  "args": [
+   "sim",
+   "list",
+   "--domain",
+   "fea"
+  ],
+  "exit": 0,
+  "stdout": "ID          NAME        VERSION  DOMAINS      STATUS         SIZE      GPU\ncalculix    CalculiX    2.24     fea,thermal  not_installed  ~100 MB   none\ncode-aster  Code_Aster  18.1.17  fea          not_installed  ~850 MB   none\nelmer       Elmer FEM   26.2.1   fea,thermal  not_installed  ~900 MB   none\nfenicsx     FEniCSx     0.11.0   fea,thermal  not_installed  ~2050 MB  none\nscikit-fem  scikit-fem  12.0.2   fea,thermal  not_installed  ~3900 MB  none\nsfepy       SfePy       2026.3   fea,thermal  not_installed  ~3600 MB  none\nstore: 0.0 MB on disk (envs + cache, shared files counted once)\n",
+  "stderr": ""
+ },
+ {
+  "name": "list_domain_unknown",
+  "args": [
+   "sim",
+   "list",
+   "--domain",
+   "nope"
+  ],
+  "exit": 0,
+  "stdout": "No simulator matches. `physical-server sim list` shows all of them.\nstore: 0.0 MB on disk (envs + cache, shared files counted once)\n",
+  "stderr": ""
+ },
+ {
+  "name": "list_installed_none",
+  "args": [
+   "sim",
+   "list",
+   "--installed"
+  ],
+  "exit": 0,
+  "stdout": "No simulator matches. `physical-server sim list` shows all of them.\nstore: 0.0 MB on disk (envs + cache, shared files counted once)\n",
+  "stderr": ""
+ },
+ {
+  "name": "list_installed_none_json",
+  "args": [
+   "sim",
+   "list",
+   "--installed",
+   "--json"
+  ],
+  "exit": 0,
+  "stdout": "[]\n",
+  "stderr": ""
+ },
+ {
+  "name": "info_calculix",
+  "args": [
+   "sim",
+   "info",
+   "calculix"
+  ],
+  "exit": 0,
+  "stdout": "id           calculix\nname         CalculiX\nversion      2.24\nsummary      Structural and thermal finite element solver (Abaqus-style .inp input).\ndomains      fea, thermal\nhomepage     http://www.calculix.de\nlicense      GPL-2.0\ngpu          none\napprox size  ~100 MB before install (download and new files, worst case)\nplatforms    linux-64\nchannels     conda-forge\nspecs        calculix ==2.24\nprograms     ccx\nsystem copy  none on PATH\nstatus       not_installed\nreceipt      none\nlast install none recorded\nenv          {ROOT}/data/sims/envs/calculix\ncheck        ccx -v (must print \"2.24\")\nusage\n  Input: an Abaqus-style deck named job.inp (keywords *NODE, *ELEMENT, *MATERIAL, *STEP ... *END STEP).\n  Run: run_simulation with program \"ccx\", args [\"-i\", \"job\"], cwd = the folder holding job.inp.\n  The -i value is the name WITHOUT .inp. \"ccx job.inp\" does not work.\n  Writes in the same folder: job.dat (text results), job.frd (results for viewers), job.sta (step\n  progress), job.cvg (convergence history). Stdout is the log.\n  Pitfall: the exit code is not enough. Look for \"*ERROR\" lines in stdout and in job.sta.\n  Pitfall: a non-converging step prints \"*WARNING\" and \"increment ... cutback\"; check job.cvg.\n",
+  "stderr": ""
+ },
+ {
+  "name": "info_taichi",
+  "args": [
+   "sim",
+   "info",
+   "taichi"
+  ],
+  "exit": 0,
+  "stdout": "id           taichi\nname         Taichi\nversion      1.7.4\nsummary      Taichi parallel programming language for physics kernels in Python, on CPU or GPU.\ndomains      motion, softbody\nhomepage     https://www.taichi-lang.org\nlicense      Apache-2.0\ngpu          optional\napprox size  ~300 MB before install (download and new files, worst case)\nplatforms    linux-64\nchannels     conda-forge\nspecs        python 3.12.*, numpy, colorama, dill, rich\nprograms     python\nsystem copy  none on PATH\nstatus       not_installed\nreceipt      none\nlast install none recorded\nenv          {ROOT}/data/sims/envs/taichi\ncheck        python -c import taichi as ti; print('taichi', '.'.join(map(str, ti.__version__))) (must print \"taichi 1.7.4\")\nusage\n  Input: a Python script that calls ti.init(arch=ti.cpu) and defines @ti.kernel functions over ti.field data.\n  Run: run_simulation with program \"python\", args [\"simulate.py\"], cwd = the folder with the script.\n  Device: arch=ti.cpu always works. ti.gpu picks a GPU if there is one and falls back to the CPU otherwise.\n  Writes: only what the script writes. Write result.json yourself (format in the results notes).\n  Pitfall: the first kernel call compiles and takes seconds. Later calls are fast.\n  Pitfall: read fields with .to_numpy() before writing JSON. Field values are not plain Python numbers.\n  Pitfall: ti.init prints a banner. Parse result.json, not stdout, for the numbers.\n",
+  "stderr": ""
+ },
+ {
+  "name": "info_elmer",
+  "args": [
+   "sim",
+   "info",
+   "elmer"
+  ],
+  "exit": 0,
+  "stdout": "id           elmer\nname         Elmer FEM\nversion      26.2.1\nsummary      Elmer finite element solver for structural, thermal and coupled problems, from source (ElmerSolver, ElmerGrid).\ndomains      fea, thermal\nhomepage     https://www.elmerfem.org\nlicense      GPL-2.0-or-later\ngpu          none\napprox size  ~900 MB before install (download and new files, worst case)\nplatforms    linux-64\nchannels     conda-forge\nspecs        cmake, make, c-compiler, cxx-compiler, fortran-compiler, openblas\nprograms     ElmerSolver, ElmerGrid\nsystem copy  none on PATH\nstatus       not_installed\nreceipt      none\nlast install none recorded\nenv          {ROOT}/data/sims/envs/elmer\ncheck        ElmerSolver -v (must print \"Version:\")\nusage\n  Input: a solver input file (.sif) with Header, Simulation, Constants, Body, Material, Equation, Solver and Boundary\n  Condition sections. The mesh is a directory of Elmer files (mesh.header, mesh.nodes, mesh.elements, mesh.boundary).\n  Mesh: program \"ElmerGrid\", args [\"14\", \"2\", \"part.msh\"] converts a Gmsh .msh to the Elmer mesh format (14 = Gmsh in, 2 = Elmer out).\n  ElmerGrid writes the mesh files into a folder named after the input (look with ls before you write the .sif).\n  Run: run_simulation with program \"ElmerSolver\", args [\"case.sif\"], cwd = the folder with the .sif and the mesh.\n  Writes: results files named in the .sif (Output Format = vtu gives .vtu and .pvd), plus the log on stdout.\n  Pitfall: the exit code can be 0 after a warning. Search stdout for \"Fatal\" and \"Error\" lines.\n  Pitfall: ElmerSolver reads ELMERSOLVER_STARTINFO when no file is given. Always pass the .sif explicitly.\n  Pitfall: the .sif names the mesh folder in Header / Mesh DB. Use a path relative to the cwd.\n",
+  "stderr": ""
+ },
+ {
+  "name": "info_calculix_json",
+  "args": [
+   "sim",
+   "info",
+   "calculix",
+   "--json"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"id\": \"calculix\",\n  \"name\": \"CalculiX\",\n  \"version\": \"2.24\",\n  \"summary\": \"Structural and thermal finite element solver (Abaqus-style .inp input).\",\n  \"domains\": [\n    \"fea\",\n    \"thermal\"\n  ],\n  \"homepage\": \"http://www.calculix.de\",\n  \"license\": \"GPL-2.0\",\n  \"gpu\": \"none\",\n  \"approx_size_mb\": 100,\n  \"platforms\": [\n    \"linux-64\"\n  ],\n  \"channels\": [\n    \"conda-forge\"\n  ],\n  \"specs\": [\n    \"calculix ==2.24\"\n  ],\n  \"programs\": [\n    \"ccx\"\n  ],\n  \"system_programs\": [\n    \"ccx\"\n  ],\n  \"pypi\": [],\n  \"source\": null,\n  \"results\": {\n    \"formats\": [\n      \"frd\"\n    ],\n    \"how\": \"Give show_simulation the job.frd that ccx writes next to job.inp.\"\n  },\n  \"check\": {\n    \"program\": \"ccx\",\n    \"args\": [\n      \"-v\"\n    ],\n    \"expect\": \"2.24\"\n  },\n  \"usage\": {\n    \"notes\": \"Input: an Abaqus-style deck named job.inp (keywords *NODE, *ELEMENT, *MATERIAL, *STEP ... *END STEP).\\nRun: run_simulation with program \\\"ccx\\\", args [\\\"-i\\\", \\\"job\\\"], cwd = the folder holding job.inp.\\nThe -i value is the name WITHOUT .inp. \\\"ccx job.inp\\\" does not work.\\nWrites in the same folder: job.dat (text results), job.frd (results for viewers), job.sta (step\\nprogress), job.cvg (convergence history). Stdout is the log.\\nPitfall: the exit code is not enough. Look for \\\"*ERROR\\\" lines in stdout and in job.sta.\\nPitfall: a non-converging step prints \\\"*WARNING\\\" and \\\"increment ... cutback\\\"; check job.cvg.\\n\"\n  },\n  \"state\": {\n    \"status\": \"not_installed\",\n    \"system_copy\": null\n  },\n  \"receipt\": null,\n  \"last_install\": null,\n  \"env_path\": \"{ROOT}/data/sims/envs/calculix\"\n}\n",
+  "stderr": ""
+ },
+ {
+  "name": "info_unknown",
+  "args": [
+   "sim",
+   "info",
+   "nastran"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "`nastran` is not in the simulator catalog. Known simulators: calculix, chrono, code-aster, elmer, fenicsx, genesis, gmsh, meshio, mujoco, openfoam, pybullet, pyvista, scikit-fem, sfepy, su2, taichi, warp. Call `list_simulators` to see them with their status.\n"
+ },
+ {
+  "name": "install_without_tty",
+  "args": [
+   "sim",
+   "install",
+   "calculix"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "stdin is not a terminal, so the question cannot be asked. Pass --yes to go ahead without asking.\n"
+ },
+ {
+  "name": "install_unknown",
+  "args": [
+   "sim",
+   "install",
+   "nastran",
+   "--yes"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "`nastran` is not in the simulator catalog. Known simulators: calculix, chrono, code-aster, elmer, fenicsx, genesis, gmsh, meshio, mujoco, openfoam, pybullet, pyvista, scikit-fem, sfepy, su2, taichi, warp. Call `list_simulators` to see them with their status.\n"
+ },
+ {
+  "name": "install_no_ids",
+  "args": [
+   "sim",
+   "install"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "error: the following required arguments were not provided:\n  <IDS>...\n\nUsage: physical-server sim install --config <CONFIG> <IDS>...\n\nFor more information, try '--help'.\n"
+ },
+ {
+  "name": "uninstall_without_tty",
+  "args": [
+   "sim",
+   "uninstall",
+   "calculix"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "stdin is not a terminal, so the question cannot be asked. Pass --yes to go ahead without asking.\n"
+ },
+ {
+  "name": "uninstall_not_installed",
+  "args": [
+   "sim",
+   "uninstall",
+   "calculix",
+   "nastran",
+   "--yes"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "`calculix` is not installed. Install it with `install_simulator {\"simulator\":\"calculix\"}` (about 100 MB) or `physical-server sim install calculix`, then run again.\n`nastran` is not in the simulator catalog. Known simulators: calculix, chrono, code-aster, elmer, fenicsx, genesis, gmsh, meshio, mujoco, openfoam, pybullet, pyvista, scikit-fem, sfepy, su2, taichi, warp. Call `list_simulators` to see them with their status.\n"
+ },
+ {
+  "name": "verify_not_installed",
+  "args": [
+   "sim",
+   "verify",
+   "calculix"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "`calculix` is not installed. Install it with `install_simulator {\"simulator\":\"calculix\"}` (about 100 MB) or `physical-server sim install calculix`, then run again.\n"
+ },
+ {
+  "name": "runs_empty",
+  "args": [
+   "sim",
+   "runs"
+  ],
+  "exit": 0,
+  "stdout": "No run yet. Start one with `physical-server sim run <id> <program>`.\n",
+  "stderr": ""
+ },
+ {
+  "name": "runs_empty_json",
+  "args": [
+   "sim",
+   "runs",
+   "--json"
+  ],
+  "exit": 0,
+  "stdout": "[]\n",
+  "stderr": ""
+ },
+ {
+  "name": "status_unknown_run",
+  "args": [
+   "sim",
+   "status",
+   "run_nothere0001"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "There is no run `run_nothere0001`. Call `simulation_status` without a run id to list the recent runs.\n"
+ },
+ {
+  "name": "status_bad_id",
+  "args": [
+   "sim",
+   "status",
+   "../x"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "The run request is not valid: `../x` is not a run id. Run ids look like `run_3k9x2b7qz1ac`; list them with `simulation_status`.\n"
+ },
+ {
+  "name": "cancel_unknown_run",
+  "args": [
+   "sim",
+   "cancel",
+   "run_nothere0001"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "There is no run `run_nothere0001`. Call `simulation_status` without a run id to list the recent runs.\n"
+ },
+ {
+  "name": "run_not_installed",
+  "args": [
+   "sim",
+   "run",
+   "--question",
+   "Does it hold?",
+   "--decision",
+   "Else add a rib.",
+   "--assumptions",
+   "20 N, base fixed.",
+   "calculix",
+   "ccx"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "`calculix` is not installed. Install it with `install_simulator {\"simulator\":\"calculix\"}` (about 100 MB) or `physical-server sim install calculix`, then run again.\n"
+ },
+ {
+  "name": "run_without_purpose",
+  "args": [
+   "sim",
+   "run",
+   "calculix",
+   "ccx"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "error: the following required arguments were not provided:\n  --question <QUESTION>\n  --decision <DECISION>\n  --assumptions <ASSUMPTIONS>\n\nUsage: physical-server sim run --question <QUESTION> --decision <DECISION> --assumptions <ASSUMPTIONS> --config <CONFIG> <ID> <PROGRAM> [ARGS]...\n\nFor more information, try '--help'.\n"
+ },
+ {
+  "name": "unknown_subcommand",
+  "args": [
+   "sim",
+   "frobnicate"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "error: unrecognized subcommand 'frobnicate'\n\nUsage: physical-server sim <COMMAND>\n\nFor more information, try '--help'.\n"
+ },
+ {
+  "name": "gc_empty",
+  "args": [
+   "sim",
+   "gc"
+  ],
+  "exit": 0,
+  "stdout": "freed 0.0 MB from the package cache (cache files an installed simulator still uses stay until it is uninstalled)\n",
+  "stderr": ""
+ },
+ {
+  "name": "files_in_data_dir_after_all_of_the_above",
+  "files": [
+   "data/sims",
+   "data/sims/envs",
+   "data/sims/installs",
+   "data/sims/locks",
+   "data/sims/locks/calculix.lock",
+   "data/sims/pkgs",
+   "data/sims/progress",
+   "data/sims/repodata",
+   "data/sims/runs"
+  ]
+ },
+ {
+  "name": "config_missing_file",
+  "args": [
+   "sim",
+   "list"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "cannot read config {ROOT}/absent.toml: No such file or directory (os error 2)\n"
+ },
+ {
+  "name": "config_bad_parallel",
+  "args": [
+   "sim",
+   "list"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "invalid config {ROOT}/bad.toml: [sims] max_parallel_runs must be between 1 and 16, got 0\n"
+ },
+ {
+  "name": "config_relative_dir",
+  "args": [
+   "sim",
+   "list"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "invalid config {ROOT}/bad.toml: [sims] dir must be an absolute path (or start with ~/), got rel\n"
+ },
+ {
+  "name": "config_unknown_key",
+  "args": [
+   "sim",
+   "list"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "invalid config {ROOT}/bad.toml: TOML parse error at line 2, column 1\n  |\n2 | nope = 1\n  | ^^^^\nunknown field `nope`, expected `dir` or `max_parallel_runs`\n\n"
+ },
+ {
+  "name": "fake_list",
+  "args": [
+   "sim",
+   "list"
+  ],
+  "exit": 0,
+  "stdout": "ID          NAME            VERSION  DOMAINS          STATUS         SIZE      GPU\ncalculix    CalculiX        2.24     fea,thermal      installed      86 MB     none\nchrono      Project Chrono  10.0.0   motion,softbody  not_installed  ~1420 MB  none\ncode-aster  Code_Aster      18.1.17  fea              not_installed  ~850 MB   none\nelmer       Elmer FEM       26.2.1   fea,thermal      not_installed  ~900 MB   none\nfenicsx     FEniCSx         0.11.0   fea,thermal      not_installed  ~2050 MB  none\ngenesis     Genesis         1.5.1    motion,softbody  not_installed  ~6000 MB  optional\ngmsh        Gmsh            4.15.2   meshing          broken         ~3450 MB  none\nmeshio      meshio          5.3.5    meshing,results  not_installed  ~350 MB   none\nmujoco      MuJoCo          3.17.0   motion           not_installed  ~360 MB   none\nopenfoam    OpenFOAM        2412     cfd              not_installed  ~1000 MB  none\npybullet    PyBullet        3.25     motion           not_installed  ~570 MB   none\npyvista     PyVista         0.49.3   meshing,results  not_installed  ~2600 MB  none\nscikit-fem  scikit-fem      12.0.2   fea,thermal      not_installed  ~3900 MB  none\nsfepy       SfePy           2026.3   fea,thermal      not_installed  ~3600 MB  none\nsu2         SU2             8.5.0    cfd              outdated       86 MB     none\ntaichi      Taichi          1.7.4    motion,softbody  not_installed  ~300 MB   optional\nwarp        NVIDIA Warp     1.20.0   motion,softbody  not_installed  ~730 MB   optional\nstore: 0.0 MB on disk (envs + cache, shared files counted once)\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_list_installed",
+  "args": [
+   "sim",
+   "list",
+   "--installed"
+  ],
+  "exit": 0,
+  "stdout": "ID        NAME      VERSION  DOMAINS      STATUS     SIZE      GPU\ncalculix  CalculiX  2.24     fea,thermal  installed  86 MB     none\ngmsh      Gmsh      4.15.2   meshing      broken     ~3450 MB  none\nsu2       SU2       8.5.0    cfd          outdated   86 MB     none\nstore: 0.0 MB on disk (envs + cache, shared files counted once)\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_list_installed_json",
+  "args": [
+   "sim",
+   "list",
+   "--installed",
+   "--json"
+  ],
+  "exit": 0,
+  "stdout": "[\n  {\n    \"id\": \"calculix\",\n    \"name\": \"CalculiX\",\n    \"version\": \"2.24\",\n    \"summary\": \"Structural and thermal finite element solver (Abaqus-style .inp input).\",\n    \"domains\": [\n      \"fea\",\n      \"thermal\"\n    ],\n    \"homepage\": \"http://www.calculix.de\",\n    \"license\": \"GPL-2.0\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 100,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"calculix ==2.24\"\n    ],\n    \"programs\": [\n      \"ccx\"\n    ],\n    \"system_programs\": [\n      \"ccx\"\n    ],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"frd\"\n      ],\n      \"how\": \"Give show_simulation the job.frd that ccx writes next to job.inp.\"\n    },\n    \"check\": {\n      \"program\": \"ccx\",\n      \"args\": [\n        \"-v\"\n      ],\n      \"expect\": \"2.24\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: an Abaqus-style deck named job.inp (keywords *NODE, *ELEMENT, *MATERIAL, *STEP ... *END STEP).\\nRun: run_simulation with program \\\"ccx\\\", args [\\\"-i\\\", \\\"job\\\"], cwd = the folder holding job.inp.\\nThe -i value is the name WITHOUT .inp. \\\"ccx job.inp\\\" does not work.\\nWrites in the same folder: job.dat (text results), job.frd (results for viewers), job.sta (step\\nprogress), job.cvg (convergence history). Stdout is the log.\\nPitfall: the exit code is not enough. Look for \\\"*ERROR\\\" lines in stdout and in job.sta.\\nPitfall: a non-converging step prints \\\"*WARNING\\\" and \\\"increment ... cutback\\\"; check job.cvg.\\n\"\n    },\n    \"size_bytes\": 90000000,\n    \"state\": {\n      \"status\": \"installed\",\n      \"version\": \"2.24\",\n      \"installed_at\": \"2026-12-08T10:00:00+00:00\",\n      \"size_bytes\": 90000000,\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"gmsh\",\n    \"name\": \"Gmsh\",\n    \"version\": \"4.15.2\",\n    \"summary\": \"Mesh generator: geometry from .geo files or Python, writes .msh meshes for solvers.\",\n    \"domains\": [\n      \"meshing\"\n    ],\n    \"homepage\": \"https://gmsh.info\",\n    \"license\": \"GPL-2.0-or-later\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 3450,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"gmsh ==4.15.2\",\n      \"python-gmsh ==4.15.2\",\n      \"python 3.12.*\"\n    ],\n    \"programs\": [\n      \"gmsh\",\n      \"python\"\n    ],\n    \"system_programs\": [\n      \"gmsh\"\n    ],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtk\",\n        \"vtu\"\n      ],\n      \"how\": \"Export the mesh with gmsh -3 part.geo -format vtk -o part.vtk to view it; solvers take .msh or .inp.\"\n    },\n    \"check\": {\n      \"program\": \"gmsh\",\n      \"args\": [\n        \"--version\"\n      ],\n      \"expect\": \"4.15\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a geometry file part.geo (Gmsh script language) or a Python script that uses the gmsh module.\\nRun: run_simulation with program \\\"gmsh\\\", args [\\\"part.geo\\\", \\\"-3\\\", \\\"-o\\\", \\\"part.msh\\\"], cwd = the folder.\\nUse \\\"-3\\\" for a 3D mesh and \\\"-2\\\" for a 2D one; without either, Gmsh only builds the geometry.\\nWrites: the .msh file given to -o. Solvers read it: fenicsx and sfepy through meshio or gmshio.\\nPitfall: \\\"-o\\\" must come with the output name; otherwise the mesh is not saved.\\nPitfall: for meshes that some readers need as msh2, add args [\\\"-format\\\", \\\"msh2\\\"] before -o.\\n\"\n    },\n    \"size_bytes\": null,\n    \"state\": {\n      \"status\": \"broken\",\n      \"reason\": \"the environment has no receipt, so its install was interrupted or failed\",\n      \"system_copy\": null\n    }\n  },\n  {\n    \"id\": \"su2\",\n    \"name\": \"SU2\",\n    \"version\": \"8.5.0\",\n    \"summary\": \"SU2 multiphysics suite for CFD and adjoint design, driven by a configuration file.\",\n    \"domains\": [\n      \"cfd\"\n    ],\n    \"homepage\": \"https://su2code.github.io\",\n    \"license\": \"LGPL-2.1-or-later\",\n    \"gpu\": \"none\",\n    \"approx_size_mb\": 550,\n    \"platforms\": [\n      \"linux-64\"\n    ],\n    \"channels\": [\n      \"conda-forge\"\n    ],\n    \"specs\": [\n      \"su2 ==8.5.0\"\n    ],\n    \"programs\": [\n      \"SU2_CFD\",\n      \"SU2_DEF\",\n      \"SU2_SOL\"\n    ],\n    \"system_programs\": [\n      \"SU2_CFD\"\n    ],\n    \"pypi\": [],\n    \"source\": null,\n    \"results\": {\n      \"formats\": [\n        \"vtu\",\n        \"vtk\"\n      ],\n      \"how\": \"Set OUTPUT_FILES= (RESTART, PARAVIEW) in the .cfg; SU2 writes flow.vtu. Give show_simulation flow.vtu.\"\n    },\n    \"check\": {\n      \"program\": \"SU2_CFD\",\n      \"args\": [\n        \"--help\"\n      ],\n      \"expect\": \"SU2\"\n    },\n    \"usage\": {\n      \"notes\": \"Input: a configuration file (.cfg) with SOLVER, MESH_FILENAME, MARKER_* boundaries and the flow settings.\\nThe mesh must be in SU2 format (.su2), 2D meshes with NDIME= 2. Gmsh writes .msh; meshio (in the scikit-fem,\\nsfepy and fenicsx environments, not this one) writes .su2 from 2D cells.\\nRun: run_simulation with program \\\"SU2_CFD\\\", args [\\\"config.cfg\\\"], cwd = the folder with the file.\\nSU2_DEF deforms meshes and SU2_SOL writes solution files; they take the same config.\\nWrites: history.csv (convergence per iteration), restart.dat (restart), and the surface and volume\\noutput files named in the config (.vtu or .csv for ParaView).\\nPitfall: the exit code is 0 even when the residuals did not converge. Check history.csv.\\nPitfall: MARKER_* names must match the boundary names in the mesh file exactly.\\n\"\n    },\n    \"size_bytes\": 90000000,\n    \"state\": {\n      \"status\": \"outdated\",\n      \"installed_version\": \"8.4.0\",\n      \"catalog_version\": \"8.5.0\",\n      \"system_copy\": null\n    }\n  }\n]\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_info_calculix",
+  "args": [
+   "sim",
+   "info",
+   "calculix"
+  ],
+  "exit": 0,
+  "stdout": "id           calculix\nname         CalculiX\nversion      2.24\nsummary      Structural and thermal finite element solver (Abaqus-style .inp input).\ndomains      fea, thermal\nhomepage     http://www.calculix.de\nlicense      GPL-2.0\ngpu          none\napprox size  ~100 MB before install (download and new files, worst case)\nplatforms    linux-64\nchannels     conda-forge\nspecs        calculix ==2.24\nprograms     ccx\nsystem copy  none on PATH\nstatus       installed\ninstalled    2026-12-08T10:00:00+00:00\nsize         86 MB on disk, of which 271 B is only in this simulator\npackages     0\nlast install none recorded\nenv          {ROOT}/data/sims/envs/calculix\ncheck        ccx -v (must print \"2.24\")\nusage\n  Input: an Abaqus-style deck named job.inp (keywords *NODE, *ELEMENT, *MATERIAL, *STEP ... *END STEP).\n  Run: run_simulation with program \"ccx\", args [\"-i\", \"job\"], cwd = the folder holding job.inp.\n  The -i value is the name WITHOUT .inp. \"ccx job.inp\" does not work.\n  Writes in the same folder: job.dat (text results), job.frd (results for viewers), job.sta (step\n  progress), job.cvg (convergence history). Stdout is the log.\n  Pitfall: the exit code is not enough. Look for \"*ERROR\" lines in stdout and in job.sta.\n  Pitfall: a non-converging step prints \"*WARNING\" and \"increment ... cutback\"; check job.cvg.\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_info_su2",
+  "args": [
+   "sim",
+   "info",
+   "su2"
+  ],
+  "exit": 0,
+  "stdout": "id           su2\nname         SU2\nversion      8.5.0\nsummary      SU2 multiphysics suite for CFD and adjoint design, driven by a configuration file.\ndomains      cfd\nhomepage     https://su2code.github.io\nlicense      LGPL-2.1-or-later\ngpu          none\napprox size  ~550 MB before install (download and new files, worst case)\nplatforms    linux-64\nchannels     conda-forge\nspecs        su2 ==8.5.0\nprograms     SU2_CFD, SU2_DEF, SU2_SOL\nsystem copy  none on PATH\nstatus       outdated\ninstalled    2026-12-08T10:00:00+00:00\nsize         86 MB on disk, of which 263 B is only in this simulator\npackages     0\nlast install none recorded\nenv          {ROOT}/data/sims/envs/su2\ncheck        SU2_CFD --help (must print \"SU2\")\nusage\n  Input: a configuration file (.cfg) with SOLVER, MESH_FILENAME, MARKER_* boundaries and the flow settings.\n  The mesh must be in SU2 format (.su2), 2D meshes with NDIME= 2. Gmsh writes .msh; meshio (in the scikit-fem,\n  sfepy and fenicsx environments, not this one) writes .su2 from 2D cells.\n  Run: run_simulation with program \"SU2_CFD\", args [\"config.cfg\"], cwd = the folder with the file.\n  SU2_DEF deforms meshes and SU2_SOL writes solution files; they take the same config.\n  Writes: history.csv (convergence per iteration), restart.dat (restart), and the surface and volume\n  output files named in the config (.vtu or .csv for ParaView).\n  Pitfall: the exit code is 0 even when the residuals did not converge. Check history.csv.\n  Pitfall: MARKER_* names must match the boundary names in the mesh file exactly.\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_info_gmsh",
+  "args": [
+   "sim",
+   "info",
+   "gmsh"
+  ],
+  "exit": 0,
+  "stdout": "id           gmsh\nname         Gmsh\nversion      4.15.2\nsummary      Mesh generator: geometry from .geo files or Python, writes .msh meshes for solvers.\ndomains      meshing\nhomepage     https://gmsh.info\nlicense      GPL-2.0-or-later\ngpu          none\napprox size  ~3450 MB before install (download and new files, worst case)\nplatforms    linux-64\nchannels     conda-forge\nspecs        gmsh ==4.15.2, python-gmsh ==4.15.2, python 3.12.*\nprograms     gmsh, python\nsystem copy  none on PATH\nstatus       broken\nreceipt      none\nlast install none recorded\nenv          {ROOT}/data/sims/envs/gmsh\ncheck        gmsh --version (must print \"4.15\")\nusage\n  Input: a geometry file part.geo (Gmsh script language) or a Python script that uses the gmsh module.\n  Run: run_simulation with program \"gmsh\", args [\"part.geo\", \"-3\", \"-o\", \"part.msh\"], cwd = the folder.\n  Use \"-3\" for a 3D mesh and \"-2\" for a 2D one; without either, Gmsh only builds the geometry.\n  Writes: the .msh file given to -o. Solvers read it: fenicsx and sfepy through meshio or gmshio.\n  Pitfall: \"-o\" must come with the output name; otherwise the mesh is not saved.\n  Pitfall: for meshes that some readers need as msh2, add args [\"-format\", \"msh2\"] before -o.\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_info_json",
+  "args": [
+   "sim",
+   "info",
+   "calculix",
+   "--json"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"id\": \"calculix\",\n  \"name\": \"CalculiX\",\n  \"version\": \"2.24\",\n  \"summary\": \"Structural and thermal finite element solver (Abaqus-style .inp input).\",\n  \"domains\": [\n    \"fea\",\n    \"thermal\"\n  ],\n  \"homepage\": \"http://www.calculix.de\",\n  \"license\": \"GPL-2.0\",\n  \"gpu\": \"none\",\n  \"approx_size_mb\": 100,\n  \"platforms\": [\n    \"linux-64\"\n  ],\n  \"channels\": [\n    \"conda-forge\"\n  ],\n  \"specs\": [\n    \"calculix ==2.24\"\n  ],\n  \"programs\": [\n    \"ccx\"\n  ],\n  \"system_programs\": [\n    \"ccx\"\n  ],\n  \"pypi\": [],\n  \"source\": null,\n  \"results\": {\n    \"formats\": [\n      \"frd\"\n    ],\n    \"how\": \"Give show_simulation the job.frd that ccx writes next to job.inp.\"\n  },\n  \"check\": {\n    \"program\": \"ccx\",\n    \"args\": [\n      \"-v\"\n    ],\n    \"expect\": \"2.24\"\n  },\n  \"usage\": {\n    \"notes\": \"Input: an Abaqus-style deck named job.inp (keywords *NODE, *ELEMENT, *MATERIAL, *STEP ... *END STEP).\\nRun: run_simulation with program \\\"ccx\\\", args [\\\"-i\\\", \\\"job\\\"], cwd = the folder holding job.inp.\\nThe -i value is the name WITHOUT .inp. \\\"ccx job.inp\\\" does not work.\\nWrites in the same folder: job.dat (text results), job.frd (results for viewers), job.sta (step\\nprogress), job.cvg (convergence history). Stdout is the log.\\nPitfall: the exit code is not enough. Look for \\\"*ERROR\\\" lines in stdout and in job.sta.\\nPitfall: a non-converging step prints \\\"*WARNING\\\" and \\\"increment ... cutback\\\"; check job.cvg.\\n\"\n  },\n  \"state\": {\n    \"status\": \"installed\",\n    \"version\": \"2.24\",\n    \"installed_at\": \"2026-12-08T10:00:00+00:00\",\n    \"size_bytes\": 90000000,\n    \"system_copy\": null\n  },\n  \"receipt\": {\n    \"installed_at\": \"2026-12-08T10:00:00+00:00\",\n    \"size_bytes\": 90000000,\n    \"exclusive_bytes\": 30000,\n    \"packages\": 0,\n    \"catalog_version\": \"2.24\"\n  },\n  \"last_install\": null,\n  \"env_path\": \"{ROOT}/data/sims/envs/calculix\"\n}\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_install_already",
+  "args": [
+   "sim",
+   "install",
+   "calculix",
+   "--yes"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "`calculix` is already installed. Run it with `run_simulation`, or reinstall with `install_simulator` and `force` set to true.\n"
+ },
+ {
+  "name": "fake_verify",
+  "args": [
+   "sim",
+   "verify",
+   "calculix"
+  ],
+  "exit": 0,
+  "stdout": "calculix: smoke check passed\n  This is Version 2.24\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_run",
+  "args": [
+   "sim",
+   "run",
+   "--question",
+   "Does it hold?",
+   "--decision",
+   "Else add a rib.",
+   "--assumptions",
+   "20 N, base fixed.",
+   "calculix",
+   "ccx",
+   "-i",
+   "beam"
+  ],
+  "exit": 0,
+  "stdout": "run run_<id> started (logs: {ROOT}/data/sims/runs/run_<id>)\nThis is Version 2.24\n\nrun run_<id> succeeded (exit code 0)\nduration  <secs> s\nfiles changed  none\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_run_program_not_allowed",
+  "args": [
+   "sim",
+   "run",
+   "--question",
+   "Does it hold?",
+   "--decision",
+   "Else add a rib.",
+   "--assumptions",
+   "20 N, base fixed.",
+   "calculix",
+   "rm"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "`rm` is not a program that `calculix` allows to run. Allowed: ccx. Call `simulator_info` for its usage notes, then run one of the allowed programs.\n"
+ },
+ {
+  "name": "fake_runs",
+  "args": [
+   "sim",
+   "runs"
+  ],
+  "exit": 0,
+  "stdout": "ID                SIMULATOR  PROGRAM  STATE      STARTED              DURATION  CWD\nrun_<id>  calculix   ccx      succeeded  <time>  0.0 s     {ROOT}/work\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_runs_json",
+  "args": [
+   "sim",
+   "runs",
+   "--json"
+  ],
+  "exit": 0,
+  "stdout": "[\n  {\n    \"id\": \"run_<id>\",\n    \"simulator\": \"calculix\",\n    \"simulator_version\": \"2.24\",\n    \"program\": \"ccx\",\n    \"args\": [\n      \"-i\",\n      \"beam\"\n    ],\n    \"cwd\": \"{ROOT}/work\",\n    \"state\": \"succeeded\",\n    \"pid\": \"<pid>\",\n    \"pid_start_time\": \"<pid_start_time>\",\n    \"started_at\": \"<time>\",\n    \"ended_at\": \"<time>\",\n    \"duration_s\": \"<duration_s>\",\n    \"exit_code\": 0,\n    \"signal\": null,\n    \"timeout_s\": 600.0,\n    \"warning\": null,\n    \"purpose\": {\n      \"question\": \"Does it hold?\",\n      \"decision\": \"Else add a rib.\",\n      \"assumptions\": \"20 N, base fixed.\"\n    },\n    \"files_changed\": [],\n    \"files_changed_truncated\": false\n  }\n]\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_status",
+  "args": [
+   "sim",
+   "status",
+   "run_c930062c5e74"
+  ],
+  "exit": 0,
+  "stdout": "run        run_<id>\nsimulator  calculix 2.24 ccx -i beam\nstate      succeeded (exit code 0)\nstarted    <time>\nended      <time>\nduration   <secs> s\ncwd        {ROOT}/work\nquestion   Does it hold?\ndecision   Else add a rib.\nassumes    20 N, base fixed.\nstdout log {ROOT}/data/sims/runs/run_<id>/stdout.log\nstderr log {ROOT}/data/sims/runs/run_<id>/stderr.log\nfiles changed  none\nlast stdout (1 lines):\n  This is Version 2.24\nlast stderr: nothing\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_status_json",
+  "args": [
+   "sim",
+   "status",
+   "run_c930062c5e74",
+   "--json"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"id\": \"run_<id>\",\n  \"simulator\": \"calculix\",\n  \"simulator_version\": \"2.24\",\n  \"program\": \"ccx\",\n  \"args\": [\n    \"-i\",\n    \"beam\"\n  ],\n  \"cwd\": \"{ROOT}/work\",\n  \"state\": \"succeeded\",\n  \"pid\": \"<pid>\",\n  \"pid_start_time\": \"<pid_start_time>\",\n  \"started_at\": \"<time>\",\n  \"ended_at\": \"<time>\",\n  \"duration_s\": \"<duration_s>\",\n  \"exit_code\": 0,\n  \"signal\": null,\n  \"timeout_s\": 600.0,\n  \"warning\": null,\n  \"purpose\": {\n    \"question\": \"Does it hold?\",\n    \"decision\": \"Else add a rib.\",\n    \"assumptions\": \"20 N, base fixed.\"\n  },\n  \"files_changed\": [],\n  \"files_changed_truncated\": false,\n  \"stdout_tail\": [\n    \"This is Version 2.24\"\n  ],\n  \"stderr_tail\": [],\n  \"log_paths\": {\n    \"stdout\": \"{ROOT}/data/sims/runs/run_<id>/stdout.log\",\n    \"stderr\": \"{ROOT}/data/sims/runs/run_<id>/stderr.log\"\n  }\n}\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_cancel_finished",
+  "args": [
+   "sim",
+   "cancel",
+   "run_c930062c5e74"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Run `run_<id>` has already ended (succeeded), so there is nothing to cancel. Its result is in `simulation_status`.\n"
+ },
+ {
+  "name": "fake_run_fails",
+  "args": [
+   "sim",
+   "run",
+   "--question",
+   "Does it hold?",
+   "--decision",
+   "Else add a rib.",
+   "--assumptions",
+   "20 N, base fixed.",
+   "calculix",
+   "ccx"
+  ],
+  "exit": 1,
+  "stdout": "run run_<id> started (logs: {ROOT}/data/sims/runs/run_<id>)\npartial\n\nrun run_<id> failed (exit code 2)\nduration  <secs> s\nfiles changed  none\n",
+  "stderr": "oops\n"
+ },
+ {
+  "name": "fake_verify_fails",
+  "args": [
+   "sim",
+   "verify",
+   "calculix"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "The smoke check of `calculix` failed, so the install did not complete and `calculix` is broken. Last lines of the check output:\npartial\noops\nReinstall with `install_simulator` and `force` set to true after the cause is fixed.\n"
+ },
+ {
+  "name": "fake_run_times_out",
+  "args": [
+   "sim",
+   "run",
+   "--question",
+   "Does it hold?",
+   "--decision",
+   "Else add a rib.",
+   "--assumptions",
+   "20 N, base fixed.",
+   "--timeout",
+   "1",
+   "calculix",
+   "ccx"
+  ],
+  "exit": 1,
+  "stdout": "run run_<id> started (logs: {ROOT}/data/sims/runs/run_<id>)\n\nrun run_<id> timed_out\nduration  <secs> s\nfiles changed  none\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_run_timeout_zero",
+  "args": [
+   "sim",
+   "run",
+   "--question",
+   "Does it hold?",
+   "--decision",
+   "Else add a rib.",
+   "--assumptions",
+   "20 N, base fixed.",
+   "--timeout",
+   "0",
+   "calculix",
+   "ccx"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "The run request is not valid: `timeout` must be more than 0 s and at most 86400 s (24 h), got 0 s.\n"
+ },
+ {
+  "name": "fake_run_detach",
+  "args": [
+   "sim",
+   "run",
+   "--question",
+   "Does it hold?",
+   "--decision",
+   "Else add a rib.",
+   "--assumptions",
+   "20 N, base fixed.",
+   "--detach",
+   "calculix",
+   "ccx"
+  ],
+  "exit": 0,
+  "stdout": "run run_<id> started (logs: {ROOT}/data/sims/runs/run_<id>)\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_status_running",
+  "args": [
+   "sim",
+   "status",
+   "run_4f5c863cfc01"
+  ],
+  "exit": 0,
+  "stdout": "run        run_<id>\nsimulator  calculix 2.24 ccx\nstate      running\nstarted    <time>\nended      still running\nduration   -\ncwd        {ROOT}/work\nquestion   Does it hold?\ndecision   Else add a rib.\nassumes    20 N, base fixed.\nstdout log {ROOT}/data/sims/runs/run_<id>/stdout.log\nstderr log {ROOT}/data/sims/runs/run_<id>/stderr.log\nfiles changed  none\nlast stdout: nothing\nlast stderr: nothing\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_uninstall_while_running",
+  "args": [
+   "sim",
+   "uninstall",
+   "calculix",
+   "--yes"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "`calculix` is in use by a run or an install; cancel it first (`cancel_simulation` for a run) or wait for it to end.\n"
+ },
+ {
+  "name": "fake_cancel_running",
+  "args": [
+   "sim",
+   "cancel",
+   "run_4f5c863cfc01"
+  ],
+  "exit": 0,
+  "stdout": "run run_<id> cancelled\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_uninstall",
+  "args": [
+   "sim",
+   "uninstall",
+   "calculix",
+   "su2",
+   "gmsh",
+   "--yes"
+  ],
+  "exit": 0,
+  "stdout": "uninstalled calculix, freed 252 B\nuninstalled su2, freed 263 B\nuninstalled gmsh, freed 0 B\n",
+  "stderr": ""
+ },
+ {
+  "name": "fake_gc",
+  "args": [
+   "sim",
+   "gc"
+  ],
+  "exit": 0,
+  "stdout": "freed 0.0 MB from the package cache (cache files an installed simulator still uses stay until it is uninstalled)\n",
+  "stderr": ""
+ }
+]

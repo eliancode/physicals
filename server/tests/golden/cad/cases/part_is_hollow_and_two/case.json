@@ -1,0 +1,33 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\na = Box(20, 20, 0.3)\na.label = \"sheet\"\nb = Box(5, 5, 5) + Pos(10, 0, 0) * Box(5, 5, 5)\nb.label = \"pair\"\nresult = Compound(children=[Pos(0, 0, 20) * a, b])\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  },
+  {
+   "id": "clashes",
+   "argv": [
+    "clashes",
+    "--folder",
+    "{CASE}/model/clashes"
+   ]
+  }
+ ]
+}

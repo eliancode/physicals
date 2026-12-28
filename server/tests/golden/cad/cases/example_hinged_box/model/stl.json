@@ -1,0 +1,66 @@
+{
+ "part-plate.stl": {
+  "triangles": 5392,
+  "min": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max": [
+   216.0,
+   55.9999,
+   27.9994
+  ],
+  "volume_mm3": 35076.711,
+  "watertight": true,
+  "sha256": "d17d428fe1aacda01730928969cdd2220ab4b4140d5f27ab2c669d5558728f38"
+ },
+ "parts/box.stl": {
+  "triangles": 2768,
+  "min": [
+   -35.0,
+   -25.0,
+   0.0
+  ],
+  "max": [
+   35.0,
+   30.9999,
+   27.9994
+  ],
+  "volume_mm3": 23729.766,
+  "watertight": true,
+  "sha256": "54c3b81d5b590b77eaa893bba430e9881f331bd27f8150882262dc82360b8603"
+ },
+ "parts/hinge-pin.stl": {
+  "triangles": 500,
+  "min": [
+   -32.0,
+   -1.4995,
+   -1.5
+  ],
+  "max": [
+   32.0,
+   1.4995,
+   1.5
+  ],
+  "volume_mm3": 452.202,
+  "watertight": true,
+  "sha256": "cc63d5223d46798241397504fa7996b0db11060850894b3f50cf5309e1f779a6"
+ },
+ "parts/lid.stl": {
+  "triangles": 2124,
+  "min": [
+   -35.0,
+   -30.9996,
+   -0.0
+  ],
+  "max": [
+   35.0,
+   25.0,
+   5.9996
+  ],
+  "volume_mm3": 10894.741,
+  "watertight": true,
+  "sha256": "c4868841af272483ed7137b7b0640b3347f016182e66c9ca80b4f1bd03e0dc5a"
+ }
+}

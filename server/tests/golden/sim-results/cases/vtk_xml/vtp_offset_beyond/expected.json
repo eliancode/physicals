@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`in.vtp` could not be read: piece 1: Polys cell 0 ends at 4, but its connectivity has 3 entries"}}

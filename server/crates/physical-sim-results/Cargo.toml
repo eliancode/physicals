@@ -17,4 +17,6 @@ serde_json.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
+# The server builds serde_json with preserve_order (through another crate); the golden generator needs the same key order.
+serde_json = { workspace = true, features = ["preserve_order"] }
 tempfile.workspace = true

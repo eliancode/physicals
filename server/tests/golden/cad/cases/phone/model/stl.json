@@ -1,0 +1,18 @@
+{
+ "part.stl": {
+  "triangles": 12,
+  "min": [
+   -20.0,
+   -10.0,
+   2.0
+  ],
+  "max": [
+   20.0,
+   10.0,
+   10.0
+  ],
+  "volume_mm3": 6400.0,
+  "watertight": true,
+  "sha256": "7e11acb62d4ad3850ad2d8b31174ef9f4275333262aa43d3b92f8a01ed61d4f2"
+ }
+}

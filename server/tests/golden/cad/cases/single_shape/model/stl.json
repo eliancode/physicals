@@ -1,0 +1,18 @@
+{
+ "single_box.stl": {
+  "triangles": 12,
+  "min": [
+   -2.5,
+   -3.0,
+   -3.5
+  ],
+  "max": [
+   2.5,
+   3.0,
+   3.5
+  ],
+  "volume_mm3": 210.0,
+  "watertight": true,
+  "sha256": "4ba677f4d792b3042948d0405e8937c0e7f7d2669280e92bf33596f390585d10"
+ }
+}

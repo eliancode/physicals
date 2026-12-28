@@ -1,0 +1,3055 @@
+[
+  {
+    "family": "anycubic-kobra-2-pro",
+    "model": "Anycubic Kobra 2 Pro",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "optimal",
+      "standard",
+      "extra_draft"
+    ],
+    "machine_sha256": "7d88ec51fce77f718c3ba18445cf95eeaed7e0ea661010e4c28e526d03db47fc",
+    "process_sha256": {
+      "optimal": {
+        "supports_false": "5dd40cbb8c1539551e497beeed48ff6ef874d57330acd058b0a126610d9ee406",
+        "supports_true": "69bf73037abb66176513fe4f47754201618fa17b65561da4c6a79c3dc7a447c8"
+      },
+      "standard": {
+        "supports_false": "5f0bbf1f3fbe73e1011be49a1460d4c4e35c1d8348cae90d676417c290b60c6c",
+        "supports_true": "2415cd9474c7da074a3a50cf2653111b8cf1e6f175a17a047b6749e723cdf71f"
+      },
+      "extra_draft": {
+        "supports_false": "a9015e037e88078f5425010ac6b2e596b8527aef6317c253cd8fe81c171b7604",
+        "supports_true": "569097b15135302aab7e4f73593247721de1fe35b509f3fe697777cf68e03a01"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "57de7e77947237da59e54a1d326c7fe129946e57f620137cb52a24c01a3748f4",
+      "PETG": "b964e209f66d6bb7557bce9421b9add3c330cc30eed151b8dca1e6d9ced82ba3",
+      "ABS": "ce3e6b55caf2b409c779985ef12d724b70d0a05ce10519236f7b7a435736a607",
+      "ASA": "4b63aeaf85a5b62332256cc861e35c03494df7b52ef00b1bd25fd0d627da033a",
+      "TPU": "4b0b69f408f1b9440437f1d178d045d4078c186b4c8fa10e2046bd0a53d9619e"
+    }
+  },
+  {
+    "family": "anycubic-kobra-3-max",
+    "model": "Anycubic Kobra 3 Max",
+    "bed_mm": [
+      426.0,
+      420.0,
+      501.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "9bfd8e42e2566d9dc4250ae1f613ee3ac2d7a617ffb546cb45c6631e0c44d23e",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "5c4c1c8256b0b4888ecef0f645a5db1f7c5045635fbc254e6bc092fb44387cf0",
+        "supports_true": "5a08baf0c5bac624e3e3bd0d6902016a7fd3cdd89d4f341c0298debcb84b4b1e"
+      },
+      "optimal": {
+        "supports_false": "c302bed740c3120652b03a74add5180495159c0346e458c9263b4e292c68dfc0",
+        "supports_true": "b05068afbf8217c8694fe24747b19c7d68e517bfd269e00590a3a65532ef6ebc"
+      },
+      "standard": {
+        "supports_false": "5272607b99a3c623136f99ac13f81d60ce1f5e9fa8b90fe27255283bfd11686a",
+        "supports_true": "82b5dcef6ccbea38602d8d6102f013d84791dad70f31ae565718714fff0c2476"
+      },
+      "draft": {
+        "supports_false": "3d76c4c9c9ca598df6e2f828f4f749b6aa684bb96dbff4de655f89716da0275b",
+        "supports_true": "c754f048db8eaa6d8ec237872b76e876ca6e8974b49d6bf60f54bd5540a32dba"
+      },
+      "extra_draft": {
+        "supports_false": "f1530ce5d73f75323e7e940c2a685c143206c0f671427c5ca7ef0a619061334a",
+        "supports_true": "0a4cd92adae4d93eed65239655f86854c95c016ca54f67a3bc01f2908abc9979"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "ffe1d026b29b562dc16390af36c96f4dbfded3cd88fefc6c802f3cc737d1e56c",
+      "PETG": "41785f20d80745e092c4238f704bb6cdfe89a3dd25c13b96527029d1fbf2b5d2",
+      "ABS": "4cd68e8694a2311609b693e2429799a4fc577779cc12aef9f27a618dccbb9f86",
+      "TPU": "a77bba566808ed8285417f59a628af9c9d64a03b60df0547186a4d19e928b9ee"
+    }
+  },
+  {
+    "family": "anycubic-kobra-s1",
+    "model": "Anycubic Kobra S1",
+    "bed_mm": [
+      250.0,
+      250.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "standard"
+    ],
+    "machine_sha256": "d85c5af5635d5ab995d0e789e4a34fe305ca44ea994207f0bd7dec21505cb19e",
+    "process_sha256": {
+      "standard": {
+        "supports_false": "1c786c386a04b4d4fc43b1138640fdac113d8d609dc3f6a6cce07b493f116501",
+        "supports_true": "8e1c296ac7dd6d546e699cdb3ef346173e5b54a71ce002b2f3b6b4c32631ad0b"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "043c4eef97fe324fdb7ddc05e70f057de07c60937a601c33360498d401d2246b",
+      "PETG": "90a1ad4d38dffee8e2f533fee5a6c70f3e270108b96f47f33be6b91c641739a0",
+      "ABS": "f8cedf8a062f02c91ed7b9e82458271ef40b81de634570590980abc3faf5670b",
+      "ASA": "db4ef786abfdd3736cb12aa86750752f88631c64cc2f243cb062d9159f784b7c",
+      "TPU": "1edcfad398f4786202c51c9ce2c250bd84c916e9be15af0c7474be2146fdfb0e"
+    }
+  },
+  {
+    "family": "bambu-a1",
+    "model": "Bambu Lab A1",
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "263f03bf7eb7a5772200c399e4286609a69bc6654eefaab4fee92e4c058ac6bc",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "bbafcddd4adf6962bac95b782eec02001b3725b73555f50a85865a4b119e4a1a",
+        "supports_true": "34e883c0a7e05e9868e5363462921388f26cba5ae3b130e58c4d95c09d06dd2b"
+      },
+      "optimal": {
+        "supports_false": "3abd21d10a92985c96236360fb4f20f59a2f83dcc190527087b0731e8757633b",
+        "supports_true": "973fab5897af6bb20e6a7bcc1c912a769642a15dbb6d1ce1b82628ef141fdaba"
+      },
+      "standard": {
+        "supports_false": "dc353651a224dcec85105b8ceb944f3cdacf77742d3a6e305e319c94f9a4320c",
+        "supports_true": "8f91274d7bf44de0bd7963a2aee968cabb3bf61fb250d24f3b8ffbbd1e442c1f"
+      },
+      "strength": {
+        "supports_false": "e031a970419a9089379a19226ab619879973e2ee30bce30cc17657a435fb306d",
+        "supports_true": "117582cff4580b9690a264764d725cc8f2a8b4a9ed38ca6055cf27a9e2820173"
+      },
+      "draft": {
+        "supports_false": "9027cdd9c837921f3bee99d3ccd7d5c9829642c0b413ff3cdf69edc7fed9aace",
+        "supports_true": "1a7b6cb7c8a1f68a823033140e0ee0246dbcbcae07a2a70b32cc1897cb11aacf"
+      },
+      "extra_draft": {
+        "supports_false": "f4ea8665c447b5f9490540a317a6faa9b315953f86df5b36ab69b0907e5ab174",
+        "supports_true": "47cb5c3e241110b15c61659a6c41e585f967b8cdcfa53119f47ae0afbbbb44f2"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "31ab41039424c23165b38a0bcd2b9413e196f11dbba0297947ca53a6230e72f7",
+      "PETG": "1cef061a135e890cd1591ddd6ec3d20a5cedcd7ed9359df73b22865931b9e681",
+      "ABS": "4743c8390e43354ee7eefe43040489a12027e181caf35a02faacb8d759242b3b",
+      "ASA": "2188c8e921a19e174b033275b4083c122b8d4f7c117da8fc2fdd7f585003cfc2",
+      "TPU": "fe60d283b8bb1e3bf69ff9ff5f3f23116e87d14694afb47fafbff6381371d17a",
+      "PLA-CF": "4bb9b7e8ce57f91556f20f4f5b13736688db4b9eb7c94716c51ecda193f15161",
+      "PETG-CF": "36af2151538222217f912ceecebd653dd685ff5fb34e01859bd708f02b96f732",
+      "PA-CF": "34d7d901736a81051407a873d6d966eb1465a67c88fa1e8336b0217e7603e37e"
+    }
+  },
+  {
+    "family": "bambu-a1-mini",
+    "model": "Bambu Lab A1 mini",
+    "bed_mm": [
+      180.0,
+      180.0,
+      180.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "8601e308d0156ac5f3fac9164fe0fa33373fa2fe8d83fd29dc3a834c5beb7c11",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "123ce051426c7916dc4cb384c18477583f217e1082263c700301971cc245da25",
+        "supports_true": "8b5601069d8a12987cbf89dfaba24d594b05b91ed5cdb6d5ebe14163104d5d3b"
+      },
+      "optimal": {
+        "supports_false": "2261178b58f7916060254f243e3c493c3ea251fe5e40f9ebbd156a5bd8f742c7",
+        "supports_true": "6dbfd4d9a0b5785c9f1b793c50e11ba743e69bcefa5ecee60d602202983cc73e"
+      },
+      "standard": {
+        "supports_false": "0473e40cb5adf4ad666d883e2a6e4c1b4d8e258bd37af9e61f5b82334a3fa9f0",
+        "supports_true": "7b75682da633c5dd7df42d4ca00f22a64733bd4a87332d1b10c801658df09245"
+      },
+      "strength": {
+        "supports_false": "ee383e7ed7b381f47e17c3dec54189439a97ec46fcb9b886ecc1f3b748b87aeb",
+        "supports_true": "ed6a813128ca9a31d753eb4ef334f8cf94aa4435900ac51b15f04e4ed4118350"
+      },
+      "draft": {
+        "supports_false": "a9289d4d5dca02a2a91c8fef88f6b3c719fbb3690043399579170ed1dbe85d01",
+        "supports_true": "d21b3e88a91257e1b5856ae8cfbd719d09eec0a14e1d1dd8ef70c7d7a13efb0e"
+      },
+      "extra_draft": {
+        "supports_false": "2d0c278919fbf52b90c879357c785acf8b89c6e5b4367494b4fb404686dcfdc8",
+        "supports_true": "72f5c9fa89106cd560b6f7eabb41a873d3f32905a7a2be42acdcef98666d01db"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "aa01cbf543fb3a899092a389d8a18206bf002e59318e364d527395c4b63e6307",
+      "PETG": "a8eb870e7774b5c8b36f4d7d71b7e3e037df9188844d362d220dfdc36368d1a2",
+      "TPU": "439649a113de6a16bf2bdd54456bb0f1dfdde64a0a67e16e19fa291b9f07b238",
+      "PLA-CF": "283e60b864ee858afbb70f61db44e74e1f409c741ba612f3bd33c89b16dd10d4",
+      "PETG-CF": "3255e3524aedebd14728683d276032cad0c031ea0dcf685374fd894e919b1cd0"
+    }
+  },
+  {
+    "family": "bambu-h2d",
+    "model": "Bambu Lab H2D",
+    "bed_mm": [
+      350.0,
+      320.0,
+      325.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 2,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft"
+    ],
+    "machine_sha256": "97c128a12efdf0a896275b3b1ffd97d5c8e1323bbfc9cde3d7d7687350ba7d14",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "1589cde635f03621828367231e4e80e5d39063a722cc8178cc0bff822a93c7fb",
+        "supports_true": "1f64d2ce4e0377b94c37a8dcd6531672ece5c1a3a5e8177a02b9d16ac6af34c8"
+      },
+      "optimal": {
+        "supports_false": "ce77273978079870b1fa0a8a62f3e76b9022c34f2c7bda83c1c2a0c0b1f71dad",
+        "supports_true": "1687ac761820e25aa243f84ff1258eee21a62c7d055cce00d09d681b72edce9a"
+      },
+      "standard": {
+        "supports_false": "449b97e2f4394f0153ea68e15f27efbada03e3f294bd05da1223ddb483b3719b",
+        "supports_true": "03a24d1e9bb0c4f66752f8e79c65a40732d91e5a0d305eae74e636393b40f70c"
+      },
+      "strength": {
+        "supports_false": "60d6069e13b16fec197b4fdfc6ad89e46fcdcc126d617fc678129ce9a8d1513e",
+        "supports_true": "43103febb2b2fc1e8f7d93007ba9cf92cc8fd6fd6f303def3516e95c96869c60"
+      },
+      "draft": {
+        "supports_false": "b6046a0f069b701730eb34ff38c0331b3f6cae677d9e36f51dd7da2720c0a662",
+        "supports_true": "81063710bd35b741c4214921206a517f39ea230f72032e98e57363ade378cf0c"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "36d168c853091594f22f8316f5c9939439fe88fca47c23fd557a5c19942ba49c",
+      "PETG": "51c84dcace15f6520ce83c6f91aa6d35ec4e0e36c55479b112bc605d222b4ffa",
+      "ABS": "49c1eea58212d3327e02eea5897cba2720c75fc58ac62255afcdbe544da7a42c",
+      "ASA": "da5fd2a2aae2d28b1568a799daae07769beea878b33b1a3ea0f9c954e3c6aaa5",
+      "TPU": "360a16a8f664f4c95c9b53c0f96b5f3f5a2eb770a9cbf7aaf9e7f99f008eb7f9",
+      "PLA-CF": "f629bc6460a13ce47205afc6d710bd0a35882b51e578bde942341f661d9be8c4",
+      "PETG-CF": "d1fca090ca0ef871de68b906640e7fa65b82ba6b14908ff644143d1a475d1737",
+      "PA-CF": "fcefc25c458222d6636233946c23baa27a6e46305d06ce1e6acc4c9caf35b393"
+    }
+  },
+  {
+    "family": "bambu-h2s",
+    "model": "Bambu Lab H2S",
+    "bed_mm": [
+      340.0,
+      320.0,
+      340.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "4323bf9bec19a3f72b4ebeba9467115adc8c0144a19eecf2b3573bde70724097",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "dfbb5ac257e1df4f685d5b623147ca26ad235bed4e85d18018fe527f472b4b3a",
+        "supports_true": "b210029235a75f8b2be3ddc0bd6bf0fb00829a82d282dfa558e685163f12cca6"
+      },
+      "optimal": {
+        "supports_false": "081e7612892d53b4c7fe19ae94db4625e0751f3e773488cdc79fe0fa617cb338",
+        "supports_true": "7d10c0e39a6571c47a7e0e194f89e02a87aa3df8fec1e1e63f03f2af8988d17c"
+      },
+      "standard": {
+        "supports_false": "1c56394d7d0b689722e016099273caba620648ed3044d6315f49a123892daa17",
+        "supports_true": "11d2542ce3c1b7a6afab4d0fa062c8a0e869d7a8db7cbc5143c01d703cb35410"
+      },
+      "draft": {
+        "supports_false": "33f2ab79673ed74fd7e127ac0b17a1b34ac979eda2947573f4f82a5b2e382342",
+        "supports_true": "4861e148eece5a8c98fc4f2953ad79827718c5c2cd97159b3ea9090a694d7314"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "9f39d1522bfcb730634e9f353bfef401fd75c2858a0234d7bafc1d232bdfad68",
+      "PETG": "f1294aad83da2e3f40a0a7576c8424494c97b749ef78c5e2aca267d82561b69d",
+      "ABS": "123a0c0fda18bcf231476b1ecb99be3dfe9a2f6a985c145799d8cc1bf45e2e48",
+      "ASA": "2031f5cbe978623ac88edbe86472b35195df99e48aefeb86ead3847f7dc5a8a8",
+      "TPU": "914422bed8394bdce75bd72d6ee45aa1eadf7128742fd9e4d20014f5296c53e4",
+      "PLA-CF": "abd96b3b7719d770cd6d5fe71acc6196d8c730b61ecd667887fc6772f9ed51dc",
+      "PETG-CF": "896e4b8aa54d142c14740ad948bee93329ccb94fdd655cfadf25186ec78d721c",
+      "PA-CF": "a361449a5d7f1a445fb42a3962da9642f8b2b10c804370de0dcba7c9e27b199e"
+    }
+  },
+  {
+    "family": "bambu-p1p",
+    "model": "Bambu Lab P1P",
+    "bed_mm": [
+      256.0,
+      256.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "9dfa0fe8d09787942fb7d5a64ddb14b913ef27696451135ff68db37aa1172ca3",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "bdc5461cb5771877a4bf538c0a5bc5219fef95f2df0f5260473721f80c154525",
+        "supports_true": "6e92978ffa24a6a05d42f4697f6a478494d5f207aebe78197cb337922355a457"
+      },
+      "optimal": {
+        "supports_false": "466b42eb6257e494981c4f42b853f2648f83e0b7d65787e945180972f0f96722",
+        "supports_true": "d835d0fc91a19ccb09931a8971a2b72674a5c633a8d8227759610a21d96bb9e4"
+      },
+      "standard": {
+        "supports_false": "ef5e166c9e19f75a604a995050f1a34f5982b3f76e1b8ad13ca2112304a34138",
+        "supports_true": "91888fd30dc36f44185854c8005c2c35692ab534129f7b2183a4b17616d621c9"
+      },
+      "strength": {
+        "supports_false": "1ee056f0712a115b7c2f1d6bfd0ed14ad34a4fbe60faf09ff47c4a049772868f",
+        "supports_true": "9d641931590b3ca941f5d5e8afb4ae7ff83f7fdecba01a3af6b19728db4f1583"
+      },
+      "draft": {
+        "supports_false": "a6ef659c0202a286808fd2b68a4e43f0a1fc121d1ee0a736b591f285c4e2faa0",
+        "supports_true": "769dfa9c365569fdab2bc932ebacd3d4b268730fa9e5ddb50061f2f2a88aa19a"
+      },
+      "extra_draft": {
+        "supports_false": "a08a088c8198bc4a414ff9fad387e2e7d184f358787e208fe6152bd9e8004ab8",
+        "supports_true": "1045b6d39e59eca05796c51001a037f074e92b8cbf394c0f0573676c0d0c52ce"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "4c9a8f19b5ee191a5b9059d31c5a697e7267f6f7a0a60a86b67890aa0b36ecab",
+      "PETG": "435556f28eb26199c39b103b37ed1da485e9d92194b916bd60719558e65e015f",
+      "ABS": "da175d08e7a7067cbfa17e534a246fbacae0c0b184fb88b4d8ac7fd9e9042879",
+      "ASA": "0b8c4b021d18a5e7b5e4430bd49647314cfddd87e867f07091a99da1f47be99e",
+      "TPU": "b31c66e48d3b51cfef7710a393f94e5adacaa114d8ec6f7ec90d819eff3014e4",
+      "PLA-CF": "b65e6d1c86f5f9b0834c43aec2d4b1c038e60953ff7362fd05b8600609dde70f",
+      "PETG-CF": "88e632d109414f17e01023fb91351f00631b9c3e0e008464b29b0007c8854daf",
+      "PA-CF": "db0561a735489cda5ef957e0c526995ab1e48b2aa319368e18623853b64f865d"
+    }
+  },
+  {
+    "family": "bambu-p1s",
+    "model": "Bambu Lab P1S",
+    "bed_mm": [
+      256.0,
+      256.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "6d485d970829657388c7a9a6a51c51376c7a0e5f8abe6aec15d7a3410e6222f2",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "0f2bbe6338c6daa1df57ecd19e9d7d20abc6e310af58c5d3b95aad39e8ed62d6",
+        "supports_true": "80a5e0dd1365721e9f05d2ef525eb68ec01e85853e05a7febc7e11a14f139cb7"
+      },
+      "optimal": {
+        "supports_false": "f91f8fad454bbb43aeff684ce5661456207c369844ae5e1fcde85317b3ef7c05",
+        "supports_true": "5f21681a57b087bef216f2f993ae2bdce12a52fc0114f5578487a8b313417784"
+      },
+      "standard": {
+        "supports_false": "613232c35b98dd7f9dd5b9e5431a1c7c4b9be53523e02d518c1c096aae79195f",
+        "supports_true": "b1440e178ea4ec009b3edc9da00b88724864fce67aa60fb8540e56662154ba79"
+      },
+      "strength": {
+        "supports_false": "4ebacc4b8c27ed1ccb8e04e5e9654dc8a4d7845a1aa11143c91be7da65ff1dfc",
+        "supports_true": "045a42088d288e9004163692fcf10f87451531bfc461b720681826d8a14f9eb7"
+      },
+      "draft": {
+        "supports_false": "790578a72f4ee74adc81e07153290da1e78202d3731b14d83aedc4527ff716eb",
+        "supports_true": "b320ae4fcdb63ad99751c74f3c1e2504ee3650bee69281e86aecdbe618922628"
+      },
+      "extra_draft": {
+        "supports_false": "0ee090855de7c44eaf53ecc51ed44bf732d76eb39c3d1370870db18108b40e31",
+        "supports_true": "d39abe2d13b1a89f64de407920ac8557fc32e5dc4b95914f47c13e5bf9d6e661"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "6e611c169bcdd86ea84478b6cb5ffa2ced62cc7438a7230b3245a31ba43e7a55",
+      "PETG": "3125718e44226f51468aeea16327e0dcfd88f410299207732d90ffdb08ea2d8e",
+      "ABS": "60a2e804392b633e044a3c9755d065a719641119bb6d04e8362957b5a0fb326b",
+      "ASA": "21c9b388a3235d91b8864c2593fb0d08647cbaf85e8946f618541298c43b7901",
+      "TPU": "b09dda0355224d4f1369e3e335527e4e9e21e19128a95719bdc4a3ee9acaf6ce",
+      "PLA-CF": "bf7bb345b8233cfcf7e1cc0e69dc74491630df55d61ad6279453e5aee5c94c54",
+      "PETG-CF": "d0d4efe7498041ee471c8fcf1ad83bfd82d01975ce579e415dbe295956e6b8ee",
+      "PA-CF": "f4d720d8e013add496862ec5eb3d2ee284c6518bc3879b2e33708bb2286a7f30"
+    }
+  },
+  {
+    "family": "bambu-p2s",
+    "model": "Bambu Lab P2S",
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "aabb543137d3d845bd69731726776257953f57f3c60476792cf504c39c7df87b",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "a0f1533e866ebce52f15f1cc08313313df0d1352100818e327f95b72f77a2a8e",
+        "supports_true": "880568e67aa05df657e5ef9db3bb39a0e0d43f48389d8a4d09884f24958eeecc"
+      },
+      "optimal": {
+        "supports_false": "918ae4f5f2c9e87978a6f4f308e3822ee6189755847ec874ea80145cd7c498dc",
+        "supports_true": "5c8a168a4a483ecc9c886553696eb0d0ac3adafc33c94bee021bee5cccca54ed"
+      },
+      "standard": {
+        "supports_false": "2402b81247c37bb3fef0767f73aea0aafba14134180bdeaf9c69c642247e4845",
+        "supports_true": "263725ed23d4f15d3d0af93c0ec1eef3071cc93db0603f98bfeadb1b3f5b7dd3"
+      },
+      "draft": {
+        "supports_false": "003599c6cfd9303638a95a6b134fe6fe6b8e9569fad391d75f22a352932bbb63",
+        "supports_true": "6a86a536f0c10e4910739e46ab77ab40293b1c1cebb1907985decd900d68de91"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "5c426da8f73c0ac6f69b867c43602dc5ab62909a500291a509a7ae3d4777cc82",
+      "PETG": "9d17b92ce560c35f702277e8a65c9d28828eadf75faa94e38f25627b9a51ccca",
+      "ABS": "402126b66b8f6eada722611897f7ea984c21a1007de1437d803a09ed3181bec9",
+      "ASA": "0e448dcafb07c64f885266682073318548f92d1c842de2d96e196c4a405056eb",
+      "TPU": "72597b9cceb5f4d4c59f4886e0bc1a35447f4b4d4761b02787bfd1648e9dcf39",
+      "PLA-CF": "ea7657593bd4113ddd2d154158020a1290fde3ee67a295c1612ce6848c865ebe",
+      "PETG-CF": "37e23ebed995321f44102298c2398434de3df98c00e062d653406947e7587b57",
+      "PA-CF": "b06a784c6e1b77213c841cfdd1d860bd7b9fd2e205f2c49bb28204a69bf68f74"
+    }
+  },
+  {
+    "family": "bambu-x1c",
+    "model": "Bambu Lab X1 Carbon",
+    "bed_mm": [
+      256.0,
+      256.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "42272f3974cbbeaa1bf65369cd890d2d9da1afa0b50032e6adce626207460eb7",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "0f2bbe6338c6daa1df57ecd19e9d7d20abc6e310af58c5d3b95aad39e8ed62d6",
+        "supports_true": "80a5e0dd1365721e9f05d2ef525eb68ec01e85853e05a7febc7e11a14f139cb7"
+      },
+      "optimal": {
+        "supports_false": "f91f8fad454bbb43aeff684ce5661456207c369844ae5e1fcde85317b3ef7c05",
+        "supports_true": "5f21681a57b087bef216f2f993ae2bdce12a52fc0114f5578487a8b313417784"
+      },
+      "standard": {
+        "supports_false": "613232c35b98dd7f9dd5b9e5431a1c7c4b9be53523e02d518c1c096aae79195f",
+        "supports_true": "b1440e178ea4ec009b3edc9da00b88724864fce67aa60fb8540e56662154ba79"
+      },
+      "strength": {
+        "supports_false": "4ebacc4b8c27ed1ccb8e04e5e9654dc8a4d7845a1aa11143c91be7da65ff1dfc",
+        "supports_true": "045a42088d288e9004163692fcf10f87451531bfc461b720681826d8a14f9eb7"
+      },
+      "draft": {
+        "supports_false": "790578a72f4ee74adc81e07153290da1e78202d3731b14d83aedc4527ff716eb",
+        "supports_true": "b320ae4fcdb63ad99751c74f3c1e2504ee3650bee69281e86aecdbe618922628"
+      },
+      "extra_draft": {
+        "supports_false": "0ee090855de7c44eaf53ecc51ed44bf732d76eb39c3d1370870db18108b40e31",
+        "supports_true": "d39abe2d13b1a89f64de407920ac8557fc32e5dc4b95914f47c13e5bf9d6e661"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "6e611c169bcdd86ea84478b6cb5ffa2ced62cc7438a7230b3245a31ba43e7a55",
+      "PETG": "3125718e44226f51468aeea16327e0dcfd88f410299207732d90ffdb08ea2d8e",
+      "ABS": "60a2e804392b633e044a3c9755d065a719641119bb6d04e8362957b5a0fb326b",
+      "ASA": "21c9b388a3235d91b8864c2593fb0d08647cbaf85e8946f618541298c43b7901",
+      "TPU": "b09dda0355224d4f1369e3e335527e4e9e21e19128a95719bdc4a3ee9acaf6ce",
+      "PLA-CF": "bf7bb345b8233cfcf7e1cc0e69dc74491630df55d61ad6279453e5aee5c94c54",
+      "PETG-CF": "d0d4efe7498041ee471c8fcf1ad83bfd82d01975ce579e415dbe295956e6b8ee",
+      "PA-CF": "f4d720d8e013add496862ec5eb3d2ee284c6518bc3879b2e33708bb2286a7f30"
+    }
+  },
+  {
+    "family": "bambu-x1e",
+    "model": "Bambu Lab X1E",
+    "bed_mm": [
+      256.0,
+      256.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "58f608a83931ee40be640a07a52a0c30b1e45c63b38a12eaf8e6a36ec4f0e498",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "0f2bbe6338c6daa1df57ecd19e9d7d20abc6e310af58c5d3b95aad39e8ed62d6",
+        "supports_true": "80a5e0dd1365721e9f05d2ef525eb68ec01e85853e05a7febc7e11a14f139cb7"
+      },
+      "optimal": {
+        "supports_false": "f91f8fad454bbb43aeff684ce5661456207c369844ae5e1fcde85317b3ef7c05",
+        "supports_true": "5f21681a57b087bef216f2f993ae2bdce12a52fc0114f5578487a8b313417784"
+      },
+      "standard": {
+        "supports_false": "613232c35b98dd7f9dd5b9e5431a1c7c4b9be53523e02d518c1c096aae79195f",
+        "supports_true": "b1440e178ea4ec009b3edc9da00b88724864fce67aa60fb8540e56662154ba79"
+      },
+      "strength": {
+        "supports_false": "4ebacc4b8c27ed1ccb8e04e5e9654dc8a4d7845a1aa11143c91be7da65ff1dfc",
+        "supports_true": "045a42088d288e9004163692fcf10f87451531bfc461b720681826d8a14f9eb7"
+      },
+      "draft": {
+        "supports_false": "790578a72f4ee74adc81e07153290da1e78202d3731b14d83aedc4527ff716eb",
+        "supports_true": "b320ae4fcdb63ad99751c74f3c1e2504ee3650bee69281e86aecdbe618922628"
+      },
+      "extra_draft": {
+        "supports_false": "0ee090855de7c44eaf53ecc51ed44bf732d76eb39c3d1370870db18108b40e31",
+        "supports_true": "d39abe2d13b1a89f64de407920ac8557fc32e5dc4b95914f47c13e5bf9d6e661"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "6e611c169bcdd86ea84478b6cb5ffa2ced62cc7438a7230b3245a31ba43e7a55",
+      "PETG": "3125718e44226f51468aeea16327e0dcfd88f410299207732d90ffdb08ea2d8e",
+      "ABS": "cf9b20f93ee44acb8ee009c80cf95578e289310e9b9ef4c366cc72808156f3ad",
+      "ASA": "81583ecd6e9696af9b83581cd523b82a8ed8e3f1f75976cca0fd980e3e0eafc3",
+      "TPU": "b09dda0355224d4f1369e3e335527e4e9e21e19128a95719bdc4a3ee9acaf6ce",
+      "PLA-CF": "bf7bb345b8233cfcf7e1cc0e69dc74491630df55d61ad6279453e5aee5c94c54",
+      "PETG-CF": "d0d4efe7498041ee471c8fcf1ad83bfd82d01975ce579e415dbe295956e6b8ee",
+      "PA-CF": "5f978dd79ef8c0d455e69e46381ace60b28ac1cd41a1fd598b73d28ebb22da41"
+    }
+  },
+  {
+    "family": "creality-ender3-v2",
+    "model": "Creality Ender-3 V2",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "444e5b929242a987ed3bdb576abe0fc8eb0bb109dbf2e25666acb2de988eef1f",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "9e0a199ad5585c02d88bce490a3565b101b83e174ecc6c744d37e282c7249877",
+        "supports_true": "8493bcfe05554458faea84e0164c211b528d1cee738792eb5f5e4f7d10d5a83b"
+      },
+      "optimal": {
+        "supports_false": "1dd298a8d0a548659422bb4c32ac201e395a59332bf58223386d858fa4f5f811",
+        "supports_true": "6abd394fafdefacfc686058db87ff3a44affa506ef8099c37cbf1a1c5dca8431"
+      },
+      "standard": {
+        "supports_false": "82fad9163ae90a1ab9547ac2dce876dc5c6830f52adc6e65eb5191397f1501a7",
+        "supports_true": "ae379b78ad58f3eb139ea8a76f48dc8b5e0c43b7c5d9ff7cf3eee88649825bb8"
+      },
+      "draft": {
+        "supports_false": "c53f674920978981f347d2263a270de5ae3372bfa373383a609f4445205aee81",
+        "supports_true": "325a1b428dd039e2a68bfb5dfda0f0621ad135b4f0057fe39f3be7ef6ca16a9e"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "dd35877a59aea1edf55ce0c9142c61817178d4d70afc868fcefc2b79de8a34c3",
+      "PETG": "1e5b6e459db9b4ecce8b598436f1beacce58c60172453b5d0e658d3ed67382e8",
+      "ABS": "45d47629c3a695db4fc5c0be343170847b79886b218f8c9e4a9093183484d785",
+      "ASA": "a5b8aff6c659f699b23a6860fe29b6541abbcb3934b828d3103f00bc977645d9",
+      "TPU": "b5953f01e4fe369e625801ab70e4549c1f023a410c2b75b8087a0c5237e05d6a",
+      "PLA-CF": "58a73187dc5bf201546d2d7f76ee572466eef537309acfa5a89bc73b5c208799",
+      "PA-CF": "c5193a111d450c0b7a804f5b4ec12b872962072a48da72612403f7cb5050bc57"
+    }
+  },
+  {
+    "family": "creality-ender3-v3",
+    "model": "Creality Ender-3 V3",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "738cbfb67b1fcf064509ed4c8d765c15f24f3154359330ffc6b697052bd7bbbd",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "e4f2533f6a89b4d6bd5e931769eeab4ff90c30e9e435a998e4fed26ba1ef463d",
+        "supports_true": "bfd481e531d3ea2e8dae6a7c7bb028bcc15e3b4d0d2d8c56fb81b506ae27bd83"
+      },
+      "optimal": {
+        "supports_false": "60c1a52a16daf0c055fd02c975a211ead76d6bef09fa911c31abf03cc5b63393",
+        "supports_true": "ade5bec3dd50bdf16e3984f3d595c2075354cf628f8d34af6951d4f33c6b7a87"
+      },
+      "standard": {
+        "supports_false": "8cece1d74cf6ff0732bc57e91417b4336bd2ffd6ff5e4eb19e859bf084c94ba0",
+        "supports_true": "20536e71187106bddc6c3aa3e4925733f7ea7b20a6b2d824b493c2f29aab642d"
+      },
+      "draft": {
+        "supports_false": "d591ac06948610b380b87af4ef798f052519e5bc16113892ee58e60340af52a5",
+        "supports_true": "5bf21edf91a298ea7109a917fdba1ea8cfa01c3db5e5df3df55e8a80b82d898b"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "254e22ba8bbb93041dd3e59afcbd1a0e2494e73681f510af9e670a6afb9d9cf4",
+      "PETG": "73011ed49949c7e283b02c7357016488ca386f8b187988ddc04e6b5f19e8144c",
+      "ABS": "b000d5e8dc97e83addcfa226a5a2e7a88d69db70a357b70c99bc3346328aa280",
+      "ASA": "6523fd1574de768d283273004d74197fc143ccd8bbd57077aeb01f603c3e8ca9",
+      "TPU": "ed080e155ba2bbace29ee797629918011f5e797c90ec077066af70048e8fa0c2",
+      "PLA-CF": "b0235b6d8db2fc6d6e3d2072c22b4d5c4831ccdec76dd844c6bd938947d96a63",
+      "PA-CF": "1ed859ff2c56083090b52bee9edfb584aa17fe6ca0d0a8a9ee309939a0a84642"
+    }
+  },
+  {
+    "family": "creality-ender3-v3-ke",
+    "model": "Creality Ender-3 V3 KE",
+    "bed_mm": [
+      220.0,
+      220.0,
+      245.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "00e989e17bf6f7c14077715d3948c8b42a1509f5060eafab6b20c1b76e61d87d",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "cc816ee41b0c32b1731c8d635832f19e93f80fc3362b39476c1c551eab181f46",
+        "supports_true": "0e7143b0cce1e4a327e9b9b9c7597f0ebc59d3ebec027df46ff4fd8a3455799e"
+      },
+      "optimal": {
+        "supports_false": "b236081bc4a76fa82f95a9269e32afa3c1e8e2c8af8ae3543c92e174a08370cf",
+        "supports_true": "94420f43f2a0da6c03451c404c41b701d133ea3e2f684e099c58a8a3b2c8062a"
+      },
+      "standard": {
+        "supports_false": "e9ad1588f3b4fabc61c343ce9c9b9815706630a76a19e4cbb3c8a74dd866244c",
+        "supports_true": "3f641d1dc2f83dfcb42218e825b62964b8da007d4487f84db76198aad3650568"
+      },
+      "draft": {
+        "supports_false": "b6e6972bbed7111ffc03dbc3157628c22bc32f7d4a3d16c72d5e94015884d5aa",
+        "supports_true": "e4f5750340343a1d3f771f5e6b4f95ddefd6b4d65873fa71d56e5fc12a015db0"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "4c8a486d51a9c7250bb5caf354d46980785a24313991449d66c19335f45e4d0b",
+      "PETG": "11459434309a9633bfb99461d2c110c17c36ec75c9487e75a74c6d2496dae1b9",
+      "ABS": "b000d5e8dc97e83addcfa226a5a2e7a88d69db70a357b70c99bc3346328aa280",
+      "ASA": "6523fd1574de768d283273004d74197fc143ccd8bbd57077aeb01f603c3e8ca9",
+      "TPU": "f618795ac3a20590185a0197deedf20d8f91f6dc35f71b96427d2225997a146a"
+    }
+  },
+  {
+    "family": "creality-ender3-v3-se",
+    "model": "Creality Ender-3 V3 SE",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "39fe4c51f76e0236e012564904e94df91d6801d3374c4985710ee249116b9146",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "625d780beb424f98b13ef40ff4eca2ba6b840c71f31afbc6415a0e77931ad3b9",
+        "supports_true": "6cb2e9bc6fd1a925b88504f299419dde8a9cc0dbb82ee439f37808df157efa28"
+      },
+      "optimal": {
+        "supports_false": "011eb2de05515e6e800739d4e4d845d5d053c2d77e15c2befd77b94fa320ab7d",
+        "supports_true": "36ac9ffe4ceccdea300e7bac24682ba40db66df106d28fce3433e209f3c541c7"
+      },
+      "standard": {
+        "supports_false": "8810ca7fb846d2d5ed60dee2386431e29820d8b62c22094eb8617a6dce7df5e7",
+        "supports_true": "6d64dccb6451602145d9d1ed17f567dbc07ba9f241050e74f16635ef18ed7b26"
+      },
+      "draft": {
+        "supports_false": "1a1b356ec30d07e504f99f43c5f9d6e9fb80e6ae181fa085bb01563479613e86",
+        "supports_true": "5969bd3d590260b87c66230cdc54da98abd7ad6662bcfa41818ae2701e06144e"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "4c8a486d51a9c7250bb5caf354d46980785a24313991449d66c19335f45e4d0b",
+      "PETG": "8c4c18d4c8b725fae775fecb2cdb640734b1b19bc00236486f04c1e9efff045d",
+      "ABS": "b000d5e8dc97e83addcfa226a5a2e7a88d69db70a357b70c99bc3346328aa280",
+      "ASA": "6523fd1574de768d283273004d74197fc143ccd8bbd57077aeb01f603c3e8ca9",
+      "TPU": "898517e101567fa6dce41068a341e5bb1f997068774ce8ad7601b2825f462c15"
+    }
+  },
+  {
+    "family": "creality-hi",
+    "model": "Creality Hi",
+    "bed_mm": [
+      260.0,
+      260.0,
+      300.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "26a25b463cd476e9fc8056201ecb3db2ffa0952067ecfd92e9af3b1ded11c9d9",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "24318820e06e00c3450fabf58ffdbb8f74046203eac951dd58f09713fff6a0cd",
+        "supports_true": "358c9bf0119b07a823fdeaf013224ac07f8ea2567c50cfe96e4acad147f196e0"
+      },
+      "optimal": {
+        "supports_false": "2ddfaf7cad18ec971b4edcd7178f5c21060b04de1fcaf10e5c8fdf5cd14601a2",
+        "supports_true": "0e287541861d34f031d0cb5219586b7235f5b9d009be0d73e355e04d19a0f1f7"
+      },
+      "standard": {
+        "supports_false": "d86cfde4963c9a3ea512248c982fc8ff7128c1621e60f4ed0cfb16257e5f9053",
+        "supports_true": "a745d1f3b68e2cfdb855e554e10bf1cf1e86f9581086dad85df7daa3d1cd8e43"
+      },
+      "draft": {
+        "supports_false": "9e6f713e957f41a084bb8261bd090ecd89815b1189b7092318d2e2bbe02017cc",
+        "supports_true": "21a1ea978b42f349de1ec3b10ecd050a13b4ae1702c914cd8aa59a3a4b7e22d6"
+      },
+      "extra_draft": {
+        "supports_false": "474214e41656ccee8eaee73c76cbb83dc8ef9f99a5205ddccbd346068f1b2a78",
+        "supports_true": "864484fbefd7c4cd38aa78f55305ebf93ed6e76ee9cc8feda6936ed96285d4d4"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "6eca84630fdd9858b3e66b0918997eed2772e28b51aae090918bd6157881caca",
+      "PETG": "693e4fd9105aef42024a68443f44be523667adf203cab5aff591b1125e83e339",
+      "ABS": "1a74b6045a19fe8ab2342ed7c1599604637a4a9f20fb4a75698b7105b451305e",
+      "ASA": "96666963dea965b311de3582d235c507c5b167fdb94b8b35e08bc4f56d70a17c",
+      "TPU": "b7a172f8233bf8582a425d1d14495d5c77c98eaa0686a2a96fd7afc8ae7b6948",
+      "PLA-CF": "6510157d8d4de97dd88b57c74b63de89b05f486de16e2daeee11b5335bd75439",
+      "PETG-CF": "8a04ffc2776f7ea9487301fc17f504b040955777668eb44d4da210cf5371a9f3"
+    }
+  },
+  {
+    "family": "creality-k1",
+    "model": "Creality K1",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "0a12a0545777914ae5247e38a1684276fecd0b4d983fd669afe83fa55222ec61",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "8be16ece66f4e9c55b511a1058a1aee1caa341e2455b7321de1f40c83fad1c03",
+        "supports_true": "55f5ee1b0b88c0aa9bc1690a6fbde5d6374a6e7214966244d95f0099efa71f1f"
+      },
+      "optimal": {
+        "supports_false": "8b147d886168f0a4ed8045a7acdf04d785670ca0e48c7a8a597b685aa7e59c5e",
+        "supports_true": "c4b418647f72c5dbe6dd06f9a0986903d404a533f6543f25b8d2135bf96114d5"
+      },
+      "standard": {
+        "supports_false": "33cefa17fbeae8006a557536e3395ad45f6f12681d12020ed199ea84c0395578",
+        "supports_true": "7ed6ed51d24569515dd611db217c79254ba94897db3fbf49111444ad1e76e5fe"
+      },
+      "draft": {
+        "supports_false": "02782648a3952049f8ba65e42e7a5d78c45893f6fa3f6ffcd2e83ff0cdb97054",
+        "supports_true": "69d43e5e019fcaa61a8b81fc12683435db9306650f287c7df67e39a88bcb6cfa"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "8f6fa80905d9795ac54f4c7884a3aebbd320352875fc4d8c27944fbaaaaee9b5",
+      "PETG": "79c18a53100cd23333f3ea11838cb9ff7282b7e930b4049f6b9d429b98b26114",
+      "ABS": "e1fe1b449a94d29dadc29517c7e8f7effae5ea9ec4d0fc8e3cd411b22397b479",
+      "ASA": "288c7810d6b0513b2b1f2582b9a2aa07bd6bef62f64aec321439d4a8c047780b",
+      "TPU": "7cc4d4f4a4e6cb8b718a6ea40803d5370461f85a9a5eeb41f7c2c4e50257b98f",
+      "PLA-CF": "c38ff95a19c9f36c78bf59711351946af1e4823ad311954c3c2bb2576431655c",
+      "PA-CF": "88580005e9ed0e73a4daf4570959a35b7344bf1c3e53546175352770dd991d73"
+    }
+  },
+  {
+    "family": "creality-k1-max",
+    "model": "Creality K1 Max",
+    "bed_mm": [
+      300.0,
+      300.0,
+      300.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "967e44a40dbe5b975d89aebde082bec579471d75fdb145637df8ae4bad214d28",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "4dcf4076655fd7708723b4c5a9b7560fb1b2d6f945c138e8d3b68d3aa98f4f1f",
+        "supports_true": "aee8e93c39527bb62946358e3533c1b4f7af554767404d7deed3faf725d97d98"
+      },
+      "optimal": {
+        "supports_false": "7aead24099d3711177b3fde8e58f462c1d5196a052ffbf3b83c37de4e0f00247",
+        "supports_true": "41e84fb5e2b3ea898f077f4a0520dda058b17dfa3088b5c15c8cd8d22fb3eead"
+      },
+      "standard": {
+        "supports_false": "48ac9635a186c56fdd11516bb60e7b87deeaed9b1e83342485aebe7bb132ffe9",
+        "supports_true": "09d49ffaa37e84560ed5aa1e7b40d3f0bf2ecb18e4f27ffa6a2f214b9bfd930d"
+      },
+      "draft": {
+        "supports_false": "6e8ebb2d48705bd3af266792724048ab0754fc367ec0b33a3f30368634f9fc91",
+        "supports_true": "b757ffa4c8a908344f3c834bc00e4aaa01b6961ccc7f1d4fc0b563663590313e"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "8f6fa80905d9795ac54f4c7884a3aebbd320352875fc4d8c27944fbaaaaee9b5",
+      "PETG": "79c18a53100cd23333f3ea11838cb9ff7282b7e930b4049f6b9d429b98b26114",
+      "ABS": "e1fe1b449a94d29dadc29517c7e8f7effae5ea9ec4d0fc8e3cd411b22397b479",
+      "ASA": "288c7810d6b0513b2b1f2582b9a2aa07bd6bef62f64aec321439d4a8c047780b",
+      "TPU": "7cc4d4f4a4e6cb8b718a6ea40803d5370461f85a9a5eeb41f7c2c4e50257b98f",
+      "PLA-CF": "c38ff95a19c9f36c78bf59711351946af1e4823ad311954c3c2bb2576431655c",
+      "PA-CF": "88580005e9ed0e73a4daf4570959a35b7344bf1c3e53546175352770dd991d73"
+    }
+  },
+  {
+    "family": "creality-k1c",
+    "model": "Creality K1C",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "1a9c652049e4067019f8b84d486ee30daa282994d01d808ea618fcf25a3b7dbe",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "3c5cd03bc648bf2f043afb7f6a460ad2b977dd8a61f597af624dea34faf8c6b8",
+        "supports_true": "d11bb370b5b8aed78af330637856791466f583d83dd395ad8c2d7959bc783e3f"
+      },
+      "optimal": {
+        "supports_false": "1e0ed13a6eb7bd31d19ba5f5f009f041b36c0ef99935479860eee8d369a1870c",
+        "supports_true": "79db67ffe9c57251043d586b1408577bb515c0622d049d881c17a13a9acfd1de"
+      },
+      "standard": {
+        "supports_false": "6af58f7dbd184433f2dc367189ab151b3b77f1f8c923f9a086cb9fa0978ea64d",
+        "supports_true": "591c2a3f4503e3ea5ec0dc286f1c51fe77cbe50833edf3148104c199af90c362"
+      },
+      "draft": {
+        "supports_false": "d3fd86a0fb58e0ebef060da5b61087a177553b4fb7e1238e7d8e8d696c76752a",
+        "supports_true": "9f113ab4895b0da7cda0f5c1a6e56507c31352fe7d2e45a449c7d89d83cf9a33"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "7b1845b09fa74119b6c2d1189bf6686161ab961b3b89380cae8b15c12f4129f1",
+      "PETG": "2d81efe8a5f7c549aeba4e1d72eda1483cf21e0cd2fcc31cf4a8ddd801391879",
+      "ABS": "ca96c3c8da8e29b342fb0953c295f0de96a5aec2c2d7a9cd159ab057397262a4",
+      "ASA": "2030fec353506f4b261088447938f673188f183fd054015cd1e0d33baacd1bd7",
+      "TPU": "1c76f964b40bd037aa73d9f90f6992b87c8e78d094d487976281a0416dd1858a",
+      "PLA-CF": "3cd8126909311338ff767a0c6c7bedaba97d5aaade8599a13f61fbfa6cac3fc7",
+      "PETG-CF": "855dad6742f730d5d19b7c1dafc4f26bd812a8bc32bfe275ba6a757ef4203e16",
+      "PA-CF": "a509a29da23143208c84267345c88882716642c5af44eca52150c758b1fbe708"
+    }
+  },
+  {
+    "family": "creality-k2-plus",
+    "model": "Creality K2 Plus",
+    "bed_mm": [
+      350.0,
+      350.0,
+      350.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "1c67bd2975e3dc48f6463ac5d183c812b00dbb2999a9c0c5b65a1d601f1db43c",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "2122611134c965402b50d108a003a72c39f7a3f820a6e67f2fcb0f0debced85e",
+        "supports_true": "f97167534d81d7e849aefabd217a08153920ecb1d19ec495bcf65c58e756d788"
+      },
+      "optimal": {
+        "supports_false": "2f6fe567b9acebe1e4706975cc3a9ebd8bc120ee3a44014814efeefd1203225c",
+        "supports_true": "b774904572bcb6709a0acfe1b33ae976300348ecbd729e0ff0abbf8bffa2d21e"
+      },
+      "standard": {
+        "supports_false": "498876569abdd96233522d34d580a8187af1a548029a8652f2224f54ab02ded7",
+        "supports_true": "0d10e84deb9a7b42cb4e6cfd0428f341e0cd639a47c377f3f5172acc48bf4278"
+      },
+      "strength": {
+        "supports_false": "ab49d6da7aa2c79a4959a04bffd39fdf4a256ebb78ad25f0424b43a0b1da4d39",
+        "supports_true": "6a4750b6de401eb90c26be5f2d58a9b4b5feced1a66dff1557f8dcb601a943ba"
+      },
+      "draft": {
+        "supports_false": "bb7132eb25b899802ec35d7e076c6052cb766cc211094711534bfe6876dd912b",
+        "supports_true": "6014810be2433a83c5922423a94505633f4f49ab90e7ec249a8ea0bcb66ff9d0"
+      },
+      "extra_draft": {
+        "supports_false": "7b6eb675b34c1c87a41fbd97bbd575c842ad4fb29ba788fc2cc26fef145d6f28",
+        "supports_true": "1d9268f5dbd856dbae61c82762334cd20faf3a56b367bf811cde8e8375d31fa7"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "c1c6aafab9ab9241e8ef8beed3a86600ca46812e9cba910f5e549bff83c7fb34",
+      "PETG": "5f36476998c9872c78f7130e9495066560e8e41b3b959b58028250328bc7c4a3",
+      "ABS": "11ff8fb901acd966ab27c63f95a4b73e3ae7cb0bf28c45ddd23838cf581ddf00",
+      "ASA": "06512f17e1410894bfc6197e0f561cddacf1e104d64c01ea26809aec3bffd9cd",
+      "TPU": "4bbf9cb34cda4e476543a17ec7e69cda85849e8f728ec81571129eea945e6f17",
+      "PLA-CF": "f1719a30a410974e986b82faf058782f3dc0b66459bbb0aa6c1f9de2da964068",
+      "PETG-CF": "e00ba1b2e61651de1803d19d097970c0186419d4253ab1f4984178b78f486c61",
+      "PA-CF": "997154eb99eb23aa4980aa93e96bd248693f46b79cc3ecfbccc26177b5030033"
+    }
+  },
+  {
+    "family": "creality-k2-pro",
+    "model": "Creality K2 Pro",
+    "bed_mm": [
+      300.0,
+      300.0,
+      300.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "f25ce9a4a1f9ac9fdfd2b79b3f1d71129398d9ef09d740532cb1fb47ef23c133",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "4f5b646a0b9f3cece1bb0aa19af217e08010e1015830dc228d0171262f79000c",
+        "supports_true": "446499766ce30d5e76f74aa30a0bd7ca066560d98ab4cc2a462b8a3f0ba11ae7"
+      },
+      "optimal": {
+        "supports_false": "c291d36754ef1f428d4387c31c4c3f5d63555094abb450cb96a8c3b2c2e244ab",
+        "supports_true": "2eac9b307947e2b42ac0011271d4da2d9fc9932786188b3f4fbab4700c011b2a"
+      },
+      "standard": {
+        "supports_false": "8f4d9661b663903bda87db116ebb325de059c6ead4e73d9c6a27b8ee2982e2d1",
+        "supports_true": "18fa739b8ddbde06319ce5ba33694df10d172d7e011b2efb52bfbe432033ec9f"
+      },
+      "draft": {
+        "supports_false": "ba2573698fabde1bc9d3bc92d8856dc2a814f8106926a742450f2e4890d75ec3",
+        "supports_true": "8f3dde28dbe98dc1968c5450efa848726e995a845b4e63b7877edb0bb270e5dd"
+      },
+      "extra_draft": {
+        "supports_false": "c6106ec6abbf0224fcbc1186433d1f26eb447cab010f27edecc241ea6dde1df3",
+        "supports_true": "8c77987a58c33c5aa50fa0bccf6d1b52ad44a7bf45b8f6ded02e8e305958cdec"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "00ecf9cfcc8a4968ff6b40b68b6b77b0061617f3371aec0662ae0f4c3382d2a7",
+      "PETG": "28173ec7bc90511ec4d21078db85a2b340dc75d9040bc7e5450bf26660f41a23",
+      "ABS": "4b15b05ccc0a66c78159852a594a6ca45bff8f0c2d89999d5ec5fea66ce5f167",
+      "ASA": "a47c3d446903f202158dc39f91a9e2f5a6f22be4ab3df008efe2ad962034bbf2",
+      "TPU": "3165d232320477e349f3ea45cfb13f2707dbf197f9f01c460984606a8aaf8bb6",
+      "PLA-CF": "5b0e5b927d83f2652e3e078d30f2a70fe1483ad8543bf44926441b7de17ccc46",
+      "PETG-CF": "57c159d904cae17f380a0abe097f16912f4b95b054bfb5e4db796591d8a9e71a",
+      "PA-CF": "231bc4af428ef1878b8c73d7a321712aa59a927353bd7c4436572c9a6de9d2ac"
+    }
+  },
+  {
+    "family": "elegoo-cc",
+    "model": "Elegoo Centauri Carbon",
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "c3e57f26a5fc31e2855388c408e1326204780c5edac1d1b95c1d214bdd235e06",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "5111397299a535a7a82ddf609282369ad54987ed1279bef42c1968a0018b53df",
+        "supports_true": "d1a7b495ab19079200a12f7bfca78dbb9eb5a7c45b62c35f25c9a4f74c4a1f82"
+      },
+      "optimal": {
+        "supports_false": "61a776c04dd3aa1f744903edaf2d043153e735abbb81356b28a3c7b93b64b24d",
+        "supports_true": "d215d82f8ff5e44b417879374a9bf112d2b4dc256cf8973450a8fe0058168d6f"
+      },
+      "standard": {
+        "supports_false": "07ca219640f6219ee24514022b6e28c3b6ea98d1ee9b0e82c6a54ccdd6204298",
+        "supports_true": "141e9a1232393545c6781eb776cdbe9aa9447b2a2bc376dded909e9163eae07f"
+      },
+      "strength": {
+        "supports_false": "78f1b88aeca48a0044608ee7111c8c083673bcac2a914da88f55d7271c3c5f6e",
+        "supports_true": "88ab64467b77813dca72bc58f6c04b359d8714a4838df04c3837ec8e768b0e29"
+      },
+      "draft": {
+        "supports_false": "02dd789647eff70ca6843b8174679f6e4823f63785a420b1f0465b9724a56908",
+        "supports_true": "d82e83f8405d28f7ddaed8b9a7996927df843a7434eea3e696812488dc1b7342"
+      },
+      "extra_draft": {
+        "supports_false": "e7a1520b399c518debca29fc7c7bbb6e02ff5a98795a7e55b2eba8169ed820a7",
+        "supports_true": "d1909d29f894e24f94680bf9a25f69cdd3b31150251e299683e1e419dccb18f3"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "4a72020890efc9cb8cc111c2d72312f02b08da1f67cebd994bcb82b8624cd6fb",
+      "PETG": "1d3a5733ed23d9d060822d67e5f7c8ff296a4861f00d92b3b0913c3ca5686e02",
+      "ABS": "3eadcd94efad8e22baa49c3f4b274b0e7ccac2650e65f901723a9c9f1621209c",
+      "ASA": "e035f9363e4bc73217acc899220ce88cf265275428870322e25c322c32821bc9",
+      "TPU": "ec476937ea8aadbcf84c34b1642e713932df18dfb9345369617d017b727a0c3e",
+      "PLA-CF": "f93fe8f58e1f824fb86d975e21d93f1c0317012e25a7bfd30357dab459ab5f25",
+      "PETG-CF": "c631ffcb09d93417d280c44f3c729676d10fb8e2d2865e6e5499f592da49bf21",
+      "PA-CF": "e2848bfcc3b867945a160a7066a21d333501fe56158955c09f17c041fcec7b1c"
+    }
+  },
+  {
+    "family": "elegoo-cc2",
+    "model": "Elegoo Centauri Carbon 2",
+    "bed_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "7bfcd725600ae562185d7250a1227e080a2ef5efd3341db3a0b76c218c106f5b",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "9ece7a289748bce96b4fe9e0dafa2ff01e971296ddb94d7042ee02009166b4c5",
+        "supports_true": "bb3ce463a9634a36ba10bdb4e5169beaa03e89be536f3c366d987dc915366ab9"
+      },
+      "optimal": {
+        "supports_false": "e2ab6569ec3dcdc9b595b2fb354e1ad269280ce918c70b508e8614f978330a96",
+        "supports_true": "2ffc8f91232d9e1f66a021eb0b82ab67bbb42386fe5df164f10cc4b080502fcc"
+      },
+      "standard": {
+        "supports_false": "81942928a9376edff00513ea9a88325755538e9d16a8988791a3863a6b75a4e0",
+        "supports_true": "049d4c233dba9dbd3d03142784994cb8f0baa7ae4dd130eaddeefee7cb41effa"
+      },
+      "strength": {
+        "supports_false": "2144535cf1eb21e2c1d633f82f6690e6384a489afb5967b21b0bb25374ce1469",
+        "supports_true": "fa68dae49b7a8926127fceb8b8cb4520e01126c261c4e17db6017fec482f0b72"
+      },
+      "draft": {
+        "supports_false": "b1c524fcc8fbddab46c69e682f347313e22d5b84afd900b36bbbc6c2cec47723",
+        "supports_true": "2afed033bd555ffca303bb0fe5bc9b3203f52e14d067fb91e04e24a22abca978"
+      },
+      "extra_draft": {
+        "supports_false": "cd4087ae90fcfddf1ba69a47b3e6413d4963eb5bedd3ebd1d20b2c99ba899960",
+        "supports_true": "aa9a46416255a4c05155c160cdded420cbaf5323fb8997b288803febc740abbb"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "e20a2cec39b7e28a4dca84bf5e9b05523aea4722fbc729b457c988756bc7b7c9",
+      "PETG": "dc35a420544e47781b8ebd6d263e233ae3a9ff15c080496d9857a15f2f19cdb5",
+      "ABS": "f48e1112672230604536e9ba590249938638ff1c37ecbbda84330cd13a41d786",
+      "ASA": "d7289fcf5982fd830ae8ea5a9f335ba2bbb934606f0e966872bd3551d848323a",
+      "TPU": "0a809c0f6ec6355ae642323c34865070457750ec91a7dde9d5a78e48f487f422",
+      "PLA-CF": "a25737b29e3eecdecdf94ac22ab3beccd361cbbe489fdc35a1e5c85cdc93761a",
+      "PETG-CF": "f0283b3b9f3ba5cee116aca7502d3cf74123a201b9c1891af0b769da7ee6df66",
+      "PA-CF": "d4a31a064528911cca5bc93194654728407ec2ebc12055c9f3c005b2e2406a27"
+    }
+  },
+  {
+    "family": "elegoo-neptune3-pro",
+    "model": "Elegoo Neptune 3 Pro",
+    "bed_mm": [
+      230.0,
+      230.0,
+      280.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "797b4a388dc515565cea7e7a94b87bbdb8cea5d9f125ab9aa925a849a44656cd",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "a58c26b549272fde7b026009a900f30dc4d7306a1a01adb1006fd1ea88339bad",
+        "supports_true": "635d52b33cc7cb26068ead2f91c7a49678b7a36868b0c679de3de385293778ad"
+      },
+      "optimal": {
+        "supports_false": "32bebf8fcebb0d66327e8e7ec8ffb5e524d2a61c28bef581e2b0c629500e42fb",
+        "supports_true": "6277dde942831db238871efc92c0496446fd7f72fc9aecfc3e70c572b939314c"
+      },
+      "standard": {
+        "supports_false": "d820fefe4d4e044ab0a72c8293a24aa315243873417e1d3b37528ea99b770bb4",
+        "supports_true": "04dd3ce24b8c20dcdb5e8d07a9633563fd689e8adbe580ac9e8dec1a6ca6f27f"
+      },
+      "strength": {
+        "supports_false": "9840930be76aa1a3df062a6e1463407f6e9a4a7e955c9e374e0e9618eb4dc5f9",
+        "supports_true": "c41ed44e403774f30299b5b1a5393131a7d13c4156f7e41a99ef17b359fa55c2"
+      },
+      "draft": {
+        "supports_false": "1f18eda772a6296dcd139d69b17919661391c8d97c14c0686709cbc7743ac303",
+        "supports_true": "b82a74d3d6bbafda66c9a3b842e4e05c57f7d1b28e3f6a22a86fcdbe3358be7b"
+      },
+      "extra_draft": {
+        "supports_false": "86036d59b4b4ae2746c24fcfe4ce6b4a0610f288203700ba185ee96e9894020e",
+        "supports_true": "6e868460535a28aa184e3814a13be80e2725f1d83f4d349632f9a7440062d7d2"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "de88585135dbd79c4c832af2f263706974f71870893cfb44c4fc671e6d13c7c2",
+      "PETG": "98317678247b8ce7211e5093142722a6abf2459656b66d205d1bc3ead796d9e5",
+      "ABS": "f824aa5924cf79bc574f8a78bac995a699214fa3dd251b7ae249ad6ec8fd2ced",
+      "ASA": "d9a2d89d861429ae143d441f01fb33f7a351667f9e9aedc3da98f5eaf6192457",
+      "TPU": "f356ab531cbdad40526460f9947ee85df43189d71a72fc881b17f9a59ea34f75",
+      "PLA-CF": "cc5d0ae1c29896745cfd1c464b73f1f99844bcafb5b59de1baa01c9e97ece75c",
+      "PETG-CF": "5258a6ce5004f9ff4a447eaa3b4f8db0d55dfeb98264f8287956c0b9c229203d"
+    }
+  },
+  {
+    "family": "elegoo-neptune4-max",
+    "model": "Elegoo Neptune 4 Max",
+    "bed_mm": [
+      426.0,
+      426.0,
+      480.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "c8498b485109d7c954fb29c363a1dec34cb77bef4e0ecdf64cef21c670a9fe84",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "28c87d26b58505f4c2534ee580435c20df437a72cac40099927efa1e53dc5cc6",
+        "supports_true": "a7ab9f2382a3c87728987f375a4ede41f0231188692c0eb4eea0d0fa43a165c6"
+      },
+      "optimal": {
+        "supports_false": "44b3d7eb7a3d59ff99401afd113ddecdfecd1f55f7e20ecb57c5a928679b7239",
+        "supports_true": "a2faf595c9917634c478524b1d4a00a72bbaf7fbd0396a55557842a2abdaaf0a"
+      },
+      "standard": {
+        "supports_false": "b1aca6775ed2bfabca2da8f2fddafba85fe52c2ff557a0c7b961e5c7409efbf8",
+        "supports_true": "9032245fa789cd55028b478a73e987552faeb85710a628b97d3df8f1975c4784"
+      },
+      "strength": {
+        "supports_false": "f046a36d54d3745084f940e5f7ddf512461d15d5bd03251d70169fa7654c3a67",
+        "supports_true": "9c80ae9c1b868fc9695e7b44d49bc49177b433c4b1fb31116510f806feb8fa44"
+      },
+      "draft": {
+        "supports_false": "1c893808f9ab0137edbd2127db3d1e1e66b68b59901cbf45260b7b8ca7b522c0",
+        "supports_true": "b3dc2b057ca3923451cb14de85282120b61094435b66d11f529a400bd0f94e4b"
+      },
+      "extra_draft": {
+        "supports_false": "8305da03879ccf881b709c98a283049aac822313dde6388983a50424fcb739e7",
+        "supports_true": "d79a391a07521834c3aae93f57be805e72d7e629438b046f65a8908c4e2dff59"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "b69be129a314a599fbc68b0419a5fd8cc04911cfd4d09d456c817d605128a545",
+      "PETG": "1dfda88778907abc383132348cd598b41ef57425096368c2b82065ff82262e63",
+      "ABS": "f824aa5924cf79bc574f8a78bac995a699214fa3dd251b7ae249ad6ec8fd2ced",
+      "ASA": "3adca90c515965288abf0c9f4a50d57ae2422d71bd15c049a6c811f5ad2dc974",
+      "TPU": "987a48564c3913d3d599bda3f4b210abdd831da493e5559e1b60e9e8fe4bda6c",
+      "PLA-CF": "75e6dce49ca99df350eb39d84a5813b8edb276ba81ab001783913622e604f020",
+      "PETG-CF": "89bd5bccce4362b3866723333f0649f0530476290f1abc1a4b829be3419967c7"
+    }
+  },
+  {
+    "family": "elegoo-neptune4-pro",
+    "model": "Elegoo Neptune 4 Pro",
+    "bed_mm": [
+      230.0,
+      230.0,
+      265.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "18a779d1f4a883ad8032bee48db76a648ab02eee574cb9d6e8e80918203507a6",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "4431aca5bb81a5e9b29ffc494a4ca40cffa07e2be0c63713ccd700e3206a57df",
+        "supports_true": "fed1263a15e4a1b11df2d9f196b102ffdb2644d9bf9c7e5f4edca7d15b72d4a1"
+      },
+      "optimal": {
+        "supports_false": "c14e501f9938ba2d9d3538297be81d22b71d0a354688f75ed2c1fc65e7a0bb3c",
+        "supports_true": "83fec8a502db9e9d15f4350dcc7998decaa1ff598bb40081ef156ac4f0150572"
+      },
+      "standard": {
+        "supports_false": "a5ef8e716880da28ab96151130e212b86f64fcf58ede298d115338de6e980e45",
+        "supports_true": "13041541a1ac1ebf987dcb9414e751ff8fb39551efad72b25dc0b90c9472723d"
+      },
+      "strength": {
+        "supports_false": "dd68e77b75d55a60d8c3a6e5dae284792823dd439ab0c755ca048663f68f0f7f",
+        "supports_true": "f5ad80d510aee5660a2d754b15835eeeafc29ff39fd5563668e6c597bd69e6d8"
+      },
+      "draft": {
+        "supports_false": "4b2279e254ebd3ab8e4ff7b94ec757586d2d13e8e5977b4be78e99c08f7c1c48",
+        "supports_true": "76120acbb7d25efc1e7b70f44e2603bf0d533142ad691fe4a90c49e9d04ee031"
+      },
+      "extra_draft": {
+        "supports_false": "307300e2c3fc61d71dc4b50d64e327534aed4586b124079192b4db62c64a0f07",
+        "supports_true": "7745f96ab7ab193b1b60bd5782ee903914e3660c188d26bdd414fe215518eb01"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "b69be129a314a599fbc68b0419a5fd8cc04911cfd4d09d456c817d605128a545",
+      "PETG": "1dfda88778907abc383132348cd598b41ef57425096368c2b82065ff82262e63",
+      "ABS": "f824aa5924cf79bc574f8a78bac995a699214fa3dd251b7ae249ad6ec8fd2ced",
+      "ASA": "3adca90c515965288abf0c9f4a50d57ae2422d71bd15c049a6c811f5ad2dc974",
+      "TPU": "987a48564c3913d3d599bda3f4b210abdd831da493e5559e1b60e9e8fe4bda6c",
+      "PLA-CF": "75e6dce49ca99df350eb39d84a5813b8edb276ba81ab001783913622e604f020",
+      "PETG-CF": "89bd5bccce4362b3866723333f0649f0530476290f1abc1a4b829be3419967c7"
+    }
+  },
+  {
+    "family": "flashforge-ad5m",
+    "model": "Flashforge Adventurer 5M",
+    "bed_mm": [
+      220.0,
+      220.0,
+      220.0
+    ],
+    "bed_origin": [
+      -110.0,
+      -110.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "9a6867ef6827465b71a36f8410ba2ce23f35069d3d55793641a0d6cf9682b05c",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "5bc7939841fd0d2df61b2f1f0d895401d94fee46faa0de3ae6480719492701d8",
+        "supports_true": "bbc524cb9bba0a34ba15b6b7e4258c5f0c2901f4bf909fd2a4f85d5d26164dc0"
+      },
+      "standard": {
+        "supports_false": "d3d03bc4b54fe07f16e1914dd8472e2cf7c592176608b78614198c5a83bcc430",
+        "supports_true": "843cd1aacf8a742ae00ff943c2e79fdcef415bffbb6aa0fd18f5eac72e3c2fa2"
+      },
+      "draft": {
+        "supports_false": "0c140184f2733384a5b22f9adcff7eed96eb163207f4b179b57fdf2ab34fcaed",
+        "supports_true": "66631f6d50abde88cbe247d90dcbfa2ddbe44892278bc25e1dcb331299ad419f"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "0e1709f42231d6340957a0dc8b73c80f85d8f6e95fcdb0c6c748f1ca1c8d5f36",
+      "PETG": "98ea1ec22f7b573a12fd6115f41f1b1b62c25346c241a11adb7b93eb31eb5eef",
+      "ABS": "741a38dc92dca5e038d2b062d7c460b16ddbd30350d5c1d3736a0cd183171e0c",
+      "ASA": "e7d9d3489765ef518dabbf3e3cb6de5eb195fda06c4ca5e5bc6349a15607f3b3",
+      "TPU": "9156d0735f1cbb0cb9d5d54434d9829813db6bfa84403d6b12816ecea68cf01a",
+      "PLA-CF": "5fcb6e51dd4128405611f6baa7352c8ce22caef485b5c63cc5974789f4c113a0",
+      "PETG-CF": "d6cbac2329cc0e92fdd84dddb3fa7752fa0137972d1db4f2ad18742424bd2aba",
+      "PA-CF": "b4e50bdf416e65970dcc63464a7acb57b05131a301bcbc6c65b2b136e73c53f6"
+    }
+  },
+  {
+    "family": "flashforge-ad5m-pro",
+    "model": "Flashforge Adventurer 5M Pro",
+    "bed_mm": [
+      220.0,
+      220.0,
+      220.0
+    ],
+    "bed_origin": [
+      -110.0,
+      -110.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "2a9582c46dde60e270a65b48715e010d768dd0d5c19c7acf6c36f7e9a9756eca",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "4de52123470c15714883b50b96a5567330abafbd62e22c470bb79f23167f55b7",
+        "supports_true": "8b976d34d0a5bdf40be9800f6f712526fa39047db151652c08d93deb0c745ef7"
+      },
+      "standard": {
+        "supports_false": "8639c6be79778036cc62e35bb89433270d9ed1c52d71fdf2c4440610b9f91178",
+        "supports_true": "d750846c3b0984705a0d225af8d1e9a869802588c8b9391dd3bac81121de38a2"
+      },
+      "draft": {
+        "supports_false": "be8c249550cd050aab088ad1e00bc375e3b71b2c88ad37a78657437d17e61747",
+        "supports_true": "255610ed4c26528f03dbe2751d6c85fef3ab8a1dd89111ae6de814e9e2ff7398"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "0e1709f42231d6340957a0dc8b73c80f85d8f6e95fcdb0c6c748f1ca1c8d5f36",
+      "PETG": "98ea1ec22f7b573a12fd6115f41f1b1b62c25346c241a11adb7b93eb31eb5eef",
+      "ABS": "741a38dc92dca5e038d2b062d7c460b16ddbd30350d5c1d3736a0cd183171e0c",
+      "ASA": "e7d9d3489765ef518dabbf3e3cb6de5eb195fda06c4ca5e5bc6349a15607f3b3",
+      "TPU": "9156d0735f1cbb0cb9d5d54434d9829813db6bfa84403d6b12816ecea68cf01a",
+      "PLA-CF": "5fcb6e51dd4128405611f6baa7352c8ce22caef485b5c63cc5974789f4c113a0",
+      "PETG-CF": "d6cbac2329cc0e92fdd84dddb3fa7752fa0137972d1db4f2ad18742424bd2aba",
+      "PA-CF": "b4e50bdf416e65970dcc63464a7acb57b05131a301bcbc6c65b2b136e73c53f6"
+    }
+  },
+  {
+    "family": "flashforge-ad5x",
+    "model": "Flashforge AD5X",
+    "bed_mm": [
+      220.0,
+      220.0,
+      220.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "optimal",
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "e308773e9a6919c7cb05ebe549ffaee22145631777d12e32fca25b321b80e6db",
+    "process_sha256": {
+      "optimal": {
+        "supports_false": "c6b486fd45a4afea9b386df7b491f7c7299177c24f04f046bccbc6de878c6cc7",
+        "supports_true": "203f002b3f6bbf2c67b88d1eff7e3dce0f03dbfdda07026e00c3a0720d64e396"
+      },
+      "standard": {
+        "supports_false": "68aa127f30e309dd2741890ab27734e351a62090e83beec226e12127615b69ed",
+        "supports_true": "f7456eef1217b107572377ffc3558e3d86ae682b28da6f97deb073b9ee83bc11"
+      },
+      "draft": {
+        "supports_false": "360ed8a0cf24f4db1acb8da12b0aaba89287dc4ac48f9e7c809aed6e7092db47",
+        "supports_true": "aa844dda455fc930a70d28646bd5a6ace86297ab82911d8638aca25215dc3f14"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "0e1709f42231d6340957a0dc8b73c80f85d8f6e95fcdb0c6c748f1ca1c8d5f36",
+      "PETG": "98ea1ec22f7b573a12fd6115f41f1b1b62c25346c241a11adb7b93eb31eb5eef",
+      "ABS": "741a38dc92dca5e038d2b062d7c460b16ddbd30350d5c1d3736a0cd183171e0c",
+      "ASA": "e7d9d3489765ef518dabbf3e3cb6de5eb195fda06c4ca5e5bc6349a15607f3b3",
+      "TPU": "0c1f9faf0020846f6e562014e1256f28c957e8546957ce50b1e01e4e2e23f98f",
+      "PLA-CF": "cb1366aa4c97efd53b37eea77b6fa1bca612d6bcee37ec00cadf6fda2f32188e",
+      "PETG-CF": "ef6b35d42416a6106f74266232d07d7fc9e08d97e804532a3bb7a11e1787238e",
+      "PA-CF": "b4e50bdf416e65970dcc63464a7acb57b05131a301bcbc6c65b2b136e73c53f6"
+    }
+  },
+  {
+    "family": "prusa-core-one",
+    "model": "Prusa CORE One",
+    "bed_mm": [
+      250.0,
+      220.0,
+      270.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength"
+    ],
+    "machine_sha256": "4ed6ede592325f9558cf1080a9e9c54bce257b408646a71c1ce0a85f87bdfd29",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "b727c99f99bff7bff2769b85731797e087470026074a6d0dffcf3b8ff0ade4f7",
+        "supports_true": "c33607c6361de1e823250ca2fb79a3988efd50d66197624d828f932a0ca88d9a"
+      },
+      "optimal": {
+        "supports_false": "fd2f91ee124a429f01c975b620405bbfcac0aa9d7d3a6fe9271b98b682312358",
+        "supports_true": "fda7ecd15461d1b6c7379420defb0004165307e862e0323a1c22e4bddb39622a"
+      },
+      "standard": {
+        "supports_false": "dec0d3c08d57bddf62d330dfca6d699bdf9e353f8816e67ec93f2a01cf79a677",
+        "supports_true": "bbaa5a5dbd5f25727d9891f61494ac01d6e117605f48b152a75cb903f6f09028"
+      },
+      "strength": {
+        "supports_false": "a4bb51acac2cc1766cc7952d02fddb244575ac101ecdb51fb05e66cb46a52d8a",
+        "supports_true": "b7903bd7ed74b85954c6f403a7ccc7dd2a5f7059bb1f317eba794dba0c36fde9"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "e091662e511fb8ccf66ab2c2a64fbef09b5af4d4a0b0b2e2fe7571b153c23fd4",
+      "PETG": "bc327736717010c41bf2283a72b932841426e6d95e4aaa00a4cb84f4fd1001e6",
+      "ABS": "c6abc5e17cbb6563b507c68d11f171c268395adf9ffa305e0234ec453327a51e",
+      "ASA": "ef580bf73200204ae21f36faf0e3d8d683ce5ac7dfe1b81bde0ea7644c1c3f3b",
+      "TPU": "966772172d47bfb2feb44b6b9556bb286ba9c7c9505ad5aef9409d786ee3d0f7"
+    }
+  },
+  {
+    "family": "prusa-core-one-l",
+    "model": "Prusa CORE One L",
+    "bed_mm": [
+      300.0,
+      300.0,
+      331.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength"
+    ],
+    "machine_sha256": "7ac8ab20bc0b634b0c9daf48b9e96e4b34906621ae0985c33e31de3bca5e87c5",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "e8b686e780c90f24fc22d1aee80950c8ebcdcf0eac6f4596b651246d0e171547",
+        "supports_true": "79ef9df1d0b1f63259737a9ffdaf9948bb48251a45ba6592dc277ddacff52996"
+      },
+      "optimal": {
+        "supports_false": "d1b0afc0acb70f002a6ff2ad3a414ce9681ccdfbd873b601c5de4d6d61a3bc75",
+        "supports_true": "7769ea8863eaebdbd2b0fe9409352a1c661ba3c855d6a8af14b84c704c47ec8f"
+      },
+      "standard": {
+        "supports_false": "db8ea2ebab08e5cda7c8a051a845643a3ce090d20c2f106bde7f4a0b28859488",
+        "supports_true": "7418358053278fe94a0d7d73c5eaafae22b410178cfca44fb64aeaf58bfc4e03"
+      },
+      "strength": {
+        "supports_false": "6f589c65db061dc537c2cfeb3c73be794ea06a73f5317f1b7259267d5f5b348c",
+        "supports_true": "e5bcdbee9c03881edffa0d67bcf656444554f6f74ddd324b5e7874633c8fbbda"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "e091662e511fb8ccf66ab2c2a64fbef09b5af4d4a0b0b2e2fe7571b153c23fd4",
+      "PETG": "bc327736717010c41bf2283a72b932841426e6d95e4aaa00a4cb84f4fd1001e6",
+      "ABS": "c6abc5e17cbb6563b507c68d11f171c268395adf9ffa305e0234ec453327a51e",
+      "ASA": "ef580bf73200204ae21f36faf0e3d8d683ce5ac7dfe1b81bde0ea7644c1c3f3b",
+      "TPU": "966772172d47bfb2feb44b6b9556bb286ba9c7c9505ad5aef9409d786ee3d0f7"
+    }
+  },
+  {
+    "family": "prusa-mini",
+    "model": "Prusa MINI IS",
+    "bed_mm": [
+      180.0,
+      180.0,
+      180.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard"
+    ],
+    "machine_sha256": "39c11e831ce0a03b4d7ca85284219380cd8262d55cced4aed21c49849ea1419f",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "bb272b45876e0ea12b7341c8cd49cee43a3b7a725ae1388b36b421eed99e12f5",
+        "supports_true": "5615a2d212d110e97deb71acb9991cf5013de70c7d216af76b8084bb8b8ef349"
+      },
+      "optimal": {
+        "supports_false": "7c5a27e7a15fc316c83b583f0cbdf981a91624d9df79c716a8c4a220ac35e5ef",
+        "supports_true": "339d0382e80d89a7d33fdc91134cf9d428dc0563d910ce6e73b25baba6dce456"
+      },
+      "standard": {
+        "supports_false": "224cf7ea64191314f65ed3b9381228e02dadcbbb1ff0536fb6e5fe24bdc01aec",
+        "supports_true": "bf7f470bc30b0ff5b9be35b104910a3bfd2a725532ab7bf867f5d0a7c1dcc333"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "b835b72ae334c78803c25dcd7194a5b519bed6a1aa98c6d8add07ca014263e49",
+      "PETG": "00ad8e752fa5e25d785f41600b2808429ceeb7929b3dfb88c7bc21f553b36d2c",
+      "ABS": "fdf09082fbe2f30f7bdaf867975863b23c70dc0b998ad8ad00afff0eaa44169e",
+      "ASA": "2edb1f8c8931ecd8cd119e3f855a9b9cbb8a4b4ebf27510a4725df47a696b0fa",
+      "TPU": "40d6ad88eb175a88def38091ef8a6951f040dd4bd70e733534aa93067fdfa2c0",
+      "PLA-CF": "34721a571a90ca26a73256782328af87537fce6f1db2c362baa1ec71506dcd03",
+      "PA-CF": "a06323329af2bc2c3d11d950a64f22b2cf99ca242862571618f186fa58e4b817"
+    }
+  },
+  {
+    "family": "prusa-mk3.5",
+    "model": "Prusa MK3.5",
+    "bed_mm": [
+      250.0,
+      210.0,
+      210.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard"
+    ],
+    "machine_sha256": "f76ede8f797455a17cd2380d19e96f0d6f202060ca9b54c012eb606e011a88ae",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "0fbabeb5c0487d3fdfe4e748f3a727e4361b9ab5b90eb2fd32119a892c83861d",
+        "supports_true": "8a7c01f677646cfccc5e7c1ac740a34174978ba0b2804b3046f57f82ffff7907"
+      },
+      "optimal": {
+        "supports_false": "b55ba85442a170c47d8f03f853e4f0198f03a1e56fd801f7714741c247606bc7",
+        "supports_true": "32309f977e9f90b886116eb774baeed2e62fd0c842775c2bd5f5b5074d7db29f"
+      },
+      "standard": {
+        "supports_false": "ee4257d4125a685abad56e00a20223c04fc9a723fe35fd933910ed55a2f8684c",
+        "supports_true": "d8126a182a55afabca05bdf7ed7f7e230f3ddf0a5a2505969eac763a0c4830ff"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "67a254b7b3ce2677c288ec0aa30769d9b273479876f87e59c1d4c9245913b511",
+      "PETG": "3e5cbb91bbc780fb75ed9357d0e4efa6ed25e4d8966686ef2cd57e5eb3359d3e",
+      "ABS": "8c9c249e35a390e90ef8a65db19b297d45a14186ec74e7bf91b55a806093d964",
+      "ASA": "47840193e09e60d720911e78c62dd8ed7c53555d0f8c1d37ba269dfebb9ed10a",
+      "TPU": "e9a06b562a01d2df442b5afbbb5ebbb3a0149264a286a68f84eaa04fb92bef0c",
+      "PLA-CF": "ff3c5d4e8955f1aea54e2739a96669818152b9979f8eb0dafdfd176f282ec1c0",
+      "PA-CF": "3572c4c2f355391a1ce5213728cf28b37043178293e8a9bc201027acc9f355bc"
+    }
+  },
+  {
+    "family": "prusa-mk3s",
+    "model": "Prusa MK3S",
+    "bed_mm": [
+      250.0,
+      210.0,
+      210.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "extra_draft"
+    ],
+    "machine_sha256": "3161a7d4a5aefda08661f00d54a9439a7fc37abc69c7bb90b2b4b87d5b67611b",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "24c51fe7ea03a375e14eecc49cc9c64f06676aa142ecb636dcbd208f09bf8edb",
+        "supports_true": "ad7f199066b5c38dcd5555d6a1c2a957421c58157894a6329c8c7f991a90eabd"
+      },
+      "optimal": {
+        "supports_false": "50dd24746e7a71bddab9e5e58d5c72c51d3ef690225fa334b040f7f943278d99",
+        "supports_true": "ed77f8f4a4954131e2481d31e9f2dd8ff0431c1a564ba3001e03de63503db674"
+      },
+      "standard": {
+        "supports_false": "7fbd7849e24b8c8dac513f8d8172dc95304fd90ce05331a262f90b5ca700a426",
+        "supports_true": "90ea2b84fe4d23817cbfb90afcb1c850bbd0da5ec0a4fef23ce60e00593af9b8"
+      },
+      "extra_draft": {
+        "supports_false": "bf4883a01fb3366a56d1d290b74fe36e152189296eb67890b51c9a7099046783",
+        "supports_true": "aa3890bc36cf4da422ac513ead43804b424d3ac768bb823b8ce0423fd964b1e7"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "5ed6df5ea4b5c167b2acffe927824eadac57dacb7af3695af70c54e4316ff4cd",
+      "PETG": "d4743be2e6b1a2eff474fe3cb5ceafd50f228beeb5cf2406588b5f71cf61fd4b",
+      "ABS": "5bcbb4e9939d9935a15252145cd8e292a98995524641b7f760f9bed6f26afb38",
+      "ASA": "fcd2c39e59e0dfdb3c7309a4aa9e63c73bb355bd39427a44e0d7dcd8a403923a",
+      "TPU": "fb6de41c91de01644f61c9c5d21ef33416f592f07ad812597c8b38a8725cb6a8",
+      "PLA-CF": "18c52d3edb31d18fc80f31a6472fe53fd3ecfdbf7816c263a68d11be1f546efe",
+      "PA-CF": "883d53d0fea8a6f06636dc06e1ce2a2261586d8f9123d1b9d6c54c022f4990de"
+    }
+  },
+  {
+    "family": "prusa-mk4",
+    "model": "Prusa MK4",
+    "bed_mm": [
+      250.0,
+      210.0,
+      220.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "837df0c4f3f84aed51db7481638e3cd78baa1facc27bb74c41bafba0faf8e170",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "d8ae0d55baf7c7dc44fc5e3dae17bdd1812a1c9d2e0c95842a6b4c647e6a1ead",
+        "supports_true": "834b8350e928885645427e4438808960d9b3374ed029014a58216d42981845ee"
+      },
+      "optimal": {
+        "supports_false": "8fe8379ebd3bc40c1c1708010eeb0a0804306a625e0c18ffb50794ff735a7128",
+        "supports_true": "387a9ac13693d5e0fc2661e1efed43b03e3f3722a2f74b7d530ca567bb4d2a9f"
+      },
+      "standard": {
+        "supports_false": "0380090745a03ec9326bc77b68230d0702efdbf468d717c89f1a033431e37d64",
+        "supports_true": "9ccf52d0e01165efdfab33612442b1484c99f659378844b0a6260b3d981561bc"
+      },
+      "draft": {
+        "supports_false": "7e719048d4819c839381907ec69d91a83499f6fa83619f30a15cfe8aec8586f3",
+        "supports_true": "183257a2f8ad1cb6e8fb337b7718addadb827405fee4edf1feda1b07f095e834"
+      },
+      "extra_draft": {
+        "supports_false": "2448f3a0703000f861146f096d29fc6214ab5670c721f80b5b76652da7b95ad6",
+        "supports_true": "0f42c9a3fab0410b03057b75ab8e82633270cbd49fd81e434a5b4ebc916ae474"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "f4a90ad2b12b4e227a30d9918743c092fcbdf6a84efca9c6fb55fadda16deb64",
+      "PETG": "62c3d43f652e3c79a9f5fefef1bd5f20875f49782277997abbcc56e2d1b965e6",
+      "ABS": "fdecdb00d30db5e1a7edc70e3123a6d482b828d44bfdf02566e7928fc480c95f",
+      "ASA": "6f878d2c913de99b85dedc1469fefe18079e162c2f830e814c80e57b70fc93c9",
+      "TPU": "cc8431df7c606d42821636efe675b774ae04b9c8b370ff365d0f838fdcb120b1",
+      "PLA-CF": "18c52d3edb31d18fc80f31a6472fe53fd3ecfdbf7816c263a68d11be1f546efe",
+      "PA-CF": "883d53d0fea8a6f06636dc06e1ce2a2261586d8f9123d1b9d6c54c022f4990de"
+    }
+  },
+  {
+    "family": "prusa-mk4s",
+    "model": "Prusa MK4S",
+    "bed_mm": [
+      250.0,
+      210.0,
+      220.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength"
+    ],
+    "machine_sha256": "b56c85850ec343cc1faa824f2bad88365fcb03f0271531d76e584c801754f7f1",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "31deaab41f8aa95e4c24ef45f8e4eac484e1ce904e1387ae1de6c1485d53f6ba",
+        "supports_true": "91401a24bad8ddb9907ae46d1671bb7583e04292bcffa695788ca2ed4f972b6f"
+      },
+      "optimal": {
+        "supports_false": "7f5fc097aef0ecabf4e7d168d247b4b29a2339a6d444ed8353b9ab43b32a91f4",
+        "supports_true": "68fa91b2cc68102ee6a3f8bcc945ab1751498877f60bb82ad253347cd75daf28"
+      },
+      "standard": {
+        "supports_false": "9eaf02d5ab976e00cdb0f2a5b64b1750efdad14e59738799bac2860e40a1dd78",
+        "supports_true": "86bcdd7223ba4da04b7033e0881ed2deb3a5308ae7bb79ba2fd7a9796d58df3f"
+      },
+      "strength": {
+        "supports_false": "50bc0a4c0c8bc46b298f3c12f7331aa8d8fb7eac2602d3e99a6cdbf0bd9ea60e",
+        "supports_true": "d8c364b17100f3ff9dc548bf69a040d15d1e2ff93f6c67ab7660ffd983adae8b"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "9ae449991d43ef6ca9a7eb0def7b9ff6382efc0c5a360da0831934a66571a2b6",
+      "PETG": "32ebac6c0e29d8771706bd572edd0c66bde11d703b5a982589228bfbfaebb153",
+      "ABS": "cd4b4a14b5fa95bd985c74c35a21148f4638c0d28172e06984575b5a23c8ebe1",
+      "ASA": "1de7a1c253c4c70aeee201f2099725ef36635ad40e13fd3d68d26e0e44bc212b",
+      "TPU": "ba8f52d9bd93657a452c50dc0498ade5187c58bfd308fc115574d9d99b487517"
+    }
+  },
+  {
+    "family": "prusa-xl",
+    "model": "Prusa XL",
+    "bed_mm": [
+      360.0,
+      360.0,
+      360.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "High Temp Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "strength",
+      "draft"
+    ],
+    "machine_sha256": "f5af9bfd8180235981fc910eaaefc8ebdca38840719bf4201f698fbc0ff81aa1",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "91033071cc2ff2e6051fb55cea2884e3ef301bec055040d4c049ee7ce93045e3",
+        "supports_true": "8778a58e5fec13163b376a2f726d1d0150fad19df8d9d67780b8a89b7acb62bd"
+      },
+      "optimal": {
+        "supports_false": "0f70dfe4b687445b620d89fd152f176eb282c1ccbefb56349866e9c5c38e27c8",
+        "supports_true": "637a5123ca67f3ceac1cea4fad85eacc418a591e1166e59be46e114263a31714"
+      },
+      "standard": {
+        "supports_false": "5b321fbbefd95f2a5cd9dc264202a2a22e5dcd618994ce34e82a98b2ac057bda",
+        "supports_true": "36a1ba7a80e38d560f652a34958c42665ff4b52e818c67aeb98624765dea3eb1"
+      },
+      "strength": {
+        "supports_false": "49e52a349d6ad1fcb7d0bfe9f872a66352d404e7174f4897128ad17bc4674d67",
+        "supports_true": "86c6f607dcdf3419ffdbae39d68e930975e921f934222221c448b3d5e7e12e0e"
+      },
+      "draft": {
+        "supports_false": "2826b5518353ed14636108e583224a1202ea9f9926b0782061cd0d3471c5ebe9",
+        "supports_true": "586961da6a09a46634b991605ef2c279f3f8f9f635819d585a032adaeb8eb308"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "71bce14a7b99b80e8ff6e1a472783303e9061f4c56a152b1b986138575aad848",
+      "PETG": "2f617ba24d77630debc166b4594232224aa01e9e2c4037e4b010f91bf546fb49",
+      "ABS": "4b0cd927572942e013288a4f845fabfb3d2d93003708c0821da8c3454e0401a3",
+      "ASA": "045bbd0d194cb38e9e4d20f006bb5a7f56ebf8b68562ef9b581ebc7297c9b167",
+      "TPU": "1921c762b8207847d8b7913a493a9e4f7d305e908481e8e2a4beb8a31a4b847c"
+    }
+  },
+  {
+    "family": "qidi-plus4",
+    "model": "Qidi X-Plus 4",
+    "bed_mm": [
+      305.0,
+      305.0,
+      280.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "41b009f678446d932e18182ded80391b6485e8760e46ebf640323ab28f9e4b35",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "d16ac95cabf92d015640291cc086f697d637121ad60262fc0c8232194b47a12e",
+        "supports_true": "0bdc3e6936b09ac4ed32399bf4471481a6460c125367fbf59623f83e498130dc"
+      },
+      "optimal": {
+        "supports_false": "fcb75cdfe62b155c95d7355817a48ab3c4376d14fd089b0e6108eab4c8fc1151",
+        "supports_true": "2abdc44034defbaaba7eb6683a0fd4bcdb638952f6b3c6ab2dabfcb57783c484"
+      },
+      "standard": {
+        "supports_false": "db2b233330949a65f8f10195e24602edfee357996e25525f7c9fc1438bf2bd11",
+        "supports_true": "c8bad7d5662c8bf82d34edcda9ab328111a0b3fa5ab151f3fb2f97719626b9d0"
+      },
+      "draft": {
+        "supports_false": "92be5fd533d7ed5bf8628af3c0a1f8e6d4db7f672e6df91787febdea67b49179",
+        "supports_true": "d9a8a342ac1437ec9e2cd58e98c6df99f53f217a1d749a7e87e1c5f57e887629"
+      },
+      "extra_draft": {
+        "supports_false": "46ad23f5d95f941c383497c59ed45a5a1cab079eb2c2a02f0841547053c7b807",
+        "supports_true": "57f432f6a156e8bde84136635dc402443caf2d56464a277ec6aa80db575deb64"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "9d555fd72f22905f5831fce6ee6d72f7498407b168a2bc719de29b634c121074",
+      "PETG": "a55cab3f74065845634ae7af8179b62286d0606eccf31247b19ba0de6c9017a9",
+      "ABS": "ae655b6c22518e1d6ff1889c677938bcd5f41ef9c958f6bca0b8c7924b123422",
+      "ASA": "a50a6c3a74481d05295a26ce0cc09151a1fc50c52cd13b43278b1365d6671d00",
+      "TPU": "f2b7bbd9cd9198e9b20300232d2d661d70cac07337412243a5da28303ff8d977",
+      "PLA-CF": "85a033363d1cc1f2741940ad1ee2e8c5a2ca701f5a2c4aa8d4991c58cec4d438",
+      "PETG-CF": "0374b63bfc7d97b4bafdce2788452ce7cb622e665e8bd019194d2bad055a2613",
+      "PA-CF": "9a0eb1a45ed15a2c2c2f526124544f68b391bcc79acaac9cd81f82b9f9438a47"
+    }
+  },
+  {
+    "family": "qidi-q1-pro",
+    "model": "Qidi Q1 Pro",
+    "bed_mm": [
+      245.0,
+      245.0,
+      240.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "1184e640c0acee4b6eb12f8e9a2f434ddded8a9bafd6434dc8c6906addc3d70a",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "bc1271306331436434625794f99688588a684c9d3f1f6520462435bebf3a4082",
+        "supports_true": "5b7f1216c7f1ab2a711f7509d9763e3ca9094e4d6d13eaa59e221835a1c183eb"
+      },
+      "optimal": {
+        "supports_false": "c7d833b296c0807bc7c795f58c123b722d391ef7b1034383afbe035a64506062",
+        "supports_true": "50e50d17621732d3faa64e25930f377c49fb0e749b05ebc20d537300dab5fc71"
+      },
+      "standard": {
+        "supports_false": "188c1541c3a82bc23498e95fbb54b0599a9ba9a54af68035c3c3587e605510aa",
+        "supports_true": "8a20020225781acab73ce81734bcae70d8ec3ed0d2c1843c4da89018ee834b0e"
+      },
+      "draft": {
+        "supports_false": "65e7e1e35b0e2b6c0ec696e9d5f793a7a4ab96cbbba7f5264427ab0c229cb0f6",
+        "supports_true": "53bf68b1386d58f4e3e4478a8c637d36d3bce54acf001547e3c9ff838a14c081"
+      },
+      "extra_draft": {
+        "supports_false": "e608144862ebbcbf9e81d3ae892f17a8f0277992e430983be70c07729bba6d39",
+        "supports_true": "65f90b34b0f3cdf34543f0b958b241cb9d94cd92ac90aeeb0b14d1172f65d1df"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "fe59531e551e35a56bebbd5e0ae0ec858ecdae4d58ea98c737597caa86614117",
+      "PETG": "6e82d5c648825b6ac98df44709c19e34bf7d6afac328542543de233319906d22",
+      "ABS": "0f0dc24e1116604501655109ef7e97cc88a8bf7fbe16f105837121d9a06d1ba9",
+      "ASA": "eee08591050133b6c370227595c7e71ceecb00bbf124bb1bf3c622030bfaf561",
+      "TPU": "f2b7bbd9cd9198e9b20300232d2d661d70cac07337412243a5da28303ff8d977",
+      "PLA-CF": "85a033363d1cc1f2741940ad1ee2e8c5a2ca701f5a2c4aa8d4991c58cec4d438",
+      "PETG-CF": "1b57b43ded23ff55ae1d14a93df648c2af9626667fe56b9ff8eac9fa70317ded",
+      "PA-CF": "9a0eb1a45ed15a2c2c2f526124544f68b391bcc79acaac9cd81f82b9f9438a47"
+    }
+  },
+  {
+    "family": "qidi-q2",
+    "model": "Qidi Q2",
+    "bed_mm": [
+      270.0,
+      270.0,
+      256.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "f101200bb646b3bca5cbac72bc4d0004a81ee82b334bf5e8caf3623b3e00a198",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "d6c82a8ccd645e024ebcd623074a6312fc1f61074fbbb5ef409104ddb43ccb8a",
+        "supports_true": "e5fcea087300bdb93525927c2746f375474df70c1460d9db5acdf77eee01f9df"
+      },
+      "optimal": {
+        "supports_false": "c7fbd0568945330053dcf86fd64a8b5dfbe1c11996da39d65f39370f15ae8525",
+        "supports_true": "fbaf9fae481f84b134178db6cb819a2e4c3e0a45c2f0201e97b68de919b8bd6e"
+      },
+      "standard": {
+        "supports_false": "4938a27aff46d90718b70f52da338a57a5f57996615df10bb31c5913195e5a42",
+        "supports_true": "7c0f33aea3e9b6132fc483df415b82688fa3321e30079970fed1c14a8a2524d6"
+      },
+      "draft": {
+        "supports_false": "e6acffe3aaef80a3a400cf95f380759e4396390893397d3780d3174686b826d4",
+        "supports_true": "f45837f6984fb2e06170ca449bd16ec0622a2ada4638b713b59446c329a8099c"
+      },
+      "extra_draft": {
+        "supports_false": "7b4dd25be3ddccce9649b29d282526644a9e38dd03537c15aada438e0cf765d3",
+        "supports_true": "73561dce4443af7c1a961e350f5592b487339ec43535dce32e00544d56c529d7"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "84c79d9d18f33fcdaf2db3df08373100aa0f607f604818fbd8838b62527e32df",
+      "PETG": "c3093a23da02c1e4e86c236d1c78e1c10e42afc131cf03e421fa88e5421c84bb",
+      "ABS": "9fc7eeb1ee6690d5cdb7f971447cbe8f50925fce9d35a2bf1bffc1c78c1552ad",
+      "ASA": "58729f7f814b12cd8f9f22561b89debd57f7c98c2b7182b8e8f99638c9d0a82d",
+      "TPU": "953ffb49702be7192a2b4d55278ca6cc60f81de8b9c042566d4fd1e98f8e1b04",
+      "PLA-CF": "010b16dc09a7840b07a2f8d198254d7f74fc3e341414e758e916f87a9a91e284",
+      "PETG-CF": "61688b3b5b1ebaccf2b14e46646759260e6289102cdac6d501d951f84012d98c",
+      "PA-CF": "9a0eb1a45ed15a2c2c2f526124544f68b391bcc79acaac9cd81f82b9f9438a47"
+    }
+  },
+  {
+    "family": "qidi-xmax3",
+    "model": "Qidi X-Max 3",
+    "bed_mm": [
+      325.0,
+      325.0,
+      315.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "0dfc2cb75e7e09cb106b4f8fe675917366e1e4ce1543bc22148ed8c55b5880c6",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "11b5968a8ec811ebb9970539862d80ffdceaccd37c7ef62d51e0f17038b1e3e2",
+        "supports_true": "1bbdabb5f0971b5bd98da75c06431b9f2c76f298f2b6c2414d7f8c7bbf53392f"
+      },
+      "optimal": {
+        "supports_false": "1b2983bf03fb878a7a54b5b8ad49e991fadec0c11437f55ee9a534d07261aa9c",
+        "supports_true": "51d905e592ae0b9cad26c9f882a7a45cda9d4542a09aac195553f0dcf10fb343"
+      },
+      "standard": {
+        "supports_false": "11c55bb4428b16ece1496b6508f501c531d87499acf07a7cb74276208f270725",
+        "supports_true": "d9e23021abafcbe1980c136c41911f2031be949b2b8b775d0c49cf472db29340"
+      },
+      "draft": {
+        "supports_false": "caad42b92414bc7192e452b1dbc109bf790181b68fafa5a9f947da4b7fb5d92e",
+        "supports_true": "f5f96ec2e70bc46dc3a75f7f7dc50421adcc8e50da4f3a05504e8b484c08ec9f"
+      },
+      "extra_draft": {
+        "supports_false": "8fd64320e17d445cb4bbe6e61acf7cb2840afd2840fb1ac030e524569f1e5cd2",
+        "supports_true": "a3b01daa05a33a7eb5ba445273dc9b10aeaec0cf2eb0783f338061c4f81b154f"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "393138338bd0ccb6544f2831d252dbd633ecea0bd3537deedcdc13818ca9f9a3",
+      "PETG": "594c70ea3f7dc7e2af9aa5375a5db9cb6d3b2dd9bb2c77dd4ca4f8b6c696faa3",
+      "ABS": "7549fcc0c6597c97a279034d7abd10597b4bc5cc907fc50441303bf5e9345d1d",
+      "ASA": "fb014065d30ff62e79e967882445e27f7a9bc4fa3c4459c90ec583073cfa3c04",
+      "TPU": "b222ff1e349a87571f511b1dcefc5882d2f2bb23d9a23d83885f5125242a4f22",
+      "PLA-CF": "85a033363d1cc1f2741940ad1ee2e8c5a2ca701f5a2c4aa8d4991c58cec4d438",
+      "PETG-CF": "8a6ab227b8d1e51cd345ee9e4c27829e7e817755d470f83288b7df9b9babeea1",
+      "PA-CF": "9a0eb1a45ed15a2c2c2f526124544f68b391bcc79acaac9cd81f82b9f9438a47"
+    }
+  },
+  {
+    "family": "ratrig-vcore4-300",
+    "model": "RatRig V-Core 4 300",
+    "bed_mm": [
+      300.0,
+      300.0,
+      300.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "standard",
+      "draft"
+    ],
+    "machine_sha256": "885f52152369aa89e73d7cb5f12f060f856776333deef38f3c5c29d915868c1e",
+    "process_sha256": {
+      "standard": {
+        "supports_false": "a923935f4b119854179dc88d0cba7b969328e514fbe778c18544e6db972f932b",
+        "supports_true": "20c570b3074b9e75041523959b44666f95b0851c80974e534bf635a58ba39a6c"
+      },
+      "draft": {
+        "supports_false": "56b21fab589c63b0c2f4d4da0d8b5a878d08538658cdfe26ee01d7ca61192242",
+        "supports_true": "c30957646df742ccfbae9faa0a265ad325a51a231f8ece11bb2cd036f7b5da9e"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "58feeb73421800ad97aebfd4a84c46c0a478f02fd9c89c222ac4c3e80fa0656c",
+      "PETG": "4fac6a52b83b0db594b976800a0992a42a0678c930fb13eb96421d6869350fa7",
+      "ABS": "9d9d6d39f79ac208f63970be96edbc050bb6cfdc08e30bf173687a9e2cce9e17",
+      "ASA": "0986711207438f96f214a8c0c13f68ac4bec01d9b8b27645d6f7de9266d0ac52",
+      "TPU": "965f7d7c1a51dc53920abaa4ea159828dd9b53f883844e6726351d4ee32e8894",
+      "PLA-CF": "89aa89903dd791fa570be7e725ffd1b61599cf7daafa92a8318607cfa1a5214b",
+      "PA-CF": "c8f66da4d7843d9174252bc5c6f20d70bda45fa2e51e280a1dfca83a19de2d0b"
+    }
+  },
+  {
+    "family": "sovol-sv06-ace",
+    "model": "Sovol SV06 ACE",
+    "bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "standard",
+      "extra_draft"
+    ],
+    "machine_sha256": "3efe22e0ba60211891ab15a856149a0f57f7c7359905089d04d5a85cd5102bcb",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "5bc2f192ad1c6ad7789987e081de32665e69426133af11456ce4ca3b565a3250",
+        "supports_true": "a9a1b46afb51cf996fd5838d71920362b459227888afe9512fed0abc407bb13a"
+      },
+      "standard": {
+        "supports_false": "34db819c45cad8a8b575f0fe8ba794aa882f7f4b77b5577b668fff3ae88283a2",
+        "supports_true": "d742d00ac6c3ec39be21033ca3563b0351d2d753e9d762f29a614b2eb39ba319"
+      },
+      "extra_draft": {
+        "supports_false": "2e0ed1a59ae71aee5a127a0be73fc3182dc61f410661bc9e84c5826120e9e958",
+        "supports_true": "9a1ecef49e2cb3213a97319341d48595f709c1b32d0adfa30a5853b05ab6ec5c"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "1c3ccfeb5b83883d5814a7e1515eb122b0e5899b56c40c3b81673140c41c4003",
+      "PETG": "f1cde66243e0966506d2926589c295c4409e97ac2d7a9524816cb6b1eedfa6a0",
+      "ABS": "2a183f656e4c72567ee3c24d41ec48d148bba17be315ddfef08424eb50b47880",
+      "TPU": "b4ed98871cca4209a3e280c3bf950f986e087979f1696876eed08710b2605e21"
+    }
+  },
+  {
+    "family": "sovol-sv08",
+    "model": "Sovol SV08",
+    "bed_mm": [
+      350.0,
+      350.0,
+      345.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "TPU"
+    ],
+    "qualities": [
+      "optimal",
+      "standard"
+    ],
+    "machine_sha256": "396acbf5ec1a79f6dfa56ef3b3f26b89c0ecf2531989ab74d5505056144a44c2",
+    "process_sha256": {
+      "optimal": {
+        "supports_false": "011241c6e2b69e4b68df16a11b53c15dd8740dc2770ee6f04e5905276381fa68",
+        "supports_true": "1c17c1a0d6fc453715883f2a2c1e7f0d58300a88457a266dbd32e597084067c2"
+      },
+      "standard": {
+        "supports_false": "71cf79ff11b5b551fb8651c717dec30d532cfad8cd865ccfd4ef3dc5f947d2ab",
+        "supports_true": "91257c7e11c192b80a1f4c0761c8e892997f1961df39bd5227aa2b9a4646a036"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "883138413347e4b3528b2c95870c5a13814ea53b36746800905b24940c54d3c2",
+      "PETG": "5e3177d21ce95be1453ea89a4e5080a72b187a3fb4ceddec444f8c1672695de0",
+      "ABS": "b86d339fcea3e64927e5d55af57d83063ded1fe53acd5af6fbe5fbf33e29d345",
+      "TPU": "17da95edf3ccbba848510de66ac46f338decf3a8dc2149617192ec28dc19fd4e"
+    }
+  },
+  {
+    "family": "sovol-zero",
+    "model": "Sovol Zero",
+    "bed_mm": [
+      152.39999389648438,
+      152.39999389648438,
+      152.39999389648438
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "TPU"
+    ],
+    "qualities": [
+      "fine",
+      "standard",
+      "extra_draft"
+    ],
+    "machine_sha256": "fdeda41bcb97c9d84d5f2fd324593cc49b9e437ad56739afea7ac973dc216fa9",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "4a8d5ace4c6291792d5edcd40f1ce66da5ce0005a77c465239e9c1aa5a8e24f0",
+        "supports_true": "36066f51a920dcab1dccd87cd5c5bdf0afc99e0a8b41c4ff3ebc28956ae51fef"
+      },
+      "standard": {
+        "supports_false": "d2783e03a301be85c6bf7399be336b16aba21f5d023219d7a8e3da9518c06b50",
+        "supports_true": "976212c2fe58bd2c9762f0ce5a5266ef5150c38cdc3a37b7bc0b7d252cccc117"
+      },
+      "extra_draft": {
+        "supports_false": "2bfc2b38474f37092734e2d68cdd69d239d0f4833178bf5d343c9ea36f3e8707",
+        "supports_true": "a12d924b01538023ec1e1806d10cdb79a302311ca4ff30bcb69f8d1fa6abcc4f"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "f58fa8dfb42826a937a775a592cd051b043b76b9d0946af0c29d4017d4f07d92",
+      "PETG": "eab9e041183f6a2c7021774377b986ec84f0cc682cee06cd76c54e3f54de7967",
+      "ABS": "4455926e2894b8a301587bb75f9313f7247ebb80085d162a3ca0e58cd5ab2410",
+      "TPU": "db46ed8786e1250ef9db056d8960ba990b273b0476cf5267c1b6832a175a8156"
+    }
+  },
+  {
+    "family": "voron-0.1",
+    "model": "Voron 0.1",
+    "bed_mm": [
+      120.0,
+      120.0,
+      120.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "06a6c769ca545d3f88e8dc9ffb6e9d07923745d154e508a33af879207760b51c",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "c1ca6900ec03cdec3bb525a5de3e5dda5246116228283f4b0556cff3e3184d4d",
+        "supports_true": "038e02df57c2dbfbec92cb1b436e05ee20899f46ad9f68fe671d2006e3fa8a7e"
+      },
+      "optimal": {
+        "supports_false": "48adb29345a3ac67f9eeafce6ab7c7fc8e3f24c0f567336c23fb12ce037888e6",
+        "supports_true": "b42db61ebfd08cbaad5815ad455b524ccc6da417a87c09d268a29f793ac557d5"
+      },
+      "standard": {
+        "supports_false": "467b3528824962f6e4588f148c71296293c948f1939229d5576a0cd42233d3c6",
+        "supports_true": "9c3848bfcd4f47b3e13aaf04ce7eaf9027eb7841272984fca5aa5f701515cb9e"
+      },
+      "draft": {
+        "supports_false": "d6ff83a5f17bbe66e628c3d2e271b44b2124bc2d48cc02886db3fe20ce4595fb",
+        "supports_true": "cef26b8337811faab639c1d03d1065c75b4e4038b1fd838e288aae7a440d7731"
+      },
+      "extra_draft": {
+        "supports_false": "bf3a7d73c51b190a67e3aa9508b350d0f4eb697a594eea68e90f2a9f1c8a3af9",
+        "supports_true": "8103f02f4e90e181f20f20cc0286f6eb78de7d888a6ae123469678543462b28d"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "5fbf3ef8857081b649b83150fa3218b754ed25434c5ae3a2e84ae7dd532c0c51",
+      "PETG": "b964e209f66d6bb7557bce9421b9add3c330cc30eed151b8dca1e6d9ced82ba3",
+      "ABS": "ce3e6b55caf2b409c779985ef12d724b70d0a05ce10519236f7b7a435736a607",
+      "ASA": "4b63aeaf85a5b62332256cc861e35c03494df7b52ef00b1bd25fd0d627da033a",
+      "TPU": "4b0b69f408f1b9440437f1d178d045d4078c186b4c8fa10e2046bd0a53d9619e",
+      "PLA-CF": "d8f613733c07e2925460e20acf48fe25062f99cd634802bb6fe034ff4ab56a3f",
+      "PETG-CF": "92f25cdc448fc315c2a12188ff7231a622fd9cf112acbc96a2891a3664444de6",
+      "PA-CF": "add73d126b4f0dd1a8b14877063225dbd0cf3a836b9090c7521df2ce0819f84a"
+    }
+  },
+  {
+    "family": "voron-2.4-300",
+    "model": "Voron 2.4 300",
+    "bed_mm": [
+      300.0,
+      300.0,
+      275.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "1e06c1fe4ef2f79849a3474f124694f581c420fcfb8e840621e02adba55d4bd7",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "c1ca6900ec03cdec3bb525a5de3e5dda5246116228283f4b0556cff3e3184d4d",
+        "supports_true": "038e02df57c2dbfbec92cb1b436e05ee20899f46ad9f68fe671d2006e3fa8a7e"
+      },
+      "optimal": {
+        "supports_false": "48adb29345a3ac67f9eeafce6ab7c7fc8e3f24c0f567336c23fb12ce037888e6",
+        "supports_true": "b42db61ebfd08cbaad5815ad455b524ccc6da417a87c09d268a29f793ac557d5"
+      },
+      "standard": {
+        "supports_false": "467b3528824962f6e4588f148c71296293c948f1939229d5576a0cd42233d3c6",
+        "supports_true": "9c3848bfcd4f47b3e13aaf04ce7eaf9027eb7841272984fca5aa5f701515cb9e"
+      },
+      "draft": {
+        "supports_false": "d6ff83a5f17bbe66e628c3d2e271b44b2124bc2d48cc02886db3fe20ce4595fb",
+        "supports_true": "cef26b8337811faab639c1d03d1065c75b4e4038b1fd838e288aae7a440d7731"
+      },
+      "extra_draft": {
+        "supports_false": "bf3a7d73c51b190a67e3aa9508b350d0f4eb697a594eea68e90f2a9f1c8a3af9",
+        "supports_true": "8103f02f4e90e181f20f20cc0286f6eb78de7d888a6ae123469678543462b28d"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "5fbf3ef8857081b649b83150fa3218b754ed25434c5ae3a2e84ae7dd532c0c51",
+      "PETG": "b964e209f66d6bb7557bce9421b9add3c330cc30eed151b8dca1e6d9ced82ba3",
+      "ABS": "ce3e6b55caf2b409c779985ef12d724b70d0a05ce10519236f7b7a435736a607",
+      "ASA": "4b63aeaf85a5b62332256cc861e35c03494df7b52ef00b1bd25fd0d627da033a",
+      "TPU": "4b0b69f408f1b9440437f1d178d045d4078c186b4c8fa10e2046bd0a53d9619e",
+      "PLA-CF": "d8f613733c07e2925460e20acf48fe25062f99cd634802bb6fe034ff4ab56a3f",
+      "PETG-CF": "92f25cdc448fc315c2a12188ff7231a622fd9cf112acbc96a2891a3664444de6",
+      "PA-CF": "add73d126b4f0dd1a8b14877063225dbd0cf3a836b9090c7521df2ce0819f84a"
+    }
+  },
+  {
+    "family": "voron-2.4-350",
+    "model": "Voron 2.4 350",
+    "bed_mm": [
+      350.0,
+      350.0,
+      325.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "a6e43b687443514795d75b392fc1ea003bad6f481d5fa7f9d8ee1782f378ce73",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "c1ca6900ec03cdec3bb525a5de3e5dda5246116228283f4b0556cff3e3184d4d",
+        "supports_true": "038e02df57c2dbfbec92cb1b436e05ee20899f46ad9f68fe671d2006e3fa8a7e"
+      },
+      "optimal": {
+        "supports_false": "48adb29345a3ac67f9eeafce6ab7c7fc8e3f24c0f567336c23fb12ce037888e6",
+        "supports_true": "b42db61ebfd08cbaad5815ad455b524ccc6da417a87c09d268a29f793ac557d5"
+      },
+      "standard": {
+        "supports_false": "467b3528824962f6e4588f148c71296293c948f1939229d5576a0cd42233d3c6",
+        "supports_true": "9c3848bfcd4f47b3e13aaf04ce7eaf9027eb7841272984fca5aa5f701515cb9e"
+      },
+      "draft": {
+        "supports_false": "d6ff83a5f17bbe66e628c3d2e271b44b2124bc2d48cc02886db3fe20ce4595fb",
+        "supports_true": "cef26b8337811faab639c1d03d1065c75b4e4038b1fd838e288aae7a440d7731"
+      },
+      "extra_draft": {
+        "supports_false": "bf3a7d73c51b190a67e3aa9508b350d0f4eb697a594eea68e90f2a9f1c8a3af9",
+        "supports_true": "8103f02f4e90e181f20f20cc0286f6eb78de7d888a6ae123469678543462b28d"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "5fbf3ef8857081b649b83150fa3218b754ed25434c5ae3a2e84ae7dd532c0c51",
+      "PETG": "b964e209f66d6bb7557bce9421b9add3c330cc30eed151b8dca1e6d9ced82ba3",
+      "ABS": "ce3e6b55caf2b409c779985ef12d724b70d0a05ce10519236f7b7a435736a607",
+      "ASA": "4b63aeaf85a5b62332256cc861e35c03494df7b52ef00b1bd25fd0d627da033a",
+      "TPU": "4b0b69f408f1b9440437f1d178d045d4078c186b4c8fa10e2046bd0a53d9619e",
+      "PLA-CF": "d8f613733c07e2925460e20acf48fe25062f99cd634802bb6fe034ff4ab56a3f",
+      "PETG-CF": "92f25cdc448fc315c2a12188ff7231a622fd9cf112acbc96a2891a3664444de6",
+      "PA-CF": "add73d126b4f0dd1a8b14877063225dbd0cf3a836b9090c7521df2ce0819f84a"
+    }
+  },
+  {
+    "family": "voron-trident-300",
+    "model": "Voron Trident 300",
+    "bed_mm": [
+      300.0,
+      300.0,
+      250.0
+    ],
+    "bed_origin": [
+      0.0,
+      0.0
+    ],
+    "nozzle_mm": 0.4000000059604645,
+    "extruder_count": 1,
+    "bed_type": "Textured PEI Plate",
+    "materials": [
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+      "PLA-CF",
+      "PETG-CF",
+      "PA-CF"
+    ],
+    "qualities": [
+      "fine",
+      "optimal",
+      "standard",
+      "draft",
+      "extra_draft"
+    ],
+    "machine_sha256": "1e919ae4942a96a65786bacb3c68b2c971c6f0a6b3650a076ab2d08298b28908",
+    "process_sha256": {
+      "fine": {
+        "supports_false": "c1ca6900ec03cdec3bb525a5de3e5dda5246116228283f4b0556cff3e3184d4d",
+        "supports_true": "038e02df57c2dbfbec92cb1b436e05ee20899f46ad9f68fe671d2006e3fa8a7e"
+      },
+      "optimal": {
+        "supports_false": "48adb29345a3ac67f9eeafce6ab7c7fc8e3f24c0f567336c23fb12ce037888e6",
+        "supports_true": "b42db61ebfd08cbaad5815ad455b524ccc6da417a87c09d268a29f793ac557d5"
+      },
+      "standard": {
+        "supports_false": "467b3528824962f6e4588f148c71296293c948f1939229d5576a0cd42233d3c6",
+        "supports_true": "9c3848bfcd4f47b3e13aaf04ce7eaf9027eb7841272984fca5aa5f701515cb9e"
+      },
+      "draft": {
+        "supports_false": "d6ff83a5f17bbe66e628c3d2e271b44b2124bc2d48cc02886db3fe20ce4595fb",
+        "supports_true": "cef26b8337811faab639c1d03d1065c75b4e4038b1fd838e288aae7a440d7731"
+      },
+      "extra_draft": {
+        "supports_false": "bf3a7d73c51b190a67e3aa9508b350d0f4eb697a594eea68e90f2a9f1c8a3af9",
+        "supports_true": "8103f02f4e90e181f20f20cc0286f6eb78de7d888a6ae123469678543462b28d"
+      }
+    },
+    "filament_sha256": {
+      "PLA": "5fbf3ef8857081b649b83150fa3218b754ed25434c5ae3a2e84ae7dd532c0c51",
+      "PETG": "b964e209f66d6bb7557bce9421b9add3c330cc30eed151b8dca1e6d9ced82ba3",
+      "ABS": "ce3e6b55caf2b409c779985ef12d724b70d0a05ce10519236f7b7a435736a607",
+      "ASA": "4b63aeaf85a5b62332256cc861e35c03494df7b52ef00b1bd25fd0d627da033a",
+      "TPU": "4b0b69f408f1b9440437f1d178d045d4078c186b4c8fa10e2046bd0a53d9619e",
+      "PLA-CF": "d8f613733c07e2925460e20acf48fe25062f99cd634802bb6fe034ff4ab56a3f",
+      "PETG-CF": "92f25cdc448fc315c2a12188ff7231a622fd9cf112acbc96a2891a3664444de6",
+      "PA-CF": "add73d126b4f0dd1a8b14877063225dbd0cf3a836b9090c7521df2ce0819f84a"
+    }
+  }
+]

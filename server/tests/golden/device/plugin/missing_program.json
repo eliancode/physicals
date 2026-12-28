@@ -1,0 +1,36 @@
+{
+  "scenario": "missing_program",
+  "about": "The program does not exist.",
+  "plugin_args": [
+    "mock"
+  ],
+  "plugin_config": {
+    "command": [
+      "/definitely/not/here"
+    ]
+  },
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: cannot start plugin /definitely/not/here: No such file or directory (os error 2)"
+        }
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [],
+  "wire": [],
+  "processes": {
+    "started": 0,
+    "alive_before_drop": [],
+    "alive_after_drop": []
+  },
+  "temp_upload_files_left": 0
+}

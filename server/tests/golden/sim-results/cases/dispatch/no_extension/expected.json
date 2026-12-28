@@ -1,0 +1,1 @@
+{"error":{"kind":"format","message":"`result` could not be read: a file without an extension is not a result format the card reads. It reads .vtu, .vtp, .vtk, .pvd, .series, .frd, .json, .csv; convert other formats to .vtu with the meshio simulator"}}

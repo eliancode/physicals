@@ -1,0 +1,53 @@
+{
+ "kinds": [
+  {
+   "name": "body",
+   "count": 1,
+   "colour": null
+  },
+  {
+   "name": "nut",
+   "count": 1,
+   "colour": null
+  }
+ ],
+ "instances": [
+  {
+   "kind": 0,
+   "place": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": 1,
+   "place": [
+    0.0,
+    0.0,
+    6.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "plans": {
+  "moves": [],
+  "steps": [],
+  "buy": [
+   {
+    "name": "nut",
+    "count": 1
+   }
+  ],
+  "tools": []
+ },
+ "plan_warnings": [],
+ "print_as": {}
+}

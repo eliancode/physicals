@@ -1,0 +1,5029 @@
+[
+  {
+    "case": "machine -1",
+    "input": {
+      "machine_status": {
+        "status": -1,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "unknown machine status -1"
+    }
+  },
+  {
+    "case": "machine -1 with job fields",
+    "input": {
+      "machine_status": {
+        "status": -1,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "unknown machine status -1"
+    }
+  },
+  {
+    "case": "machine 0",
+    "input": {
+      "machine_status": {
+        "status": 0,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "initializing"
+    }
+  },
+  {
+    "case": "machine 0 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 0,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "initializing"
+    }
+  },
+  {
+    "case": "machine 1",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "machine 1 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "machine 2",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "unknown print sub-status 0"
+    }
+  },
+  {
+    "case": "machine 2 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.3,
+      "layer": 3,
+      "total_layers": 10,
+      "remaining_s": 60,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "machine 3",
+    "input": {
+      "machine_status": {
+        "status": 3,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "filament operating"
+    }
+  },
+  {
+    "case": "machine 3 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 3,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "filament operating"
+    }
+  },
+  {
+    "case": "machine 4",
+    "input": {
+      "machine_status": {
+        "status": 4,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "filament operating"
+    }
+  },
+  {
+    "case": "machine 4 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 4,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "filament operating"
+    }
+  },
+  {
+    "case": "machine 5",
+    "input": {
+      "machine_status": {
+        "status": 5,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "auto leveling"
+    }
+  },
+  {
+    "case": "machine 5 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 5,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.3,
+      "layer": 3,
+      "total_layers": 10,
+      "remaining_s": 60,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": "part.gcode",
+      "message": "auto leveling"
+    }
+  },
+  {
+    "case": "machine 6",
+    "input": {
+      "machine_status": {
+        "status": 6,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "PID calibrating"
+    }
+  },
+  {
+    "case": "machine 6 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 6,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "PID calibrating"
+    }
+  },
+  {
+    "case": "machine 7",
+    "input": {
+      "machine_status": {
+        "status": 7,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "resonance testing"
+    }
+  },
+  {
+    "case": "machine 7 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 7,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "resonance testing"
+    }
+  },
+  {
+    "case": "machine 8",
+    "input": {
+      "machine_status": {
+        "status": 8,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "self check"
+    }
+  },
+  {
+    "case": "machine 8 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 8,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "self check"
+    }
+  },
+  {
+    "case": "machine 9",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "updating"
+    }
+  },
+  {
+    "case": "machine 9 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "updating"
+    }
+  },
+  {
+    "case": "machine 10",
+    "input": {
+      "machine_status": {
+        "status": 10,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "homing"
+    }
+  },
+  {
+    "case": "machine 10 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 10,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.3,
+      "layer": 3,
+      "total_layers": 10,
+      "remaining_s": 60,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": "part.gcode",
+      "message": "homing"
+    }
+  },
+  {
+    "case": "machine 11",
+    "input": {
+      "machine_status": {
+        "status": 11,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "transferring a file"
+    }
+  },
+  {
+    "case": "machine 11 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 11,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "transferring a file"
+    }
+  },
+  {
+    "case": "machine 12",
+    "input": {
+      "machine_status": {
+        "status": 12,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "composing the timelapse video"
+    }
+  },
+  {
+    "case": "machine 12 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 12,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "composing the timelapse video"
+    }
+  },
+  {
+    "case": "machine 13",
+    "input": {
+      "machine_status": {
+        "status": 13,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "extruder operating"
+    }
+  },
+  {
+    "case": "machine 13 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 13,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "extruder operating"
+    }
+  },
+  {
+    "case": "machine 14",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "emergency stop"
+    }
+  },
+  {
+    "case": "machine 14 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": 0.3,
+      "layer": 3,
+      "total_layers": 10,
+      "remaining_s": 60,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": "part.gcode",
+      "message": "emergency stop"
+    }
+  },
+  {
+    "case": "machine 15",
+    "input": {
+      "machine_status": {
+        "status": 15,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "power loss recovery"
+    }
+  },
+  {
+    "case": "machine 15 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 15,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "power loss recovery"
+    }
+  },
+  {
+    "case": "machine 16",
+    "input": {
+      "machine_status": {
+        "status": 16,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "unknown machine status 16"
+    }
+  },
+  {
+    "case": "machine 16 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 16,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "unknown machine status 16"
+    }
+  },
+  {
+    "case": "machine 99",
+    "input": {
+      "machine_status": {
+        "status": 99,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "unknown machine status 99"
+    }
+  },
+  {
+    "case": "machine 99 with job fields",
+    "input": {
+      "machine_status": {
+        "status": 99,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 30,
+        "current_layer": 3,
+        "total_layer": 10,
+        "remaining_time_sec": 60,
+        "state": "printing"
+      },
+      "extruder": {
+        "temperature": 219.8,
+        "target": 220
+      },
+      "heater_bed": {
+        "temperature": 60.1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 219.8,
+      "bed_c": 60.1,
+      "job_file": null,
+      "message": "unknown machine status 99"
+    }
+  },
+  {
+    "case": "printing, sub 1045",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 1045,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "preheating"
+    }
+  },
+  {
+    "case": "printing, sub 1096",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 1096,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "preheating"
+    }
+  },
+  {
+    "case": "printing, sub 1405",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 1405,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "preheating"
+    }
+  },
+  {
+    "case": "printing, sub 1906",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 1906,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "preheating"
+    }
+  },
+  {
+    "case": "printing, sub 2075",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2075,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "printing, sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "printing, sub 2401",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2401,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "resuming"
+    }
+  },
+  {
+    "case": "printing, sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "printing, sub 2501",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2501,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "pausing"
+    }
+  },
+  {
+    "case": "printing, sub 2502",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2502,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "paused",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "paused"
+    }
+  },
+  {
+    "case": "printing, sub 2503",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2503,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "stopping"
+    }
+  },
+  {
+    "case": "printing, sub 2504",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "printing, sub 2505",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2505,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "paused",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "paused"
+    }
+  },
+  {
+    "case": "printing, sub 2801",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2801,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "homing"
+    }
+  },
+  {
+    "case": "printing, sub 2802",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2802,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "printing, sub 2901",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2901,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "preparing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "leveling"
+    }
+  },
+  {
+    "case": "printing, sub 2902",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2902,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "printing, sub 0",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 0"
+    }
+  },
+  {
+    "case": "printing, sub 1",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 1,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 1"
+    }
+  },
+  {
+    "case": "printing, sub 1044",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 1044,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 1044"
+    }
+  },
+  {
+    "case": "printing, sub 2400",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2400,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 2400"
+    }
+  },
+  {
+    "case": "printing, sub 2506",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2506,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 2506"
+    }
+  },
+  {
+    "case": "printing, sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 4242"
+    }
+  },
+  {
+    "case": "printing, sub -1",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": -1,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "progress": 42.5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.425,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status -1"
+    }
+  },
+  {
+    "case": "print_status.state \"paused\", sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "paused"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "paused",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "paused"
+    }
+  },
+  {
+    "case": "print_status.state \"paused\", sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "paused"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"paused\", sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "paused"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"paused\", machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": "paused"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"complete\", sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "complete"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"complete\", sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "complete"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"complete\", sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "complete"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"complete\", machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": "complete"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"cancelled\", sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "cancelled"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "print_status.state \"cancelled\", sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "cancelled"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"cancelled\", sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "cancelled"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"cancelled\", machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": "cancelled"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"stopped\", sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "stopped"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "print_status.state \"stopped\", sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "stopped"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"stopped\", sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "stopped"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"stopped\", machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": "stopped"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"error\", sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "error"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "print error"
+    }
+  },
+  {
+    "case": "print_status.state \"error\", sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "error"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"error\", sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "error"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"error\", machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": "error"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"printing\", sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "printing"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 4242"
+    }
+  },
+  {
+    "case": "print_status.state \"printing\", sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "printing"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"printing\", sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "printing"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"printing\", machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": "printing"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"Paused\", sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "Paused"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 4242"
+    }
+  },
+  {
+    "case": "print_status.state \"Paused\", sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "Paused"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"Paused\", sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": "Paused"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"Paused\", machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": "Paused"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"\", sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": ""
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 4242"
+    }
+  },
+  {
+    "case": "print_status.state \"\", sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": ""
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state \"\", sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": ""
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state \"\", machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": ""
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state 7, sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": 7
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 4242"
+    }
+  },
+  {
+    "case": "print_status.state 7, sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": 7
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state 7, sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": 7
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state 7, machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": 7
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state null, sub 4242",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 4242,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": null
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "unknown print sub-status 4242"
+    }
+  },
+  {
+    "case": "print_status.state null, sub 2402",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": null
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "print_status.state null, sub 2077",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode",
+        "state": null
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "print_status.state null, machine idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "state": null
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [], idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [], printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [], complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions [], stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions [], busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "updating"
+    }
+  },
+  {
+    "case": "exceptions [], emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "emergency stop"
+    }
+  },
+  {
+    "case": "exceptions [0], idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": [
+          0
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [0], printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": [
+          0
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [0], complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": [
+          0
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions [0], stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": [
+          0
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions [0], busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": [
+          0
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "updating"
+    }
+  },
+  {
+    "case": "exceptions [0], emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": [
+          0
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "emergency stop"
+    }
+  },
+  {
+    "case": "exceptions [109], idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": [
+          109
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109)"
+    }
+  },
+  {
+    "case": "exceptions [109], printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": [
+          109
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109)"
+    }
+  },
+  {
+    "case": "exceptions [109], complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": [
+          109
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions [109], stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": [
+          109
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions [109], busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": [
+          109
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109)"
+    }
+  },
+  {
+    "case": "exceptions [109], emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": [
+          109
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109)"
+    }
+  },
+  {
+    "case": "exceptions [777], idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": [
+          777
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "printer exception 777"
+    }
+  },
+  {
+    "case": "exceptions [777], printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": [
+          777
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "printer exception 777"
+    }
+  },
+  {
+    "case": "exceptions [777], complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": [
+          777
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions [777], stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": [
+          777
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions [777], busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": [
+          777
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "printer exception 777"
+    }
+  },
+  {
+    "case": "exceptions [777], emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": [
+          777
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "printer exception 777"
+    }
+  },
+  {
+    "case": "exceptions [0,109,1026,5], idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": [
+          0,
+          109,
+          1026,
+          5
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109), no bed mesh: run auto leveling (1026), printer exception 5"
+    }
+  },
+  {
+    "case": "exceptions [0,109,1026,5], printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": [
+          0,
+          109,
+          1026,
+          5
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109), no bed mesh: run auto leveling (1026), printer exception 5"
+    }
+  },
+  {
+    "case": "exceptions [0,109,1026,5], complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": [
+          0,
+          109,
+          1026,
+          5
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions [0,109,1026,5], stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": [
+          0,
+          109,
+          1026,
+          5
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions [0,109,1026,5], busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": [
+          0,
+          109,
+          1026,
+          5
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109), no bed mesh: run auto leveling (1026), printer exception 5"
+    }
+  },
+  {
+    "case": "exceptions [0,109,1026,5], emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": [
+          0,
+          109,
+          1026,
+          5
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109), no bed mesh: run auto leveling (1026), printer exception 5"
+    }
+  },
+  {
+    "case": "exceptions [108.6], idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": [
+          108.6
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109)"
+    }
+  },
+  {
+    "case": "exceptions [108.6], printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": [
+          108.6
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109)"
+    }
+  },
+  {
+    "case": "exceptions [108.6], complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": [
+          108.6
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions [108.6], stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": [
+          108.6
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions [108.6], busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": [
+          108.6
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109)"
+    }
+  },
+  {
+    "case": "exceptions [108.6], emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": [
+          108.6
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "filament runout (109)"
+    }
+  },
+  {
+    "case": "exceptions [\"109\"], idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": [
+          "109"
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [\"109\"], printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": [
+          "109"
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [\"109\"], complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": [
+          "109"
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions [\"109\"], stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": [
+          "109"
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions [\"109\"], busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": [
+          "109"
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "updating"
+    }
+  },
+  {
+    "case": "exceptions [\"109\"], emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": [
+          "109"
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "emergency stop"
+    }
+  },
+  {
+    "case": "exceptions [null], idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": [
+          null
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [null], printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": [
+          null
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions [null], complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": [
+          null
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions [null], stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": [
+          null
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions [null], busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": [
+          null
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "updating"
+    }
+  },
+  {
+    "case": "exceptions [null], emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": [
+          null
+        ]
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "emergency stop"
+    }
+  },
+  {
+    "case": "exceptions 109, idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": 109
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions 109, printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": 109
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions 109, complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": 109
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions 109, stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": 109
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions 109, busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": 109
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "updating"
+    }
+  },
+  {
+    "case": "exceptions 109, emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": 109
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "emergency stop"
+    }
+  },
+  {
+    "case": "exceptions null, idle",
+    "input": {
+      "machine_status": {
+        "status": 1,
+        "sub_status": 0,
+        "exception_status": null
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions null, printing",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": null
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "exceptions null, complete",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2077,
+        "exception_status": null
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "complete"
+    }
+  },
+  {
+    "case": "exceptions null, stopped",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2504,
+        "exception_status": null
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "finished",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "job_cancelled": true,
+      "message": "stopped"
+    }
+  },
+  {
+    "case": "exceptions null, busy",
+    "input": {
+      "machine_status": {
+        "status": 9,
+        "sub_status": 0,
+        "exception_status": null
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "updating"
+    }
+  },
+  {
+    "case": "exceptions null, emergency",
+    "input": {
+      "machine_status": {
+        "status": 14,
+        "sub_status": 0,
+        "exception_status": null
+      },
+      "print_status": {
+        "filename": "part.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "error",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "part.gcode",
+      "message": "emergency stop"
+    }
+  },
+  {
+    "case": "no filename",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "progress": 50,
+        "current_layer": 1
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "empty filename",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "",
+        "progress": 50
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "filename not a string",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": 3,
+        "progress": 50
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "progress 0",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "progress": 0
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.0,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "progress 100",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "progress": 100
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 1.0,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "progress 33",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "progress": 33
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.33,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "progress 66.6",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "progress": 66.6
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.666,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "progress -5",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "progress": -5
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.0,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "progress 250",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "progress": 250
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 1.0,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "progress string",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "progress": "50"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "negative numbers",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "current_layer": -3,
+        "total_layer": -1,
+        "remaining_time_sec": -10
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": 0,
+      "total_layers": 0,
+      "remaining_s": 0,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "fractions truncate",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "current_layer": 3.9,
+        "total_layer": 10.5,
+        "remaining_time_sec": 59.99
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": 3,
+      "total_layers": 10,
+      "remaining_s": 59,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "huge numbers saturate",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "a",
+        "current_layer": 1000000000000.0,
+        "total_layer": 4294967296.0,
+        "remaining_time_sec": 1e+300
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": 4294967295,
+      "total_layers": 4294967295,
+      "remaining_s": 4294967295,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "unicode filename",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "exception_status": []
+      },
+      "print_status": {
+        "filename": "tête 一.gcode"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "tête 一.gcode",
+      "message": null
+    }
+  },
+  {
+    "case": "progress from machine_status",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "progress": 40
+      },
+      "print_status": {
+        "filename": "a"
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.4,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "print progress wins",
+    "input": {
+      "machine_status": {
+        "status": 2,
+        "sub_status": 2402,
+        "progress": 40
+      },
+      "print_status": {
+        "filename": "a",
+        "progress": 10
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": 0.1,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": "a",
+      "message": null
+    }
+  },
+  {
+    "case": "float codes round half away from zero",
+    "input": {
+      "machine_status": {
+        "status": 1.5,
+        "sub_status": 0,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "unknown print sub-status 0"
+    }
+  },
+  {
+    "case": "float codes 2.4 / 2401.5",
+    "input": {
+      "machine_status": {
+        "status": 2.4,
+        "sub_status": 2401.5,
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "printing",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "string codes are ignored (0)",
+    "input": {
+      "machine_status": {
+        "status": "2",
+        "sub_status": "2402",
+        "exception_status": []
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "initializing"
+    }
+  },
+  {
+    "case": "idle hides job",
+    "input": {
+      "machine_status": {
+        "status": 1
+      },
+      "print_status": {
+        "filename": "old.gcode",
+        "progress": 100
+      },
+      "extruder": {
+        "temperature": 30
+      }
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": 30.0,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "temperature not a number",
+    "input": {
+      "machine_status": {
+        "status": 1
+      },
+      "extruder": {
+        "temperature": "30"
+      },
+      "heater_bed": 5
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "idle",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": null
+    }
+  },
+  {
+    "case": "garbage null",
+    "input": null,
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "initializing"
+    }
+  },
+  {
+    "case": "garbage {}",
+    "input": {},
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "initializing"
+    }
+  },
+  {
+    "case": "garbage []",
+    "input": [],
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "initializing"
+    }
+  },
+  {
+    "case": "garbage \"x\"",
+    "input": "x",
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "initializing"
+    }
+  },
+  {
+    "case": "garbage {\"machine_status\":\"nope\"}",
+    "input": {
+      "machine_status": "nope"
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "initializing"
+    }
+  },
+  {
+    "case": "garbage {\"error_code\":0}",
+    "input": {
+      "error_code": 0
+    },
+    "output": {
+      "device_id": "dev_cc2",
+      "state": "busy",
+      "progress": null,
+      "layer": null,
+      "total_layers": null,
+      "remaining_s": null,
+      "nozzle_c": null,
+      "bed_c": null,
+      "job_file": null,
+      "message": "initializing"
+    }
+  }
+]

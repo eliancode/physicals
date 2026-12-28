@@ -1,0 +1,572 @@
+{
+  "scenario": "file_names",
+  "about": "Names the driver refuses before sending anything (and some it lets through).",
+  "plugin_args": [
+    "mock"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 24
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": ""
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "..",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"..\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": ".."
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"..\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "../x.gcode",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"../x.gcode\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "../x.gcode"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"../x.gcode\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "a/b.gcode",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a/b.gcode\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "a/b.gcode"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a/b.gcode\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "a\\b",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\\\b\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "a\\b"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\\\b\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "a\u0000b",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\0b\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "a\u0000b"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\0b\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "a\nb",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\nb\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "a\nb"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\nb\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "a",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\u{7f}\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "a"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\u{7f}\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "ab",
+        "len": 1
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\u{85}b\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "ab"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: file name \"a\\u{85}b\" is not a plain file name"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": ".",
+        "len": 1
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "."
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": ".hidden",
+        "len": 1
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": ".hidden"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: printer is busy"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": "ü ?.gcode",
+        "len": 1
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": "ü ?.gcode"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: printer is busy"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "upload",
+        "file_name": " x ",
+        "len": 1
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 24,
+      "do": {
+        "op": "start",
+        "file_name": " x "
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: printer is busy"
+        }
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [
+    {
+      "t_ms": 24,
+      "status": {
+        "device_id": "dev_p",
+        "state": "printing",
+        "progress": 0.0,
+        "layer": null,
+        "total_layers": null,
+        "remaining_s": null,
+        "nozzle_c": 25.0,
+        "bed_c": 25.0,
+        "job_file": ".",
+        "message": "pid={PID_1} uploaded . via inline (1 bytes)"
+      }
+    }
+  ],
+  "wire": [
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 24,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":3,\"method\":\"upload\",\"params\":{\"file_name\":\".\",\"size\":1,\"data_b64\":\"Zw==\"}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":3,\"ok\":true,\"result\":{}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":4,\"method\":\"start\",\"params\":{\"file_name\":\".\",\"level_bed\":false}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":4,\"ok\":true,\"result\":{}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"event\":\"status\",\"status\":{\"state\":\"printing\",\"progress\":0.0,\"job_file\":\".\",\"nozzle_c\":25.0,\"bed_c\":25.0,\"message\":\"pid={PID_1} uploaded . via inline (1 bytes)\"}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":5,\"method\":\"upload\",\"params\":{\"file_name\":\".hidden\",\"size\":1,\"data_b64\":\"Zw==\"}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":5,\"ok\":true,\"result\":{}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":6,\"method\":\"start\",\"params\":{\"file_name\":\".hidden\",\"level_bed\":false}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":6,\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"printer is busy\"}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":7,\"method\":\"upload\",\"params\":{\"file_name\":\"ü ?.gcode\",\"size\":1,\"data_b64\":\"Zw==\"}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":7,\"ok\":true,\"result\":{}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":8,\"method\":\"start\",\"params\":{\"file_name\":\"ü ?.gcode\",\"level_bed\":false}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":8,\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"printer is busy\"}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":9,\"method\":\"upload\",\"params\":{\"file_name\":\" x \",\"size\":1,\"data_b64\":\"Zw==\"}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":9,\"ok\":true,\"result\":{}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":10,\"method\":\"start\",\"params\":{\"file_name\":\" x \",\"level_bed\":false}}"
+    },
+    {
+      "t_ms": 25,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":10,\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"printer is busy\"}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      true
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

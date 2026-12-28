@@ -1,0 +1,34 @@
+{
+  "scenario": "missing_working_dir",
+  "about": "The working directory does not exist.",
+  "plugin_args": [
+    "mock"
+  ],
+  "plugin_config": {
+    "working_dir": "/definitely/not/here"
+  },
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "error": {
+          "kind": "unreachable",
+          "text": "device unreachable: cannot start plugin python3: No such file or directory (os error 2)"
+        }
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [],
+  "wire": [],
+  "processes": {
+    "started": 0,
+    "alive_before_drop": [],
+    "alive_after_drop": []
+  },
+  "temp_upload_files_left": 0
+}

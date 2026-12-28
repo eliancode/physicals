@@ -1,0 +1,72 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -35.0,
+    -15.0,
+    0.0
+   ],
+   "max": [
+    35.0,
+    15.0,
+    8.0
+   ],
+   "size": [
+    70.0,
+    30.0,
+    8.0
+   ]
+  },
+  "volume_mm3": 14853.8,
+  "valid": true,
+  "holes": [
+   "10 mm part-round (287 deg) through, 8 long: H1 x=8 y=0 z=0..8",
+   "12 mm part-round (181 deg) through, 8 long: H2 x=35 y=0 z=0..8",
+   "2 x 6 mm part-round (180 deg) through, 8 long: H3 x=-25 y=0 z=0..8; H4 x=-11 y=0 z=0..8"
+  ],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-35 faces -X, 240 mm2",
+    "x=35 faces +X, 144 mm2"
+   ],
+   "y": [
+    "y=-15 faces -Y, 560 mm2",
+    "y=-3 faces +Y, 112 mm2",
+    "y=3 faces -Y, 112 mm2",
+    "y=4 faces -Y, 48 mm2",
+    "y=15 faces +Y, 560 mm2"
+   ],
+   "z": [
+    "z=0 faces -Z, 1856.7 mm2",
+    "z=8 faces +Z, 1856.7 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 1857.0,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 7.0,
+     "at": [
+      -31.5,
+      0.0,
+      0.44
+     ]
+    },
+    {
+     "mm": 8.0,
+     "at": [
+      -31.11,
+      -13.33,
+      4.0
+     ]
+    }
+   ]
+  }
+ }
+}

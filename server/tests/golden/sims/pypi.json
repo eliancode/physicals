@@ -1,0 +1,1546 @@
+{
+  "pure": {
+    "normalize": [
+      [
+        "Foo_Bar.baz",
+        "foo-bar-baz"
+      ],
+      [
+        "foo--bar",
+        "foo-bar"
+      ],
+      [
+        "_x_",
+        "x"
+      ],
+      [
+        "A.-_B",
+        "a-b"
+      ],
+      [
+        "typing_extensions",
+        "typing-extensions"
+      ],
+      [
+        "Ünï_Code",
+        "ünï-code"
+      ],
+      [
+        "x-",
+        "x"
+      ],
+      [
+        "",
+        ""
+      ]
+    ],
+    "supported_tags_py312_glibc217_best_first": [
+      "cp312-cp312-manylinux_2_17_x86_64",
+      "cp312-cp312-manylinux2014_x86_64",
+      "cp312-cp312-manylinux_2_16_x86_64",
+      "cp312-cp312-manylinux_2_15_x86_64",
+      "cp312-cp312-manylinux_2_14_x86_64",
+      "cp312-cp312-manylinux_2_13_x86_64",
+      "cp312-cp312-manylinux_2_12_x86_64",
+      "cp312-cp312-manylinux2010_x86_64",
+      "cp312-cp312-manylinux_2_11_x86_64",
+      "cp312-cp312-manylinux_2_10_x86_64",
+      "cp312-cp312-manylinux_2_9_x86_64",
+      "cp312-cp312-manylinux_2_8_x86_64",
+      "cp312-cp312-manylinux_2_7_x86_64",
+      "cp312-cp312-manylinux_2_6_x86_64",
+      "cp312-cp312-manylinux_2_5_x86_64",
+      "cp312-cp312-manylinux1_x86_64",
+      "cp312-cp312-linux_x86_64",
+      "cp312-abi3-manylinux_2_17_x86_64",
+      "cp312-abi3-manylinux2014_x86_64",
+      "cp312-abi3-manylinux_2_16_x86_64",
+      "cp312-abi3-manylinux_2_15_x86_64",
+      "cp312-abi3-manylinux_2_14_x86_64",
+      "cp312-abi3-manylinux_2_13_x86_64",
+      "cp312-abi3-manylinux_2_12_x86_64",
+      "cp312-abi3-manylinux2010_x86_64",
+      "cp312-abi3-manylinux_2_11_x86_64",
+      "cp312-abi3-manylinux_2_10_x86_64",
+      "cp312-abi3-manylinux_2_9_x86_64",
+      "cp312-abi3-manylinux_2_8_x86_64",
+      "cp312-abi3-manylinux_2_7_x86_64",
+      "cp312-abi3-manylinux_2_6_x86_64",
+      "cp312-abi3-manylinux_2_5_x86_64",
+      "cp312-abi3-manylinux1_x86_64",
+      "cp312-abi3-linux_x86_64",
+      "cp312-none-manylinux_2_17_x86_64",
+      "cp312-none-manylinux2014_x86_64",
+      "cp312-none-manylinux_2_16_x86_64",
+      "cp312-none-manylinux_2_15_x86_64",
+      "cp312-none-manylinux_2_14_x86_64",
+      "cp312-none-manylinux_2_13_x86_64",
+      "cp312-none-manylinux_2_12_x86_64",
+      "cp312-none-manylinux2010_x86_64",
+      "cp312-none-manylinux_2_11_x86_64",
+      "cp312-none-manylinux_2_10_x86_64",
+      "cp312-none-manylinux_2_9_x86_64",
+      "cp312-none-manylinux_2_8_x86_64",
+      "cp312-none-manylinux_2_7_x86_64",
+      "cp312-none-manylinux_2_6_x86_64",
+      "cp312-none-manylinux_2_5_x86_64",
+      "cp312-none-manylinux1_x86_64",
+      "cp312-none-linux_x86_64",
+      "cp311-abi3-manylinux_2_17_x86_64",
+      "cp311-abi3-manylinux2014_x86_64",
+      "cp311-abi3-manylinux_2_16_x86_64",
+      "cp311-abi3-manylinux_2_15_x86_64",
+      "cp311-abi3-manylinux_2_14_x86_64",
+      "cp311-abi3-manylinux_2_13_x86_64",
+      "cp311-abi3-manylinux_2_12_x86_64",
+      "cp311-abi3-manylinux2010_x86_64",
+      "cp311-abi3-manylinux_2_11_x86_64",
+      "cp311-abi3-manylinux_2_10_x86_64",
+      "cp311-abi3-manylinux_2_9_x86_64",
+      "cp311-abi3-manylinux_2_8_x86_64",
+      "cp311-abi3-manylinux_2_7_x86_64",
+      "cp311-abi3-manylinux_2_6_x86_64",
+      "cp311-abi3-manylinux_2_5_x86_64",
+      "cp311-abi3-manylinux1_x86_64",
+      "cp311-abi3-linux_x86_64",
+      "cp310-abi3-manylinux_2_17_x86_64",
+      "cp310-abi3-manylinux2014_x86_64",
+      "cp310-abi3-manylinux_2_16_x86_64",
+      "cp310-abi3-manylinux_2_15_x86_64",
+      "cp310-abi3-manylinux_2_14_x86_64",
+      "cp310-abi3-manylinux_2_13_x86_64",
+      "cp310-abi3-manylinux_2_12_x86_64",
+      "cp310-abi3-manylinux2010_x86_64",
+      "cp310-abi3-manylinux_2_11_x86_64",
+      "cp310-abi3-manylinux_2_10_x86_64",
+      "cp310-abi3-manylinux_2_9_x86_64",
+      "cp310-abi3-manylinux_2_8_x86_64",
+      "cp310-abi3-manylinux_2_7_x86_64",
+      "cp310-abi3-manylinux_2_6_x86_64",
+      "cp310-abi3-manylinux_2_5_x86_64",
+      "cp310-abi3-manylinux1_x86_64",
+      "cp310-abi3-linux_x86_64",
+      "cp39-abi3-manylinux_2_17_x86_64",
+      "cp39-abi3-manylinux2014_x86_64",
+      "cp39-abi3-manylinux_2_16_x86_64",
+      "cp39-abi3-manylinux_2_15_x86_64",
+      "cp39-abi3-manylinux_2_14_x86_64",
+      "cp39-abi3-manylinux_2_13_x86_64",
+      "cp39-abi3-manylinux_2_12_x86_64",
+      "cp39-abi3-manylinux2010_x86_64",
+      "cp39-abi3-manylinux_2_11_x86_64",
+      "cp39-abi3-manylinux_2_10_x86_64",
+      "cp39-abi3-manylinux_2_9_x86_64",
+      "cp39-abi3-manylinux_2_8_x86_64",
+      "cp39-abi3-manylinux_2_7_x86_64",
+      "cp39-abi3-manylinux_2_6_x86_64",
+      "cp39-abi3-manylinux_2_5_x86_64",
+      "cp39-abi3-manylinux1_x86_64",
+      "cp39-abi3-linux_x86_64",
+      "cp38-abi3-manylinux_2_17_x86_64",
+      "cp38-abi3-manylinux2014_x86_64",
+      "cp38-abi3-manylinux_2_16_x86_64",
+      "cp38-abi3-manylinux_2_15_x86_64",
+      "cp38-abi3-manylinux_2_14_x86_64",
+      "cp38-abi3-manylinux_2_13_x86_64",
+      "cp38-abi3-manylinux_2_12_x86_64",
+      "cp38-abi3-manylinux2010_x86_64",
+      "cp38-abi3-manylinux_2_11_x86_64",
+      "cp38-abi3-manylinux_2_10_x86_64",
+      "cp38-abi3-manylinux_2_9_x86_64",
+      "cp38-abi3-manylinux_2_8_x86_64",
+      "cp38-abi3-manylinux_2_7_x86_64",
+      "cp38-abi3-manylinux_2_6_x86_64",
+      "cp38-abi3-manylinux_2_5_x86_64",
+      "cp38-abi3-manylinux1_x86_64",
+      "cp38-abi3-linux_x86_64",
+      "cp37-abi3-manylinux_2_17_x86_64",
+      "cp37-abi3-manylinux2014_x86_64",
+      "cp37-abi3-manylinux_2_16_x86_64",
+      "cp37-abi3-manylinux_2_15_x86_64",
+      "cp37-abi3-manylinux_2_14_x86_64",
+      "cp37-abi3-manylinux_2_13_x86_64",
+      "cp37-abi3-manylinux_2_12_x86_64",
+      "cp37-abi3-manylinux2010_x86_64",
+      "cp37-abi3-manylinux_2_11_x86_64",
+      "cp37-abi3-manylinux_2_10_x86_64",
+      "cp37-abi3-manylinux_2_9_x86_64",
+      "cp37-abi3-manylinux_2_8_x86_64",
+      "cp37-abi3-manylinux_2_7_x86_64",
+      "cp37-abi3-manylinux_2_6_x86_64",
+      "cp37-abi3-manylinux_2_5_x86_64",
+      "cp37-abi3-manylinux1_x86_64",
+      "cp37-abi3-linux_x86_64",
+      "cp36-abi3-manylinux_2_17_x86_64",
+      "cp36-abi3-manylinux2014_x86_64",
+      "cp36-abi3-manylinux_2_16_x86_64",
+      "cp36-abi3-manylinux_2_15_x86_64",
+      "cp36-abi3-manylinux_2_14_x86_64",
+      "cp36-abi3-manylinux_2_13_x86_64",
+      "cp36-abi3-manylinux_2_12_x86_64",
+      "cp36-abi3-manylinux2010_x86_64",
+      "cp36-abi3-manylinux_2_11_x86_64",
+      "cp36-abi3-manylinux_2_10_x86_64",
+      "cp36-abi3-manylinux_2_9_x86_64",
+      "cp36-abi3-manylinux_2_8_x86_64",
+      "cp36-abi3-manylinux_2_7_x86_64",
+      "cp36-abi3-manylinux_2_6_x86_64",
+      "cp36-abi3-manylinux_2_5_x86_64",
+      "cp36-abi3-manylinux1_x86_64",
+      "cp36-abi3-linux_x86_64",
+      "cp35-abi3-manylinux_2_17_x86_64",
+      "cp35-abi3-manylinux2014_x86_64",
+      "cp35-abi3-manylinux_2_16_x86_64",
+      "cp35-abi3-manylinux_2_15_x86_64",
+      "cp35-abi3-manylinux_2_14_x86_64",
+      "cp35-abi3-manylinux_2_13_x86_64",
+      "cp35-abi3-manylinux_2_12_x86_64",
+      "cp35-abi3-manylinux2010_x86_64",
+      "cp35-abi3-manylinux_2_11_x86_64",
+      "cp35-abi3-manylinux_2_10_x86_64",
+      "cp35-abi3-manylinux_2_9_x86_64",
+      "cp35-abi3-manylinux_2_8_x86_64",
+      "cp35-abi3-manylinux_2_7_x86_64",
+      "cp35-abi3-manylinux_2_6_x86_64",
+      "cp35-abi3-manylinux_2_5_x86_64",
+      "cp35-abi3-manylinux1_x86_64",
+      "cp35-abi3-linux_x86_64",
+      "cp34-abi3-manylinux_2_17_x86_64",
+      "cp34-abi3-manylinux2014_x86_64",
+      "cp34-abi3-manylinux_2_16_x86_64",
+      "cp34-abi3-manylinux_2_15_x86_64",
+      "cp34-abi3-manylinux_2_14_x86_64",
+      "cp34-abi3-manylinux_2_13_x86_64",
+      "cp34-abi3-manylinux_2_12_x86_64",
+      "cp34-abi3-manylinux2010_x86_64",
+      "cp34-abi3-manylinux_2_11_x86_64",
+      "cp34-abi3-manylinux_2_10_x86_64",
+      "cp34-abi3-manylinux_2_9_x86_64",
+      "cp34-abi3-manylinux_2_8_x86_64",
+      "cp34-abi3-manylinux_2_7_x86_64",
+      "cp34-abi3-manylinux_2_6_x86_64",
+      "cp34-abi3-manylinux_2_5_x86_64",
+      "cp34-abi3-manylinux1_x86_64",
+      "cp34-abi3-linux_x86_64",
+      "cp33-abi3-manylinux_2_17_x86_64",
+      "cp33-abi3-manylinux2014_x86_64",
+      "cp33-abi3-manylinux_2_16_x86_64",
+      "cp33-abi3-manylinux_2_15_x86_64",
+      "cp33-abi3-manylinux_2_14_x86_64",
+      "cp33-abi3-manylinux_2_13_x86_64",
+      "cp33-abi3-manylinux_2_12_x86_64",
+      "cp33-abi3-manylinux2010_x86_64",
+      "cp33-abi3-manylinux_2_11_x86_64",
+      "cp33-abi3-manylinux_2_10_x86_64",
+      "cp33-abi3-manylinux_2_9_x86_64",
+      "cp33-abi3-manylinux_2_8_x86_64",
+      "cp33-abi3-manylinux_2_7_x86_64",
+      "cp33-abi3-manylinux_2_6_x86_64",
+      "cp33-abi3-manylinux_2_5_x86_64",
+      "cp33-abi3-manylinux1_x86_64",
+      "cp33-abi3-linux_x86_64",
+      "cp32-abi3-manylinux_2_17_x86_64",
+      "cp32-abi3-manylinux2014_x86_64",
+      "cp32-abi3-manylinux_2_16_x86_64",
+      "cp32-abi3-manylinux_2_15_x86_64",
+      "cp32-abi3-manylinux_2_14_x86_64",
+      "cp32-abi3-manylinux_2_13_x86_64",
+      "cp32-abi3-manylinux_2_12_x86_64",
+      "cp32-abi3-manylinux2010_x86_64",
+      "cp32-abi3-manylinux_2_11_x86_64",
+      "cp32-abi3-manylinux_2_10_x86_64",
+      "cp32-abi3-manylinux_2_9_x86_64",
+      "cp32-abi3-manylinux_2_8_x86_64",
+      "cp32-abi3-manylinux_2_7_x86_64",
+      "cp32-abi3-manylinux_2_6_x86_64",
+      "cp32-abi3-manylinux_2_5_x86_64",
+      "cp32-abi3-manylinux1_x86_64",
+      "cp32-abi3-linux_x86_64",
+      "py312-none-manylinux_2_17_x86_64",
+      "py312-none-manylinux2014_x86_64",
+      "py312-none-manylinux_2_16_x86_64",
+      "py312-none-manylinux_2_15_x86_64",
+      "py312-none-manylinux_2_14_x86_64",
+      "py312-none-manylinux_2_13_x86_64",
+      "py312-none-manylinux_2_12_x86_64",
+      "py312-none-manylinux2010_x86_64",
+      "py312-none-manylinux_2_11_x86_64",
+      "py312-none-manylinux_2_10_x86_64",
+      "py312-none-manylinux_2_9_x86_64",
+      "py312-none-manylinux_2_8_x86_64",
+      "py312-none-manylinux_2_7_x86_64",
+      "py312-none-manylinux_2_6_x86_64",
+      "py312-none-manylinux_2_5_x86_64",
+      "py312-none-manylinux1_x86_64",
+      "py312-none-linux_x86_64",
+      "py3-none-manylinux_2_17_x86_64",
+      "py3-none-manylinux2014_x86_64",
+      "py3-none-manylinux_2_16_x86_64",
+      "py3-none-manylinux_2_15_x86_64",
+      "py3-none-manylinux_2_14_x86_64",
+      "py3-none-manylinux_2_13_x86_64",
+      "py3-none-manylinux_2_12_x86_64",
+      "py3-none-manylinux2010_x86_64",
+      "py3-none-manylinux_2_11_x86_64",
+      "py3-none-manylinux_2_10_x86_64",
+      "py3-none-manylinux_2_9_x86_64",
+      "py3-none-manylinux_2_8_x86_64",
+      "py3-none-manylinux_2_7_x86_64",
+      "py3-none-manylinux_2_6_x86_64",
+      "py3-none-manylinux_2_5_x86_64",
+      "py3-none-manylinux1_x86_64",
+      "py3-none-linux_x86_64",
+      "py311-none-manylinux_2_17_x86_64",
+      "py311-none-manylinux2014_x86_64",
+      "py311-none-manylinux_2_16_x86_64",
+      "py311-none-manylinux_2_15_x86_64",
+      "py311-none-manylinux_2_14_x86_64",
+      "py311-none-manylinux_2_13_x86_64",
+      "py311-none-manylinux_2_12_x86_64",
+      "py311-none-manylinux2010_x86_64",
+      "py311-none-manylinux_2_11_x86_64",
+      "py311-none-manylinux_2_10_x86_64",
+      "py311-none-manylinux_2_9_x86_64",
+      "py311-none-manylinux_2_8_x86_64",
+      "py311-none-manylinux_2_7_x86_64",
+      "py311-none-manylinux_2_6_x86_64",
+      "py311-none-manylinux_2_5_x86_64",
+      "py311-none-manylinux1_x86_64",
+      "py311-none-linux_x86_64",
+      "py310-none-manylinux_2_17_x86_64",
+      "py310-none-manylinux2014_x86_64",
+      "py310-none-manylinux_2_16_x86_64",
+      "py310-none-manylinux_2_15_x86_64",
+      "py310-none-manylinux_2_14_x86_64",
+      "py310-none-manylinux_2_13_x86_64",
+      "py310-none-manylinux_2_12_x86_64",
+      "py310-none-manylinux2010_x86_64",
+      "py310-none-manylinux_2_11_x86_64",
+      "py310-none-manylinux_2_10_x86_64",
+      "py310-none-manylinux_2_9_x86_64",
+      "py310-none-manylinux_2_8_x86_64",
+      "py310-none-manylinux_2_7_x86_64",
+      "py310-none-manylinux_2_6_x86_64",
+      "py310-none-manylinux_2_5_x86_64",
+      "py310-none-manylinux1_x86_64",
+      "py310-none-linux_x86_64",
+      "py39-none-manylinux_2_17_x86_64",
+      "py39-none-manylinux2014_x86_64",
+      "py39-none-manylinux_2_16_x86_64",
+      "py39-none-manylinux_2_15_x86_64",
+      "py39-none-manylinux_2_14_x86_64",
+      "py39-none-manylinux_2_13_x86_64",
+      "py39-none-manylinux_2_12_x86_64",
+      "py39-none-manylinux2010_x86_64",
+      "py39-none-manylinux_2_11_x86_64",
+      "py39-none-manylinux_2_10_x86_64",
+      "py39-none-manylinux_2_9_x86_64",
+      "py39-none-manylinux_2_8_x86_64",
+      "py39-none-manylinux_2_7_x86_64",
+      "py39-none-manylinux_2_6_x86_64",
+      "py39-none-manylinux_2_5_x86_64",
+      "py39-none-manylinux1_x86_64",
+      "py39-none-linux_x86_64",
+      "py38-none-manylinux_2_17_x86_64",
+      "py38-none-manylinux2014_x86_64",
+      "py38-none-manylinux_2_16_x86_64",
+      "py38-none-manylinux_2_15_x86_64",
+      "py38-none-manylinux_2_14_x86_64",
+      "py38-none-manylinux_2_13_x86_64",
+      "py38-none-manylinux_2_12_x86_64",
+      "py38-none-manylinux2010_x86_64",
+      "py38-none-manylinux_2_11_x86_64",
+      "py38-none-manylinux_2_10_x86_64",
+      "py38-none-manylinux_2_9_x86_64",
+      "py38-none-manylinux_2_8_x86_64",
+      "py38-none-manylinux_2_7_x86_64",
+      "py38-none-manylinux_2_6_x86_64",
+      "py38-none-manylinux_2_5_x86_64",
+      "py38-none-manylinux1_x86_64",
+      "py38-none-linux_x86_64",
+      "py37-none-manylinux_2_17_x86_64",
+      "py37-none-manylinux2014_x86_64",
+      "py37-none-manylinux_2_16_x86_64",
+      "py37-none-manylinux_2_15_x86_64",
+      "py37-none-manylinux_2_14_x86_64",
+      "py37-none-manylinux_2_13_x86_64",
+      "py37-none-manylinux_2_12_x86_64",
+      "py37-none-manylinux2010_x86_64",
+      "py37-none-manylinux_2_11_x86_64",
+      "py37-none-manylinux_2_10_x86_64",
+      "py37-none-manylinux_2_9_x86_64",
+      "py37-none-manylinux_2_8_x86_64",
+      "py37-none-manylinux_2_7_x86_64",
+      "py37-none-manylinux_2_6_x86_64",
+      "py37-none-manylinux_2_5_x86_64",
+      "py37-none-manylinux1_x86_64",
+      "py37-none-linux_x86_64",
+      "py36-none-manylinux_2_17_x86_64",
+      "py36-none-manylinux2014_x86_64",
+      "py36-none-manylinux_2_16_x86_64",
+      "py36-none-manylinux_2_15_x86_64",
+      "py36-none-manylinux_2_14_x86_64",
+      "py36-none-manylinux_2_13_x86_64",
+      "py36-none-manylinux_2_12_x86_64",
+      "py36-none-manylinux2010_x86_64",
+      "py36-none-manylinux_2_11_x86_64",
+      "py36-none-manylinux_2_10_x86_64",
+      "py36-none-manylinux_2_9_x86_64",
+      "py36-none-manylinux_2_8_x86_64",
+      "py36-none-manylinux_2_7_x86_64",
+      "py36-none-manylinux_2_6_x86_64",
+      "py36-none-manylinux_2_5_x86_64",
+      "py36-none-manylinux1_x86_64",
+      "py36-none-linux_x86_64",
+      "py35-none-manylinux_2_17_x86_64",
+      "py35-none-manylinux2014_x86_64",
+      "py35-none-manylinux_2_16_x86_64",
+      "py35-none-manylinux_2_15_x86_64",
+      "py35-none-manylinux_2_14_x86_64",
+      "py35-none-manylinux_2_13_x86_64",
+      "py35-none-manylinux_2_12_x86_64",
+      "py35-none-manylinux2010_x86_64",
+      "py35-none-manylinux_2_11_x86_64",
+      "py35-none-manylinux_2_10_x86_64",
+      "py35-none-manylinux_2_9_x86_64",
+      "py35-none-manylinux_2_8_x86_64",
+      "py35-none-manylinux_2_7_x86_64",
+      "py35-none-manylinux_2_6_x86_64",
+      "py35-none-manylinux_2_5_x86_64",
+      "py35-none-manylinux1_x86_64",
+      "py35-none-linux_x86_64",
+      "py34-none-manylinux_2_17_x86_64",
+      "py34-none-manylinux2014_x86_64",
+      "py34-none-manylinux_2_16_x86_64",
+      "py34-none-manylinux_2_15_x86_64",
+      "py34-none-manylinux_2_14_x86_64",
+      "py34-none-manylinux_2_13_x86_64",
+      "py34-none-manylinux_2_12_x86_64",
+      "py34-none-manylinux2010_x86_64",
+      "py34-none-manylinux_2_11_x86_64",
+      "py34-none-manylinux_2_10_x86_64",
+      "py34-none-manylinux_2_9_x86_64",
+      "py34-none-manylinux_2_8_x86_64",
+      "py34-none-manylinux_2_7_x86_64",
+      "py34-none-manylinux_2_6_x86_64",
+      "py34-none-manylinux_2_5_x86_64",
+      "py34-none-manylinux1_x86_64",
+      "py34-none-linux_x86_64",
+      "py33-none-manylinux_2_17_x86_64",
+      "py33-none-manylinux2014_x86_64",
+      "py33-none-manylinux_2_16_x86_64",
+      "py33-none-manylinux_2_15_x86_64",
+      "py33-none-manylinux_2_14_x86_64",
+      "py33-none-manylinux_2_13_x86_64",
+      "py33-none-manylinux_2_12_x86_64",
+      "py33-none-manylinux2010_x86_64",
+      "py33-none-manylinux_2_11_x86_64",
+      "py33-none-manylinux_2_10_x86_64",
+      "py33-none-manylinux_2_9_x86_64",
+      "py33-none-manylinux_2_8_x86_64",
+      "py33-none-manylinux_2_7_x86_64",
+      "py33-none-manylinux_2_6_x86_64",
+      "py33-none-manylinux_2_5_x86_64",
+      "py33-none-manylinux1_x86_64",
+      "py33-none-linux_x86_64",
+      "py32-none-manylinux_2_17_x86_64",
+      "py32-none-manylinux2014_x86_64",
+      "py32-none-manylinux_2_16_x86_64",
+      "py32-none-manylinux_2_15_x86_64",
+      "py32-none-manylinux_2_14_x86_64",
+      "py32-none-manylinux_2_13_x86_64",
+      "py32-none-manylinux_2_12_x86_64",
+      "py32-none-manylinux2010_x86_64",
+      "py32-none-manylinux_2_11_x86_64",
+      "py32-none-manylinux_2_10_x86_64",
+      "py32-none-manylinux_2_9_x86_64",
+      "py32-none-manylinux_2_8_x86_64",
+      "py32-none-manylinux_2_7_x86_64",
+      "py32-none-manylinux_2_6_x86_64",
+      "py32-none-manylinux_2_5_x86_64",
+      "py32-none-manylinux1_x86_64",
+      "py32-none-linux_x86_64",
+      "py31-none-manylinux_2_17_x86_64",
+      "py31-none-manylinux2014_x86_64",
+      "py31-none-manylinux_2_16_x86_64",
+      "py31-none-manylinux_2_15_x86_64",
+      "py31-none-manylinux_2_14_x86_64",
+      "py31-none-manylinux_2_13_x86_64",
+      "py31-none-manylinux_2_12_x86_64",
+      "py31-none-manylinux2010_x86_64",
+      "py31-none-manylinux_2_11_x86_64",
+      "py31-none-manylinux_2_10_x86_64",
+      "py31-none-manylinux_2_9_x86_64",
+      "py31-none-manylinux_2_8_x86_64",
+      "py31-none-manylinux_2_7_x86_64",
+      "py31-none-manylinux_2_6_x86_64",
+      "py31-none-manylinux_2_5_x86_64",
+      "py31-none-manylinux1_x86_64",
+      "py31-none-linux_x86_64",
+      "py30-none-manylinux_2_17_x86_64",
+      "py30-none-manylinux2014_x86_64",
+      "py30-none-manylinux_2_16_x86_64",
+      "py30-none-manylinux_2_15_x86_64",
+      "py30-none-manylinux_2_14_x86_64",
+      "py30-none-manylinux_2_13_x86_64",
+      "py30-none-manylinux_2_12_x86_64",
+      "py30-none-manylinux2010_x86_64",
+      "py30-none-manylinux_2_11_x86_64",
+      "py30-none-manylinux_2_10_x86_64",
+      "py30-none-manylinux_2_9_x86_64",
+      "py30-none-manylinux_2_8_x86_64",
+      "py30-none-manylinux_2_7_x86_64",
+      "py30-none-manylinux_2_6_x86_64",
+      "py30-none-manylinux_2_5_x86_64",
+      "py30-none-manylinux1_x86_64",
+      "py30-none-linux_x86_64",
+      "cp312-none-any",
+      "py312-none-any",
+      "py3-none-any",
+      "py311-none-any",
+      "py310-none-any",
+      "py39-none-any",
+      "py38-none-any",
+      "py37-none-any",
+      "py36-none-any",
+      "py35-none-any",
+      "py34-none-any",
+      "py33-none-any",
+      "py32-none-any",
+      "py31-none-any",
+      "py30-none-any"
+    ],
+    "wheel_rank_py312_glibc239": [
+      [
+        "taichi-1.7.4-cp312-cp312-manylinux_2_27_x86_64.whl",
+        12
+      ],
+      [
+        "x-1-cp39-abi3-manylinux2014_x86_64.whl",
+        218
+      ],
+      [
+        "x-1-cp32-abi3-manylinux1_x86_64.whl",
+        505
+      ],
+      [
+        "x-1-cp313-abi3-linux_x86_64.whl",
+        null
+      ],
+      [
+        "rich-13-py3-none-any.whl",
+        1055
+      ],
+      [
+        "x-1-py2.py3-none-any.whl",
+        1055
+      ],
+      [
+        "x-1-1build-cp312-cp312-manylinux1_x86_64.whl",
+        37
+      ],
+      [
+        "x-1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        22
+      ],
+      [
+        "x-1-cp311-cp311-manylinux_2_17_x86_64.whl",
+        null
+      ],
+      [
+        "x-1-cp312-cp312-macosx_11_0_arm64.whl",
+        null
+      ],
+      [
+        "x-1-cp312-cp312-manylinux_2_40_x86_64.whl",
+        null
+      ],
+      [
+        "x-1-cp312-cp312-musllinux_1_2_x86_64.whl",
+        null
+      ],
+      [
+        "x-1-py311-none-any.whl",
+        1056
+      ],
+      [
+        "x-1-py312-none-linux_x86_64.whl",
+        545
+      ],
+      [
+        "x-1-cp312-none-any.whl",
+        1053
+      ],
+      [
+        "x-1.tar.gz",
+        null
+      ],
+      [
+        "x-1-none-any.whl",
+        null
+      ]
+    ],
+    "console_scripts": [
+      {
+        "text": "[console_scripts]\ndemo = demo:main\n# c = d:e\n; f = g:h\nbad/name = a:b\n = a:b\n\n[gui_scripts]\ngui=pkg.mod:App.run [extra]\n[other]\nx = y:z\n",
+        "scripts": [
+          [
+            "demo",
+            "demo:main"
+          ],
+          [
+            "gui",
+            "pkg.mod:App.run [extra]"
+          ]
+        ]
+      },
+      {
+        "text": "a = b:c\n",
+        "scripts": []
+      },
+      {
+        "text": "  [console_scripts]  \r\n  spaced  =  m : f  \r\n",
+        "scripts": [
+          [
+            "spaced",
+            "m : f"
+          ]
+        ]
+      }
+    ],
+    "entry_point_script_python_/env/bin/python": [
+      [
+        "demo:main",
+        "#!/env/bin/python\nimport sys\nfrom demo import main\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+      ],
+      [
+        "pkg.cli:app.run [extra]",
+        "#!/env/bin/python\nimport sys\nfrom pkg.cli import app\nif __name__ == \"__main__\":\n    sys.exit(app.run())\n"
+      ],
+      [
+        "pkg.cli",
+        null
+      ],
+      [
+        "pkg;rm:x",
+        null
+      ],
+      [
+        "m:",
+        null
+      ],
+      [
+        ":f",
+        null
+      ],
+      [
+        "m .x:f",
+        null
+      ],
+      [
+        " m : f ",
+        "#!/env/bin/python\nimport sys\nfrom m import f\nif __name__ == \"__main__\":\n    sys.exit(f())\n"
+      ],
+      [
+        "é:ü",
+        "#!/env/bin/python\nimport sys\nfrom é import ü\nif __name__ == \"__main__\":\n    sys.exit(ü())\n"
+      ],
+      [
+        "a..b:c",
+        null
+      ]
+    ]
+  },
+  "resolver": {
+    "python_env": {
+      "version": [
+        3,
+        12,
+        7
+      ],
+      "glibc": "glibc 2.39",
+      "installed": {
+        "Rich": "13.9.0",
+        "numpy": "2.1.0",
+        "typing_extensions": "4.0"
+      }
+    },
+    "scenarios": [
+      {
+        "name": "tree_keeps_conda_skips_other_platforms_and_extras",
+        "roots": [
+          "taichi ==1.7.4"
+        ],
+        "index": {
+          "dill": [
+            {
+              "version": "0.3.8",
+              "files": [
+                {
+                  "filename": "dill-0.3.8-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            },
+            {
+              "version": "0.4.0rc1",
+              "files": [
+                {
+                  "filename": "dill-0.4.0rc1-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            },
+            {
+              "version": "0.3.9",
+              "files": [
+                {
+                  "filename": "dill-0.3.9.tar.gz",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            }
+          ],
+          "taichi": [
+            {
+              "version": "1.7.4",
+              "files": [
+                {
+                  "filename": "taichi-1.7.4-cp312-cp312-manylinux_2_27_x86_64.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": [
+                "numpy",
+                "rich",
+                "dill",
+                "colorama ; sys_platform == \"win32\"",
+                "pytest ; extra == \"test\"",
+                "typing-extensions ; python_version < \"3.8\""
+              ]
+            }
+          ]
+        },
+        "picks": [
+          {
+            "name": "taichi",
+            "version": "1.7.4",
+            "file": "taichi-1.7.4-cp312-cp312-manylinux_2_27_x86_64.whl"
+          },
+          {
+            "name": "dill",
+            "version": "0.3.8",
+            "file": "dill-0.3.8-py3-none-any.whl"
+          }
+        ],
+        "error": null
+      },
+      {
+        "name": "extras_pull_their_dependencies_once",
+        "roots": [
+          "a ==1.0"
+        ],
+        "index": {
+          "a": [
+            {
+              "version": "1.0",
+              "files": [
+                {
+                  "filename": "a-1.0-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": [
+                "b[fast]",
+                "b[fast]",
+                "b"
+              ]
+            }
+          ],
+          "b": [
+            {
+              "version": "2.0",
+              "files": [
+                {
+                  "filename": "b-2.0-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": [
+                "d",
+                "c ; extra == \"fast\"",
+                "d ; extra == \"fast\""
+              ]
+            }
+          ],
+          "c": [
+            {
+              "version": "3.0",
+              "files": [
+                {
+                  "filename": "c-3.0-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            }
+          ],
+          "d": [
+            {
+              "version": "1",
+              "files": [
+                {
+                  "filename": "d-1-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            }
+          ]
+        },
+        "picks": [
+          {
+            "name": "a",
+            "version": "1.0",
+            "file": "a-1.0-py3-none-any.whl"
+          },
+          {
+            "name": "b",
+            "version": "2.0",
+            "file": "b-2.0-py3-none-any.whl"
+          },
+          {
+            "name": "d",
+            "version": "1",
+            "file": "d-1-py3-none-any.whl"
+          },
+          {
+            "name": "c",
+            "version": "3.0",
+            "file": "c-3.0-py3-none-any.whl"
+          }
+        ],
+        "error": null
+      },
+      {
+        "name": "names_are_normalized",
+        "roots": [
+          "Foo_Bar.baz ==1.0"
+        ],
+        "index": {
+          "foo-bar-baz": [
+            {
+              "version": "1.0",
+              "files": [
+                {
+                  "filename": "Foo_Bar.baz-1.0-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": [
+                "Typing.Extensions>=3"
+              ]
+            }
+          ]
+        },
+        "picks": [
+          {
+            "name": "foo-bar-baz",
+            "version": "1.0",
+            "file": "Foo_Bar.baz-1.0-py3-none-any.whl"
+          }
+        ],
+        "error": null
+      },
+      {
+        "name": "skips_yanked_wrong_python_and_prefers_specific_wheel",
+        "roots": [
+          "a"
+        ],
+        "index": {
+          "a": [
+            {
+              "version": "3.0",
+              "files": [
+                {
+                  "filename": "a-3.0-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": true
+                }
+              ],
+              "requires_dist": []
+            },
+            {
+              "version": "2.0",
+              "files": [
+                {
+                  "filename": "a-2.0-py3-none-any.whl",
+                  "requires_python": ">=3.13",
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            },
+            {
+              "version": "1.0",
+              "files": [
+                {
+                  "filename": "a-1.0-py3-none-any.whl",
+                  "requires_python": ">=3.8",
+                  "yanked": false
+                },
+                {
+                  "filename": "a-1.0-cp312-cp312-manylinux_2_17_x86_64.whl",
+                  "requires_python": null,
+                  "yanked": false
+                },
+                {
+                  "filename": "a-1.0-cp312-abi3-linux_x86_64.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            }
+          ]
+        },
+        "picks": [
+          {
+            "name": "a",
+            "version": "1.0",
+            "file": "a-1.0-cp312-cp312-manylinux_2_17_x86_64.whl"
+          }
+        ],
+        "error": null
+      },
+      {
+        "name": "unparsable_requires_python_is_accepted",
+        "roots": [
+          "a"
+        ],
+        "index": {
+          "a": [
+            {
+              "version": "1.0",
+              "files": [
+                {
+                  "filename": "a-1.0-py3-none-any.whl",
+                  "requires_python": ">=3.*garbage",
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            }
+          ]
+        },
+        "picks": [
+          {
+            "name": "a",
+            "version": "1.0",
+            "file": "a-1.0-py3-none-any.whl"
+          }
+        ],
+        "error": null
+      },
+      {
+        "name": "prerelease_only_when_asked",
+        "roots": [
+          "a >=2.0rc1"
+        ],
+        "index": {
+          "a": [
+            {
+              "version": "2.0rc2",
+              "files": [
+                {
+                  "filename": "a-2.0rc2-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            },
+            {
+              "version": "1.0",
+              "files": [
+                {
+                  "filename": "a-1.0-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            }
+          ]
+        },
+        "picks": [
+          {
+            "name": "a",
+            "version": "2.0rc2",
+            "file": "a-2.0rc2-py3-none-any.whl"
+          }
+        ],
+        "error": null
+      },
+      {
+        "name": "conflict",
+        "roots": [
+          "a ==1.0"
+        ],
+        "index": {
+          "a": [
+            {
+              "version": "1.0",
+              "files": [
+                {
+                  "filename": "a-1.0-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": [
+                "c >=2",
+                "b"
+              ]
+            }
+          ],
+          "b": [
+            {
+              "version": "1.0",
+              "files": [
+                {
+                  "filename": "b-1.0-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": [
+                "c <2"
+              ]
+            }
+          ],
+          "c": [
+            {
+              "version": "2.5",
+              "files": [
+                {
+                  "filename": "c-2.5-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            },
+            {
+              "version": "1.5",
+              "files": [
+                {
+                  "filename": "c-1.5-py3-none-any.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            }
+          ]
+        },
+        "picks": null,
+        "error": "Installing the PyPI packages failed: conflicting requirements for c: a 1.0 needs `c>=2`, b 1.0 needs `c<2` (picked 2.5). Pin c in the entry so one version fits all. Fix the entry's `pypi` or `specs` and install again."
+      },
+      {
+        "name": "conflicts_with_conda",
+        "roots": [
+          "numpy >=3"
+        ],
+        "index": {},
+        "picks": null,
+        "error": "Installing the PyPI packages failed: the catalog needs `numpy>=3`, but the environment already has numpy 2.1.0 from conda. Pin a matching version in the entry's `specs`. Fix the entry's `pypi` or `specs` and install again."
+      },
+      {
+        "name": "no_wheel",
+        "roots": [
+          "s ==1.0"
+        ],
+        "index": {
+          "s": [
+            {
+              "version": "1.0",
+              "files": [
+                {
+                  "filename": "s-1.0.tar.gz",
+                  "requires_python": null,
+                  "yanked": false
+                },
+                {
+                  "filename": "s-1.0-cp312-cp312-win_amd64.whl",
+                  "requires_python": null,
+                  "yanked": false
+                }
+              ],
+              "requires_dist": []
+            }
+          ]
+        },
+        "picks": null,
+        "error": "Installing the PyPI packages failed: no release of s fits (`==1.0` from the catalog) with a wheel for CPython 3.12.7 on Linux x86_64. Source distributions are not built; take s from conda (`specs`) or pin a version that has such a wheel. Fix the entry's `pypi` or `specs` and install again."
+      },
+      {
+        "name": "unknown_project",
+        "roots": [
+          "nothing"
+        ],
+        "index": {},
+        "picks": null,
+        "error": "Installing the PyPI packages failed: PyPI has no `nothing`. Fix the entry's `pypi` or `specs` and install again."
+      },
+      {
+        "name": "url_requirement",
+        "roots": [
+          "a @ https://example.invalid/a.whl"
+        ],
+        "index": {},
+        "picks": null,
+        "error": "Installing the PyPI packages failed: `a @ https://example.invalid/a.whl` points at a URL; only PyPI releases are installed. Fix the entry's `pypi` or `specs` and install again."
+      }
+    ]
+  },
+  "wheels": [
+    {
+      "name": "purelib_with_data_and_scripts",
+      "zip_entries": [
+        {
+          "name": "demo/__init__.py",
+          "content": "def main():\n    return 0\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo/tool.so",
+          "content": "so",
+          "mode": "755"
+        },
+        {
+          "name": "demo-1.0.dist-info/WHEEL",
+          "content": "Wheel-Version: 1.0\nroot-is-purelib: TRUE\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.dist-info/METADATA",
+          "content": "Name: demo\n",
+          "mode": "600"
+        },
+        {
+          "name": "demo-1.0.dist-info/RECORD",
+          "content": "",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.dist-info/entry_points.txt",
+          "content": "[console_scripts]\ndemo = demo:main\n\n[other]\nx = y:z\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/scripts/tool",
+          "content": "#!python\nprint('hi')\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/scripts/wtool",
+          "content": "#!pythonw -x\nprint('hi')\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/scripts/sh",
+          "content": "#!/bin/sh\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/data/share/demo/info.txt",
+          "content": "data",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/headers/demo.h",
+          "content": "h",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/purelib/pure.py",
+          "content": "p",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/platlib/plat.py",
+          "content": "q",
+          "mode": "644"
+        }
+      ],
+      "installed_name": "demo",
+      "error": null,
+      "env_tree": [
+        {
+          "path": "bin",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "bin/demo",
+          "type": "file",
+          "mode": "755",
+          "content": "#!{SCRATCH}/wheel/env/bin/python\nimport sys\nfrom demo import main\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+        },
+        {
+          "path": "bin/sh",
+          "type": "file",
+          "mode": "755",
+          "content": "#!/bin/sh\n"
+        },
+        {
+          "path": "bin/tool",
+          "type": "file",
+          "mode": "755",
+          "content": "#!{SCRATCH}/wheel/env/bin/python\nprint('hi')\n"
+        },
+        {
+          "path": "bin/wtool",
+          "type": "file",
+          "mode": "755",
+          "content": "#!{SCRATCH}/wheel/env/bin/python\nprint('hi')\n"
+        },
+        {
+          "path": "include",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "include/python3.12",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "include/python3.12/demo",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "include/python3.12/demo/demo.h",
+          "type": "file",
+          "mode": "644",
+          "content": "h"
+        },
+        {
+          "path": "lib",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo/__init__.py",
+          "type": "file",
+          "mode": "644",
+          "content": "def main():\n    return 0\n"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo/tool.so",
+          "type": "file",
+          "mode": "755",
+          "content": "so"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/INSTALLER",
+          "type": "file",
+          "mode": "644",
+          "content": "physical-server\n"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/METADATA",
+          "type": "file",
+          "mode": "600",
+          "content": "Name: demo\n"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/RECORD",
+          "type": "file",
+          "mode": "644",
+          "content": ""
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/WHEEL",
+          "type": "file",
+          "mode": "644",
+          "content": "Wheel-Version: 1.0\nroot-is-purelib: TRUE\n"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/entry_points.txt",
+          "type": "file",
+          "mode": "644",
+          "content": "[console_scripts]\ndemo = demo:main\n\n[other]\nx = y:z\n"
+        },
+        {
+          "path": "lib/python3.12/site-packages/plat.py",
+          "type": "file",
+          "mode": "644",
+          "content": "q"
+        },
+        {
+          "path": "lib/python3.12/site-packages/pure.py",
+          "type": "file",
+          "mode": "644",
+          "content": "p"
+        },
+        {
+          "path": "share",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "share/demo",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "share/demo/info.txt",
+          "type": "file",
+          "mode": "644",
+          "content": "data"
+        }
+      ]
+    },
+    {
+      "name": "no_wheel_file",
+      "zip_entries": [
+        {
+          "name": "demo/__init__.py",
+          "content": "",
+          "mode": "644"
+        }
+      ],
+      "installed_name": "demo",
+      "error": "Installing the PyPI packages failed: the wheel {SCRATCH}/wheel/demo-1.0-py3-none-any.whl has no .dist-info/WHEEL. Fix the entry's `pypi` or `specs` and install again.",
+      "env_tree": []
+    },
+    {
+      "name": "unsafe_path",
+      "zip_entries": [
+        {
+          "name": "demo-1.0.dist-info/WHEEL",
+          "content": "Root-Is-Purelib: true\n",
+          "mode": "644"
+        },
+        {
+          "name": "../../escape.txt",
+          "content": "x",
+          "mode": "644"
+        }
+      ],
+      "installed_name": "demo",
+      "error": "Installing the PyPI packages failed: the wheel {SCRATCH}/wheel/demo-1.0-py3-none-any.whl has an unsafe path `../../escape.txt`. Fix the entry's `pypi` or `specs` and install again.",
+      "env_tree": [
+        {
+          "path": "lib",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/WHEEL",
+          "type": "file",
+          "mode": "644",
+          "content": "Root-Is-Purelib: true\n"
+        }
+      ]
+    },
+    {
+      "name": "unknown_scheme",
+      "zip_entries": [
+        {
+          "name": "demo-1.0.dist-info/WHEEL",
+          "content": "Root-Is-Purelib: true\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/other/x",
+          "content": "x",
+          "mode": "644"
+        }
+      ],
+      "installed_name": "demo",
+      "error": "Installing the PyPI packages failed: the wheel {SCRATCH}/wheel/demo-1.0-py3-none-any.whl uses an unknown scheme `other`. Fix the entry's `pypi` or `specs` and install again.",
+      "env_tree": [
+        {
+          "path": "lib",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/WHEEL",
+          "type": "file",
+          "mode": "644",
+          "content": "Root-Is-Purelib: true\n"
+        }
+      ]
+    },
+    {
+      "name": "stray_data_file",
+      "zip_entries": [
+        {
+          "name": "demo-1.0.dist-info/WHEEL",
+          "content": "Root-Is-Purelib: true\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.data/x",
+          "content": "x",
+          "mode": "644"
+        }
+      ],
+      "installed_name": "demo",
+      "error": "Installing the PyPI packages failed: the wheel {SCRATCH}/wheel/demo-1.0-py3-none-any.whl has a stray file `demo-1.0.data/x`. Fix the entry's `pypi` or `specs` and install again.",
+      "env_tree": [
+        {
+          "path": "lib",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/WHEEL",
+          "type": "file",
+          "mode": "644",
+          "content": "Root-Is-Purelib: true\n"
+        }
+      ]
+    },
+    {
+      "name": "bad_entry_point",
+      "zip_entries": [
+        {
+          "name": "demo-1.0.dist-info/WHEEL",
+          "content": "Root-Is-Purelib: true\n",
+          "mode": "644"
+        },
+        {
+          "name": "demo-1.0.dist-info/entry_points.txt",
+          "content": "[console_scripts]\nd = demo\n",
+          "mode": "644"
+        }
+      ],
+      "installed_name": "demo",
+      "error": "Installing the PyPI packages failed: the wheel {SCRATCH}/wheel/demo-1.0-py3-none-any.whl has a bad entry point `d = demo`. Fix the entry's `pypi` or `specs` and install again.",
+      "env_tree": [
+        {
+          "path": "lib",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info",
+          "type": "dir",
+          "mode": "755"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/INSTALLER",
+          "type": "file",
+          "mode": "644",
+          "content": "physical-server\n"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/WHEEL",
+          "type": "file",
+          "mode": "644",
+          "content": "Root-Is-Purelib: true\n"
+        },
+        {
+          "path": "lib/python3.12/site-packages/demo-1.0.dist-info/entry_points.txt",
+          "type": "file",
+          "mode": "644",
+          "content": "[console_scripts]\nd = demo\n"
+        }
+      ]
+    }
+  ],
+  "index_url": "https://pypi.org/pypi/{name}/json and /{name}/{version}/json"
+}

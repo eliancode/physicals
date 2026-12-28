@@ -1,0 +1,182 @@
+{
+ "kinds": [
+  {
+   "name": "box",
+   "count": 1,
+   "colour": "#5b8def"
+  },
+  {
+   "name": "lid",
+   "count": 1,
+   "colour": "#f4b740"
+  },
+  {
+   "name": "hinge pin",
+   "count": 1,
+   "colour": null
+  },
+  {
+   "name": "6 x 2 mm magnet",
+   "count": 2,
+   "colour": "#b8bcc4"
+  }
+ ],
+ "instances": [
+  {
+   "kind": 0,
+   "place": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": 1,
+   "place": [
+    0.0,
+    0.0,
+    28.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": 2,
+   "place": [
+    0.0,
+    28.0,
+    25.0,
+    0.707107,
+    0.0,
+    0.707107,
+    0.0
+   ]
+  },
+  {
+   "kind": 3,
+   "place": [
+    0.0,
+    -18.6,
+    24.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": 3,
+   "place": [
+    0.0,
+    -18.6,
+    26.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "plans": {
+  "moves": [
+   {
+    "name": "Open the lid",
+    "parts": [
+     {
+      "instances": [
+       1,
+       4
+      ],
+      "during": [
+       0.0,
+       1.0
+      ],
+      "turn": -110.0,
+      "at": [
+       0.0,
+       28.0,
+       25.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "text": "Stand the box on the table.",
+    "instances": [
+     0
+    ]
+   },
+   {
+    "text": "Glue one magnet into the pocket in the box.",
+    "instances": [
+     3
+    ],
+    "from": [
+     0.0,
+     0.0,
+     30.0
+    ]
+   },
+   {
+    "text": "Glue the other magnet into the lid so that the two attract, then set the lid on the hinge.",
+    "instances": [
+     1,
+     4
+    ],
+    "from": [
+     0.0,
+     0.0,
+     50.0
+    ]
+   },
+   {
+    "text": "Push the pin through the hinge from the side.",
+    "instances": [
+     2
+    ],
+    "from": [
+     70.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "buy": [
+   {
+    "name": "6 x 2 mm magnet",
+    "count": 2
+   },
+   {
+    "name": "Superglue",
+    "count": 1,
+    "note": "a drop per magnet"
+   }
+  ],
+  "tools": []
+ },
+ "plan_warnings": [],
+ "print_as": {
+  "hinge pin": [
+   0.0,
+   0.0,
+   0.0,
+   0.707107,
+   0.0,
+   0.707107,
+   0.0
+  ]
+ }
+}

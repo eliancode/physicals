@@ -1,0 +1,65 @@
+{
+ "kinds": [
+  {
+   "name": "peg",
+   "count": 1,
+   "colour": null
+  },
+  {
+   "name": "peg",
+   "count": 1,
+   "colour": null
+  },
+  {
+   "name": "peg",
+   "count": 1,
+   "colour": null
+  }
+ ],
+ "instances": [
+  {
+   "kind": 0,
+   "place": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": 1,
+   "place": [
+    10.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": 2,
+   "place": [
+    20.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "plans": {
+  "moves": [],
+  "steps": [],
+  "buy": [],
+  "tools": []
+ },
+ "plan_warnings": [],
+ "print_as": {}
+}

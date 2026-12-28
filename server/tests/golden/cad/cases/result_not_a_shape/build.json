@@ -1,0 +1,8 @@
+{
+ "exit": 1,
+ "answer": {
+  "ok": false,
+  "error": "`result` is int, not a build123d Part, Compound or Solid",
+  "traceback_tail": ""
+ }
+}

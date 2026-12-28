@@ -1,0 +1,46 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "stl": "{WORK}/out/part.stl",
+  "bbox": {
+   "min": [
+    -40.0,
+    -40.0,
+    -1.0
+   ],
+   "max": [
+    40.0,
+    40.0,
+    1.0
+   ],
+   "size": [
+    80.0,
+    80.0,
+    2.0
+   ]
+  },
+  "volume_mm3": 11895.221315766204,
+  "area_mm2": 13741.592894744592,
+  "solids": 1,
+  "valid": true,
+  "watertight": true,
+  "triangles": 32524,
+  "solid_mass_pla_g": 14.750074431550093,
+  "warnings": [],
+  "holes": [
+   "64 x 3 mm through, 2 long: H1 x=-35 y=-35 z=-1..1; H2 x=-35 y=-25 z=-1..1; H3 x=-35 y=-15 z=-1..1; H4 x=-35 y=-5 z=-1..1; H5 x=-35 y=5 z=-1..1; H6 x=-35 y=15 z=-1..1; H7 x=-35 y=25 z=-1..1; H8 x=-35 y=35 z=-1..1; H9 x=-25 y=-35 z=-1..1; H10 x=-25 y=-25 z=-1..1; H11 x=-25 y=-15 z=-1..1; H12 x=-25 y=-5 z=-1..1; H13 x=-25 y=5 z=-1..1; H14 x=-25 y=15 z=-1..1; H15 x=-25 y=25 z=-1..1; H16 x=-25 y=35 z=-1..1; H17 x=-15 y=-35 z=-1..1; H18 x=-15 y=-25 z=-1..1; H19 x=-15 y=-15 z=-1..1; H20 x=-15 y=-5 z=-1..1; H21 x=-15 y=5 z=-1..1; H22 x=-15 y=15 z=-1..1; H23 x=-15 y=25 z=-1..1; H24 x=-15 y=35 z=-1..1; and 40 more"
+  ],
+  "cylinders": [],
+  "image": {
+   "mime_type": "image/png",
+   "png": "build.png"
+  },
+  "files": [
+   "part.step",
+   "part.stl"
+  ]
+ }
+}

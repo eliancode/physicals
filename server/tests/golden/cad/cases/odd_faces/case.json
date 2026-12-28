@@ -1,0 +1,25 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Pos(0, 0, 0) * Sphere(6) - Pos(0, 0, -10) * Box(20, 20, 16)\nresult += Pos(20, 0, 0) * Rot(0, 30, 0) * Box(8, 8, 8)\nresult += Pos(40, 0, 0) * Torus(6, 2)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "name": "part",
+  "step": "{WORK}/out/part.step",
+  "bbox": {
+   "min": [
+    -10.0,
+    -10.0,
+    -2.5
+   ],
+   "max": [
+    12.5,
+    10.0,
+    20.15
+   ],
+   "size": [
+    22.5,
+    20.0,
+    22.65
+   ]
+  },
+  "volume_mm3": 370.0,
+  "solid_mass_pla_g": 0.46,
+  "warnings": [
+   "sheet: a bounding box dimension is under 0.4 mm (min 0.300 mm)",
+   "sheet: walls a 0.4 mm nozzle may not print: 0.3 mm at (-8.89, -8.89, 0)",
+   "pair: 2 solids: the part is several disconnected bodies"
+  ],
+  "parts": [
+   {
+    "name": "sheet",
+    "count": 1,
+    "size": [
+     20.0,
+     20.0,
+     0.3
+    ],
+    "volume_mm3": 120.0,
+    "solid_mass_pla_g": 0.15,
+    "stl": "{WORK}/out/parts/sheet.stl"
+   },
+   {
+    "name": "pair",
+    "count": 1,
+    "size": [
+     15.0,
+     5.0,
+     5.0
+    ],
+    "volume_mm3": 250.0,
+    "solid_mass_pla_g": 0.31,
+    "stl": "{WORK}/out/parts/pair.stl"
+   }
+  ],
+  "plate": {
+   "stl": "{WORK}/out/part-plate.stl",
+   "pieces": 2,
+   "size": [
+    41.0,
+    20.0,
+    5.0
+   ]
+  },
+  "clashes": [],
+  "files": [
+   "part-plate.stl",
+   "part.step",
+   "parts",
+   "parts/pair.stl",
+   "parts/sheet.stl"
+  ]
+ }
+}

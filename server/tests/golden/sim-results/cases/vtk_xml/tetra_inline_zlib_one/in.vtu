@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="1.0" byte_order="LittleEndian" header_type="UInt32" compressor="vtkZLibDataCompressor">
+<UnstructuredGrid>
+<Piece>
+<Points>
+<DataArray type="Float64" Name="Points" NumberOfComponents="3" format="binary">AwAAACAAAAAAAAAADgAAAA4AAAAOAAAAeJxjYMAHPtgDAAI/ATB4nGNgwAc+2AMAAj8BMHicY2DABz7YAwACPwEw</DataArray>
+</Points>
+<Cells>
+<DataArray type="Int64" Name="connectivity" NumberOfComponents="1" format="binary">AQAAACAAAAAAAAAAEwAAAHicY2CAAEYozQSlmaE0AABwAAc=</DataArray>
+<DataArray type="Int64" Name="offsets" NumberOfComponents="1" format="binary">AQAAACAAAAAIAAAACwAAAHicY2GAAAAAKAAF</DataArray>
+<DataArray type="UInt8" Name="types" NumberOfComponents="1" format="binary">AQAAACAAAAABAAAACQAAAHic4wIAAAsACw==</DataArray>
+</Cells>
+<PointData>
+<DataArray type="Float64" Name="T" NumberOfComponents="1" format="binary">AQAAACAAAAAAAAAAFwAAAHicY2AAgQ/2DBDgAKE4oLSAAwAl1wII</DataArray>
+<DataArray type="String" Name="label" format="ascii">hello</DataArray>
+</PointData>
+<CellData>
+<DataArray type="Int32" Name="vol" NumberOfComponents="1" format="binary">AQAAACAAAAAEAAAADAAAAHicY2dgYAAAACAACA==</DataArray>
+<DataArray type="Float64" NumberOfComponents="1" format="binary">AQAAACAAAAAIAAAADQAAAHicY2AAgQf2AAIHASA=</DataArray>
+</CellData>
+</Piece>
+</UnstructuredGrid>
+</VTKFile>

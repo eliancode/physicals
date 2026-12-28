@@ -1,0 +1,40 @@
+{
+ "files": {},
+ "runs": [
+  {
+   "id": "build",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(60, 40, 30)\nresult -= Pos(-18, 0, 0) * Rot(90, 0, 0) * Cylinder(3, 60)\nresult -= Pos(0, 8, 0) * Rot(0, 90, 0) * Cylinder(2, 80)\nresult -= Pos(10, -8, 5) * Rot(0, 30, 0) * Cylinder(2.5, 80)\n"
+   },
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out",
+    "--views",
+    "[\"front\",\"right\",\"iso\"]"
+   ]
+  },
+  {
+   "id": "build_plain",
+   "write": {
+    "src/part.py": "from build123d import *\n\nresult = Box(60, 40, 30)\nresult -= Pos(-18, 0, 0) * Rot(90, 0, 0) * Cylinder(3, 60)\nresult -= Pos(0, 8, 0) * Rot(0, 90, 0) * Cylinder(2, 80)\nresult -= Pos(10, -8, 5) * Rot(0, 30, 0) * Cylinder(2.5, 80)\n"
+   },
+   "fresh": true,
+   "argv": [
+    "--source",
+    "{WORK}/src/part.py",
+    "--out-dir",
+    "{WORK}/out"
+   ]
+  },
+  {
+   "id": "inspect0",
+   "argv": [
+    "inspect",
+    "--file",
+    "{CASE}/model/part.step"
+   ]
+  }
+ ]
+}

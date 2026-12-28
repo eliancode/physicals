@@ -1,0 +1,4 @@
+# from the run
+displacement [mm];force [N];stiff [N/mm]
+0;0;0
+1;10;10

@@ -1,0 +1,498 @@
+{
+  "scenario": "status_errors",
+  "about": "Each status call gets another answer. An `unreachable` error becomes an offline status; the others are errors.",
+  "plugin_args": [
+    "status",
+    "{\"ok\":false,\"error\":{\"kind\":\"unreachable\",\"message\":\"it is unreachable\"}}",
+    "{\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"it is refused\"}}",
+    "{\"ok\":false,\"error\":{\"kind\":\"unsupported\",\"message\":\"it is unsupported\"}}",
+    "{\"ok\":false,\"error\":{\"kind\":\"other\",\"message\":\"it is other\"}}",
+    "{\"ok\":false,\"error\":{\"kind\":\"weird\",\"message\":\"it is weird\"}}",
+    "{\"ok\":false,\"error\":{\"kind\":\"refused\"}}",
+    "{\"ok\":false,\"error\":{\"message\":\"no kind\"}}",
+    "{\"ok\":false,\"error\":\"a string\"}",
+    "{\"ok\":false}",
+    "{}",
+    "{\"ok\":\"true\",\"result\":{\"state\":\"idle\"}}",
+    "{\"ok\":true}",
+    "{\"ok\":true,\"result\":{}}",
+    "{\"ok\":true,\"result\":{\"state\":\"sleeping\"}}",
+    "{\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":7}}"
+  ],
+  "plugin_config": {},
+  "device_config": {},
+  "steps": [
+    {
+      "t_ms": 0,
+      "do": {
+        "op": "connect"
+      },
+      "result": {
+        "ok": true
+      },
+      "took_ms": 20
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "info"
+      },
+      "result": {
+        "info": {
+          "id": "dev_p",
+          "kind": "printer",
+          "driver": "mock",
+          "name": "Plugin printer",
+          "model": "Mock Printer"
+        },
+        "profile": {
+          "bed_mm": [
+            180.0,
+            180.0,
+            150.0
+          ],
+          "nozzle_mm": 0.4,
+          "preset_family": "mock",
+          "materials": [
+            "PLA"
+          ],
+          "time_lapse": false
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "status": {
+          "device_id": "dev_p",
+          "state": "offline",
+          "progress": null,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": null,
+          "bed_c": null,
+          "job_file": null,
+          "message": "it is unreachable"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: it is refused"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "unsupported",
+          "text": "not supported: it is unsupported"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: it is other"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: it is weird"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "refused",
+          "text": "device refused: plugin reported an error"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: no kind"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin reported an error"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin reported an error"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin reported an error"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin reported an error"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin sent a bad status: invalid type: null, expected struct WireStatus"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin sent a bad status: missing field `state`"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "error": {
+          "kind": "other",
+          "text": "device error: plugin sent a bad status: unknown variant `sleeping`, expected one of `offline`, `idle`, `preparing`, `printing`, `paused`, `finished`, `error`, `busy`"
+        }
+      },
+      "took_ms": 0
+    },
+    {
+      "t_ms": 20,
+      "do": {
+        "op": "status"
+      },
+      "result": {
+        "status": {
+          "device_id": "dev_p",
+          "state": "idle",
+          "progress": 1.0,
+          "layer": null,
+          "total_layers": null,
+          "remaining_s": null,
+          "nozzle_c": null,
+          "bed_c": null,
+          "job_file": null,
+          "message": null
+        }
+      },
+      "took_ms": 0
+    }
+  ],
+  "status_events": [],
+  "wire": [
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "start"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":1,\"method\":\"info\",\"params\":{\"protocol\":1,\"device_id\":\"dev_p\",\"name\":\"Plugin printer\",\"config\":{}}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":1,\"ok\":true,\"result\":{\"model\":\"Mock Printer\",\"protocol\":1}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":2,\"method\":\"profile\",\"params\":{}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":2,\"ok\":true,\"result\":{\"bed_mm\":[180.0,180.0,150.0],\"nozzle_mm\":0.4,\"preset_family\":\"mock\",\"materials\":[\"PLA\"]}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":3,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":3,\"ok\":false,\"error\":{\"kind\":\"unreachable\",\"message\":\"it is unreachable\"}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":4,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":4,\"ok\":false,\"error\":{\"kind\":\"refused\",\"message\":\"it is refused\"}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":5,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":5,\"ok\":false,\"error\":{\"kind\":\"unsupported\",\"message\":\"it is unsupported\"}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":6,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":6,\"ok\":false,\"error\":{\"kind\":\"other\",\"message\":\"it is other\"}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":7,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 20,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":7,\"ok\":false,\"error\":{\"kind\":\"weird\",\"message\":\"it is weird\"}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":8,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":8,\"ok\":false,\"error\":{\"kind\":\"refused\"}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":9,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":9,\"ok\":false,\"error\":{\"message\":\"no kind\"}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":10,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":10,\"ok\":false,\"error\":\"a string\"}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":11,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":11,\"ok\":false}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":12,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":12}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":13,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":13,\"ok\":\"true\",\"result\":{\"state\":\"idle\"}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":14,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":14,\"ok\":true}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":15,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":15,\"ok\":true,\"result\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":16,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":16,\"ok\":true,\"result\":{\"state\":\"sleeping\"}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "in",
+      "line": "{\"id\":17,\"method\":\"status\",\"params\":{}}"
+    },
+    {
+      "t_ms": 21,
+      "process": 1,
+      "ev": "out",
+      "line": "{\"id\":17,\"ok\":true,\"result\":{\"state\":\"idle\",\"progress\":7}}"
+    }
+  ],
+  "processes": {
+    "started": 1,
+    "alive_before_drop": [
+      true
+    ],
+    "alive_after_drop": [
+      false
+    ]
+  },
+  "temp_upload_files_left": 0
+}

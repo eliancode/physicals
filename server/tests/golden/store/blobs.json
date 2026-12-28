@@ -1,0 +1,213 @@
+{
+  "data_dir_layout_after_open": [
+    "events.sqlite",
+    "blobs/",
+    "blobs/.tmp/"
+  ],
+  "blob_dir_after_open": [
+    {
+      "path": ".tmp",
+      "dir": true,
+      "mode": "755"
+    }
+  ],
+  "puts": [
+    {
+      "what": "gcode",
+      "content_hex": "4732380a4731205831300a",
+      "ref": "{\"sha256\":\"80a2c2bc6f248d73ef5596448cb07afbe8639110a52fe4ed5e8ae00fe647e9d0\",\"size\":11,\"name\":\"part.gcode\",\"media_type\":\"text/x.gcode\"}",
+      "local_path": "<DATA>/blobs/80/a2c2bc6f248d73ef5596448cb07afbe8639110a52fe4ed5e8ae00fe647e9d0"
+    },
+    {
+      "what": "empty",
+      "content_hex": "",
+      "ref": "{\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"size\":0,\"name\":null,\"media_type\":null}",
+      "local_path": "<DATA>/blobs/e3/b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "what": "one byte",
+      "content_hex": "78",
+      "ref": "{\"sha256\":\"2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\",\"size\":1,\"name\":null,\"media_type\":\"application/octet-stream\"}",
+      "local_path": "<DATA>/blobs/2d/711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    },
+    {
+      "what": "same content, other name",
+      "content_hex": "4732380a4731205831300a",
+      "ref": "{\"sha256\":\"80a2c2bc6f248d73ef5596448cb07afbe8639110a52fe4ed5e8ae00fe647e9d0\",\"size\":11,\"name\":\"other.gcode\",\"media_type\":null}",
+      "local_path": "<DATA>/blobs/80/a2c2bc6f248d73ef5596448cb07afbe8639110a52fe4ed5e8ae00fe647e9d0"
+    },
+    {
+      "what": "binary 100000 bytes: byte i = i % 251",
+      "content_hex": null,
+      "ref": "{\"sha256\":\"cd2df694e424bc7968cc37f47751019e5ca0cd1bdf2e479ea537c3a1c32ee1aa\",\"size\":100000,\"name\":\"müller \\\"1\\\".stl\",\"media_type\":\"model/stl\"}",
+      "local_path": "<DATA>/blobs/cd/2df694e424bc7968cc37f47751019e5ca0cd1bdf2e479ea537c3a1c32ee1aa"
+    },
+    {
+      "what": "abc",
+      "content_hex": "616263",
+      "ref": "{\"sha256\":\"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\",\"size\":3,\"name\":\"../../etc/passwd\",\"media_type\":null}",
+      "local_path": "<DATA>/blobs/ba/7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    }
+  ],
+  "blob_dir_after_puts": [
+    {
+      "path": ".tmp",
+      "dir": true,
+      "mode": "755"
+    },
+    {
+      "path": "2d",
+      "dir": true,
+      "mode": "755"
+    },
+    {
+      "path": "2d/711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "size": 1,
+      "mode": "600"
+    },
+    {
+      "path": "80",
+      "dir": true,
+      "mode": "755"
+    },
+    {
+      "path": "80/a2c2bc6f248d73ef5596448cb07afbe8639110a52fe4ed5e8ae00fe647e9d0",
+      "size": 11,
+      "mode": "600"
+    },
+    {
+      "path": "ba",
+      "dir": true,
+      "mode": "755"
+    },
+    {
+      "path": "ba/7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "size": 3,
+      "mode": "600"
+    },
+    {
+      "path": "cd",
+      "dir": true,
+      "mode": "755"
+    },
+    {
+      "path": "cd/2df694e424bc7968cc37f47751019e5ca0cd1bdf2e479ea537c3a1c32ee1aa",
+      "size": 100000,
+      "mode": "600"
+    },
+    {
+      "path": "e3",
+      "dir": true,
+      "mode": "755"
+    },
+    {
+      "path": "e3/b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "mode": "600"
+    }
+  ],
+  "cases": [
+    {
+      "case": "missing",
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "get_error": "not found: blob 0000000000000000000000000000000000000000000000000000000000000000",
+      "local_path_error": "not found: blob 0000000000000000000000000000000000000000000000000000000000000000",
+      "exists": false
+    },
+    {
+      "case": "empty",
+      "hash": "",
+      "get_error": "not found: blob  (not a sha256 hex digest)",
+      "local_path_error": "not found: blob  (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "short",
+      "hash": "abc",
+      "get_error": "not found: blob abc (not a sha256 hex digest)",
+      "local_path_error": "not found: blob abc (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "63",
+      "hash": "000000000000000000000000000000000000000000000000000000000000000",
+      "get_error": "not found: blob 000000000000000000000000000000000000000000000000000000000000000 (not a sha256 hex digest)",
+      "local_path_error": "not found: blob 000000000000000000000000000000000000000000000000000000000000000 (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "65",
+      "hash": "00000000000000000000000000000000000000000000000000000000000000000",
+      "get_error": "not found: blob 00000000000000000000000000000000000000000000000000000000000000000 (not a sha256 hex digest)",
+      "local_path_error": "not found: blob 00000000000000000000000000000000000000000000000000000000000000000 (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "traversal",
+      "hash": "../../etc/passwd",
+      "get_error": "not found: blob ../../etc/passwd (not a sha256 hex digest)",
+      "local_path_error": "not found: blob ../../etc/passwd (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "uppercase",
+      "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "get_error": "not found: blob AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA (not a sha256 hex digest)",
+      "local_path_error": "not found: blob AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "not hex",
+      "hash": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+      "get_error": "not found: blob gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg (not a sha256 hex digest)",
+      "local_path_error": "not found: blob gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "64 with slash",
+      "hash": "../0000000000000000000000000000000000000000000000000000000000000",
+      "get_error": "not found: blob ../0000000000000000000000000000000000000000000000000000000000000 (not a sha256 hex digest)",
+      "local_path_error": "not found: blob ../0000000000000000000000000000000000000000000000000000000000000 (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "unicode",
+      "hash": "ü",
+      "get_error": "not found: blob ü (not a sha256 hex digest)",
+      "local_path_error": "not found: blob ü (not a sha256 hex digest)",
+      "exists": false
+    },
+    {
+      "case": "content of 'precious' overwritten with 'tampered!'",
+      "hash": "157fc55121ab2c59852c35d78aca98d840047e5d9668c423e4d3b146e1577901",
+      "get_error": "storage error: blob 157fc55121ab2c59852c35d78aca98d840047e5d9668c423e4d3b146e1577901 is corrupted on disk (content hashes to 583b16f223ac731e383c90f1ae5044c5ff567da3642990403f8490e8471fa9db)",
+      "local_path_ok": true,
+      "exists": true
+    },
+    {
+      "case": "put 'precious' again repairs it",
+      "hash": "157fc55121ab2c59852c35d78aca98d840047e5d9668c423e4d3b146e1577901",
+      "get_ok": true
+    },
+    {
+      "case": "a directory at the blob's path",
+      "hash": "157fc55121ab2c59852c35d78aca98d840047e5d9668c423e4d3b146e1577901",
+      "get_error": "storage error: read <DATA>/blobs/15/7fc55121ab2c59852c35d78aca98d840047e5d9668c423e4d3b146e1577901: Is a directory (os error 21)",
+      "local_path_error": "storage error: blob 157fc55121ab2c59852c35d78aca98d840047e5d9668c423e4d3b146e1577901 is not a file",
+      "exists": false,
+      "put_error": "storage error: rename into <DATA>/blobs/15/7fc55121ab2c59852c35d78aca98d840047e5d9668c423e4d3b146e1577901: Is a directory (os error 21)"
+    },
+    {
+      "case": "put after .tmp was removed",
+      "put_ok": true
+    },
+    {
+      "case": "open a blob store under a regular file",
+      "error": "storage error: create <DATA>/file/blobs/.tmp: Not a directory (os error 20)"
+    },
+    {
+      "case": "Store::open on a regular file",
+      "error": "storage error: create <DATA>/file: File exists (os error 17)"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "prefix": "{SCRATCH}/link/clobber/env",
+  "packages": [
+    "fix-clash-c-1-0",
+    "fix-clash-b-1-0",
+    "fix-clash-a-1-0"
+  ],
+  "error": null,
+  "env": [
+    {
+      "path": "CACHEDIR.TAG",
+      "type": "file",
+      "mode": "644",
+      "size": 183,
+      "sha256": "5fd8d0f0d1bc590ed69ecd369111ed0e01944ae48cf7da43e99e32db6a367699",
+      "content_hex": "5369676e61747572653a2038613437376635393764323864313732373839663036383836383036626335350a2320546869732066696c652069732061206361636865206469726563746f727920746167206372656174656420627920726174746c65722e0a2320466f7220696e666f726d6174696f6e2061626f7574206361636865206469726563746f727920746167732c207365653a0a230968747470733a2f2f62666f72642e696e666f2f63616368656469722f0a",
+      "mtime": "now"
+    },
+    {
+      "path": "__clobbers__",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "__clobbers__/fix-clash-a",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "__clobbers__/fix-clash-a/share",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "__clobbers__/fix-clash-a/share/clash.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 7,
+      "sha256": "96357c8d502a3da7d30d5efea247d9ac00240731af893c5a7ad196dda8fd03ec",
+      "content_hex": "66726f6d20610a",
+      "hardlink_of_pkgs": "fix-clash-a-1-0/share/clash.txt",
+      "mtime": 1600000000
+    },
+    {
+      "path": "__clobbers__/fix-clash-c",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "__clobbers__/fix-clash-c/share",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "__clobbers__/fix-clash-c/share/clash.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 7,
+      "sha256": "332c1d86be5aa62b476ad3f0e0e8f2ac94ef8e2765feacc3d598296d3331c6f2",
+      "content_hex": "66726f6d20630a",
+      "hardlink_of_pkgs": "fix-clash-c-1-0/share/clash.txt",
+      "mtime": 1600000000
+    },
+    {
+      "path": "conda-meta",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "conda-meta/fix-clash-a-1-0.json",
+      "type": "file",
+      "mode": "600",
+      "size": 1218,
+      "sha256": "8d6162f51233da2ee9a297e720cd3265b04773526bc67882f84d614fde865252",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta/fix-clash-b-1-0.json",
+      "type": "file",
+      "mode": "600",
+      "size": 931,
+      "sha256": "6ccc692c0be41d6c783ff1df11f1e82de23ae82d0f3683870963eb7120a7ad34",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta/fix-clash-c-1-0.json",
+      "type": "file",
+      "mode": "600",
+      "size": 1004,
+      "sha256": "3b57ee212624edcff958408b74c4ee6cc191d6b5f7345dfbc929a764ab1ca55a",
+      "mtime": "now"
+    },
+    {
+      "path": "conda-meta/history",
+      "type": "file",
+      "mode": "644",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime": "now"
+    },
+    {
+      "path": "share",
+      "type": "dir",
+      "mode": "755"
+    },
+    {
+      "path": "share/a.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 2,
+      "sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "content_hex": "610a",
+      "hardlink_of_pkgs": "fix-clash-a-1-0/share/a.txt",
+      "mtime": 1600000000
+    },
+    {
+      "path": "share/clash.txt",
+      "type": "file",
+      "mode": "644",
+      "size": 7,
+      "sha256": "f1f26c67579536f77eb88458667fcc2bfce43ae4ca0b7ef6421fa9db026ccb0e",
+      "content_hex": "66726f6d20620a",
+      "hardlink_of_pkgs": "fix-clash-b-1-0/share/clash.txt",
+      "mtime": 1600000000
+    }
+  ],
+  "conda_meta": {
+    "fix-clash-a-1-0.json": {
+      "build": "0",
+      "build_number": 0,
+      "depends": [],
+      "name": "fix-clash-a",
+      "sha256": "b1e3633a55166d4abab85099b6510eb9c23df8085890440f70c7751a266f88f4",
+      "size": 936,
+      "subdir": "linux-64",
+      "version": "1",
+      "fn": "fix-clash-a-1-0.conda",
+      "url": "file://{SCRATCH}/link/packages/fix-clash-a-1-0.conda",
+      "channel": "https://example.invalid/fixture/",
+      "extracted_package_dir": "{SCRATCH}/link/clobber/pkgs/fix-clash-a-1-0",
+      "requested_specs": [],
+      "files": [
+        "__clobbers__/fix-clash-a/share/clash.txt",
+        "share/a.txt"
+      ],
+      "paths_data": {
+        "paths_version": 1,
+        "paths": [
+          {
+            "_path": "__clobbers__/fix-clash-a/share/clash.txt",
+            "original_path": "share/clash.txt",
+            "path_type": "hardlink",
+            "sha256": "96357c8d502a3da7d30d5efea247d9ac00240731af893c5a7ad196dda8fd03ec",
+            "size_in_bytes": 7
+          },
+          {
+            "_path": "share/a.txt",
+            "path_type": "hardlink",
+            "sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+            "size_in_bytes": 2
+          }
+        ]
+      },
+      "link": {
+        "source": "{SCRATCH}/link/clobber/pkgs/fix-clash-a-1-0",
+        "type": 1
+      }
+    },
+    "fix-clash-b-1-0.json": {
+      "build": "0",
+      "build_number": 0,
+      "depends": [
+        "fix-clash-a"
+      ],
+      "name": "fix-clash-b",
+      "sha256": "fec99f4d50b97851a57f545848ac2eb75770f359fa073d60fc78df1c043fea1b",
+      "size": 866,
+      "subdir": "linux-64",
+      "version": "1",
+      "fn": "fix-clash-b-1-0.conda",
+      "url": "file://{SCRATCH}/link/packages/fix-clash-b-1-0.conda",
+      "channel": "https://example.invalid/fixture/",
+      "extracted_package_dir": "{SCRATCH}/link/clobber/pkgs/fix-clash-b-1-0",
+      "requested_specs": [],
+      "files": [
+        "share/clash.txt"
+      ],
+      "paths_data": {
+        "paths_version": 1,
+        "paths": [
+          {
+            "_path": "share/clash.txt",
+            "path_type": "hardlink",
+            "sha256": "f1f26c67579536f77eb88458667fcc2bfce43ae4ca0b7ef6421fa9db026ccb0e",
+            "size_in_bytes": 7
+          }
+        ]
+      },
+      "link": {
+        "source": "{SCRATCH}/link/clobber/pkgs/fix-clash-b-1-0",
+        "type": 1
+      }
+    },
+    "fix-clash-c-1-0.json": {
+      "build": "0",
+      "build_number": 0,
+      "depends": [],
+      "name": "fix-clash-c",
+      "sha256": "351418abe9f83d7df2a4f0d474ab37792669d5f30225bd5ffa053235ae96ac1d",
+      "size": 860,
+      "subdir": "linux-64",
+      "version": "1",
+      "fn": "fix-clash-c-1-0.conda",
+      "url": "file://{SCRATCH}/link/packages/fix-clash-c-1-0.conda",
+      "channel": "https://example.invalid/fixture/",
+      "extracted_package_dir": "{SCRATCH}/link/clobber/pkgs/fix-clash-c-1-0",
+      "requested_specs": [],
+      "files": [
+        "__clobbers__/fix-clash-c/share/clash.txt"
+      ],
+      "paths_data": {
+        "paths_version": 1,
+        "paths": [
+          {
+            "_path": "__clobbers__/fix-clash-c/share/clash.txt",
+            "original_path": "share/clash.txt",
+            "path_type": "hardlink",
+            "sha256": "332c1d86be5aa62b476ad3f0e0e8f2ac94ef8e2765feacc3d598296d3331c6f2",
+            "size_in_bytes": 7
+          }
+        ]
+      },
+      "link": {
+        "source": "{SCRATCH}/link/clobber/pkgs/fix-clash-c-1-0",
+        "type": 1
+      }
+    },
+    "history": ""
+  }
+}

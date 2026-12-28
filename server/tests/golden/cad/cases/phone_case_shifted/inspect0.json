@@ -1,0 +1,202 @@
+{
+ "exit": 0,
+ "answer": {
+  "ok": true,
+  "bbox": {
+   "min": [
+    -25.0,
+    -15.0,
+    0.0
+   ],
+   "max": [
+    25.0,
+    15.0,
+    12.0
+   ],
+   "size": [
+    50.0,
+    30.0,
+    12.0
+   ]
+  },
+  "volume_mm3": 9636.4,
+  "valid": true,
+  "holes": [],
+  "cylinders": [],
+  "rounded_corners": {},
+  "flat_faces": {
+   "x": [
+    "x=-25 faces -X, 360 mm2",
+    "x=-19.8 faces +X, 206 mm2",
+    "x=20.8 faces -X, 206 mm2",
+    "x=25 faces +X, 360 mm2"
+   ],
+   "y": [
+    "y=-15 faces -Y, 600 mm2",
+    "y=-10.3 faces +Y, 406 mm2",
+    "y=10.3 faces -Y, 406 mm2",
+    "y=15 faces +Y, 600 mm2"
+   ],
+   "z": [
+    "z=0 faces -Z, 1500 mm2",
+    "z=2 faces +Z, 836.4 mm2",
+    "z=12 faces +Z, 663.6 mm2"
+   ]
+  },
+  "other_faces": {},
+  "as_printed": {
+   "bed_contact_mm2": 1500.0,
+   "overhangs": [],
+   "thinnest_walls": [
+    {
+     "mm": 2.0,
+     "at": [
+      -16.67,
+      -10.0,
+      1.0
+     ]
+    },
+    {
+     "mm": 4.2,
+     "at": [
+      22.9,
+      10.0,
+      2.0
+     ]
+    },
+    {
+     "mm": 4.7,
+     "at": [
+      -16.67,
+      -12.65,
+      2.0
+     ]
+    },
+    {
+     "mm": 4.7,
+     "at": [
+      -16.67,
+      12.65,
+      2.0
+     ]
+    }
+   ]
+  },
+  "fit": [
+   {
+    "file": "{CORPUS}/phone/model/part.step",
+    "overlap_mm3": 32.0,
+    "overlaps_at": [
+     {
+      "mm3": 32.0,
+      "min": [
+       -20.0,
+       -10.0,
+       2.0
+      ],
+      "max": [
+       -19.8,
+       10.0,
+       10.0
+      ]
+     }
+    ],
+    "gaps": [
+     {
+      "face": "flat x=-20 facing -X",
+      "gap_mm": [
+       -0.2,
+       -0.2
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat z=2 facing -Z",
+      "gap_mm": [
+       0.0,
+       0.0
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat y=-10 facing -Y",
+      "gap_mm": [
+       0.3,
+       0.3
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat y=10 facing +Y",
+      "gap_mm": [
+       0.3,
+       0.3
+      ],
+      "covered": "100%"
+     },
+     {
+      "face": "flat x=20 facing +X",
+      "gap_mm": [
+       0.8,
+       0.8
+      ],
+      "covered": "100%"
+     }
+    ]
+   },
+   {
+    "file": "{CORPUS}/example_bracket/model/part.step",
+    "overlap_mm3": 1020.011,
+    "overlaps_at": [
+     {
+      "mm3": 1020.011,
+      "min": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "max": [
+       25.0,
+       15.0,
+       12.0
+      ]
+     }
+    ],
+    "gaps": [
+     {
+      "face": "round 3.4 mm along Z x=10 y=10",
+      "gap_mm": [
+       -4.695,
+       2.391
+      ],
+      "covered": "41%"
+     },
+     {
+      "face": "round 4 mm along Y x=5 z=5",
+      "gap_mm": [
+       -3.905,
+       -3.032
+      ],
+      "covered": "6%"
+     },
+     {
+      "face": "flat z=3 facing +Z",
+      "gap_mm": [
+       -3.0,
+       -3.0
+      ],
+      "covered": "16%"
+     },
+     {
+      "face": "flat z=0 facing -Z",
+      "gap_mm": [
+       0.0,
+       0.0
+      ],
+      "covered": "40%"
+     }
+    ]
+   }
+  ]
+ }
+}
