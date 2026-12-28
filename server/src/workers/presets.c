@@ -359,6 +359,11 @@ bool slice_plan(Arena *a, const SliceRequest *r, SlicePlan *out, Err *err) {
     set_string(a, &process, "from", S("User"));
 
     if (!apply_overrides(a, r, &process, &filament, material, err)) return false;
+    if (cc2) {
+        // No line around the part, even if an override asks: it costs filament and does not stop drips.
+        set_string(a, &process, "skirt_loops", S("0"));
+        set_string(a, &process, "draft_shield", S("disabled"));
+    }
 
     // The bed temperature of the chosen plate side must exist, or the file would heat the bed to nothing.
     Str bed_type = first_string(json_get(&process, "curr_bed_type"));
