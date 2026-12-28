@@ -2,7 +2,7 @@
 
 `apply` turns a recorded transcript into what the C server has to say, and replay.py compares as usual. So anything not
 listed here still fails, and so does an entry that no longer changes anything. Agents write parts in C with `cad.h`
-(docs/c-rewrite.md, decision of 2026-12-27); every difference below follows from that. In this mode the harness writes
+(docs/c.md); every difference below follows from that. In this mode the harness writes
 `.c` parts, sets `[cad] program` to stubs/physical-cad, and calls the program beside the server `<BIN>/physical-cad`.
 That one has to exist (it needs OpenCASCADE), because `doctor` looks for it.
 """
