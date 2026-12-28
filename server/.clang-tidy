@@ -1,0 +1,8 @@
+Checks: >
+  -*,bugprone-*,cert-err34-c,clang-analyzer-*,misc-redundant-expression,
+  performance-*,readability-duplicate-include,readability-misleading-indentation,
+  -bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,-bugprone-macro-parentheses,
+  -bugprone-multi-level-implicit-pointer-conversion,-bugprone-assignment-in-if-condition,
+  -bugprone-implicit-widening-of-multiplication-result,-bugprone-branch-clone,-bugprone-reserved-identifier,
+  -performance-no-int-to-ptr,-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  -clang-analyzer-optin.core.EnumCastOutOfRange,-bugprone-signed-bitwise,-clang-analyzer-optin.performance.Padding
