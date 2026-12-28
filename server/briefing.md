@@ -17,14 +17,14 @@ use the default layout below.
 
 DEFAULT LAYOUT
 cad/<part>/
-  <part>.py     build123d source: named dimensions at the top, millimetres,
-                the final shape assigned to `result`
+  <part>.c      the source, in C with our cad.h: named dimensions at the top,
+                millimetres, `Shape part(void)` returns the finished shape
   <part>.step   exact shape      <part>.stl   mesh for printing
                 (several parts: parts/<name>.stl each, <part>-plate.stl all)
   README.md     the part's log (see below)
-  context/<object>.py   what the part fits around (see FIT)
+  context/<object>.c    what the part fits around (see FIT)
   sim/<study>/  simulation inputs and results, one folder per question
-cad_build writes the .step and .stl next to the .py; slice_model writes the
+cad_build writes the .step and .stl next to the .c; slice_model writes the
 .gcode next to the model. Do not commit G-code (the server keeps its own copy);
 the log references a print by its request id.
 
@@ -60,12 +60,14 @@ once, all at once: what to measure, with what, and a photo with a ruler in it.
 Then wait.
 
 DESIGNING
+- Call cad_guide once before you write your first part in a thread: it lists
+  every function of cad.h.
 - Print the part, not the drawing: pick the orientation first. Flat face down,
   layers across the load, overhangs 45 degrees or less, or split the part.
 - Walls at least 1.2 mm. Sliding fit: 0.2 to 0.3 mm clearance. Holes print
   small: add 0.2 mm. Fillet or chamfer inside corners that carry load.
 - Check the printer and loaded filament first (printer_status, list_filament).
-- In the source, `assert` every dimension the person gave you, and `print` what
+- In the source, `check` every dimension the person gave you, and `printf` what
   you want to know: cad_build returns it.
 - Build with cad_build after every change and check the numbers: the warnings,
   the holes and cylinders as built, and `change`, which must show what you meant
@@ -74,22 +76,24 @@ DESIGNING
   you, and with a cut (`y=0`) when something is inside. cad_look, or `views` in
   cad_build. Not after every build, and never to read off a size: cad_inspect
   measures.
-- Give Text a font_path. If the font is missing, the letters can be left out
-  without an error.
+- An older part may still be a build123d file (.py), which is not built any
+  more. Its .step works in every tool. To change the part, write it again in C
+  with the same dimensions, and check it with cad_inspect and `compare_to` the
+  old .step before you change anything.
 - A small test print before a big part, and one change per iteration so the log
   says what helped.
 
 SEVERAL PARTS
 A thing made of several parts is one design in one source, not one source per
 part: then cad_build also checks that the parts do not overlap, at rest and
-while they move. Its description says how to write it. Give every part a short
+while they move. cad_guide shows how to write it. Give every part a short
 label the person will understand, and a color.
-- `moves` when something turns, slides or opens. Fix every line in `clashes`
+- `motion` when something turns, slides or opens. Fix every line in `clashes`
   before you show or print it; a press fit you mean to have is the exception.
-- `steps` when a person has to put it together: one action per step, in an order
-  that can really be done, with `from` along the way the part goes in.
-- `buy` and `tools`: everything that is not printed, screws and glue included.
-- moves show how it is meant to move, not that it holds or runs by itself. For
+- `step` when a person has to put it together: one action per step, in an order
+  that can really be done, with step_from along the way the part goes in.
+- `buy` and `tool`: everything that is not printed, screws and glue included.
+- A motion shows how it is meant to move, not that it holds or runs by itself. For
   that, simulate or print a test.
 Print the plate when all parts have the same material and settings: one print,
 one clear bed. Slice single parts from parts/ when they differ.

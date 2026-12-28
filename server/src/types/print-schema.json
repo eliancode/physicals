@@ -1,0 +1,1777 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ApiSchema",
+  "description": "Never serialized: only a way to put every client-facing type into one schema document.",
+  "type": "object",
+  "required": [
+    "add_spool",
+    "api_error",
+    "blob_ref",
+    "device_list",
+    "device_view",
+    "event",
+    "health",
+    "load_spool",
+    "print_request",
+    "queue_view",
+    "reorder_queue",
+    "set_spool_weight",
+    "spool",
+    "spool_history",
+    "spool_list",
+    "start_print",
+    "stored_event",
+    "stream_id",
+    "stream_message",
+    "versions"
+  ],
+  "properties": {
+    "add_spool": {
+      "$ref": "#/definitions/AddSpool"
+    },
+    "api_error": {
+      "$ref": "#/definitions/ApiError"
+    },
+    "blob_ref": {
+      "$ref": "#/definitions/BlobRef"
+    },
+    "device_list": {
+      "$ref": "#/definitions/DeviceList"
+    },
+    "device_view": {
+      "$ref": "#/definitions/DeviceView"
+    },
+    "event": {
+      "$ref": "#/definitions/Event"
+    },
+    "health": {
+      "$ref": "#/definitions/Health"
+    },
+    "load_spool": {
+      "$ref": "#/definitions/LoadSpool"
+    },
+    "print_request": {
+      "$ref": "#/definitions/PrintRequest"
+    },
+    "queue_view": {
+      "$ref": "#/definitions/QueueView"
+    },
+    "reorder_queue": {
+      "$ref": "#/definitions/ReorderQueue"
+    },
+    "set_spool_weight": {
+      "$ref": "#/definitions/SetSpoolWeight"
+    },
+    "spool": {
+      "$ref": "#/definitions/Spool"
+    },
+    "spool_history": {
+      "$ref": "#/definitions/SpoolHistory"
+    },
+    "spool_list": {
+      "$ref": "#/definitions/SpoolList"
+    },
+    "start_print": {
+      "$ref": "#/definitions/StartPrint"
+    },
+    "stored_event": {
+      "$ref": "#/definitions/StoredEvent"
+    },
+    "stream_id": {
+      "$ref": "#/definitions/StreamId"
+    },
+    "stream_message": {
+      "$ref": "#/definitions/StreamMessage"
+    },
+    "versions": {
+      "$ref": "#/definitions/VersionsResponse"
+    }
+  },
+  "definitions": {
+    "Actor": {
+      "description": "Who caused a change. Lets the log show that a person, not an agent, armed a print.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "person"
+              ]
+            }
+          }
+        },
+        {
+          "description": "An agent, through the MCP endpoint. Agents have no identity beyond \"an agent\".",
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "agent"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "system"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "AddSpool": {
+      "type": "object",
+      "required": [
+        "color",
+        "initial_g",
+        "material"
+      ],
+      "properties": {
+        "brand": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "color": {
+          "type": "string"
+        },
+        "diameter_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "initial_g": {
+          "type": "number",
+          "format": "float"
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "ApiError": {
+      "type": "object",
+      "required": [
+        "code",
+        "error"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        }
+      }
+    },
+    "BlobRef": {
+      "description": "A large file in the blob store (STEP, G-code, mesh). Content-addressed: the id is the SHA-256 in hex.",
+      "type": "object",
+      "required": [
+        "sha256",
+        "size"
+      ],
+      "properties": {
+        "media_type": {
+          "description": "Media type hint (`text/x.gcode`, `model/step`, `model/stl`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "File name hint for downloads and clients (`part.gcode`); not part of identity.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        }
+      }
+    },
+    "DeviceHealth": {
+      "type": "object",
+      "required": [
+        "device_id",
+        "name",
+        "reachable"
+      ],
+      "properties": {
+        "device_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "reachable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "DeviceInfo": {
+      "type": "object",
+      "required": [
+        "driver",
+        "id",
+        "kind",
+        "model",
+        "name"
+      ],
+      "properties": {
+        "driver": {
+          "description": "The driver that runs it: `elegoo-cc2`, or a plugin's id.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/DeviceKind"
+        },
+        "model": {
+          "description": "Free-form model line, e.g. `Elegoo Centauri Carbon 2`.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "DeviceKind": {
+      "type": "string",
+      "enum": [
+        "printer"
+      ]
+    },
+    "DeviceList": {
+      "type": "object",
+      "required": [
+        "devices"
+      ],
+      "properties": {
+        "devices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DeviceView"
+          }
+        }
+      }
+    },
+    "DeviceStatus": {
+      "type": "object",
+      "required": [
+        "device_id",
+        "state",
+        "ts"
+      ],
+      "properties": {
+        "bed_c": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "job_cancelled": {
+          "description": "A `Finished` job was stopped rather than completed. Absent on older devices and events.",
+          "type": "boolean"
+        },
+        "job_file": {
+          "description": "File the printer is working on.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "layer": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "message": {
+          "description": "Human-readable detail (an error text, \"filament runout\").",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nozzle_c": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "progress": {
+          "description": "0.0..=1.0 while a job runs.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "remaining_s": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "state": {
+          "$ref": "#/definitions/PrinterState"
+        },
+        "total_layers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "ts": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "DeviceView": {
+      "type": "object",
+      "required": [
+        "info",
+        "status"
+      ],
+      "properties": {
+        "info": {
+          "$ref": "#/definitions/DeviceInfo"
+        },
+        "status": {
+          "$ref": "#/definitions/DeviceStatus"
+        }
+      }
+    },
+    "Event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "version"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "server_started"
+              ]
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "device",
+            "type"
+          ],
+          "properties": {
+            "device": {
+              "$ref": "#/definitions/DeviceInfo"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "device_registered"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "device_id",
+            "type"
+          ],
+          "properties": {
+            "device_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "device_removed"
+              ]
+            }
+          }
+        },
+        {
+          "description": "Logged on *change of state*, not on every progress tick (ticks are live only, via the stream).",
+          "type": "object",
+          "required": [
+            "status",
+            "type"
+          ],
+          "properties": {
+            "status": {
+              "$ref": "#/definitions/DeviceStatus"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "device_state_changed"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "request",
+            "type"
+          ],
+          "properties": {
+            "request": {
+              "$ref": "#/definitions/PrintRequest"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "print_request_filed"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "by",
+            "request_id",
+            "to",
+            "type"
+          ],
+          "properties": {
+            "by": {
+              "$ref": "#/definitions/Actor"
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "request_id": {
+              "type": "string"
+            },
+            "to": {
+              "$ref": "#/definitions/PrintRequestState"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "print_request_moved"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The order of the queue changed. `order` lists the request ids, first to print first.",
+          "type": "object",
+          "required": [
+            "order",
+            "type"
+          ],
+          "properties": {
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "previous": {
+              "description": "The order before, so a listener can tell what moved. Empty in rows written before it was recorded.",
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "print_queue_reordered"
+              ]
+            }
+          }
+        },
+        {
+          "description": "A person confirmed the bed is clear for a start later on. Replaces an earlier one for the same printer.",
+          "type": "object",
+          "required": [
+            "start",
+            "type"
+          ],
+          "properties": {
+            "start": {
+              "$ref": "#/definitions/ScheduledStart"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "print_start_scheduled"
+              ]
+            }
+          }
+        },
+        {
+          "description": "A scheduled start was dropped without starting. A start that happens needs no row: the request moving on ends the schedule.",
+          "type": "object",
+          "required": [
+            "device_id",
+            "reason",
+            "request_id",
+            "type"
+          ],
+          "properties": {
+            "device_id": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "request_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "print_start_unscheduled"
+              ]
+            }
+          }
+        },
+        {
+          "description": "How far a running print is, logged every few percent, so that a restart of the server does not lose it.",
+          "type": "object",
+          "required": [
+            "reach",
+            "request_id",
+            "type"
+          ],
+          "properties": {
+            "reach": {
+              "$ref": "#/definitions/PrintReach"
+            },
+            "request_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "print_progressed"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "spool",
+            "type"
+          ],
+          "properties": {
+            "spool": {
+              "$ref": "#/definitions/Spool"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "spool_added"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "spool_id",
+            "type"
+          ],
+          "properties": {
+            "device_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "spool_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "spool_loaded"
+              ]
+            }
+          }
+        },
+        {
+          "description": "Only in logs from before 2026-12-24: the sliced weight of a finished print, deducted from the spool.",
+          "type": "object",
+          "required": [
+            "grams",
+            "spool_id",
+            "type"
+          ],
+          "properties": {
+            "grams": {
+              "type": "number",
+              "format": "float"
+            },
+            "request_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "spool_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "filament_used"
+              ]
+            }
+          }
+        },
+        {
+          "description": "What a print used, however it ended. Written just before the print moves to its last state, also when no spool is recorded in the printer. The grams are deducted from the spool.",
+          "type": "object",
+          "required": [
+            "type",
+            "usage"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "print_filament_used"
+              ]
+            },
+            "usage": {
+              "$ref": "#/definitions/PrintUse"
+            }
+          }
+        },
+        {
+          "description": "The grams left on a spool were set by hand, replacing the estimate.",
+          "type": "object",
+          "required": [
+            "by",
+            "previous_g",
+            "remaining_g",
+            "spool_id",
+            "type"
+          ],
+          "properties": {
+            "by": {
+              "$ref": "#/definitions/Actor"
+            },
+            "note": {
+              "description": "How it was found, in the person's words.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "previous_g": {
+              "description": "The balance it replaced.",
+              "type": "number",
+              "format": "float"
+            },
+            "remaining_g": {
+              "type": "number",
+              "format": "float"
+            },
+            "spool_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "spool_weighed"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "spool_id",
+            "type"
+          ],
+          "properties": {
+            "spool_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "spool_removed"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Health": {
+      "description": "`GET /health`. The same for every API version, so any client can always read it.",
+      "type": "object",
+      "required": [
+        "devices",
+        "event_seq",
+        "ok",
+        "print_requests_waiting",
+        "server_version",
+        "uptime_s",
+        "warnings"
+      ],
+      "properties": {
+        "devices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DeviceHealth"
+          }
+        },
+        "disk_free_bytes": {
+          "description": "Free disk space under the data directory, bytes.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "event_seq": {
+          "description": "Highest event sequence number in the log.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "print_requests_waiting": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "server_version": {
+          "type": "string"
+        },
+        "uptime_s": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "warnings": {
+          "description": "Problems worth showing in a client, e.g. \"worker python is missing\".",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "LoadSpool": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "description": "The printer the spool goes into. Omit to mark it as unloaded.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "PrintReach": {
+      "description": "How far a print got, as the printer reported it.",
+      "type": "object",
+      "properties": {
+        "layer": {
+          "description": "The layer it was working on.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "progress": {
+          "description": "0.0..=1.0. Printers count this in their own way, often by time.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "total_layers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "PrintRequest": {
+      "type": "object",
+      "required": [
+        "created",
+        "device_id",
+        "gcode",
+        "id",
+        "note",
+        "state",
+        "summary",
+        "title",
+        "updated"
+      ],
+      "properties": {
+        "created": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "file_name": {
+          "description": "What the sliced file is called on the printer, without `.gcode`; unique there. `None` on requests filed before 2026-12-19, whose file is named after the title.",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gcode": {
+          "description": "The sliced file that will be sent. What prints is exactly what was filed: the queue checks its hash.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BlobRef"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "model": {
+          "description": "The designed model, for the 3D preview.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/BlobRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why it ended badly or was cancelled. On a queued request: why its last start did not happen.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spool_id": {
+          "description": "The spool the person is expected to have loaded.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "$ref": "#/definitions/PrintRequestState"
+        },
+        "summary": {
+          "$ref": "#/definitions/PrintSummary"
+        },
+        "time_lapse": {
+          "description": "The person asked for a time-lapse of this print, recorded by the printer's camera.",
+          "default": false,
+          "type": "boolean"
+        },
+        "title": {
+          "description": "What the requester says this print is for.",
+          "type": "string"
+        },
+        "updated": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "PrintRequestState": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "running",
+            "done",
+            "failed"
+          ]
+        },
+        {
+          "description": "The agent is still assembling it.",
+          "type": "string",
+          "enum": [
+            "drafted"
+          ]
+        },
+        {
+          "description": "In the shared print queue, waiting for a person to start it. Logs from before 2026-12-19 have two states here: filed requests waited outside the queue for an approval.",
+          "type": "string",
+          "enum": [
+            "queued"
+          ]
+        },
+        {
+          "description": "The person said the bed is clear and the filament is loaded; the job is being sent.",
+          "type": "string",
+          "enum": [
+            "armed"
+          ]
+        },
+        {
+          "description": "Only in logs from before 2026-12-19: a person said no. Now a print is taken out of the queue (`Cancelled`).",
+          "type": "string",
+          "enum": [
+            "declined"
+          ]
+        },
+        {
+          "description": "Withdrawn by the agent or the person before it ran, or stopped while running.",
+          "type": "string",
+          "enum": [
+            "cancelled"
+          ]
+        },
+        {
+          "description": "Only in logs from before 2026-12-19: nobody answered in time. The queue keeps a print until it is taken out.",
+          "type": "string",
+          "enum": [
+            "expired"
+          ]
+        }
+      ]
+    },
+    "PrintSummary": {
+      "description": "The standardized key values at the top of every request.",
+      "type": "object",
+      "required": [
+        "bed_c",
+        "layers",
+        "material",
+        "nozzle_c",
+        "preset_family",
+        "time_s",
+        "weight_g"
+      ],
+      "properties": {
+        "bed_c": {
+          "type": "number",
+          "format": "float"
+        },
+        "layers": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "material": {
+          "type": "string"
+        },
+        "nozzle_c": {
+          "type": "number",
+          "format": "float"
+        },
+        "preset_family": {
+          "description": "Slicer preset family and the names the requester picked, e.g. `quality: standard`.",
+          "type": "string"
+        },
+        "settings": {
+          "description": "Every other slicer setting that matters, as name → value.",
+          "default": {},
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "size_mm": {
+          "description": "Width, depth and height of what the G-code prints, from its extruding moves. `None` in requests filed before it was recorded.",
+          "default": null,
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "time_s": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "weight_g": {
+          "type": "number",
+          "format": "float"
+        }
+      }
+    },
+    "PrintUse": {
+      "description": "The filament one print used, with the facts it was worked out from. The sliced weight and the G-code are in the print request, which the log also keeps.",
+      "type": "object",
+      "required": [
+        "basis",
+        "device_id",
+        "reach",
+        "request_id"
+      ],
+      "properties": {
+        "basis": {
+          "$ref": "#/definitions/UseBasis"
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "grams": {
+          "description": "`None` when `basis` is `unknown`.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "reach": {
+          "$ref": "#/definitions/PrintReach"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "spool_id": {
+          "description": "The spool recorded in the printer when the print ended. `None`: no spool was recorded, so none was charged.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "PrinterState": {
+      "description": "One state vocabulary for every printer, mapped from each driver's own codes.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "printing",
+            "paused",
+            "error"
+          ]
+        },
+        {
+          "description": "The server cannot reach it.",
+          "type": "string",
+          "enum": [
+            "offline"
+          ]
+        },
+        {
+          "description": "Ready for a job.",
+          "type": "string",
+          "enum": [
+            "idle"
+          ]
+        },
+        {
+          "description": "Preparing a print (heating, homing or leveling), not a standalone file upload.",
+          "type": "string",
+          "enum": [
+            "preparing"
+          ]
+        },
+        {
+          "description": "A job just ended; the bed may still need clearing.",
+          "type": "string",
+          "enum": [
+            "finished"
+          ]
+        },
+        {
+          "description": "Doing something else (file upload, filament load, calibration, firmware update).",
+          "type": "string",
+          "enum": [
+            "busy"
+          ]
+        }
+      ]
+    },
+    "QueueView": {
+      "type": "object",
+      "required": [
+        "queue"
+      ],
+      "properties": {
+        "active": {
+          "description": "Requests being sent to a printer or printing.",
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PrintRequest"
+          }
+        },
+        "on_printer": {
+          "description": "Queued requests whose file is on their printer, so a person can start them on its screen.",
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "queue": {
+          "description": "Requests waiting to print, in print order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PrintRequest"
+          }
+        },
+        "scheduled": {
+          "description": "Starts a person confirmed for later, at most one per printer.",
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ScheduledStart"
+          }
+        }
+      }
+    },
+    "ReorderQueue": {
+      "description": "New order of the queue, first to print first. Must list exactly the queued requests.",
+      "type": "object",
+      "required": [
+        "order"
+      ],
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ScheduledStart": {
+      "description": "A start a person confirmed for later: \"the bed is clear, but do not print before `at`\".",
+      "type": "object",
+      "required": [
+        "at",
+        "device_id",
+        "level_bed",
+        "request_id"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "level_bed": {
+          "type": "boolean"
+        },
+        "request_id": {
+          "description": "The one request the person confirmed. Reordering the queue does not change what starts.",
+          "type": "string"
+        }
+      }
+    },
+    "SetSpoolWeight": {
+      "description": "The person says how much filament is left on a spool.",
+      "type": "object",
+      "required": [
+        "remaining_g"
+      ],
+      "properties": {
+        "note": {
+          "description": "How it was found, e.g. \"weighed\".",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "remaining_g": {
+          "description": "Grams of filament, without the spool itself.",
+          "type": "number",
+          "format": "float"
+        }
+      }
+    },
+    "Spool": {
+      "type": "object",
+      "required": [
+        "color",
+        "diameter_mm",
+        "id",
+        "initial_g",
+        "material",
+        "remaining_g"
+      ],
+      "properties": {
+        "brand": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "color": {
+          "type": "string"
+        },
+        "diameter_mm": {
+          "type": "number",
+          "format": "float"
+        },
+        "id": {
+          "type": "string"
+        },
+        "initial_g": {
+          "description": "Filament weight when new, grams (net, without the spool).",
+          "type": "number",
+          "format": "float"
+        },
+        "loaded_in": {
+          "description": "The printer it is loaded in, if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material": {
+          "description": "`PLA`, `PETG`, `ABS`, `ASA`, `TPU`, `PLA-CF`, ...",
+          "type": "string"
+        },
+        "remaining_g": {
+          "description": "Estimated grams left: what a person last weighed (or `initial_g`), less what every print since then used.",
+          "type": "number",
+          "format": "float"
+        }
+      }
+    },
+    "SpoolEntry": {
+      "description": "One line of a spool's history.",
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "initial_g",
+            "kind"
+          ],
+          "properties": {
+            "initial_g": {
+              "type": "number",
+              "format": "float"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "added"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "device_id",
+            "kind"
+          ],
+          "properties": {
+            "device_id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "loaded"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "unloaded"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "basis": {
+              "description": "`None` on lines written before it was recorded.",
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/UseBasis"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "grams": {
+              "description": "What was deducted when it ended. `None`: nothing was, because it was not known (or, before stopped prints were charged, not worked out).",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "float"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "print"
+              ]
+            },
+            "reach": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/PrintReach"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recalculated_g": {
+              "description": "Worked out again now, from the G-code and the logged facts. `None` when they do not say.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "float"
+            },
+            "request_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The balance was set by hand.",
+          "type": "object",
+          "required": [
+            "by",
+            "kind",
+            "previous_g"
+          ],
+          "properties": {
+            "by": {
+              "$ref": "#/definitions/Actor"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "weighed"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "previous_g": {
+              "type": "number",
+              "format": "float"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "removed"
+              ]
+            }
+          }
+        }
+      ],
+      "required": [
+        "remaining_g",
+        "ts"
+      ],
+      "properties": {
+        "remaining_g": {
+          "description": "The recorded balance after this line, grams.",
+          "type": "number",
+          "format": "float"
+        },
+        "ts": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "SpoolHistory": {
+      "description": "Everything the log says about one spool, oldest first.",
+      "type": "object",
+      "required": [
+        "entries",
+        "recalculated_g",
+        "spool",
+        "unknown_prints"
+      ],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SpoolEntry"
+          }
+        },
+        "recalculated_g": {
+          "description": "The balance worked out again: the last weighing (or the weight when new), less `recalculated_g` of every print since. A print that cannot be worked out again counts with the grams deducted then.",
+          "type": "number",
+          "format": "float"
+        },
+        "spool": {
+          "description": "As recorded now, or as it was when it was removed.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Spool"
+            }
+          ]
+        },
+        "unknown_prints": {
+          "description": "Prints since the last weighing whose use nobody knows. Each makes the real balance lower than the figure.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "SpoolList": {
+      "type": "object",
+      "required": [
+        "spools"
+      ],
+      "properties": {
+        "spools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Spool"
+          }
+        }
+      }
+    },
+    "StartPrint": {
+      "description": "The person starts the next queued print. `bed_clear` and `filament_loaded` must both be `true`: the server refuses otherwise. This is the only way a real print starts.",
+      "type": "object",
+      "required": [
+        "bed_clear",
+        "filament_loaded"
+      ],
+      "properties": {
+        "bed_clear": {
+          "type": "boolean"
+        },
+        "filament_loaded": {
+          "type": "boolean"
+        },
+        "level_bed": {
+          "description": "Run the printer's full bed leveling first. A per-print choice, off by default.",
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "StoredEvent": {
+      "description": "A row as it sits in the log.",
+      "type": "object",
+      "required": [
+        "event",
+        "seq",
+        "stream",
+        "ts"
+      ],
+      "properties": {
+        "event": {
+          "$ref": "#/definitions/Event"
+        },
+        "seq": {
+          "description": "Global, gap-free order.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "stream": {
+          "$ref": "#/definitions/StreamId"
+        },
+        "ts": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "StreamId": {
+      "description": "Which stream of events a row belongs to. The key is the string form (`dev:dev_...`), stable on disk.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "server"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "print_request"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "device"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "spool"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "StreamMessage": {
+      "description": "One WebSocket message on `GET /v1/stream?after=<seq>`: either a logged event or a live-only tick.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "event",
+            "type"
+          ],
+          "properties": {
+            "event": {
+              "$ref": "#/definitions/StoredEvent"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "event"
+              ]
+            }
+          }
+        },
+        {
+          "description": "Live printer status (progress ticks are not logged).",
+          "type": "object",
+          "required": [
+            "status",
+            "type"
+          ],
+          "properties": {
+            "status": {
+              "$ref": "#/definitions/DeviceStatus"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "device_status"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The server dropped messages for a slow client; reconnect with `after` to catch up from the log.",
+          "type": "object",
+          "required": [
+            "missed",
+            "type"
+          ],
+          "properties": {
+            "missed": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "lagged"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "UseBasis": {
+      "description": "What the grams of a print were worked out from, best first.",
+      "oneOf": [
+        {
+          "description": "It finished: the sliced weight.",
+          "type": "string",
+          "enum": [
+            "whole_print"
+          ]
+        },
+        {
+          "description": "It ended early: what its G-code extrudes up to the layer it reached.",
+          "type": "string",
+          "enum": [
+            "layer"
+          ]
+        },
+        {
+          "description": "It ended early and only a percentage is known: that share of the sliced weight. Rough.",
+          "type": "string",
+          "enum": [
+            "progress"
+          ]
+        },
+        {
+          "description": "It ended early and nothing says how far it got. Nothing is deducted.",
+          "type": "string",
+          "enum": [
+            "unknown"
+          ]
+        }
+      ]
+    },
+    "VersionsResponse": {
+      "type": "object",
+      "required": [
+        "server_version",
+        "supported"
+      ],
+      "properties": {
+        "server_version": {
+          "type": "string"
+        },
+        "supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
