@@ -2,6 +2,7 @@
 #include "_convert_data.c"
 
 #include "test.h"
+#include <math.h>
 #include <unistd.h>
 
 // Byte for byte, showing where the two part.
@@ -12,13 +13,37 @@ static void data_same(Str got, Str want) {
     if (at == got.len && at == want.len) return;
     size_t from = at > 80 ? at - 80 : 0;
     Str g = str_sub(got, from, at + 80), w = str_sub(want, from, at + 80);
-    FAILED("differs at byte %zu (%zu and %zu long)\n   got  %.*s\n   want %.*s", at, got.len, want.len, STR_ARG(g),
-           STR_ARG(w));
+    CHECK_FAILED("differs at byte %zu (%zu and %zu long)\n   got  %.*s\n   want %.*s", at, got.len, want.len,
+                 STR_ARG(g), STR_ARG(w));
 }
 
 static void same(Arena *a, Str got, const char *file) {
     Str want = golden_read(a, file);
     data_same(got, str_sub(want, 0, want.len - (str_ends(want, S("\n")) ? 1 : 0)));
+}
+
+// As `same`, but a number may differ in its last digit: the sine and its like are not exact, and each system's library
+// rounds in its own way.
+static bool close_to(const Json *a, const Json *b) {
+    if (a->type != b->type) return false;
+    if (a->type == J_FLOAT) return fabs(a->f - b->f) <= 1e-13 * fabs(b->f) + 1e-13;
+    if (a->type != J_ARR && a->type != J_OBJ) return json_eq(a, b);
+    if (json_len(a) != json_len(b)) return false;
+    for (size_t i = 0; i < json_len(a); i++) {
+        bool arr = a->type == J_ARR;
+        if (!arr && !str_eq(a->obj.fields[i].key, b->obj.fields[i].key)) return false;
+        if (!close_to(arr ? json_at(a, i) : &a->obj.fields[i].value, arr ? json_at(b, i) : &b->obj.fields[i].value))
+            return false;
+    }
+    return true;
+}
+
+static void nearly_same(Arena *a, Str got, const char *file) {
+    Str want = str_trim(golden_read(a, file));
+    Json g, w;
+    Err err = {};
+    test_checks++;
+    if (!json_parse(a, got, &g, &err) || !json_parse(a, want, &w, &err) || !close_to(&g, &w)) data_same(got, want);
 }
 
 static StrList case_names(Arena *a, const char *group) {
@@ -39,7 +64,7 @@ TEST(surfaces) {
         Dataset d = {};
         Err err = {};
         if (!read_dataset(a, in, &d, &err)) {
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
             continue;
         }
         Surface s;
@@ -101,7 +126,7 @@ TEST(tensors) {
     }
     jw_arr_end(&w);
     jw_obj_end(&w);
-    same(a, buf_view(&out), "sim-results/cases/math/tensors/expected.json");
+    nearly_same(a, buf_view(&out), "sim-results/cases/math/tensors/expected.json");
     buf_free(&out);
     arena_free(a);
 }

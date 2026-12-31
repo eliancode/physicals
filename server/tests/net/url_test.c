@@ -25,7 +25,7 @@ TEST(parses_urls) {
         Url u;
         Err err = {};
         if (!url_parse(a, str_from(cases[i].text), &u, &err)) {
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
             continue;
         }
         CHECK_STR(u.scheme, str_from(cases[i].scheme));

@@ -9,7 +9,7 @@
 #define CHECK_OK(call)                                                                                                 \
     do {                                                                                                               \
         test_checks++;                                                                                                 \
-        if (!(call)) FAILED("%s: %.*s", #call, STR_ARG(err.msg));                                                      \
+        if (!(call)) CHECK_FAILED("%s: %.*s", #call, STR_ARG(err.msg));                                                \
     } while (0)
 
 static ProcSpec shell(Arena *a, const char *script) {
@@ -23,21 +23,18 @@ static ProcSpec shell(Arena *a, const char *script) {
 static int open_descriptors(Arena *a) {
     StrList names;
     Err err = {};
-    CHECK_OK(list_dir(a, S("/proc/self/fd"), &names, &err));
+    CHECK_OK(list_dir(a, S("/dev/fd"), &names, &err));
     return (int)names.len;
 }
 
-// Whether the process is there and not a zombie.
-static bool running(Arena *a, int pid) {
-    Str text;
-    if (!file_read(a, str_fmt(a, "/proc/%d/stat", pid), 4096, &text, nullptr)) return false;
-    ptrdiff_t end = str_rfind_char(text, ')');
-    return end >= 0 && (size_t)end + 2 < text.len && text.ptr[end + 2] != 'Z' && text.ptr[end + 2] != 'X';
+static bool running(int pid) {
+    uint64_t start;
+    return proc_alive((uint32_t)pid, &start); // not a zombie
 }
 
-static bool gone_soon(Arena *a, int pid) {
-    for (int i = 0; i < 300 && running(a, pid); i++) sleep_ms(10);
-    return !running(a, pid);
+static bool gone_soon(int pid) {
+    for (int i = 0; i < 300 && running(pid); i++) sleep_ms(10);
+    return !running(pid);
 }
 
 TEST(output_and_exit) {
@@ -74,8 +71,10 @@ TEST(cannot_start) {
     Arena *a = arena_new();
     Err err = {};
     ProcResult r;
-    int before = open_descriptors(a);
     ProcSpec s = shell(a, "true");
+    s.die_with_parent = true;
+    CHECK_OK(proc_run(a, s, (ProcLimits){}, &r, &err)); // macOS keeps two descriptors from the first such child on
+    int before = open_descriptors(a);
     s.argv.items[0] = S("physical-no-such-program");
     for (int die_with_parent = 0; die_with_parent < 2; die_with_parent++) {
         s.die_with_parent = die_with_parent;
@@ -83,7 +82,7 @@ TEST(cannot_start) {
         CHECK_INT(err.kind, ENOENT);
         CHECK_STR(err.msg, S("cannot start `physical-no-such-program`: No such file or directory (os error 2)"));
     }
-    s.argv.items[0] = S("/etc/hostname");
+    s.argv.items[0] = S(OUTSIDE_FILE);
     s.die_with_parent = false;
     CHECK(!proc_run(a, s, (ProcLimits){}, &r, &err));
     CHECK(err.kind == EACCES || err.kind == ENOENT);
@@ -110,9 +109,23 @@ TEST(nothing_is_inherited) {
     int extra = open("/dev/null", O_RDONLY | O_CLOEXEC);
     Cancel *c = cancel_new();
     signal(SIGPIPE, SIG_IGN);
-    ProcSpec s = shell(a, "ls /proc/$$/fd; grep -E 'Sig(Blk|Ign)' /proc/$$/status");
+#ifdef __linux__
+    CHECK_OK(proc_run(a, shell(a, "ls /proc/$$/fd; true"), (ProcLimits){}, &r, &err));
+    CHECK_STR(r.out, S("0\n1\n2\n"));
+    // Asked of the program itself: a shell may block signals for the moment in which it starts another program.
+    ProcSpec s = shell(a, "");
+    s.argv = (StrList){};
+    static const char *const words[] = {"grep", "-E", "Sig(Blk|Ign)", "/proc/self/status"};
+    for (size_t i = 0; i < COUNT_OF(words); i++) list_push(a, &s.argv, str_from(words[i]));
     CHECK_OK(proc_run(a, s, (ProcLimits){}, &r, &err));
-    CHECK_STR(r.out, S("0\n1\n2\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\n"));
+    CHECK_STR(r.out, S("SigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\n"));
+#else // a program that ignores SIGPIPE says so when it writes
+    static const char OPEN[] = "for i in 0 1 2 3 4 5 6 7 8 9; do (eval \": <&$i\") 2>/dev/null && echo $i; done; true";
+    CHECK_OK(proc_run(a, shell(a, OPEN), (ProcLimits){}, &r, &err));
+    CHECK_STR(r.out, S("0\n1\n2\n"));
+    CHECK_OK(proc_run(a, shell(a, "(sleep 0.2; yes; echo $? >&2) | true"), (ProcLimits){}, &r, &err));
+    CHECK_STR(r.err, S("141\n"));
+#endif
     signal(SIGPIPE, SIG_DFL);
     cancel_unref(c);
     close(extra);
@@ -164,7 +177,7 @@ TEST(timeout_kills_the_group) {
     CHECK_INT(r.signal, SIGKILL);
     int64_t pid = 0;
     CHECK(str_to_i64(str_trim(r.out), &pid));
-    CHECK(gone_soon(a, (int)pid));
+    CHECK(gone_soon((int)pid));
 
     // Also while it prints without end.
     CHECK_OK(proc_run(a, shell(a, "exec yes"), (ProcLimits){.timeout_ms = 200, .max_out = 100}, &r, &err));
@@ -238,7 +251,7 @@ TEST(start_wait_signal_close) {
     int pid = p.pid;
     proc_close(&p);
     CHECK(p.reaped);
-    CHECK(!running(a, pid));
+    CHECK(!running(pid));
     arena_free(a);
 }
 
@@ -318,10 +331,10 @@ TEST(die_with_parent) {
     close(ends[0]);
     REQUIRE(pid > 1);
     sleep_ms(100);
-    CHECK(running(a, pid));
+    CHECK(running(pid));
     kill(middle, SIGKILL);
     waitpid(middle, nullptr, 0);
-    CHECK(gone_soon(a, pid));
+    CHECK(gone_soon(pid));
     arena_free(a);
 }
 
@@ -351,4 +364,8 @@ TEST(from_many_threads) {
     CHECK(mono_ms() - before < 20000);
 }
 
-TEST_MAIN
+int main(int argc, char **argv) {
+    // What this program itself was started with is not what it passes on.
+    for (int fd = 3; fd < 1024; fd++) fcntl(fd, F_SETFD, FD_CLOEXEC);
+    return test_run(argc, argv);
+}

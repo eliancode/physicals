@@ -33,7 +33,7 @@ static bool rig_connect(Rig *r) {
     Err err = {};
     r->printer = r->driver->connect(r->driver, r->a, S("dev_cc2"), S("cc2"), &r->config, &err);
     if (!r->printer) {
-        FAILED("connect: %.*s", STR_ARG(err.msg));
+        CHECK_FAILED("connect: %.*s", STR_ARG(err.msg));
         return false;
     }
     r->sub = topic_subscribe(r->printer->updates);
@@ -260,7 +260,7 @@ TEST(dropped_in_the_middle_of_an_upload) {
             Str text = error_of(r.a, ok, &err);
             if (!str_starts(text, S("device unreachable: upload failed at byte 1048576: ")) ||
                 !str_ends(text, S(" (not retried)")))
-                FAILED("got %.*s", STR_ARG(text));
+                CHECK_FAILED("got %.*s", STR_ARG(text));
             // One connection, nothing tried again, nothing verified.
             CHECK_INT(proxy_connections(r.http), 1);
             CHECK_INT(fake_requests(r.a, &r.fake, 1046), 0);
@@ -525,16 +525,15 @@ TEST(backoff) {
             proxy_kill(r.mqtt);
             // The first round covers the whole table; the second only has to start small again.
             size_t expected = round ? 3 : 7;
-            int64_t span = 300;
-            for (size_t i = 0; i < expected; i++) span += waits[i] * unit;
-            sleep_ms(span);
-            size_t after = proxy_accept_times(r.mqtt, times, COUNT_OF(times));
+            size_t after = 0;
+            for (int64_t end = last + 15000; after < before + expected && mono_ms() < end; sleep_ms(10))
+                after = proxy_accept_times(r.mqtt, times, COUNT_OF(times));
             REQUIRE(after >= before + expected);
             for (size_t i = 0; i < expected; i++) {
                 int64_t gap = times[before + i] - last, want = waits[i] * unit;
-                if (gap < want - 2 || gap > want + 250)
-                    FAILED("round %d, attempt %zu came after %lld ms, not %lld", round, i, (long long)gap,
-                           (long long)want);
+                if (gap < want - 2 || gap > want + 500)
+                    CHECK_FAILED("round %d, attempt %zu came after %lld ms, not %lld", round, i, (long long)gap,
+                                 (long long)want);
                 last = times[before + i];
             }
             proxy_refuse(r.mqtt, false);

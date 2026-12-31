@@ -10,13 +10,9 @@
 #include <poll.h>
 #include <signal.h>
 #include <stdatomic.h>
-#include <sys/syscall.h>
-#include <time.h>
 #include <unistd.h>
 
 #define COMPONENT "device::plugin"
-
-extern char **environ;
 
 // ---- what a line means ----------------------------------------------------------------------------------------------
 
@@ -255,17 +251,17 @@ static void read_process(void *arg) {
     Conn *c = arg;
     Lines out = {}, errs = {};
     int out_fd = c->proc.out, err_fd = c->proc.err;
-    int pidfd = (int)syscall(SYS_pidfd_open, c->proc.pid, 0);
+    int end_fd = proc_end_fd(&c->proc);
     int kill_fd = cancel_fd(c->kill), abort_fd = cancel_fd(c->abort);
     const char *why = "plugin closed its output";
     for (;;) {
         struct pollfd fds[5] = {{.fd = out_fd, .events = POLLIN},
                                 {.fd = err_fd, .events = POLLIN},
-                                {.fd = pidfd, .events = POLLIN},
+                                {.fd = end_fd, .events = POLLIN},
                                 {.fd = kill_fd, .events = POLLIN},
                                 {.fd = abort_fd, .events = POLLIN}};
-        // Without a pidfd (no descriptors left) look again every few milliseconds.
-        if (poll(fds, 5, pidfd < 0 ? 10 : -1) < 0) continue;
+        // Without one (no descriptors left) look again every few milliseconds.
+        if (poll(fds, 5, end_fd < 0 ? 10 : -1) < 0) continue;
         if (fds[1].revents && read_lines(c, err_fd, &errs, false) == READ_END) err_fd = -1;
         if (fds[0].revents && read_lines(c, out_fd, &out, true) == READ_END) break;
         bool kill_it = fds[3].revents != 0;
@@ -277,7 +273,7 @@ static void read_process(void *arg) {
             proc_signal(&c->proc, SIGKILL);
             kill_fd = -1;
         }
-        if (fds[2].revents || (pidfd < 0 && proc_wait(&c->proc, 0, nullptr))) {
+        if (fds[2].revents || (end_fd < 0 && proc_wait(&c->proc, 0, nullptr))) {
             // It has ended. What it wrote is still in the pipe; something it started may hold the pipe open.
             ReadResult r = READ_MORE;
             for (int i = 0; i < 4096 && r == READ_MORE; i++) r = read_lines(c, out_fd, &out, true);
@@ -291,7 +287,7 @@ static void read_process(void *arg) {
     proc_wait(&c->proc, -1, nullptr);
     for (int i = 0; i < 64 && err_fd >= 0; i++)
         if (read_lines(c, err_fd, &errs, false) != READ_MORE) break;
-    if (pidfd >= 0) close(pidfd);
+    if (end_fd >= 0) close(end_fd);
     buf_free(&out.buf);
     buf_free(&errs.buf);
     cancel_fire(c->closed);
@@ -299,11 +295,7 @@ static void read_process(void *arg) {
 
 // The server's environment with the plugin's variables added.
 static StrMap *environment(Arena *a, const StrMap *add) {
-    StrMap *env = NEW(a, StrMap);
-    for (char **e = environ; *e; e++) {
-        Str key, value;
-        if (str_cut(str_from(*e), S("="), &key, &value)) strmap_set(a, env, key, value);
-    }
+    StrMap *env = env_all(a);
     list_for(StrPair, pair, add) strmap_set(a, env, pair->key, pair->value);
     return env;
 }
@@ -373,25 +365,6 @@ int conn_closed_fd(const Conn *c) { return cancel_fd(c->closed); }
 // ---- calls ----------------------------------------------------------------------------------------------------------
 
 typedef enum Sent { SENT, SEND_TIMEOUT, SEND_CANCELLED, SEND_FAILED } Sent;
-
-// Writes without letting a plugin that stopped reading end the server with SIGPIPE.
-static ssize_t write_pipe(int fd, const char *data, size_t len) {
-    sigset_t pipe_only, old, pending;
-    sigemptyset(&pipe_only);
-    sigaddset(&pipe_only, SIGPIPE);
-    pthread_sigmask(SIG_BLOCK, &pipe_only, &old);
-    sigpending(&pending);
-    bool was_pending = sigismember(&pending, SIGPIPE);
-    ssize_t n = write(fd, data, len);
-    int e = errno;
-    if (n < 0 && e == EPIPE && !was_pending) {
-        struct timespec none = {};
-        while (sigtimedwait(&pipe_only, nullptr, &none) < 0 && errno == EINTR) {}
-    }
-    pthread_sigmask(SIG_SETMASK, &old, nullptr);
-    errno = e;
-    return n;
-}
 
 // Takes the turn to write, then writes all of `line`. *errnum is set for SEND_FAILED, *partly when some of the line
 // went out before giving up.

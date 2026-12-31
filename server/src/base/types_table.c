@@ -1039,7 +1039,7 @@ static void sort_map(Dec *d, StrMap *m) {
     if (i >= m->len) return;
     size_t *order = NEW_N(d->a, size_t, m->len);
     for (i = 0; i < m->len; i++) order[i] = i;
-    qsort_r(order, m->len, sizeof(*order), by_key_then_place, m->items);
+    sort_with(order, m->len, sizeof(*order), by_key_then_place, m->items);
     StrPair *sorted = NEW_N(d->a, StrPair, m->len);
     size_t n = 0;
     for (i = 0; i < m->len; i++)

@@ -340,7 +340,7 @@ TEST(golden_decode_types) {
             Err tree_err = {};
             bool tree_ok = type_read(a, t, &tree, again, &tree_err);
             test_checks++;
-            if (tree_ok != ok) FAILED("tree read: %d, text read: %d (%.*s)", tree_ok, ok, STR_ARG(tree_err.msg));
+            if (tree_ok != ok) CHECK_FAILED("tree read: %d, text read: %d (%.*s)", tree_ok, ok, STR_ARG(tree_err.msg));
             if (!tree_ok) CHECK(!str_has(tree_err.msg, S(" at line ")));
         }
     }
@@ -609,7 +609,7 @@ static void try_input(Arena *a, const Type *t, const char *bytes, size_t len) {
         test_checks++;
         // NaN and infinity are written as null, which a required number does not accept.
         if (!str_has(text, S("null")) && !type_parse(a, t, text, again, &err))
-            FAILED("own output refused: %.*s: %.*s", STR_ARG(text), STR_ARG(err.msg));
+            CHECK_FAILED("own output refused: %.*s: %.*s", STR_ARG(text), STR_ARG(err.msg));
         (void)tree;
     }
     Json v;

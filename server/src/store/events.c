@@ -59,7 +59,7 @@ static bool run(Arena *a, sqlite3 *db, const char *sql, Err *err) {
     return sqlite3_exec(db, sql, nullptr, nullptr, nullptr) == SQLITE_OK || db_failed(a, err, db);
 }
 
-static bool connect(Arena *a, const char *path, int flags, sqlite3 **db, Err *err) {
+static bool open_db(Arena *a, const char *path, int flags, sqlite3 **db, Err *err) {
     if (sqlite3_open_v2(path, db, flags | SQLITE_OPEN_NOMUTEX, nullptr) != SQLITE_OK) return db_failed(a, err, *db);
     sqlite3_busy_timeout(*db, BUSY_TIMEOUT_MS);
     return true;
@@ -98,12 +98,12 @@ static EventStore *store_new(void) {
 }
 
 static bool open_file(Arena *a, EventStore *s, const char *path, Err *err) {
-    if (!connect(a, path, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, &s->writer, err)) return false;
+    if (!open_db(a, path, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, &s->writer, err)) return false;
     Str mode = STR_NONE;
     if (!query_one(a, s->writer, "PRAGMA journal_mode = WAL", nullptr, &mode, err)) return false;
     if (!str_eq_nocase(mode, S("wal")))
         return fail(a, err, STORE_OTHER, "storage error: could not enable WAL mode (got \"%.*s\")", STR_ARG(mode));
-    return init_schema(a, s->writer, err) && connect(a, path, SQLITE_OPEN_READONLY, &s->reader, err);
+    return init_schema(a, s->writer, err) && open_db(a, path, SQLITE_OPEN_READONLY, &s->reader, err);
 }
 
 EventStore *events_open(Arena *a, Str path, Err *err) {
@@ -117,7 +117,7 @@ EventStore *events_open_memory(void) {
     EventStore *s = store_new();
     Arena *a = arena_new();
     Err err = {};
-    if (!connect(a, ":memory:", SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, &s->writer, &err) ||
+    if (!open_db(a, ":memory:", SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, &s->writer, &err) ||
         !init_schema(a, s->writer, &err))
         die("event log in memory: %.*s", STR_ARG(err.msg));
     arena_free(a);

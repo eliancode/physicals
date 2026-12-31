@@ -201,7 +201,7 @@ static void check_report(Arena *a, const Json *want, const GcodeReport *got) {
     test_checks++;
     if (!same(want, &tree)) {
         Str w = json_text(a, want);
-        FAILED("report differs:\n   got  %.*s\n   want %.*s", STR_ARG(text), STR_ARG(w));
+        CHECK_FAILED("report differs:\n   got  %.*s\n   want %.*s", STR_ARG(text), STR_ARG(w));
     }
 }
 
@@ -224,7 +224,7 @@ static void check_filament(Arena *a, const Json *want, Str line, Str input) {
         double w = number ? exact(line, json_at(shares, i)) : 0;
         test_checks++;
         if (number ? f.shares.items[i] != w : isfinite(f.shares.items[i]))
-            FAILED("share %zu: got %.17g, want %.17g", i, f.shares.items[i], w);
+            CHECK_FAILED("share %zu: got %.17g, want %.17g", i, f.shares.items[i], w);
     }
     const Json *through = json_get(want, "through");
     for (size_t i = 0; i < json_len(through); i++) {

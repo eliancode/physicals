@@ -254,9 +254,7 @@ static bool check_name(Arena *a, Str name, Err *err) {
 
 // Writes the upload to a new file only we can read. Returns its path.
 static bool temp_file(Arena *a, Str data, Str *path, Err *err) {
-    Str dir = env_get("TMPDIR");
-    if (!str_is_some(dir) || dir.len == 0) dir = S("/tmp");
-    char *name = str_c(a, path_join(a, dir, S("physical-upload-XXXXXX")));
+    char *name = str_c(a, path_join(a, temp_root(a), S("physical-upload-XXXXXX")));
     int fd = mkostemp(name, O_CLOEXEC);
     if (fd < 0) {
         Str os = os_error(a, errno);

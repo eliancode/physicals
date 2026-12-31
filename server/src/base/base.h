@@ -195,4 +195,6 @@ typedef struct Err {
 // Fills err (when not null) and returns false, so a function can `return fail(a, err, KIND, "...", ...)`.
 [[gnu::format(printf, 4, 5)]] bool fail(Arena *a, Err *err, int kind, const char *fmt, ...);
 // " (os error N)" text like Rust's std::io::Error: "No such file or directory (os error 2)".
+// A stable sort; `ctx` goes to `compare`. qsort_r has another order of arguments on each system.
+void sort_with(void *items, size_t count, size_t size, int (*compare)(const void *, const void *, void *), void *ctx);
 Str os_error(Arena *a, int errnum);

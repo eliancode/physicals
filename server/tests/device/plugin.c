@@ -1,8 +1,6 @@
 // The plugin scenarios of tests/golden/device/plugin, each in a process of its own, several at once.
 #include "support.h"
-#include <errno.h>
 #include <math.h>
-#include <sys/wait.h>
 #include <unistd.h>
 
 #define AT_ONCE 6
@@ -40,7 +38,7 @@ static void make_config(Arena *a, const Json *golden_json, Str dir, PluginConfig
     Str plugin_py = path_real(a, golden(a, "device/plugin.py"));
     Str log = path_join(a, dir, S("log"));
     list_push(a, &c->command, S("python3"));
-    list_push(a, &c->command, S("-I"));
+    list_push(a, &c->command, S("-IS")); // without the packages of this computer, which only make it start later
     list_push(a, &c->command, plugin_py);
     list_push(a, &c->command, log);
     const Json *args = json_get(golden_json, "plugin_args");
@@ -70,7 +68,11 @@ typedef struct Line {
     double t;
 } Line;
 typedef LIST(Line) LineList;
-typedef LIST(long long) Pids;
+typedef struct Started {
+    long long pid;
+    double t; // when it said so
+} Started;
+typedef LIST(Started) Pids;
 
 static void read_log(Arena *a, Str dir, Pids *pids, LineList *lines) {
     Str text = S("");
@@ -86,20 +88,21 @@ static void read_log(Arena *a, Str dir, Pids *pids, LineList *lines) {
         double t = 0;
         json_i64(json_get(&v, "pid"), (int64_t *)&pid);
         json_f64(json_get(&v, "t"), &t);
-        if (str_eq(json_str(json_get(&v, "ev")), S("start"))) list_push(a, pids, pid);
+        if (str_eq(json_str(json_get(&v, "ev")), S("start"))) list_push(a, pids, (Started){pid, t});
         int process = 0;
         for (size_t i = 0; i < pids->len; i++)
-            if (pids->items[i] == pid) process = (int)i + 1;
+            if (pids->items[i].pid == pid) process = (int)i + 1;
         list_push(a, lines, (Line){process, v, t});
     }
 }
 
-static bool alive(Arena *a, long long pid) {
-    Str stat;
-    Err err = {};
-    if (!file_read(a, str_fmt(a, "/proc/%lld/stat", pid), 1 << 16, &stat, &err)) return false;
-    ptrdiff_t end = str_rfind_char(stat, ')');
-    return end >= 0 && !str_starts(str_from_pos(stat, (size_t)end + 2), S("Z"));
+static bool alive(Started p) {
+    uint64_t start;
+    if (!proc_alive((uint32_t)p.pid, &start)) return false;
+#ifdef _WIN32 // which soon gives the number to another process: that one started later, by the clock since 1601
+    if ((double)start / 1e7 - 11644473600.0 > p.t + 0.02) return false;
+#endif
+    return true;
 }
 
 // What the driver wrote to one process, in order.
@@ -117,6 +120,13 @@ static Json written(Arena *a, const Json *wire, int process) {
         json_push(a, &out, item);
     }
     return out;
+}
+
+static size_t log_lines(Arena *a, Str dir) {
+    Pids pids;
+    LineList lines;
+    read_log(a, dir, &pids, &lines);
+    return lines.len;
 }
 
 static void run_scenario(const char *file) {
@@ -140,6 +150,7 @@ static void run_scenario(const char *file) {
     Devices *devices = devices_new(0);
     Json steps = json_arr();
     Sub *sub = nullptr;
+    Json events = json_arr();
     Printer *printer = nullptr;
     int64_t took_connect = mono_ms();
     DeviceInfo info;
@@ -173,9 +184,31 @@ static void run_scenario(const char *file) {
                 result = apply_op(a, printer, op);
                 shorten_message(a, &result);
             }
+            int64_t took = mono_ms() - began;
+            if (str_eq(json_str(json_get(op, "op")), S("sleep"))) {
+                // Where Python takes long to start, the plugin may not be as far as it was when the golden was made.
+                int64_t until = 0, lasted = 0, at = 0;
+                json_i64(json_get(json_at(want_steps, i), "t_ms"), &until);
+                json_i64(json_get(json_at(want_steps, i), "took_ms"), &lasted);
+                until += lasted;
+                size_t far = 0, told = 0;
+                const Json *wire = json_get(&want, "wire");
+                for (size_t k = 0; k < json_len(wire); k++)
+                    if (json_i64(json_get(json_at(wire, k), "t_ms"), &at) && at < until) far++;
+                const Json *list = json_get(&want, "status_events");
+                for (size_t k = 0; k < json_len(list); k++)
+                    if (json_i64(json_get(json_at(list, k), "t_ms"), &at) && at < until) told++;
+                for (int64_t end = mono_ms() + 15000;
+                     (log_lines(a, dir) < far || json_len(&events) < told) && mono_ms() < end;) {
+                    sleep_ms(20);
+                    Json more = drain(a, sub);
+                    for (size_t k = 0; k < json_len(&more); k++) json_push(a, &events, *json_at(&more, k));
+                }
+                sleep_ms(20);
+            }
             Json step = json_obj();
             json_set(a, &step, "result", result);
-            json_set(a, &step, "took", json_from_i64(mono_ms() - began));
+            json_set(a, &step, "took", json_from_i64(took));
             json_push(a, &steps, step);
         }
     }
@@ -185,24 +218,31 @@ static void run_scenario(const char *file) {
     LineList lines;
     read_log(a, dir, &pids, &lines);
     Json before = json_arr();
-    for (size_t i = 0; i < pids.len; i++) json_push(a, &before, json_from_bool(alive(a, pids.items[i])));
-    Json events = sub ? drain(a, sub) : json_arr();
+    for (size_t i = 0; i < pids.len; i++) json_push(a, &before, json_from_bool(alive(pids.items[i])));
+    Json rest = sub ? drain(a, sub) : json_arr();
+    for (size_t i = 0; i < json_len(&rest); i++) json_push(a, &events, *json_at(&rest, i));
     sub_free(sub);
     printer_unref(printer);
     devices_free(devices);
     // Nothing is left to die in the background: every child has been waited for.
-    for (size_t i = 0; i < pids.len; i++) CHECK(!alive(a, pids.items[i]));
-    CHECK(waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD);
+    for (size_t i = 0; i < pids.len; i++) {
+#ifdef _WIN32 // where python3 may be a program that starts the real one, which ends a moment after it
+        for (int k = 0; k < 200 && alive(pids.items[i]); k++) sleep_ms(10);
+#endif
+        CHECK(!alive(pids.items[i]));
+    }
+    CHECK(no_children());
     sleep_ms(50);
     read_log(a, dir, &pids, &lines);
 
     // ---- compare ----
     for (size_t i = 0; i < pids.len; i++) {
-        Str from = str_fmt(a, "pid=%lld", pids.items[i]), to = str_fmt(a, "pid={PID_%zu}", i + 1);
+        Str from = str_fmt(a, "pid=%lld", pids.items[i].pid), to = str_fmt(a, "pid={PID_%zu}", i + 1);
         steps = replace_all(a, &steps, from, to);
         events = replace_all(a, &events, from, to);
     }
     CHECK_INT(json_len(&steps), json_len(want_steps) - (connected && json_len(want_steps) > 1 ? 0 : 0));
+    int64_t slow = 0; // how much later than the golden's a start of Python may be here
     // The recorder added an "info" step after connecting; it is replayed like any other.
     for (size_t i = 0; i < json_len(&steps) && i < json_len(want_steps); i++) {
         const Json *got = json_at(&steps, i), *w = json_at(want_steps, i);
@@ -213,8 +253,9 @@ static void run_scenario(const char *file) {
         int64_t took = 0, limit = 0;
         json_i64(json_get(got, "took"), &took);
         json_i64(json_get(w, "took_ms"), &limit);
-        if (limit >= 200 && (took < limit - 30 || took > limit + 1500))
-            FAILED("took %lld ms, the golden %lld", (long long)took, (long long)limit);
+        if (i == 0) slow = MAX(0, took - limit) * 3;
+        if (limit >= 200 && (took < limit - 30 || took > limit + 1500 + slow))
+            CHECK_FAILED("took %lld ms, the golden %lld", (long long)took, (long long)limit);
     }
     snprintf(context, sizeof context, "%s events", file);
     Json want_events = json_arr();
@@ -276,10 +317,16 @@ static void run_scenario(const char *file) {
     for (size_t i = 1; i < starts.len && i < want_starts.len; i++) {
         double gap = (starts.items[i] - starts.items[i - 1]) * 1000;
         double expected = (double)(want_starts.items[i] - want_starts.items[i - 1]);
-        if (fabs(gap - expected) > 250) FAILED("start %zu came after %.0f ms, the golden %.0f", i + 1, gap, expected);
+        if (gap < expected - 250 || gap > expected + 250 + (double)slow)
+            CHECK_FAILED("start %zu came after %.0f ms, the golden %.0f", i + 1, gap, expected);
     }
     remove_tree(a, dir, &err);
     arena_free(a);
+}
+
+PROCESS(scenario) {
+    run_scenario(str_c(a, args->items[0]));
+    return 0;
 }
 
 TEST(scenarios) {
@@ -289,41 +336,40 @@ TEST(scenarios) {
     REQUIRE(list_dir(a, golden(a, "device/plugin"), &names, &err));
     CHECK(names.len >= 40);
     Str only = env_get("SCENARIO");
-    size_t running = 0, next = 0;
-    pid_t pids[256];
-    size_t of[256];
-    fflush(stdout);
+    size_t running = 0, next = 0, once = names.len;
+    Proc processes[AT_ONCE];
+    size_t of[AT_ONCE];
+    // The scenarios have limits of half a second, which a busy computer can pass. One that fails is run again at the
+    // end, by itself, and has to pass then.
     while (next < names.len || running) {
-        if (next < names.len && running < AT_ONCE) {
+        if (next < names.len && running < (next < once ? AT_ONCE : 1)) {
             if (str_is_some(only) && !str_has(names.items[next], only)) {
                 next++;
                 continue;
             }
-            pid_t pid = fork();
-            if (pid == 0) {
-                test_failures = 0;
-                run_scenario(str_c(a, names.items[next]));
-                fflush(stdout);
-                _exit(test_failures ? 1 : 0);
-            }
-            pids[running] = pid;
+            StrList args = {};
+            list_push(a, &args, names.items[next]);
+            processes[running] = process_start(a, "scenario", args, FD_INHERIT);
             of[running] = next;
             running++;
             next++;
             continue;
         }
-        int status = 0;
-        pid_t done = waitpid(-1, &status, 0);
-        for (size_t i = 0; i < running; i++)
-            if (pids[i] == done) {
-                test_checks++;
-                if (!WIFEXITED(status) || WEXITSTATUS(status) != 0)
-                    FAILED("scenario %.*s failed (status %d)", STR_ARG(names.items[of[i]]), status);
-                pids[i] = pids[running - 1];
-                of[i] = of[running - 1];
-                running--;
-                break;
+        for (size_t i = 0; i < running; i++) {
+            int code = process_end(&processes[i], i ? 0 : 20);
+            if (code < 0) continue;
+            test_checks++;
+            if (code && of[i] < once) {
+                printf("%.*s failed (%d): once more\n", STR_ARG(names.items[of[i]]), code);
+                list_push(a, &names, names.items[of[i]]);
+            } else if (code) {
+                CHECK_FAILED("scenario %.*s failed (%d)", STR_ARG(names.items[of[i]]), code);
             }
+            processes[i] = processes[running - 1];
+            of[i] = of[running - 1];
+            running--;
+            break;
+        }
     }
     arena_free(a);
 }

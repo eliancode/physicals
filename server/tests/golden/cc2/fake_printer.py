@@ -399,6 +399,7 @@ def main():
 
     say({"mqtt": mqtt.getsockname()[1], "http": http.getsockname()[1], "camera": camera.getsockname()[1],
          "discovery": udp.getsockname()[1]})
+    sys.stdin.reconfigure(encoding="utf-8")
     for line in sys.stdin:
         if not line.strip():
             continue

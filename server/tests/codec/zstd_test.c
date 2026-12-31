@@ -81,7 +81,7 @@ TEST(vectors) {
         bool ok = decode(a, vector(a, VECTORS[i].file), &out, &err);
         CHECK(ok);
         if (!ok)
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
         else
             CHECK(matches(out, VECTORS[i].original));
     }
@@ -302,7 +302,7 @@ TEST(against_the_tool) {
             if (ok)
                 CHECK(str_eq(out, buf_view(&data)));
             else
-                FAILED("%.*s", STR_ARG(err.msg));
+                CHECK_FAILED("%.*s", STR_ARG(err.msg));
         }
     buf_free(&data);
     Err err = {};

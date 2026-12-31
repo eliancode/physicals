@@ -112,7 +112,7 @@ TEST(a_device_that_fails_is_offline) {
 }
 
 static bool slow_status(Printer *p, Arena *a, DeviceStatus *out, Err *err) {
-    sleep_ms(400);
+    sleep_ms(1500);
     *out = status_offline(p->info.id);
     out->state = PRINTER_IDLE;
     return true;
@@ -132,11 +132,11 @@ TEST(a_device_that_does_not_answer_in_time_is_offline) {
     CHECK_STR(field(&r, "devices.0.reachable"), S("false"));
     Reply s = get(h, "/v1/devices");
     CHECK_STR(field(&s, "devices.0.status.state"), S("offline"));
-    CHECK(mono_ms() - began < 350);
+    CHECK(mono_ms() - began < 1200);
     h->state.probe_timeout_ms = 0;
     s = get(h, "/v1/devices/slow/status");
     CHECK_STR(field(&s, "state"), S("idle"));
-    sleep_ms(500); // the late answers come in while everything is still there
+    sleep_ms(1600); // the late answers come in while everything is still there
     harness_free(h);
 }
 

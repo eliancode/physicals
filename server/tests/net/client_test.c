@@ -1,4 +1,5 @@
 // The HTTP client, against our server and against a server that answers with exactly the bytes a test gives it.
+#include "_wake.h"
 #include "net/internal.h"
 #include "test.h"
 
@@ -115,7 +116,7 @@ static Raw *raw_start(Arena *a, const Script *script, size_t steps) {
 
 static void raw_stop(Raw *raw) {
     atomic_store(&raw->stopping, true);
-    shutdown(raw->fd, SHUT_RDWR);
+    wake_accept(raw->port);
     thread_join(raw->thread);
     close(raw->fd);
 }

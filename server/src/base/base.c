@@ -162,9 +162,71 @@ bool fail(Arena *a, Err *err, int kind, const char *fmt, ...) {
     return false;
 }
 
+void sort_with(void *items, size_t count, size_t size, int (*compare)(const void *, const void *, void *), void *ctx) {
+    if (count < 2) return;
+    // Runs of 1, 2, 4... items are merged from one half of the memory into the other.
+    char *from = items, *spare = xmalloc(count * size), *to = spare;
+    for (size_t run = 1; run < count; run *= 2) {
+        for (size_t start = 0; start < count; start += 2 * run) {
+            size_t i = start, mid = MIN(start + run, count), j = mid, end = MIN(start + 2 * run, count);
+            for (size_t k = start; k < end; k++) {
+                bool left = i < mid && (j == end || compare(from + i * size, from + j * size, ctx) <= 0);
+                memcpy(to + k * size, from + (left ? i++ : j++) * size, size);
+            }
+        }
+        char *swap = from;
+        from = to;
+        to = swap;
+    }
+    if (from != items) memcpy(items, from, count * size);
+    free(spare);
+}
+
+// Linux's text and number on every system. Agents, tests and stored records read the same words everywhere, and only
+// some of the numbers are the same elsewhere.
 Str os_error(Arena *a, int errnum) {
-    char text[256];
-    return str_fmt(a, "%s (os error %d)", strerror_r(errnum, text, sizeof(text)), errnum);
+    static const struct {
+        int errnum, linux_number;
+        const char *text;
+    } known[] = {
+        {EPERM, 1, "Operation not permitted"},
+        {ENOENT, 2, "No such file or directory"},
+        {EINTR, 4, "Interrupted system call"},
+        {EIO, 5, "Input/output error"},
+        {ENOEXEC, 8, "Exec format error"},
+        {EBADF, 9, "Bad file descriptor"},
+        {EAGAIN, 11, "Resource temporarily unavailable"},
+        {ENOMEM, 12, "Cannot allocate memory"},
+        {EACCES, 13, "Permission denied"},
+        {EBUSY, 16, "Device or resource busy"},
+        {EEXIST, 17, "File exists"},
+        {EXDEV, 18, "Invalid cross-device link"},
+        {ENOTDIR, 20, "Not a directory"},
+        {EISDIR, 21, "Is a directory"},
+        {EINVAL, 22, "Invalid argument"},
+        {EMFILE, 24, "Too many open files"},
+        {EFBIG, 27, "File too large"},
+        {ENOSPC, 28, "No space left on device"},
+        {EROFS, 30, "Read-only file system"},
+        {EPIPE, 32, "Broken pipe"},
+        {ENAMETOOLONG, 36, "File name too long"},
+        {ENOTEMPTY, 39, "Directory not empty"},
+        {ELOOP, 40, "Too many levels of symbolic links"},
+        {EILSEQ, 84, "Invalid or incomplete multibyte or wide character"},
+        {EADDRINUSE, 98, "Address already in use"},
+        {EADDRNOTAVAIL, 99, "Cannot assign requested address"},
+        {ENETDOWN, 100, "Network is down"},
+        {ENETUNREACH, 101, "Network is unreachable"},
+        {ECONNABORTED, 103, "Software caused connection abort"},
+        {ECONNRESET, 104, "Connection reset by peer"},
+        {ENOTCONN, 107, "Transport endpoint is not connected"},
+        {ETIMEDOUT, 110, "Connection timed out"},
+        {ECONNREFUSED, 111, "Connection refused"},
+        {EHOSTUNREACH, 113, "No route to host"},
+    };
+    for (size_t i = 0; i < COUNT_OF(known); i++)
+        if (known[i].errnum == errnum) return str_fmt(a, "%s (os error %d)", known[i].text, known[i].linux_number);
+    return str_fmt(a, "%s (os error %d)", strerror(errnum), errnum);
 }
 
 // ---- the byte buffer ------------------------------------------------------------------------------------------------

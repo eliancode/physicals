@@ -93,7 +93,7 @@ TEST(ids) {
     for (int i = 0; i < 20000; i++) {
         Str next = id_new(a, "preq_");
         if (str_cmp(last, next) >= 0 || next.ptr[5 + 12] != '7' || !strchr("89ab", next.ptr[5 + 16]))
-            FAILED("bad id %.*s after %.*s", STR_ARG(next), STR_ARG(last));
+            CHECK_FAILED("bad id %.*s after %.*s", STR_ARG(next), STR_ARG(last));
         last = next;
     }
     // Also when the clock goes back.
@@ -168,9 +168,56 @@ TEST(logging) {
     arena_free(a);
 }
 
+// The installed server on macOS and Windows writes its log to a file, which starts anew when it is full.
+enum { LOG_LINES = 150, LOG_LINE = 100 * 1000 };
+PROCESS(logs_much) {
+    Err err = {};
+    if (!log_to_file(a, args->items[0], &err)) return 2;
+    log_init();
+    puts("printed"); // what is only printed goes there too
+    fflush(stdout);
+    char *filler = arena_alloc(a, LOG_LINE + 1);
+    memset(filler, 'x', LOG_LINE);
+    filler[LOG_LINE] = 0;
+    for (int i = 0; i < LOG_LINES; i++) log_at(LOG_INFO, "t", "line %d %s", i, filler);
+    return 0;
+}
+
+TEST(log_file) {
+    Arena *a = arena_new();
+    Str dir = temp_dir(a, "log"), path = path_join(a, dir, S("not yet there/server.log"));
+    StrList args = {};
+    list_push(a, &args, path);
+    Err err = {};
+    for (int round = 1; round <= 2; round++) { // the second goes on in the file of the first
+        Proc p = process_start(a, "logs_much", args, FD_INHERIT);
+        CHECK_INT(process_end(&p, 60000), 0);
+        Str now, old;
+        REQUIRE(file_read(a, path, SIZE_MAX, &now, &err));
+        REQUIRE(file_read(a, str_fmt(a, "%.*s.old", STR_ARG(path)), SIZE_MAX, &old, &err));
+        size_t limit = 10 << 20;
+        CHECK(old.len > limit && old.len < limit + 2 * LOG_LINE);
+        CHECK(now.len > LOG_LINE && now.len <= limit);
+        if (round == 1) CHECK(str_starts(old, S("printed\n")));
+        // Nothing is lost at the change: the new file starts with the line after the last one of the old file.
+        CHECK(str_ends(now, S("x\n")) && str_has(now, str_fmt(a, " line %d x", LOG_LINES - 1)));
+        ptrdiff_t at = str_find(now, S(" line "));
+        REQUIRE(at >= 0);
+        Str rest = str_from_pos(now, (size_t)at + 6), first;
+        REQUIRE(str_next_word(&rest, &first));
+        uint64_t number = 0;
+        REQUIRE(str_to_u64(first, &number));
+        CHECK(str_has(old, str_fmt(a, " line %llu x", (unsigned long long)(number + LOG_LINES - 1) % LOG_LINES)));
+    }
+    remove_tree(a, dir, nullptr);
+    arena_free(a);
+}
+
 TEST(environment) {
+#ifndef _WIN32 // whose C runtime takes an empty value as none
     setenv("PHYSICAL_TEST_EMPTY", "", 1);
     CHECK_STR(env_get("PHYSICAL_TEST_EMPTY"), S(""));
+#endif
     CHECK(!str_is_some(env_get("PHYSICAL_TEST_UNSET")));
 }
 

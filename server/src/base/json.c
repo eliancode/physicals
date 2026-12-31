@@ -628,7 +628,7 @@ size_t json_dedupe(JsonField *f, size_t n) {
     uint32_t *order = xmalloc(n * sizeof(*order));
     bool *repeated = xmalloc(n);
     for (size_t i = 0; i < n; i++) order[i] = (uint32_t)i;
-    qsort_r(order, n, sizeof(*order), by_key, f);
+    sort_with(order, n, sizeof(*order), by_key, f);
     for (size_t i = 0, j = 1; i < n; i = j++) {
         while (j < n && str_eq(f[order[i]].key, f[order[j]].key)) repeated[order[j++]] = true;
         f[order[i]].value = f[order[j - 1]].value;

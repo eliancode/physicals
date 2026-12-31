@@ -53,5 +53,5 @@ void log_rows(Harness *h, int count); // server_started rows
         Reply r_ = (reply);                                                                                            \
         test_checks++;                                                                                                 \
         if (r_.status != (status_) || !str_eq(field(&r_, "code"), str_from(code_)) || !field(&r_, "error").len)        \
-            FAILED("got %d %.*s, want %d %s", r_.status, STR_ARG(r_.body), (status_), (code_));                        \
+            CHECK_FAILED("got %d %.*s, want %d %s", r_.status, STR_ARG(r_.body), (status_), (code_));                        \
     } while (0)

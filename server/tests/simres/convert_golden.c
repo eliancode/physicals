@@ -12,8 +12,8 @@ static void data_same(Str got, Str want) {
     if (at == got.len && at == want.len) return;
     size_t from = at > 80 ? at - 80 : 0;
     Str g = str_sub(got, from, at + 80), w = str_sub(want, from, at + 80);
-    FAILED("differs at byte %zu (%zu and %zu long)\n   got  %.*s\n   want %.*s", at, got.len, want.len, STR_ARG(g),
-           STR_ARG(w));
+    CHECK_FAILED("differs at byte %zu (%zu and %zu long)\n   got  %.*s\n   want %.*s", at, got.len, want.len,
+                 STR_ARG(g), STR_ARG(w));
 }
 
 static Str text_of(const Json *v) { return str_is_some(json_str(v)) ? json_str(v) : STR_NONE; }
@@ -121,7 +121,7 @@ static void run_case(Str folder) {
         const Json *error = json_get(&want, "error");
         static const char *const kinds[] = {"other", "io", "format", "invalid", "request"};
         if (!error) {
-            FAILED("unexpected error: %.*s", STR_ARG(err.msg));
+            CHECK_FAILED("unexpected error: %.*s", STR_ARG(err.msg));
         } else {
             CHECK_STR(str_from(kinds[err.kind]), json_str(json_get(error, "kind")));
             Str prefix = json_str(json_get(error, "stable_prefix"));

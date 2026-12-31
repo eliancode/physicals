@@ -2,6 +2,7 @@
 // NOLINTBEGIN(bugprone-signed-bitwise): the signed operands here are small non-negative constants and counters.
 #include "base/hash.h"
 #include "test.h"
+#include <fcntl.h>
 #include <unistd.h>
 
 static Str sha1_hex(Arena *a, Str data) {
@@ -75,8 +76,9 @@ TEST(in_pieces) {
 
 TEST(files) {
     Arena *a = arena_new();
-    char path[] = "/tmp/hash-test-XXXXXX";
-    int fd = mkstemp(path);
+    Str dir = temp_dir(a, "hash-test-");
+    char *path = str_c(a, path_join(a, dir, S("f")));
+    int fd = open(path, O_WRONLY | O_CREAT | O_CLOEXEC, 0600);
     REQUIRE(fd >= 0);
     Str data = noise(a, 700000);
     REQUIRE(write(fd, data.ptr, data.len) == (ssize_t)data.len);
@@ -89,7 +91,8 @@ TEST(files) {
     CHECK(!sha256_file(a, str_from(path), &hex, &err));
     CHECK_INT(err.kind, 2);
     CHECK(str_ends(err.msg, S("No such file or directory (os error 2)")));
-    CHECK(!sha256_file(a, S("/tmp"), &hex, &err));
+    CHECK(!sha256_file(a, dir, &hex, &err));
+    CHECK(remove_tree(a, dir, &err));
     arena_free(a);
 }
 

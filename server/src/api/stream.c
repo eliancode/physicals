@@ -9,10 +9,6 @@
 // disconnected: it comes back with the seq of the last row it handled.
 #include "api/internal.h"
 
-#include <errno.h>
-#include <sys/epoll.h>
-#include <unistd.h>
-
 #define COMPONENT "physical_api"
 enum {
     PAGE = 500,
@@ -31,7 +27,7 @@ typedef struct Stream {
     Sub *live;
     Sub **ticks; // one per printer; null once its topic has closed
     size_t tick_count;
-    int wait_fd; // an epoll over the subscriptions and the shutdown, for ws_recv
+    int *wake; // the subscriptions and the shutdown, for ws_recv_or: ticks[i] at i, then two more
     int64_t last;
     int close_code; // set when the server ends the stream
     const char *close_reason;
@@ -126,7 +122,7 @@ static bool forward_ticks(Stream *st) {
             // Ticks are live only: losing some is fine, the next one replaces them.
             if (got == SUB_LAGGED) continue;
             if (got == SUB_CLOSED) {
-                epoll_ctl(st->wait_fd, EPOLL_CTL_DEL, sub_fd(st->ticks[i]), nullptr);
+                st->wake[i] = -1;
                 sub_free(st->ticks[i]);
                 st->ticks[i] = nullptr;
                 break;
@@ -161,23 +157,9 @@ static bool forward_rows(Stream *st) {
     return true;
 }
 
-static bool watch(int epoll, int fd) {
-    struct epoll_event event = {.events = EPOLLIN, .data.fd = fd};
-    return fd < 0 || epoll_ctl(epoll, EPOLL_CTL_ADD, fd, &event) == 0;
-}
-
 // Returns when the stream is over, with the close to send.
 static void serve(Stream *st) {
     if (!catch_up(st)) return;
-    st->wait_fd = epoll_create1(EPOLL_CLOEXEC);
-    bool watching =
-        st->wait_fd >= 0 && watch(st->wait_fd, sub_fd(st->live)) && watch(st->wait_fd, cancel_fd(st->s->shutdown));
-    for (size_t i = 0; watching && i < st->tick_count; i++) watching = watch(st->wait_fd, sub_fd(st->ticks[i]));
-    if (!watching) {
-        log_error("stream: cannot wait for events: %s", strerrordesc_np(errno));
-        end_with(st, CLOSE_ERROR, "");
-        return;
-    }
     int64_t heartbeat = st->s->heartbeat_ms ? st->s->heartbeat_ms : HEARTBEAT_MS;
     int64_t next_ping = mono_ms() + heartbeat;
     Arena *a = arena_new();
@@ -198,7 +180,7 @@ static void serve(Stream *st) {
         // The client only listens: anything but a close is ignored, and pings are answered inside.
         Str data;
         int code;
-        WsKind kind = ws_recv(st->ws, a, &data, &code, MAX(next_ping - mono_ms(), 0), st->wait_fd);
+        WsKind kind = ws_recv_or(st->ws, a, &data, &code, MAX(next_ping - mono_ms(), 0), st->wake, st->tick_count + 2);
         if (kind == WS_CLOSE || kind == WS_GONE) break;
     }
     arena_free(a);
@@ -212,15 +194,20 @@ void api_stream(void *ctx, HttpReq *req, HttpRes *res) {
         api_fail(res, 422, "invalid_query", "`after` cannot be negative");
         return;
     }
-    Stream st = {
-        .s = s, .conn = req->conn, .wait_fd = -1, .last = after, .close_code = CLOSE_GOING_AWAY, .close_reason = ""};
+    Stream st = {.s = s, .conn = req->conn, .last = after, .close_code = CLOSE_GOING_AWAY, .close_reason = ""};
     // Subscribe before the client learns that it is connected: whatever happens from then on reaches it.
     st.live = events_subscribe(s->events);
     PrinterRefs printers = {};
     devices_list(s->devices, req->a, &printers);
     st.tick_count = printers.len;
     st.ticks = NEW_N(req->a, Sub *, printers.len);
-    for (size_t i = 0; i < printers.len; i++) st.ticks[i] = topic_subscribe(printers.items[i]->updates);
+    st.wake = NEW_N(req->a, int, printers.len + 2);
+    for (size_t i = 0; i < printers.len; i++) {
+        st.ticks[i] = topic_subscribe(printers.items[i]->updates);
+        st.wake[i] = sub_fd(st.ticks[i]);
+    }
+    st.wake[printers.len] = sub_fd(st.live);
+    st.wake[printers.len + 1] = cancel_fd(s->shutdown);
 
     st.ws = ws_accept(req, res);
     if (st.ws) {
@@ -231,7 +218,6 @@ void api_stream(void *ctx, HttpReq *req, HttpRes *res) {
         res->headers.len = 0;
         api_fail(res, status, "websocket_required", "this route is a WebSocket; connect with an upgrade request");
     }
-    if (st.wait_fd >= 0) close(st.wait_fd);
     for (size_t i = 0; i < st.tick_count; i++)
         if (st.ticks[i]) sub_free(st.ticks[i]);
     sub_free(st.live);

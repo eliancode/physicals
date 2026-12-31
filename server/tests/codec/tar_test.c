@@ -37,9 +37,9 @@ static Str content(Arena *a, Str dir, const char *name) {
 
 static void check_unpacked(Arena *a, Str dest, bool long_names) {
     CHECK_STR(content(a, dest, "bin/tool"), S("#!/bin/sh\n"));
-    CHECK_INT(stat_of(a, dest, "bin/tool").st_mode & 07777, 0755); // set-user-id is gone
+    CHECK_MODE(stat_of(a, dest, "bin/tool").st_mode, 0755); // set-user-id is gone
     CHECK_INT(stat_of(a, dest, "bin/tool").st_mtime, 1700000000);
-    CHECK_INT(stat_of(a, dest, "bin").st_mode & 07777, 0755); // the owner keeps write
+    CHECK_MODE(stat_of(a, dest, "bin").st_mode, 0755); // the owner keeps write
     CHECK_INT(content(a, dest, "lib/libx.so").len, 1500);
     CHECK(S_ISLNK(stat_of(a, dest, "lib/libx.so").st_mode));
     CHECK_STR(content(a, dest, "lib/up"), S("#!/bin/sh\n"));

@@ -6,7 +6,7 @@ static void same(const char *text) {
     double fast = 0, slow = 0;
     bool got = vtk_number(text, strlen(text), &fast), want = str_to_f64(str_from(text), &slow);
     test_checks++;
-    if (got != want || (got && memcmp(&fast, &slow, sizeof(fast)) != 0)) FAILED("`%s`", text);
+    if (got != want || (got && memcmp(&fast, &slow, sizeof(fast)) != 0)) CHECK_FAILED("`%s`", text);
 }
 
 TEST(forms) {

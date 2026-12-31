@@ -120,3 +120,24 @@ void parse_golden(Arena *a, const char *path, Json *out) {
     Err err = {};
     if (!json_parse(a, golden_read(a, path), out, &err)) die("%s: %.*s", path, STR_ARG(err.msg));
 }
+
+#ifdef _WIN32
+#include "win/win.h"
+#include <tlhelp32.h>
+
+bool no_children(void) {
+    HANDLE all = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    PROCESSENTRY32W entry = {.dwSize = sizeof entry};
+    bool none = true;
+    for (BOOL more = Process32FirstW(all, &entry); more; more = Process32NextW(all, &entry))
+        if (entry.th32ParentProcessID == GetCurrentProcessId()) none = false;
+    CloseHandle(all);
+    return none;
+}
+#else
+#include <errno.h>
+#include <sys/wait.h>
+
+// There is nothing left to wait for.
+bool no_children(void) { return waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD; }
+#endif

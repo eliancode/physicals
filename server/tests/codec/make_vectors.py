@@ -399,14 +399,14 @@ def check(folder):
                 assert z.testzip() is None, path.name
                 for i, info in enumerate(z.infolist()):
                     assert z.read(info) == (folder / f"{path.name}.{i}").read_bytes(), (path.name, info.filename)
-                assert [n.filename for n in z.infolist()] == (folder / f"{path.name}.list").read_text().split("\n")[:-1]
+                assert [n.filename for n in z.infolist()] == (folder / f"{path.name}.list").read_text(encoding="utf-8").split("\n")[:-1]
         elif kind == "png":
             w, h, channels, pixels = read_png(path.read_bytes())
             want = (folder / f"{name}.pix").read_bytes()
             assert struct.pack("<III", w, h, channels) == want[:12], (path.name, w, h, channels)
             assert pixels == want[12:], path.name
         elif kind == "golden":  # a path to a golden picture, and what the C code decoded from it
-            w, h, channels, pixels = read_png(pathlib.Path(path.read_text()).read_bytes())
+            w, h, channels, pixels = read_png(pathlib.Path(path.read_text(encoding="utf-8")).read_bytes())
             got = (folder / f"{name}.decoded").read_bytes()
             gw, gh, gc = struct.unpack("<III", got[:12])
             assert (gw, gh) == (w, h), path.name

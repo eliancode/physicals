@@ -126,7 +126,7 @@ static void run_case(Arena *a, Str dir) {
             CHECK_STR(err.msg, json_str(json_get(error, "message")));
     } else {
         if (!ok) {
-            FAILED("failed: %.*s", STR_ARG(err.msg));
+            CHECK_FAILED("failed: %.*s", STR_ARG(err.msg));
             return;
         }
         Buf got = {};

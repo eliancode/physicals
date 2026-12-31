@@ -484,7 +484,7 @@ static void accept_run(void *arg) {
         if (fd >= 0) {
             start_session(s, fd);
         } else if (errno != EAGAIN && errno != EINTR && errno != ECONNABORTED) {
-            log_warn("cannot accept a connection: %s", strerrordesc_np(errno));
+            log_warn("cannot accept a connection: %s", strerror(errno));
             cancel_wait(s->shutdown, 100);
         }
     }

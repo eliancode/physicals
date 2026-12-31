@@ -128,8 +128,13 @@ uint16_t closed_port(int *fd) {
     struct sockaddr_in at = {.sin_family = AF_INET, .sin_addr.s_addr = htonl(INADDR_LOOPBACK)};
     // Bound but never listening.
     if (s < 0 || bind(s, (const struct sockaddr *)&at, sizeof at) != 0) die("cannot hold a port");
+    uint16_t port = socket_port(s);
+#ifdef __APPLE__ // it stays silent for a port that is held; only a free one is refused
+    close(s);
+    s = -1;
+#endif
     *fd = s;
-    return socket_port(s);
+    return port;
 }
 
 // ---- the recording proxy --------------------------------------------------------------------------------------------

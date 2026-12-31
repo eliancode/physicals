@@ -7,7 +7,7 @@
 #define CHECK_OK(call)                                                                                                 \
     do {                                                                                                               \
         test_checks++;                                                                                                 \
-        if (!(call)) FAILED("%s: %.*s", #call, STR_ARG(err.msg));                                                      \
+        if (!(call)) CHECK_FAILED("%s: %.*s", #call, STR_ARG(err.msg));                                                \
     } while (0)
 
 TEST(paths_like_rust) {
@@ -55,14 +55,14 @@ TEST(paths_like_rust) {
 TEST(home) {
     Arena *a = arena_new();
     char *old = str_c(a, home_dir(a));
-    setenv("HOME", "/home/someone", 1);
+    setenv(HOME_VAR, "/home/someone", 1);
     CHECK_STR(home_dir(a), S("/home/someone"));
     CHECK_STR(expand_home(a, S("~")), S("/home/someone"));
     CHECK_STR(expand_home(a, S("~/x/y")), S("/home/someone/x/y"));
     CHECK_STR(expand_home(a, S("~//etc")), S("/home/someone/etc"));
     CHECK_STR(expand_home(a, S("~other/x")), S("~other/x"));
     CHECK_STR(expand_home(a, S("/x/~")), S("/x/~"));
-    setenv("HOME", old, 1);
+    setenv(HOME_VAR, old, 1);
     arena_free(a);
 }
 
@@ -97,9 +97,11 @@ TEST(read_write_append) {
     CHECK_OK(file_write(a, f, S(""), 0600, &err));
     CHECK_OK(file_read(a, f, 0, &text, &err));
     CHECK_STR(text, S(""));
+#ifdef __linux__
     // /proc reports a size of 0; the file is longer than the first guess of the reader as well.
     CHECK_OK(file_read(a, S("/proc/self/maps"), SIZE_MAX, &text, &err));
     CHECK(text.len > 0);
+#endif
     CHECK(!file_read(a, S("/dev/zero"), 100000, &text, &err));
     CHECK(!file_read(a, dir, SIZE_MAX, &text, &err));
     CHECK_INT(err.kind, EISDIR);
@@ -159,13 +161,14 @@ TEST(folders) {
     CHECK_INT(err.kind, ENOTDIR);
     CHECK(!make_dirs(a, f, 0700, &err));
 
-    CHECK_OK(file_write(a, path_join(a, dir, S("a/B")), S(""), 0600, &err));
+    bool cases = !file_exists(path_join(a, dir, S("A/F"))); // whether "f" and "F" are two files here
+    CHECK_OK(file_write(a, path_join(a, dir, cases ? S("a/B") : S("a/Z")), S(""), 0600, &err));
     CHECK_OK(file_write(a, path_join(a, dir, S("a/.hidden")), S(""), 0600, &err));
     StrList names;
     CHECK_OK(list_dir(a, path_join(a, dir, S("a")), &names, &err));
     REQUIRE(names.len == 4);
     CHECK_STR(names.items[0], S(".hidden"));
-    CHECK_STR(names.items[1], S("B"));
+    CHECK_STR(names.items[1], cases ? S("B") : S("Z"));
     CHECK_STR(names.items[2], S("b"));
     CHECK_STR(names.items[3], S("f"));
     CHECK(!list_dir(a, f, &names, &err));
@@ -213,10 +216,10 @@ TEST(programs) {
     Arena *a = arena_new();
     Err err = {};
     Str dir = temp_dir(a, "physical-file-test-");
-    Str tool = path_join(a, dir, S("tool"));
+    Str tool = path_join(a, dir, S("tool" EXE));
     CHECK_OK(file_write(a, tool, S("#!/bin/sh\n"), 0700, &err));
     CHECK_OK(file_write(a, path_join(a, dir, S("data")), S(""), 0600, &err));
-    Str path = str_fmt(a, "/nowhere::%.*s", STR_ARG(dir));
+    Str path = str_fmt(a, "/nowhere" PATH_SEP PATH_SEP "%.*s", STR_ARG(dir));
     CHECK_STR(find_program(a, S("tool"), path), tool);
     CHECK_STR(find_program(a, tool, STR_NONE), tool);
     CHECK(!str_is_some(find_program(a, S("data"), path)));
