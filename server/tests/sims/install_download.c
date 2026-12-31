@@ -60,7 +60,7 @@ static Outcome fetch(Fixture *f, const char *how, uint64_t size, Str sha256, Can
 }
 
 static void check_fetched(Fixture *f, const Outcome *o, int requests) {
-    if (!o->ok) FAILED("%.*s", STR_ARG(o->err.msg));
+    if (!o->ok) CHECK_FAILED("%.*s", STR_ARG(o->err.msg));
     Str text = S("");
     Err err = {};
     CHECK(file_read(f->a, o->dest, SIZE_MAX, &text, &err));
@@ -72,7 +72,7 @@ static void check_fetched(Fixture *f, const Outcome *o, int requests) {
 static void check_refused(const Outcome *o, int requests, const char *message) {
     CHECK(!o->ok);
     CHECK_INT(o->err.kind, SIM_DOWNLOAD);
-    if (!str_has(o->err.msg, str_from(message))) FAILED("`%s` not in: %.*s", message, STR_ARG(o->err.msg));
+    if (!str_has(o->err.msg, str_from(message))) CHECK_FAILED("`%s` not in: %.*s", message, STR_ARG(o->err.msg));
     CHECK_INT(o->requests, requests);
     CHECK_INT(o->metered, 0);
     CHECK(!file_exists(o->dest));

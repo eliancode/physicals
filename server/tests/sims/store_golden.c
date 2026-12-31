@@ -44,12 +44,13 @@ TEST(status) {
         REQUIRE(sim_store_prepare(a, &store, &err));
         if (str_eq(name, S("system_copy"))) {
             put(a, path_join(a, root, S("a/ccx")), S("x"), 0644);
-            put(a, path_join(a, root, S("b/ccx")), S("x"), 0755);
-            put(a, path_join(a, store.root, S("envs/calculix/bin/ccx")), S("x"), 0755);
-            Str path =
-                str_fmt(a, "%.*s/envs/calculix/bin:%.*s/a:%.*s/b", STR_ARG(store.root), STR_ARG(root), STR_ARG(root));
+            put(a, path_join(a, root, S("b/ccx" EXE)), S("x"), 0755);
+            put(a, path_join(a, store.root, S("envs/calculix/bin/ccx" EXE)), S("x"), 0755);
+            Str path = str_fmt(a, "%.*s/envs/calculix/bin" PATH_SEP "%.*s/a" PATH_SEP "%.*s/b", STR_ARG(store.root),
+                               STR_ARG(root), STR_ARG(root));
             setenv("PATH", str_c(a, path), 1);
             Str got = str_replace(a, status_text(a, &store, e), root, S("{ROOT}"));
+            got = str_replace(a, got, S("ccx" EXE), S("ccx"));
             CHECK_STR(got, json_str(json_get(k, "status_json")));
             setenv("PATH", "", 1);
         } else {

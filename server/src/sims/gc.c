@@ -18,8 +18,12 @@ LockResult cache_gate(Arena *a, const SimStore *s, bool exclusive, Cancel *cance
         err_io_at(a, err, dir, why.kind);
         return LOCK_FAILED;
     }
+#ifdef _WIN32 // which cannot lock a folder
+    int gate = open(str_c(a, path_join(a, dir, S("cache.gate"))), O_RDWR | O_CREAT | O_CLOEXEC, 0666);
+#else
     // The folder itself is the lock, so that the store holds no other files than before.
     int gate = open(str_c(a, dir), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+#endif
     if (gate < 0) {
         err_io_at(a, err, dir, errno);
         return LOCK_FAILED;

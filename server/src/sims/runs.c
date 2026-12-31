@@ -8,14 +8,13 @@
 // run's folder until the final record is on disk: while it does, nobody else calls the run `lost`. A cancel from
 // another process leaves a file `cancel` in the folder, so that the watcher, which knows the exit code and the changed
 // files, writes `cancelled` itself.
-#include "sims/internal.h"
+#include "sims/parts.h"
 
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <math.h>
 #include <signal.h>
-#include <sys/file.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -96,37 +95,10 @@ void sim_runs_free(SimRuns *r) {
 
 // ---- processes ------------------------------------------------------------------------------------------------------
 
-// The state letter and start time (field 22) of /proc/<pid>/stat.
-static bool proc_stat(uint32_t pid, char *state, uint64_t *start) {
-    char path[32], text[1024];
-    snprintf(path, sizeof path, "/proc/%u/stat", pid);
-    int fd = open(path, O_RDONLY | O_CLOEXEC);
-    if (fd < 0) return false;
-    ssize_t n = read(fd, text, sizeof text - 1);
-    close(fd);
-    if (n <= 0) return false;
-    text[n] = '\0';
-    // The command name is in parentheses and may hold anything.
-    char *after = strrchr(text, ')');
-    if (!after) return false;
-    Str rest = str_from(after + 1), word = {};
-    for (int field = 3; field <= 22; field++) {
-        if (!str_next_word(&rest, &word)) return false;
-        if (field == 3) *state = word.ptr[0];
-    }
-    return str_to_u64(word, start);
-}
-
 // Whether the process a record names is still the same process and has not ended.
 static bool owner_alive(const RunRecord *r) {
-    char state;
     uint64_t start;
-    return r->pid.has && r->pid_start_time.has && proc_stat(r->pid.v, &state, &start) && start == r->pid_start_time.v &&
-           state != 'Z' && state != 'X';
-}
-
-static void signal_group(uint32_t pid, int sig) {
-    if (pid > 1 && pid <= INT32_MAX) kill(-(pid_t)pid, sig);
+    return r->pid.has && r->pid_start_time.has && proc_alive(r->pid.v, &start) && start == r->pid_start_time.v;
 }
 
 static bool wait_gone(const RunRecord *r, int64_t ms) {
@@ -143,7 +115,7 @@ static void stop_group(Proc *p) {
     proc_signal(p, SIGTERM);
     int64_t deadline = mono_ms() + KILL_GRACE_MS;
     for (;;) {
-        if (proc_wait(p, 0, nullptr) && kill(-p->pid, 0) != 0) return;
+        if (proc_wait(p, 0, nullptr) && !proc_group_alive(p)) return;
         if (mono_ms() >= deadline) break;
         sleep_ms(100);
     }
@@ -198,22 +170,15 @@ static bool read_record(Arena *a, const SimStore *s, Str id, RunRecord *out, Err
 }
 
 // Holds the folder's lock for as long as the descriptor is open. -1 when it cannot.
-static int supervise_lock(Arena *a, const SimStore *s, Str id) {
-    int fd = open(str_c(a, run_dir(a, s, id)), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-    if (fd >= 0 && flock(fd, LOCK_EX | LOCK_NB) != 0) {
-        close(fd);
-        return -1;
-    }
-    return fd;
-}
+static int supervise_lock(Arena *a, const SimStore *s, Str id) { return lock_folder(a, run_dir(a, s, id), true); }
 
 // Whether a process is watching this run and will write how it ended.
 static bool supervised(Arena *a, const SimStore *s, Str id) {
-    int fd = open(str_c(a, run_dir(a, s, id)), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-    if (fd < 0) return false;
-    bool held = flock(fd, LOCK_SH | LOCK_NB) != 0 && errno == EWOULDBLOCK;
+    if (!dir_exists(run_dir(a, s, id))) return false;
+    int fd = lock_folder(a, run_dir(a, s, id), false);
+    if (fd < 0) return errno == EWOULDBLOCK;
     close(fd);
-    return held;
+    return false;
 }
 
 static bool cancel_asked(Arena *a, const SimStore *s, Str id) { return file_exists(run_file(a, s, id, "cancel")); }
@@ -544,15 +509,9 @@ static bool check_purpose(Arena *a, const SimPurpose *p, SimPurpose *out, Err *e
                 STR_ARG(all)));
 }
 
-static bool is_executable(Arena *a, Str path) {
-    struct stat st;
-    return !memchr(path.ptr, '\0', path.len) && stat(str_c(a, path), &st) == 0 && S_ISREG(st.st_mode) &&
-           (st.st_mode & 0111);
-}
-
-static bool check_program(Arena *a, const Simulator *e, Str bin, Str program, Err *err) {
+static bool check_program(Arena *a, const Simulator *e, Str prefix, Str program, Err *err) {
     bool bare = program.len && !str_eq(program, S(".")) && !str_eq(program, S("..")) &&
-                str_find_char(program, '/') < 0 && str_find_char(program, '\0') < 0;
+                str_find_char(program, '/') < 0 && str_find_char(program, '\\') < 0 && str_find_char(program, '\0') < 0;
     if (!bare) {
         Str example = e->programs.len ? e->programs.items[0] : S("ccx");
         Str parts[] = {S("`program` must be the bare name of a program, such as `"), example,
@@ -560,17 +519,14 @@ static bool check_program(Arena *a, const Simulator *e, Str bin, Str program, Er
         return err_invalid_request(a, err, str_join(a, parts, COUNT_OF(parts), S("")));
     }
     if (!simulator_allows(e, program)) return err_program_not_allowed(a, err, e->id, program, &e->programs);
-    if (is_executable(a, path_join(a, bin, program))) return true;
-    StrList names = {}, in_bin = {};
-    if (list_dir(a, bin, &names, nullptr)) {
-        list_for(Str, name, &names) if (in_bin.len < PROGRAMS_LISTED && is_executable(a, path_join(a, bin, *name)))
-            list_push(a, &in_bin, utf8_lossy(a, *name));
-    }
+    StrList argv, in_bin;
+    if (env_program(a, prefix, program, &argv)) return true;
+    env_programs(a, prefix, PROGRAMS_LISTED, &in_bin);
     return err_program_not_found(a, err, e->id, program, &in_bin);
 }
 
 static bool check_cwd(Arena *a, Str cwd, Err *err) {
-    if (!cwd.len || cwd.ptr[0] != '/') {
+    if (!path_is_absolute(cwd)) {
         Str parts[] = {S("`cwd` must be an absolute path, got `"), cwd, S("`.")};
         return err_invalid_request(a, err, str_join(a, parts, COUNT_OF(parts), S("")));
     }
@@ -696,9 +652,12 @@ static bool start_gated(SimRuns *r, Arena *a, const Simulator *e, const SimRunRe
         ok = w->folder_fd >= 0 || err_io_at(a, err, dir, errno);
     }
     if (ok) {
-        Str program = path_join(a, path_join(a, sim_env_dir(a, s, e->id), S("bin")), q->program);
         ProcSpec spec = {.cwd = q->cwd, .env = env, .in = FD_NULL, .out = fds[0], .err = fds[1], .own_group = true};
-        list_push(a, &spec.argv, program);
+        Str prefix = sim_env_dir(a, s, e->id);
+        // It was there a moment ago; if it is gone since, starting it says so.
+        if (!env_program(a, prefix, q->program, &spec.argv))
+            list_push(a, &spec.argv, str_fmt(a, "%.*s/" ENV_SCRIPTS "%.*s", STR_ARG(prefix), STR_ARG(q->program)));
+        Str program = spec.argv.items[0];
         list_for(Str, arg, &q->args) list_push(a, &spec.argv, *arg);
         Err why = {};
         ok = proc_start(a, &spec, &w->proc, &why);
@@ -712,9 +671,9 @@ static bool start_gated(SimRuns *r, Arena *a, const Simulator *e, const SimRunRe
     }
     w->started = mono_ms();
     record->pid = SOME(OptU32, (uint32_t)w->proc.pid);
-    char state;
-    uint64_t start;
-    if (proc_stat(record->pid.v, &state, &start)) record->pid_start_time = SOME(OptU64, start);
+    uint64_t start = 0;
+    proc_alive(record->pid.v, &start); // it may have ended already, and is still ours to ask about
+    if (start) record->pid_start_time = SOME(OptU64, start);
     record->started_at = time_rfc3339_z(a, now_ms(), true);
     // Without a record the run cannot be found again, so it must not keep running.
     if (write_record(a, s, record, err)) return true;
@@ -729,8 +688,8 @@ bool sim_run_start(SimRuns *r, Arena *a, const SimRunRequest *q, RunRecord *out,
     SimPurpose *purpose = NEW(a, SimPurpose);
     Str warning;
     if (!check_purpose(a, &q->purpose, purpose, err) || !check_status(a, s, e, &warning, err)) return false;
-    Str bin = path_join(a, sim_env_dir(a, s, e->id), S("bin"));
-    if (!check_program(a, e, bin, q->program, err) || !check_cwd(a, q->cwd, err) || !check_timeout(a, q->timeout, err))
+    if (!check_program(a, e, sim_env_dir(a, s, e->id), q->program, err) || !check_cwd(a, q->cwd, err) ||
+        !check_timeout(a, q->timeout, err))
         return false;
 
     int sim_fd = -1, gate = -1;
@@ -869,9 +828,9 @@ static bool cancel_other(SimRuns *r, Arena *a, Str id, Err *err) {
     if (!ok) return false;
 
     if (owner_alive(&record)) {
-        signal_group(record.pid.v, SIGTERM);
+        proc_signal_pid(record.pid.v, SIGTERM);
         if (!wait_gone(&record, KILL_GRACE_MS)) {
-            signal_group(record.pid.v, SIGKILL);
+            proc_signal_pid(record.pid.v, SIGKILL);
             wait_gone(&record, 2000);
         }
     }

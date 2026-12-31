@@ -7,7 +7,6 @@
 
 #include <errno.h>
 #include <fcntl.h>
-#include <sched.h>
 #include <signal.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -119,12 +118,6 @@ static Str log_tail(Arena *a, int log) {
     return tail_lines(utf8_lossy(a, (Str){text, (size_t)n}), TAIL_LINES);
 }
 
-static int jobs_count(void) {
-    cpu_set_t set;
-    if (sched_getaffinity(0, sizeof set, &set) != 0) return 2;
-    return CPU_COUNT(&set);
-}
-
 typedef struct Build {
     const Simulator *e;
     Str src, dir, prefix, log_path;
@@ -141,7 +134,7 @@ static bool run_step(Arena *a, const Build *b, size_t step, const StrList *words
                      .err = b->log,
                      .own_group = true,
                      .die_with_parent = true};
-    Str jobs = str_fmt(a, "%d", jobs_count());
+    Str jobs = str_fmt(a, "%d", cpu_count());
     list_for(Str, word, words) {
         Str w = str_replace(a, *word, S("{src}"), b->src);
         w = str_replace(a, w, S("{build}"), b->dir);
@@ -153,8 +146,11 @@ static bool run_step(Arena *a, const Build *b, size_t step, const StrList *words
     if (!write_all(b->log, header.ptr, header.len)) return err_io_at(a, err, b->log_path, errno);
     if (!spec.argv.len) return err_build(a, err, b->e->id, step, line, S("the step is empty"), b->log_path);
     // The environment's own tools come first, so `cmake` is the one conda installed.
-    Str in_env = path_join(a, path_join(a, b->prefix, S("bin")), spec.argv.items[0]);
-    if (file_exists(in_env)) spec.argv.items[0] = in_env;
+    StrList in_env;
+    if (rel_is_safe(spec.argv.items[0]) && env_program(a, b->prefix, spec.argv.items[0], &in_env)) {
+        for (size_t i = 1; i < spec.argv.len; i++) list_push(a, &in_env, spec.argv.items[i]);
+        spec.argv = in_env;
+    }
     Proc proc;
     Err why = {};
     if (!proc_start(a, &spec, &proc, &why)) {

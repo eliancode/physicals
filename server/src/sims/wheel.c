@@ -5,9 +5,7 @@
 
 #include <errno.h>
 #include <fcntl.h>
-#include <locale.h>
 #include <unistd.h>
-#include <wctype.h>
 
 #define INSPECT_TIMEOUT_MS (60 * 1000)
 #define MAX_FILE_BYTES ((size_t)1 << 30) // of one file in a wheel
@@ -18,9 +16,11 @@ static const char INSPECT[] =
     "print(json.dumps({k: p[k] for k in ('purelib', 'platlib', 'scripts', 'include', 'data')}))\n";
 
 bool python_schemes(Arena *a, Str prefix, const StrMap *env, Cancel *cancel, Schemes *out, Err *err) {
-    Str python = path_join(a, prefix, S("bin/python"));
+    Str python = env_python(a, prefix);
     if (!file_exists(python))
-        return err_pypi(a, err, S("the environment has no `bin/python`; add `python` to the entry's `specs`"));
+        return err_pypi(a, err,
+                        str_fmt(a, "the environment has no `%.*s`; add `python` to the entry's `specs`",
+                                STR_ARG(str_from_pos(python, prefix.len + 1))));
     ProcSpec spec = {
         .env = env, .in = FD_NULL, .out = FD_PIPE, .err = FD_PIPE, .die_with_parent = true, .own_group = true};
     list_push(a, &spec.argv, python);
@@ -51,6 +51,7 @@ bool python_schemes(Arena *a, Str prefix, const StrMap *env, Cancel *cancel, Sch
         *paths[i].path = json_str(json_get(&v, paths[i].name));
         if (!str_is_some(*paths[i].path))
             return err_pypi(a, err, S("the environment's Python gave an unexpected answer: a path is missing"));
+        *paths[i].path = path_from_outside(a, *paths[i].path);
     }
     return true;
 }
@@ -58,7 +59,7 @@ bool python_schemes(Arena *a, Str prefix, const StrMap *env, Cancel *cancel, Sch
 // ---- entry points ---------------------------------------------------------------------------------------------------
 
 // Dot-separated words of letters, digits and "_", in any language.
-static bool dotted_name(Str s, locale_t utf8) {
+static bool dotted_name(Str s) {
     if (!s.len) return false;
     size_t part = 0;
     for (size_t pos = 0; pos < s.len;) {
@@ -66,7 +67,7 @@ static bool dotted_name(Str s, locale_t utf8) {
         if (c == '.') {
             if (!part) return false;
             part = 0;
-        } else if (c == '_' || (utf8 ? iswalnum_l((wint_t)c, utf8) : c < 128 && iswalnum((wint_t)c))) {
+        } else if (c == '_' || char_is_alnum(c)) {
             part++;
         } else {
             return false;
@@ -82,10 +83,7 @@ Str console_script_text(Arena *a, Str python, Str target) {
     if (!str_cut(str_trim(target), S(":"), &module, &attribute)) return STR_NONE;
     module = str_trim(module);
     attribute = str_trim(attribute);
-    locale_t utf8 = newlocale(LC_CTYPE_MASK, "C.UTF-8", (locale_t)0);
-    bool valid = dotted_name(module, utf8) && dotted_name(attribute, utf8);
-    if (utf8) freelocale(utf8);
-    if (!valid) return STR_NONE;
+    if (!dotted_name(module) || !dotted_name(attribute)) return STR_NONE;
     Str head, rest;
     str_cut(attribute, S("."), &head, &rest);
     return str_fmt(a, "#!%.*s\nimport sys\nfrom %.*s import %.*s\nif __name__ == \"__main__\":\n    sys.exit(%.*s())\n",
@@ -240,7 +238,9 @@ static bool scripts_of(Unpack *u, const Layout *l, Str dist_info, Err *err) {
             return err_pypi(u->a, err,
                             str_fmt(u->a, "the wheel %.*s has a bad entry point `%.*s = %.*s`", STR_ARG(u->wheel),
                                     STR_ARG(s->name), STR_ARG(s->target)));
-        if (!write_file(u, path_join(u->a, l->schemes->scripts, s->name), body, 0755, err)) return false;
+        if (!write_file(u, path_join(u->a, l->schemes->scripts, str_fmt(u->a, "%.*s" SCRIPT_END, STR_ARG(s->name))),
+                        body, 0755, err))
+            return false;
     }
     return true;
 }
@@ -266,7 +266,7 @@ static bool unpack_wheel(Unpack *u, const Zip *zip, Str name, const Schemes *sch
                 .name = name,
                 .root = pure ? schemes->purelib : schemes->platlib,
                 .data_dir = str_fmt(u->a, "%.*s.data/", STR_ARG(str_sub(dist_info, 0, dist_info.len - 10))),
-                .python = path_join(u->a, u->prefix, S("bin/python"))};
+                .python = env_python(u->a, u->prefix)};
     list_for(ZipEntry, e, &zip->entries) if (!unpack_member(u, &l, zip, e, err)) return false;
     Str installer = path_join(u->a, path_join(u->a, l.root, dist_info), S("INSTALLER"));
     return write_file(u, installer, S("physical-server\n"), 0644, err) && scripts_of(u, &l, dist_info, err);

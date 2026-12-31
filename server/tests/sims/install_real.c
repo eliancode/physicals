@@ -45,7 +45,7 @@ static uint64_t number(const Json *v, const char *key) {
 static Str read_text(Arena *a, Str path) {
     Str text = S("");
     Err err = {};
-    if (!file_read(a, path, SIZE_MAX, &text, &err)) FAILED("%.*s", STR_ARG(err.msg));
+    if (!file_read(a, path, SIZE_MAX, &text, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
     return text;
 }
 
@@ -90,7 +90,7 @@ static void same_env(Arena *a, const SimStore *s, Str env) {
         Json scrubbed = it_scrubbed(a, &one);
         const Json *golden_record = json_get(&meta, str_c(a, *n));
         if (!golden_record)
-            FAILED("conda-meta/%.*s is not in the golden", STR_ARG(*n));
+            CHECK_FAILED("conda-meta/%.*s is not in the golden", STR_ARG(*n));
         else
             it_same_json(a, "conda-meta", &scrubbed, golden_record);
     }
@@ -158,7 +158,7 @@ TEST(calculix) {
     SimReceipt receipt = {};
     int64_t started = mono_ms();
     if (!sim_install(a, &store, e, false, on_progress, &seen, nullptr, &receipt, &err)) {
-        FAILED("%.*s", STR_ARG(err.msg));
+        CHECK_FAILED("%.*s", STR_ARG(err.msg));
         return;
     }
     printf("installed in %lld ms\n", (long long)(mono_ms() - started));
@@ -217,7 +217,7 @@ TEST(calculix) {
     sim_installs_run(installs, a, &store, e, true, -1, nullptr, &job);
     CHECK(job.ended);
     if (!job.ok)
-        FAILED("%.*s", STR_ARG(job.error.msg));
+        CHECK_FAILED("%.*s", STR_ARG(job.error.msg));
     else {
         CHECK_INT(job.receipt.packages.len, receipt.packages.len);
         CHECK_STR(job.receipt.check_output, receipt.check_output);

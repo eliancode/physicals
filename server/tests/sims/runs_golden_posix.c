@@ -87,7 +87,7 @@ static void ends(const char *name, const char *program, double timeout, const ch
     RunRecord started;
     int64_t began = mono_ms();
     if (!sim_run_start(f.m, f.a, &q, &started, &err)) {
-        FAILED("%.*s", STR_ARG(err.msg));
+        CHECK_FAILED("%.*s", STR_ARG(err.msg));
         fx_free(&f);
         return;
     }
@@ -302,7 +302,7 @@ TEST(outdated) {
 
 int main(int argc, char **argv) {
     // The environment the goldens were recorded with: only these reach a run.
-    clearenv();
+    clear_env();
     setenv("PATH", "/usr/bin:/bin", 1);
     setenv("HOME", "/home/golden", 1);
     setenv("LANG", "C.UTF-8", 1);

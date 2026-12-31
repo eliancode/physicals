@@ -7,7 +7,7 @@ homepage = "https://projectchrono.org"
 license = "BSD-3-Clause"
 gpu = "none"
 approx_size_mb = 1420
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
 channels = ["conda-forge"]
 specs = ["pychrono ==10.0.0", "python 3.12.*"]
 programs = ["python"]

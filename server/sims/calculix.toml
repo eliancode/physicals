@@ -7,7 +7,7 @@ homepage = "http://www.calculix.de"
 license = "GPL-2.0"
 gpu = "none"
 approx_size_mb = 100
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
 channels = ["conda-forge"]
 specs = ["calculix ==2.24"]
 programs = ["ccx"]

@@ -11,6 +11,9 @@
 #include <unistd.h>
 
 Str it_scratch(Arena *a, const char *name) {
+#ifdef _WIN32 // where no golden holds the path
+    return temp_dir(a, name);
+#endif
     Str dir = path_join(a, S(IT_SCRATCH), str_from(name));
     Err err = {};
     if (!remove_tree(a, dir, &err) || !make_dirs(a, dir, 0755, &err)) die("scratch: %.*s", STR_ARG(err.msg));
@@ -20,7 +23,7 @@ Str it_scratch(Arena *a, const char *name) {
 void it_fix_env(void) {
     const char *golden_dir = getenv("GOLDEN");
     char *kept = golden_dir ? strdup(golden_dir) : nullptr;
-    clearenv();
+    clear_env();
     setenv("PATH", "/usr/bin:/bin", 1);
     setenv("HOME", "/home/golden", 1);
     setenv("LANG", "C.UTF-8", 1);
@@ -119,7 +122,7 @@ void it_same_tree(Arena *a, const char *what, const Json *got, const Json *want)
         test_checks++;
         if (!index_get(ix, json_str(json_get(w, "path")), &at)) {
             Str text = json_text(a, w);
-            FAILED("%s: missing %.*s", what, (int)MIN(text.len, 600), text.ptr);
+            CHECK_FAILED("%s: missing %.*s", what, (int)MIN(text.len, 600), text.ptr);
             continue;
         }
         used[at] = true;
@@ -128,7 +131,7 @@ void it_same_tree(Arena *a, const char *what, const Json *got, const Json *want)
     for (size_t i = 0; i < json_len(got); i++)
         if (!used[i]) {
             Str text = json_text(a, json_at(got, i));
-            FAILED("%s: not in the golden: %.*s", what, (int)MIN(text.len, 600), text.ptr);
+            CHECK_FAILED("%s: not in the golden: %.*s", what, (int)MIN(text.len, 600), text.ptr);
         }
 }
 
@@ -139,8 +142,8 @@ void it_same_json(Arena *a, const char *what, const Json *got, const Json *want)
     size_t at = 0;
     while (at < MIN(g.len, w.len) && g.ptr[at] == w.ptr[at]) at++;
     size_t from = at > 120 ? at - 120 : 0;
-    FAILED("%s differs at byte %zu:\n   got  %.*s\n   want %.*s", what, at, (int)MIN(g.len - from, 400), g.ptr + from,
-           (int)MIN(w.len - from, 400), w.ptr + from);
+    CHECK_FAILED("%s differs at byte %zu:\n   got  %.*s\n   want %.*s", what, at, (int)MIN(g.len - from, 400),
+                 g.ptr + from, (int)MIN(w.len - from, 400), w.ptr + from);
 }
 
 Json it_scrubbed(Arena *a, const Json *v) {

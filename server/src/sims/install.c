@@ -272,8 +272,7 @@ static bool can_install(Install *in, const Machine *machine, bool force, Err *er
 
 static bool platform_supported(Arena *a, const Simulator *e, Err *err) {
     const char *platform = host_platform();
-    Str name = str_from(platform ? platform : "unknown");
-    return strlist_has(&e->platforms, name) || err_platform(a, err, e->id, name, &e->platforms);
+    return sim_available(e) || err_platform(a, err, e->id, str_from(platform ? platform : "unknown"), &e->platforms);
 }
 
 bool sim_install_lockfile(Arena *a, const SimStore *s, const Simulator *e, const Lockfile *locked_file,

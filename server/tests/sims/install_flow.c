@@ -17,6 +17,17 @@ typedef struct Flow {
     Str dir;
 } Flow;
 
+// The smoke check of the engine: says its first argument, after leaving the file named by the second and waiting.
+PROCESS(checks) {
+    if (args->len > 1) {
+        Err err = {};
+        if (!file_write(a, args->items[1], S(""), 0644, &err)) die("%.*s", STR_ARG(err.msg));
+        sleep_ms(1000);
+    }
+    printf("%.*s\n", STR_ARG(args->items[0]));
+    return 0;
+}
+
 static Flow start(const char *name) {
     it_fix_env();
     Flow f = {.a = arena_new()};
@@ -25,11 +36,12 @@ static Flow start(const char *name) {
     f.server = it_serve(f.a, it_fixtures(f.a));
     f.machine = (Machine){.glibc = S("2.44"), .kernel = S("7.3.10"), .cpu_level = 3};
     f.entry = (Simulator){.id = S("fake"), .name = S("Fake"), .version = S("1"), .approx_size_mb = 1};
-    list_push(f.a, &f.entry.platforms, S("linux-64"));
+    list_push(f.a, &f.entry.platforms, str_from(host_platform()));
     list_push(f.a, &f.entry.specs, S("fix-base"));
-    f.entry.check.program = S("sh");
-    list_push(f.a, &f.entry.check.args, S("-c"));
-    list_push(f.a, &f.entry.check.args, S("echo ready"));
+    f.entry.check.program = self_exe(f.a);
+    list_push(f.a, &f.entry.check.args, S("--process"));
+    list_push(f.a, &f.entry.check.args, S("checks"));
+    list_push(f.a, &f.entry.check.args, S("ready"));
     f.entry.check.expect = S("ready");
     return f;
 }
@@ -85,7 +97,7 @@ static bool there(Flow *f, const char *rel) { return file_exists(path_join(f->a,
 
 static void said(const Err *err, int kind, const char *part) {
     CHECK_INT(err->kind, kind);
-    if (!str_has(err->msg, str_from(part))) FAILED("`%s` not in: %.*s", part, STR_ARG(err->msg));
+    if (!str_has(err->msg, str_from(part))) CHECK_FAILED("`%s` not in: %.*s", part, STR_ARG(err->msg));
     test_checks++;
 }
 
@@ -95,7 +107,7 @@ TEST(an_install_from_start_to_end) {
     Watch watch = {.mutex = MUTEX_INIT};
     SimReceipt receipt = {};
     Err err;
-    if (!install(&f, &l, false, &watch, nullptr, &receipt, &err)) FAILED("%.*s", STR_ARG(err.msg));
+    if (!install(&f, &l, false, &watch, nullptr, &receipt, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
     CHECK_STR(receipt.id, S("fake"));
     CHECK_STR(receipt.catalog_version, S("1"));
     CHECK_STR(receipt.check_output, S("ready\n"));
@@ -131,8 +143,8 @@ TEST(an_install_from_start_to_end) {
 
     StrMap env;
     REQUIRE(sim_activated_env(f.a, sim_env_dir(f.a, &f.store, S("fake")), &env, &err));
-    CHECK_STR(strmap_get(&env, S("CONDA_PREFIX")), sim_env_dir(f.a, &f.store, S("fake")));
-    CHECK(str_has(strmap_get(&env, S("PATH")), path_join(f.a, f.store.root, S("envs/fake/bin:"))));
+    CHECK_STR(strmap_get(&env, S("CONDA_PREFIX")), native_path(f.a, sim_env_dir(f.a, &f.store, S("fake"))));
+    CHECK(str_has(strmap_get(&env, S("PATH")), env_path(f.a, sim_env_dir(f.a, &f.store, S("fake")))));
 
     CHECK(!install(&f, &l, false, nullptr, nullptr, nullptr, &err));
     said(&err, SIM_ALREADY_INSTALLED, "already installed");
@@ -172,7 +184,7 @@ TEST(refused_before_anything_is_downloaded) {
     Flow other = f;
 
     other.entry.platforms = (StrList){};
-    list_push(f.a, &other.entry.platforms, S("osx-arm64"));
+    list_push(f.a, &other.entry.platforms, S("linux-aarch64"));
     CHECK(!install(&other, &l, false, nullptr, nullptr, nullptr, &err));
     said(&err, SIM_PLATFORM, "cannot run `fake`");
 
@@ -219,7 +231,7 @@ TEST(downloads_that_go_wrong) {
     CHECK(!there(&f, "envs/fake/.physical-sim.json"));
 
     Lockfile broken = locked(&f, "break");
-    if (!install(&f, &broken, false, nullptr, nullptr, nullptr, &err)) FAILED("%.*s", STR_ARG(err.msg));
+    if (!install(&f, &broken, false, nullptr, nullptr, nullptr, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
     CHECK_INT(state(&f), SIM_STATE_INSTALLED);
     finish(&f);
 }
@@ -288,14 +300,14 @@ static void all_busy(Flow *f, const Lockfile *l) {
 TEST(busy_while_checking) {
     Flow f = start("flow-busy");
     Str mark = path_join(f.a, f.dir, S("checking"));
-    f.entry.check.args.items[1] = str_fmt(f.a, ": > '%.*s'; sleep 1; echo ready", STR_ARG(mark));
+    list_push(f.a, &f.entry.check.args, mark);
     Background b = {.flow = f, .lock = locked(&f, "ok")};
     b.flow.a = arena_new();
     Thread *t = thread_start("install", in_background, &b);
     CHECK(appears(mark));
     all_busy(&f, &b.lock);
     thread_join(t);
-    if (!b.ok) FAILED("%.*s", STR_ARG(b.err.msg));
+    if (!b.ok) CHECK_FAILED("%.*s", STR_ARG(b.err.msg));
     CHECK_INT(state(&f), SIM_STATE_INSTALLED);
     arena_free(b.flow.a);
     finish(&f);

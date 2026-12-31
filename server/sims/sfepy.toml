@@ -7,7 +7,7 @@ homepage = "https://sfepy.org"
 license = "BSD-3-Clause"
 gpu = "none"
 approx_size_mb = 3600
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
 channels = ["conda-forge"]
 specs = ["sfepy ==2026.3", "python 3.12.*", "numpy", "meshio", "python-gmsh"]
 programs = ["python", "sfepy-run"]

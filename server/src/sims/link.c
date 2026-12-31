@@ -174,9 +174,13 @@ static bool find_python(Arena *a, const PackageList *packages, Python *out, Err 
         if (!minor.len) return fail(a, err, SIM_DOWNLOAD, "the python package has no major and minor version");
         out->present = true;
         out->version = str_fmt(a, "%.*s.%.*s", STR_ARG(major), STR_ARG(minor));
-        out->site_packages = str_is_some(p->site_packages)
-                                 ? p->site_packages
-                                 : str_fmt(a, "lib/python%.*s/site-packages", STR_ARG(out->version));
+        out->site_packages = str_is_some(p->site_packages) ? p->site_packages
+#ifdef _WIN32
+                                                           : S(SITE_PACKAGES);
+#else
+                                                           : str_fmt(a, "lib/python%.*s/site-packages",
+                                                                     STR_ARG(out->version));
+#endif
         if (!rel_is_safe(out->site_packages))
             return fail(a, err, SIM_DOWNLOAD, "the python package puts site-packages outside the environment");
     }
@@ -186,7 +190,8 @@ static bool find_python(Arena *a, const PackageList *packages, Python *out, Err 
 static Str target_of(Link *l, const Package *p, Str path) {
     if (!str_eq(p->noarch, S("python"))) return path;
     if (str_starts(path, S("site-packages/"))) return path_join(l->a, l->python.site_packages, str_from_pos(path, 14));
-    if (str_starts(path, S("python-scripts/"))) return str_fmt(l->a, "bin/%.*s", STR_ARG(str_from_pos(path, 15)));
+    if (str_starts(path, S("python-scripts/")))
+        return str_fmt(l->a, ENV_SCRIPTS "%.*s", STR_ARG(str_from_pos(path, 15)));
     return path;
 }
 
@@ -240,6 +245,50 @@ static bool copy_file(Link *l, int from, const struct stat *st, Str target) {
     return ok;
 }
 
+#if defined(__APPLE__) && defined(__aarch64__)
+#define NEEDS_SIGNATURE
+#define SIGN_TIMEOUT_MS (60 * 1000)
+
+// A program or library, for one processor or for several. A Java class starts like the latter, with a larger number
+// after it.
+static bool is_mach_o(Str data) {
+    return data.len > 8 && (memcmp(data.ptr, "\xcf\xfa\xed\xfe", 4) == 0 ||
+                            (memcmp(data.ptr, "\xca\xfe\xba\xbe\0\0\0", 7) == 0 && data.ptr[7] < 32));
+}
+
+// An Apple processor runs nothing whose signature does not fit its bytes. What was changed is signed again as rattler
+// does it: without an identity, on this computer only. The signature is part of the file, so its hash and size change.
+static bool sign_again(Link *l, const Unpacked *u, const PathEntry *e, Str target, Str *digest, uint64_t *size,
+                       Err *err) {
+    ProcSpec spec = {.cwd = STR_NONE, .in = FD_NULL, .out = FD_PIPE, .err = FD_PIPE, .own_group = true};
+    static const char *const words[] = {"/usr/bin/codesign", "--sign", "-", "--force",
+                                        "--preserve-metadata=entitlements"};
+    for (size_t i = 0; i < COUNT_OF(words); i++) list_push(l->a, &spec.argv, str_from(words[i]));
+    list_push(l->a, &spec.argv, path_join(l->a, l->prefix, target));
+    int before = beneath_open(l->a, l->root, target, O_RDONLY);
+    struct stat st;
+    bool ok = before >= 0 && fstat(before, &st) == 0;
+    if (before >= 0) close(before);
+    if (!ok) return link_errno(l, err, u->package, e->path);
+    ProcResult r = {};
+    Err why = {};
+    if (!proc_run(l->a, spec, (ProcLimits){.timeout_ms = SIGN_TIMEOUT_MS, .cancel = l->cancel}, &r, &why))
+        return link_error(l, err, u->package, e->path, why.msg);
+    if (r.exit_code != 0)
+        return link_error(l, err, u->package, e->path,
+                          str_fmt(l->a, "codesign failed: %.*s", STR_ARG(str_trim(utf8_lossy(l->a, r.err)))));
+    int fd = beneath_open(l->a, l->root, target, O_RDONLY);
+    struct timespec times[2] = {st.st_mtim, st.st_mtim};
+    ok = fd >= 0 && fstat(fd, &st) == 0 && futimens(fd, times) == 0;
+    if (ok) *digest = hash_of(l->a, fd);
+    ok = ok && str_is_some(*digest);
+    *size = ok ? (uint64_t)st.st_size : 0;
+    ok = ok || link_errno(l, err, u->package, e->path);
+    if (fd >= 0) close(fd);
+    return ok;
+}
+#endif
+
 // A new file with the placeholder replaced by the environment's folder.
 static bool write_patched(Link *l, const Unpacked *u, int from, const struct stat *st, const PathEntry *e, Str target,
                           OptI64 build_time, Linked *out, Err *err) {
@@ -260,10 +309,15 @@ static bool write_patched(Link *l, const Unpacked *u, int from, const struct sta
         ok = ok || link_errno(l, err, u->package, e->path);
         if (to >= 0) close(to);
     }
+    Str digest = STR_NONE;
+    uint64_t size = patched.len;
+#ifdef NEEDS_SIGNATURE
+    if (ok && e->binary && is_mach_o(buf_view(&patched))) ok = sign_again(l, u, e, target, &digest, &size, err);
+#endif
     if (ok) {
-        Str digest = sha256_hex(l->a, buf_view(&patched));
+        if (!str_is_some(digest)) digest = sha256_hex(l->a, buf_view(&patched));
         if (!str_eq(digest, e->sha256)) out->sha256_in_prefix = digest;
-        out->size = SOME(OptU64, patched.len);
+        out->size = SOME(OptU64, size);
         out->file_mode = e->binary ? S("binary") : S("text");
         out->placeholder = e->placeholder;
     }
@@ -354,6 +408,10 @@ static bool link_path(Link *l, const Unpacked *u, int source_root, const PathEnt
         return ok;
     }
     bool patch = str_is_some(e->placeholder);
+#ifdef _WIN32
+    // As conda: libraries are found by PATH there, never by a path inside a binary.
+    patch = patch && !e->binary;
+#endif
     bool linked = !patch && !e->no_link && make_hardlink(l, from_dir, name.ptr, target);
     close(from_dir);
     int from = -1;
@@ -390,7 +448,11 @@ static bool write_entry_point(Link *l, const Package *p, Str spec, LinkedList *o
     function = str_trim(function);
     if (!rel_is_safe(command) || str_find_char(command, '/') >= 0)
         return link_error(l, err, p, spec, S("the command of the entry point is not a file name"));
+#ifdef _WIN32
+    Str python = env_python(l->a, l->prefix);
+#else
     Str python = str_fmt(l->a, "%.*s/bin/python%.*s", STR_ARG(l->prefix), STR_ARG(l->python.version));
+#endif
     Str shebang = python.len > MAX_SHEBANG_PATH || str_find_char(python, ' ') >= 0
                       ? str_fmt(l->a, "#!/bin/sh\n'''exec' \"%.*s\" \"$0\" \"$@\" #'''", STR_ARG(python))
                       : str_fmt(l->a, "#!%.*s", STR_ARG(python));
@@ -406,7 +468,7 @@ static bool write_entry_point(Link *l, const Package *p, Str spec, LinkedList *o
                          "\tsys.argv[0] = re.sub(r'(-script\\.pyw?|\\.exe)?$', '', sys.argv[0])\n"
                          "\tsys.exit(%.*s())\n",
                          STR_ARG(shebang), STR_ARG(module), STR_ARG(import_name), STR_ARG(function));
-    Str path = str_fmt(l->a, "bin/%.*s", STR_ARG(command));
+    Str path = str_fmt(l->a, ENV_SCRIPTS "%.*s" SCRIPT_END, STR_ARG(command));
     int fd = beneath_create(l->a, l->root, path, 0775);
     bool ok = fd >= 0 && write_all(fd, script.ptr, script.len);
     ok = ok || link_errno(l, err, p, path);
@@ -414,7 +476,7 @@ static bool write_entry_point(Link *l, const Package *p, Str spec, LinkedList *o
     if (ok)
         list_push(l->a, out,
                   (Linked){.path = path,
-                           .type = "unix_python_entry_point",
+                           .type = *SCRIPT_END ? "windows_python_entry_point_script" : "unix_python_entry_point",
                            .sha256 = sha256_hex(l->a, script),
                            .size = SOME(OptU64, script.len)});
     return ok;
