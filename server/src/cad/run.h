@@ -3,8 +3,9 @@
 #pragma once
 #include "cad/internal.h"
 
-// The whole program. The answer goes to what was stdout when it was called; the return is the exit code.
-int cad_main(int argc, char **argv);
+// The whole program. The answer goes to what was stdout when it was called. It never comes back: the process ends at
+// once, before any library of the kernel runs its own ending (worker_win.c says what can go wrong there).
+[[noreturn]] void cad_main(int argc, char **argv);
 
 typedef enum CadCommand { CAD_BUILD, CAD_INSPECT, CAD_LOOK, CAD_COMPARE, CAD_CLASHES } CadCommand;
 
@@ -31,6 +32,9 @@ typedef struct CadCompiled {
 } CadCompiled;
 // Compiles `source` into a shared object in `work`. True: compiled->library is there.
 bool cad_compile(Arena *a, Str source, Str work, int64_t timeout_ms, CadCompiled *compiled);
+// The function a linker or loader says is missing, or none. Which of the two notices depends on the system.
+Str cad_missing_symbol(Str message);
+#define CAD_MISSING "%.*s: `%.*s` is used but defined nowhere: a function that was declared and never written?"
 // Line `line` of a text file without the white space around it, or none.
 Str cad_source_line(Arena *a, Str file, int line);
 

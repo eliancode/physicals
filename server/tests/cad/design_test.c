@@ -135,7 +135,7 @@ static void check_mesh(const Json *want, const Json *got) {
     CHECK_INT(json_len(json_get(got, "faces")), json_len(json_get(want, "faces")));
     double triangles = (double)json_len(json_get(want, "triangles")) / 3,
            ours = (double)json_len(json_get(got, "triangles")) / 3;
-    if (fabs(ours - triangles) > 0.15 * triangles) FAILED("%g triangles, want %g", ours, triangles);
+    if (fabs(ours - triangles) > 0.15 * triangles) CHECK_FAILED("%g triangles, want %g", ours, triangles);
     const Json *starts = json_get(got, "faces");
     for (size_t i = 0; i < json_len(starts); i++)
         CHECK(number_in(json_at(starts, i)) < ours &&
@@ -143,9 +143,9 @@ static void check_mesh(const Json *want, const Json *got) {
                       : number_in(json_at(starts, i)) > number_in(json_at(starts, i - 1))));
     Shape3 a = mesh_of(want), b = mesh_of(got);
     for (int k = 0; k < 3; k++) CHECK(fabs(a.lo[k] - b.lo[k]) <= 0.011 && fabs(a.hi[k] - b.hi[k]) <= 0.011);
-    if (fabs(a.area - b.area) > 0.01 * a.area) FAILED("area %g, want %g", b.area, a.area);
-    if (fabs(a.volume - b.volume) > 0.02 * fabs(a.volume)) FAILED("volume %g, want %g", b.volume, a.volume);
-    if (fabs(a.edges - b.edges) > 0.01 * a.edges) FAILED("outlines %g long, want %g", b.edges, a.edges);
+    if (fabs(a.area - b.area) > 0.01 * a.area) CHECK_FAILED("area %g, want %g", b.area, a.area);
+    if (fabs(a.volume - b.volume) > 0.02 * fabs(a.volume)) CHECK_FAILED("volume %g, want %g", b.volume, a.volume);
+    if (fabs(a.edges - b.edges) > 0.01 * a.edges) CHECK_FAILED("outlines %g long, want %g", b.edges, a.edges);
 }
 
 static void check_design(Arena *a, const char *name) {
@@ -174,7 +174,7 @@ static void check_design(Arena *a, const char *name) {
     Str folder = temp_dir(a, "design"), path = path_join(a, folder, S("design.json"));
     Err err = {};
     if (!design_write(a, &of, &plans, *json_get(&want, "sizes"), &report, path, &err)) {
-        FAILED("%.*s", STR_ARG(err.msg));
+        CHECK_FAILED("%.*s", STR_ARG(err.msg));
         return;
     }
     Json got = parse_text(a, read_text(a, path));

@@ -87,12 +87,12 @@ static void one_run(Arena *a, Str name, Str folder, Str run, const Json *argv, T
     Occ *others = NEW_N(a, Occ, with.len + 1);
     for (size_t i = 0; i < with.len; i++) others[i] = occ_read_step(str_c(a, with.items[i]));
     if (!part) {
-        FAILED("cannot read %.*s: %s", STR_ARG(file), occ_error());
+        CHECK_FAILED("cannot read %.*s: %s", STR_ARG(file), occ_error());
         return;
     }
     Json image = {};
     if (!picture_json(a, part, &views, others, (int)with.len, zoom, &image, &err)) {
-        FAILED("%.*s", STR_ARG(err.msg));
+        CHECK_FAILED("%.*s", STR_ARG(err.msg));
         return;
     }
     Image got = picture_of(a, &image), want = {};
@@ -108,7 +108,7 @@ static void one_run(Arena *a, Str name, Str folder, Str run, const Json *argv, T
     }
     double share = apart(&want, &got);
     test_checks++;
-    if (share > 0.5) FAILED("%.3f %% of the pixels differ", share);
+    if (share > 0.5) CHECK_FAILED("%.3f %% of the pixels differ", share);
     tally->pictures++;
     if (share >= tally->worst) tally->worst = share, tally->worst_name = str_from(test_context);
     if (str_is_some(env_get("LOOK_OUT"))) fprintf(stderr, "%-40s %.3f %%\n", test_context, share);
@@ -253,7 +253,7 @@ static Image drawn(Arena *a, Occ part, const char *views_json, const Occ *others
     CHECK(views_parse(a, str_from(views_json), &views, &err));
     CHECK(zoom_parse(a, str_from(zoom_json), &zoom, &err));
     if (!picture_json(a, part, &views, others, other_count, zoom, &image, &err)) {
-        FAILED("%.*s", STR_ARG(err.msg));
+        CHECK_FAILED("%.*s", STR_ARG(err.msg));
         return (Image){};
     }
     return picture_of(a, &image);

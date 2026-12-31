@@ -32,8 +32,6 @@
 #include <Geom_CylindricalSurface.hxx>
 #include <Geom_Plane.hxx>
 #include <NCollection_Map.hxx>
-#include <TopTools_ListIteratorOfListOfShape.hxx>
-#include <TopTools_ListOfShape.hxx>
 #include <gp_Ax1.hxx>
 #include <gp_Pln.hxx>
 
@@ -70,7 +68,7 @@ TopoDS_Shape one_or_compound(const std::vector<TopoDS_Shape> &items) {
 
 TopoDS_Shape without(const TopoDS_Shape &from, const std::vector<TopoDS_Shape> &tools) {
     if (tools.empty()) return from;
-    TopTools_ListOfShape arguments, list;
+    ShapeList arguments, list;
     arguments.Append(from);
     for (const TopoDS_Shape &tool : tools) list.Append(tool);
     BRepAlgoAPI_Cut cut;
@@ -149,7 +147,7 @@ bool draft(const TopoDS_Face &face, const gp_Vec &by, double angle, TopoDS_Shape
     try {
         BRepOffsetAPI_DraftAngle tilt(prism.Shape());
         for (TopExp_Explorer it(face, TopAbs_EDGE); it.More(); it.Next()) {
-            for (TopTools_ListIteratorOfListOfShape side(prism.Generated(it.Current())); side.More(); side.Next()) {
+            for (ShapeList::Iterator side(prism.Generated(it.Current())); side.More(); side.Next()) {
                 tilt.Add(TopoDS::Face(side.Value()), pull, angle, neutral);
                 if (!tilt.AddDone()) return false;
             }
@@ -292,9 +290,9 @@ double distance_to(const gp_Pnt &point, const TopoDS_Shape &shape) {
 
 // The kernel can answer a wall that is too thick with a solid that looks sound. So every face of the result is tried
 // at a few points: it is the old surface, or the rim of an opening, or a full wall away from the old surface.
-bool walls_hold(const TopoDS_Shape &result, const TopoDS_Shape &solid, const TopTools_ListOfShape &open, double wall) {
+bool walls_hold(const TopoDS_Shape &result, const TopoDS_Shape &solid, const ShapeList &open, double wall) {
     NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> opened;
-    for (TopTools_ListIteratorOfListOfShape it(open); it.More(); it.Next()) opened.Add(it.Value());
+    for (ShapeList::Iterator it(open); it.More(); it.Next()) opened.Add(it.Value());
     std::vector<TopoDS_Shape> faces, kept, gone;
     subs(solid, TopAbs_FACE, faces);
     for (const TopoDS_Shape &face : faces) (opened.Contains(face) ? gone : kept).push_back(face);
@@ -326,7 +324,7 @@ bool walls_hold(const TopoDS_Shape &result, const TopoDS_Shape &solid, const Top
     return true;
 }
 
-TopoDS_Shape offset_solid(const TopoDS_Shape &solid, double by, const TopTools_ListOfShape &open) {
+TopoDS_Shape offset_solid(const TopoDS_Shape &solid, double by, const ShapeList &open) {
     const double before = volume(solid);
     const char *wall = open.IsEmpty()
                            ? "the distance is too large for the thinnest part or the tightest curve"
@@ -560,7 +558,7 @@ Occ occ_offset(Occ s, double by, const Occ *open, int open_count) {
             any = true;
             std::vector<TopoDS_Shape> faces;
             subs(part, TopAbs_FACE, faces);
-            TopTools_ListOfShape opened;
+            ShapeList opened;
             for (int i = 0; i < open_count; i++) {
                 const TopoDS_Shape &wanted = shape_of(open[i]);
                 for (const TopoDS_Shape &face : faces) {

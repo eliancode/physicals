@@ -9,21 +9,21 @@ static constexpr double PI = 3.14159265358979323846;
     do {                                                                                                               \
         double g_ = (got), w_ = (want);                                                                                \
         test_checks++;                                                                                                 \
-        if (!(fabs(g_ - w_) <= (tol))) FAILED("%s: got %.10g, want %.10g", #got, g_, w_);                              \
+        if (!(fabs(g_ - w_) <= (tol))) CHECK_FAILED("%s: got %.10g, want %.10g", #got, g_, w_);                        \
     } while (0)
 #define OK(shape)                                                                                                      \
     do {                                                                                                               \
         test_checks++;                                                                                                 \
-        if (!(shape)) FAILED("%s failed: %s", #shape, occ_error());                                                    \
+        if (!(shape)) CHECK_FAILED("%s failed: %s", #shape, occ_error());                                              \
     } while (0)
 // A call that must fail, with these words in its error.
 #define REFUSED(call, words)                                                                                           \
     do {                                                                                                               \
         test_checks++;                                                                                                 \
         if (call)                                                                                                      \
-            FAILED("%s did not fail", #call);                                                                          \
+            CHECK_FAILED("%s did not fail", #call);                                                                    \
         else if (!strstr(occ_error(), words))                                                                          \
-            FAILED("%s: error \"%s\" lacks \"%s\"", #call, occ_error(), words);                                        \
+            CHECK_FAILED("%s: error \"%s\" lacks \"%s\"", #call, occ_error(), words);                                  \
     } while (0)
 
 static int count(Occ s, OccKind kind) {

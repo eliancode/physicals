@@ -14,7 +14,7 @@ TEST(recorded_searches) {
         Json want = case_answer(a, name->ptr, "clashes.json"), got;
         Err err = {};
         bool good = search(a, case_file(a, name->ptr, "model/clashes"), &got, &err);
-        if (!good) FAILED("%.*s", STR_ARG(err.msg));
+        if (!good) CHECK_FAILED("%.*s", STR_ARG(err.msg));
         if (good) CHECK_NEAR(&want, &got);
         fprintf(stderr, "  %.*s: %lld ms\n", STR_ARG(*name), (long long)(mono_ms() - from));
         cases++;

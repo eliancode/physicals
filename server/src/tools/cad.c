@@ -86,7 +86,7 @@ static void arg(Arena *a, StrList *args, Str value) { list_push(a, args, value);
 
 static Str exit_status(Arena *a, const ProcResult *r) {
     if (!r->signal) return str_fmt(a, "exit status: %d", r->exit_code);
-    const char *name = sigabbrev_np(r->signal);
+    const char *name = signal_name(r->signal);
     if (!name) return str_fmt(a, "signal: %d", r->signal);
     return str_fmt(a, "signal: %d (SIG%s)", r->signal, name);
 }

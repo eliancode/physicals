@@ -76,7 +76,7 @@ static void check_case(Arena *a, const char *name) {
     Str made = str_fmt(a, "%.*s", STR_ARG(json_str(json_get(&recorded, "name"))));
     Str step = json_str(json_get(&recorded, "step"));
     if (!assembly_export(a, &scene.of, &scene.source, &scene.plans, made, step, staging, &report, &err)) {
-        FAILED("%.*s", STR_ARG(err.msg));
+        CHECK_FAILED("%.*s", STR_ARG(err.msg));
         return;
     }
     const char *summed[] = {"ok", "name", "step", "bbox", "volume_mm3", "solid_mass_pla_g"};
@@ -113,15 +113,15 @@ static void check_case(Arena *a, const char *name) {
         const Json *want = &stl.obj.fields[i].value;
         Str path = path_join(a, staging, file);
         if (!file_exists(path)) {
-            FAILED("no %.*s", STR_ARG(file));
+            CHECK_FAILED("no %.*s", STR_ARG(file));
             continue;
         }
         Stats s = stl_stats(a, path);
         double triangles = number_in(json_get(want, "triangles")), volume = number_in(json_get(want, "volume_mm3"));
         if (fabs((double)s.triangles - triangles) > fmax(4, 0.05 * triangles))
-            FAILED("%.*s: %zu triangles, want %g", STR_ARG(file), s.triangles, triangles);
+            CHECK_FAILED("%.*s: %zu triangles, want %g", STR_ARG(file), s.triangles, triangles);
         if (fabs(s.volume - volume) > fmax(0.5, 0.003 * fabs(volume)))
-            FAILED("%.*s: %g mm3, want %g", STR_ARG(file), s.volume, volume);
+            CHECK_FAILED("%.*s: %g mm3, want %g", STR_ARG(file), s.volume, volume);
         const double lo[3] = {s.min.x, s.min.y, s.min.z}, hi[3] = {s.max.x, s.max.y, s.max.z};
         for (int k = 0; k < 3; k++) {
             CHECK(fabs(lo[k] - number_in(json_at(json_get(want, "min"), (size_t)k))) <= 0.011);

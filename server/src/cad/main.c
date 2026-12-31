@@ -11,4 +11,4 @@
 
 Arena *cad_arena;
 
-int main(int argc, char **argv) { return cad_main(argc, argv); }
+int main(int argc, char **argv) { cad_main(argc, argv); }
