@@ -1,0 +1,56 @@
+# Installs every simulation engine there is for macOS and Windows and runs its check. Many large downloads from
+# conda-forge and PyPI, so only when asked for: after a change to the lockfiles or to the installer.
+name: simulators
+on:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install --quiet make llvm openssl@3
+      - run: gmake -j$(sysctl -n hw.ncpu) MODE=release build/release/physical-server
+      - run: |
+          for lock in src/sims/locks/osx-arm64/*.json; do
+            engine=$(basename $lock .json)
+            echo "== $engine"
+            build/release/physical-server sim install $engine --yes || failed="$failed $engine"
+          done
+          echo "failed:$failed"
+          test -z "$failed"
+
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: true
+          install: make
+          pacboy: clang:p lld:p llvm-tools:p openssl:p
+      - shell: msys2 {0}
+        run: make -j$(nproc) MODE=release build/release/physical-server.exe
+      - shell: pwsh
+        run: |
+          $failed = @()
+          foreach ($lock in Get-ChildItem src/sims/locks/win-64/*.json -Exclude *.cuda.json) {
+            Write-Output "== $($lock.BaseName)"
+            build/release/physical-server sim install $lock.BaseName --yes
+            if ($LASTEXITCODE) { $failed += $lock.BaseName }
+          }
+          if ($failed) { throw "failed: $failed" }

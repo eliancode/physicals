@@ -1,0 +1,125 @@
+# Builds everything and runs every test on the systems the server supports. Nothing here talks to a printer.
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+env:
+  # A hanging test ends, and the others still say what they found.
+  LIMIT: 400
+
+jobs:
+  linux:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy clang lld libssl-dev libocct-foundation-dev libocct-modeling-data-dev \
+            libocct-modeling-algorithms-dev libocct-ocaf-dev libocct-data-exchange-dev libocct-visualization-dev \
+            libtbb-dev libfreetype-dev libfontconfig-dev fonts-liberation unzip
+      - run: make -j$(nproc) all
+      - run: make -k -j$(nproc) -O RUN="timeout $LIMIT" test
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install --quiet make llvm openssl@3 opencascade
+      # Homebrew's make: Apple's is from 2006.
+      - run: gmake -k -j$(sysctl -n hw.ncpu) all
+      - if: ${{ !cancelled() }}
+        run: gmake -k -j$(sysctl -n hw.ncpu) -O RUN="perl -e 'alarm shift; exec @ARGV' $LIMIT" test
+      - name: install, use and remove the server
+        if: ${{ !cancelled() }}
+        run: |
+          brew install --quiet --cask orcaslicer
+          xattr -dr com.apple.quarantine /Applications/OrcaSlicer.app # as opening it once does
+          gmake -j$(sysctl -n hw.ncpu) MODE=release all try-server
+          build/release/physical-server install --dry-run
+          build/release/physical-server install --enable
+          server=~/.local/bin/physical-server
+          $server status
+          $server health
+          $server doctor
+          build/release/try-server --slice ~/Repos/try
+          pkill -KILL -x physical-server
+          sleep 15
+          $server health # launchd started it again
+          build/release/physical-server install --enable
+          $server restart
+          $server health
+          $server sim install calculix --yes
+          $server uninstall
+          test ! -e $server
+          test ! -e ~/Library/LaunchAgents/physical-tools.server.plist
+      - if: ${{ failure() }}
+        run: cat ~/.local/share/physical-tools/server.log
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, msystem: CLANG64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: msys2 {0}
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.msystem }}
+          update: true
+          install: make unzip
+          pacboy: clang:p lld:p llvm-tools:p openssl:p opencascade:p python:p
+      - run: make -k -j$(nproc) all
+      - if: ${{ !cancelled() }}
+        run: make -k -j$(nproc) -O RUN="timeout $LIMIT" test
+      # From PowerShell, which knows nothing of MSYS2, as a person would.
+      - run: make -j$(nproc) MODE=release all try-server
+        if: ${{ !cancelled() }}
+      - name: install, use and remove the server
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $orca = 'https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.5/OrcaSlicer_Windows_Installer_V2.5.5_x64.exe'
+          Invoke-WebRequest $orca -OutFile $env:RUNNER_TEMP/orca.exe
+          Start-Process -Wait $env:RUNNER_TEMP/orca.exe /S
+          build/release/physical-server install --dry-run
+          build/release/physical-server install --enable
+          $server = "$env:LOCALAPPDATA/Programs/physical-tools/physical-server.exe"
+          & $server status; & $server health; & $server doctor
+          build/release/try-server --slice $HOME/Repos/try
+          Stop-Process -Force -Id (Get-NetTCPConnection -LocalPort 7878 -State Listen).OwningProcess
+          Start-Sleep 15; & $server health # it was started again
+          build/release/physical-server install --enable; & $server restart; & $server health
+          & $server sim install calculix --yes
+          build/release/physical-server uninstall
+          if (Test-Path $server) { throw 'the server is still there' }
+      - if: ${{ failure() }}
+        shell: pwsh
+        run: Get-Content $HOME/.local/share/physical-tools/server.log
