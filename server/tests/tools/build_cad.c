@@ -1,6 +1,7 @@
-// The CAD tools with stand-ins for the CAD program: the golden stub of the transcripts and small shell scripts.
+// The CAD tools with stand-ins for the CAD program: the golden stub of the transcripts, and the PROCESSes below.
 #include "tools/_build_replay.h"
 
+#include <signal.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -17,12 +18,10 @@ static Str write_file(Kit *k, Str path, const char *text, mode_t mode) {
 
 static Str project(Kit *k, const char *name, const char *text) { return write_file(k, kit_path(k, name), text, 0644); }
 
-// A CAD program that is a shell script printing what `body` says.
-static Cad cad_new(const char *body) {
+// A CAD program that is one of the PROCESSes here.
+static Cad cad_new(const char *process) {
     Cad c = {.k = kit_new()};
-    Str script = path_join(c.k->a, c.k->dir, S("cad-program"));
-    write_file(c.k, script, str_c(c.k->a, str_fmt(c.k->a, "#!/bin/sh\n%s\n", body)), 0755);
-    c.k->deps.cad_program = script;
+    c.k->deps.cad_program = stand_in_process(c.k->a, path_join(c.k->a, c.k->dir, S("cad-program")), process);
     c.r = tools_new();
     add_cad_tools(c.r, &c.k->deps);
     return c;
@@ -48,18 +47,12 @@ static bool says(Str error, const char *part) { return str_is_some(error) && str
 TEST(the_golden_transcript) {
     Kit *k = kit_new();
     Arena *a = k->a;
-    Str stub = path_join(a, k->dir, S("cad-stub"));
-    Str root = S(PHYSICAL_ROOT);
-    write_file(k, stub,
-               str_c(a, str_fmt(a,
-                                "#!/bin/sh\n[ \"$1\" = build ] && shift\nHOME='%.*s/home' exec python3 -I "
-                                "'%.*s/tests/golden/server/stubs/cad.py' stub \"$@\"\n",
-                                STR_ARG(k->dir), STR_ARG(root))),
-               0755);
     Err err = {};
-    if (!make_dirs(a, path_join(a, k->dir, S("home")), 0755, &err)) die("%.*s", STR_ARG(err.msg));
+    Str home = path_join(a, k->dir, S("home")), script = path_real(a, golden(a, "server/stubs/cad.py"));
+    if (!make_dirs(a, home, 0755, &err)) die("%.*s", STR_ARG(err.msg));
+    setenv("HOME", str_c(a, home), 1); // its log is beside it
     if (!make_dirs(a, kit_path(k, "ro"), 0755, &err)) die("%.*s", STR_ARG(err.msg));
-    k->deps.cad_program = stub;
+    k->deps.cad_program = stand_in_python(a, path_join(a, k->dir, S("cad-stub")), script);
     ToolRegistry *r = tools_new();
     add_cad_tools(r, &k->deps);
 
@@ -83,18 +76,34 @@ TEST(the_golden_transcript) {
                S("is not a .c file. Parts are written in C with `cad.h`: `cad_guide` shows how. (A build123d .py file "
                  "has to be written again; its .step still works in the other tools.)"));
     strmap_set(a, &replay.renames, S(".py`"), S(".c`"));
+#ifdef _WIN32
+    list_push(a, &replay.skip, S("build in a read-only folder")); // there are no modes
+    CHECK_INT(build_replay(&replay, "tool_cad"), 34);
+#else
     CHECK_INT(build_replay(&replay, "tool_cad"), 35);
+#endif
     chmod(str_c(a, ro), 0755);
     tools_free(r);
     kit_free(k);
 }
 
+PROCESS(builds) {
+    size_t n = args->len;
+    if (n < 5) return 1;
+    CHECK_STR(args->items[0], S("build"));
+    CHECK_STR(args->items[1], S("--source"));
+    CHECK_STR(args->items[n - 2], S("--timeout-s"));
+    CHECK_STR(args->items[n - 1], S("180"));
+    Str stl = path_join(a, path_dir(args->items[2]), S("part.stl"));
+    fprintf(stderr, "building\n");
+    CHECK(file_write(a, stl, S("solid x\n"), 0644, nullptr));
+    printf("{\"ok\": true, \"name\": \"part\", \"stl\": \"%.*s\", \"volume_mm3\": 2400.0, \"solids\": 1}\n",
+           STR_ARG(stl));
+    return 0;
+}
+
 TEST(a_build_is_run_with_the_time_limit_and_keeps_the_stl) {
-    Cad c = cad_new(
-        "case \" $* \" in *\" build --source \"*\" --timeout-s 180 \"*) ;; *) echo \"bad: $*\" >&2; exit 2 ;; "
-        "esac\necho building >&2\necho 'solid x' > \"$(dirname \"$3\")/part.stl\"\n"
-        "printf '{\"ok\": true, \"name\": \"part\", \"stl\": \"%s\", \"volume_mm3\": 2400.0, \"solids\": 1}\\n' "
-        "\"$(dirname \"$3\")/part.stl\"");
+    Cad c = cad_new("builds");
     Str source = project(c.k, "part.c", "int x;\n"), error;
     Json out = call(&c, "cad_build", obj(&c, "source", source), &error);
     CHECK_STR(error, STR_NONE);
@@ -108,9 +117,13 @@ TEST(a_build_is_run_with_the_time_limit_and_keeps_the_stl) {
     cad_free(&c);
 }
 
+PROCESS(says_it_failed) {
+    puts("{\"ok\": false, \"error\": \"AssertionError: slot\", \"traceback_tail\": \"\", \"output\": \"slot is 6.0\"}");
+    return 1;
+}
+
 TEST(a_failed_build_says_why) {
-    Cad c = cad_new("printf '%s\\n' '{\"ok\": false, \"error\": \"AssertionError: slot\", \"traceback_tail\": \"\", "
-                    "\"output\": \"slot is 6.0\"}'\nexit 1");
+    Cad c = cad_new("says_it_failed");
     Str error;
     call(&c, "cad_build", obj(&c, "source", project(c.k, "part.c", "")), &error);
     CHECK(says(error, "AssertionError: slot."));
@@ -120,10 +133,15 @@ TEST(a_failed_build_says_why) {
     cad_free(&c);
 }
 
-// A program that reports the arguments it got, one per element, and a picture.
-static const char ECHO[] =
-    "args=\"\"\nfor a in \"$@\"; do args=\"$args${args:+,}\\\"$(printf %s \"$a\" | sed 's/\"/\\\\\"/g')\\\"\"; done\n"
-    "printf '{\"ok\": true, \"args\": [%s], \"image\": {\"mime_type\": \"image/png\", \"data\": \"AAAA\"}}\\n' \"$args\"";
+// Reports the arguments it got, and a picture.
+PROCESS(echoes) {
+    Json out = build_json(a, "{\"ok\":true,\"args\":[],\"image\":{\"mime_type\":\"image/png\",\"data\":\"AAAA\"}}");
+    Json list = json_arr();
+    list_for(Str, arg, args) json_push(a, &list, json_from_str(*arg));
+    json_set(a, &out, "args", list);
+    printf("%.*s\n", STR_ARG(json_text(a, &out)));
+    return 0;
+}
 
 static Str step(Cad *c, const char *name) { return project(c->k, name, "ISO-10303-21;\n"); }
 
@@ -134,7 +152,7 @@ static Json list1(Cad *c, Str s) {
 }
 
 TEST(views_and_parts_reach_the_program) {
-    Cad c = cad_new(ECHO);
+    Cad c = cad_new("echoes");
     Arena *a = c.k->a;
     Str part = step(&c, "case.step"), phone = step(&c, "phone.STP"), old = step(&c, "old.step"), error;
     Json input = obj(&c, "file", part);
@@ -162,7 +180,7 @@ TEST(views_and_parts_reach_the_program) {
 }
 
 TEST(reading_tools_refuse_files_outside_the_project_and_other_kinds) {
-    Cad c = cad_new(ECHO);
+    Cad c = cad_new("echoes");
     Arena *a = c.k->a;
     Str part = step(&c, "part.step"), outside = path_join(a, c.k->dir, S("outside.step")),
         link = kit_path(c.k, "link.step");
@@ -187,8 +205,14 @@ TEST(reading_tools_refuse_files_outside_the_project_and_other_kinds) {
     cad_free(&c);
 }
 
+PROCESS(crashes) {
+    for (int i = 0; i < 10000; i++) fputc('a', stderr);
+    fprintf(stderr, "segfault in OCC\n");
+    return 139;
+}
+
 TEST(a_crash_shows_the_end_of_stderr_only) {
-    Cad c = cad_new("head -c 10000 /dev/zero | tr '\\0' a >&2\necho 'segfault in OCC' >&2\nexit 139");
+    Cad c = cad_new("crashes");
     Str error;
     call(&c, "cad_build", obj(&c, "source", project(c.k, "part.c", "")), &error);
     CHECK(says(error, "exit status: 139"));
@@ -197,17 +221,31 @@ TEST(a_crash_shows_the_end_of_stderr_only) {
     cad_free(&c);
 }
 
+#ifndef _WIN32 // which has no signals
+PROCESS(is_killed) { return raise(SIGKILL); }
+
 TEST(a_signal_is_named) {
-    Cad c = cad_new("kill -KILL $$");
+    Cad c = cad_new("is_killed");
     Str error;
     call(&c, "cad_build", obj(&c, "source", project(c.k, "part.c", "")), &error);
     CHECK(says(error, "(exit status signal: 9 (SIGKILL))"));
     cad_free(&c);
 }
+#endif
+
+PROCESS(sleeps) {
+    sleep_ms(30000);
+    return 0;
+}
+
+PROCESS(waits_for_a_child) {
+    Proc child = process_start(a, "sleeps", (StrList){}, FD_INHERIT);
+    return process_end(&child, -1);
+}
 
 TEST(a_build_over_the_time_limit_is_killed_and_says_so) {
     // The grandchild holds the pipes: only killing the whole group ends the call.
-    Cad c = cad_new("sleep 30 & wait");
+    Cad c = cad_new("waits_for_a_child");
     c.k->deps.cad_timeout_ms = 300;
     int64_t started = mono_ms();
     Str error;
@@ -218,7 +256,7 @@ TEST(a_build_over_the_time_limit_is_killed_and_says_so) {
 }
 
 TEST(a_missing_program_says_how_to_fix_it) {
-    Cad c = cad_new("exit 0");
+    Cad c = cad_new("sleeps");
     c.k->deps.cad_program = S("/nonexistent/physical-cad");
     Str error;
     call(&c, "cad_build", obj(&c, "source", project(c.k, "part.c", "")), &error);
@@ -229,7 +267,7 @@ TEST(a_missing_program_says_how_to_fix_it) {
 }
 
 TEST(sources_must_be_c_files_in_the_project) {
-    Cad c = cad_new("exit 0");
+    Cad c = cad_new("sleeps");
     Arena *a = c.k->a;
     Str error;
     call(&c, "cad_build", obj(&c, "source", kit_path(c.k, "part.py")), &error);

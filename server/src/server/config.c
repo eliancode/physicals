@@ -584,6 +584,8 @@ static bool config_field(Cfg *c, Str path, const Json *v, size_t field, void *ou
         if (!ok) return refuse(c, path, AT_VALUE, S("invalid socket address syntax"));
         char shown[INET6_ADDRSTRLEN];
         inet_ntop(family, raw, shown, sizeof shown);
+        // macOS reads 127.0.0.010 too, where others would take the 010 for 8.
+        if (!v6 && !str_eq(ip, str_from(shown))) return refuse(c, path, AT_VALUE, S("invalid socket address syntax"));
         cfg->listen_ip = str_fmt(c->a, "%s%.*s", shown, STR_ARG(scope));
         cfg->listen_port = port;
         cfg->listen = str_fmt(c->a, v6 ? "[%.*s]:%u" : "%.*s:%u", STR_ARG(cfg->listen_ip), port);
@@ -617,15 +619,26 @@ static bool config_field(Cfg *c, Str path, const Json *v, size_t field, void *ou
 
 // ---- the whole file -------------------------------------------------------------------------------------------------
 
-// `~` and `~/x` become paths under $HOME, as the Rust server wrote them: `~` alone keeps a trailing slash.
+static Str home(Arena *a) {
+#ifdef _WIN32
+    return home_dir(a);
+#else
+    Str dir = env_get("HOME");
+    return dir.len ? dir : S("/");
+#endif
+}
+
+// `~` and `~/x` become paths under the home folder, as the Rust server wrote them: `~` alone keeps a trailing slash.
+// Windows's own way to write a path is fine too.
 static Str tilde(Arena *a, Str path) {
-    if (!str_is_some(path) || !(str_eq(path, S("~")) || str_starts(path, S("~/")))) return path;
-    Str home = env_get("HOME");
-    if (!home.len) home = S("/");
+    if (!str_is_some(path)) return path;
+    path = path_from_outside(a, path);
+    if (!str_eq(path, S("~")) && !str_starts(path, S("~/"))) return path;
+    Str dir = home(a);
     Str rest = str_from_pos(path, 1);
     while (rest.len && rest.ptr[0] == '/') rest = str_from_pos(rest, 1);
-    const char *slash = home.ptr[home.len - 1] == '/' ? "" : "/";
-    return str_fmt(a, "%.*s%s%.*s", STR_ARG(home), slash, STR_ARG(rest));
+    const char *slash = dir.ptr[dir.len - 1] == '/' ? "" : "/";
+    return str_fmt(a, "%.*s%s%.*s", STR_ARG(dir), slash, STR_ARG(rest));
 }
 
 static Config defaults(Arena *a) {
@@ -678,8 +691,14 @@ static bool valid_model_name(Str name) {
 
 // An address that takes connections from every network. `::ffff:0.0.0.0` does so for IPv4; the Rust server let it in.
 static bool every_network(Str ip) {
-    return str_eq(ip, S("0.0.0.0")) || str_eq(ip, S("::")) || str_eq(ip, S("::ffff:0.0.0.0")) ||
-           str_starts(ip, S("::%"));
+    ptrdiff_t scope = str_find_char(ip, '%');
+    char text[INET6_ADDRSTRLEN] = {};
+    memcpy(text, ip.ptr, MIN(scope < 0 ? ip.len : (size_t)scope, sizeof text - 1));
+    static const unsigned char zero[16], mapped[12] = {[10] = 0xff, [11] = 0xff};
+    unsigned char raw[16];
+    if (inet_pton(AF_INET, text, raw) == 1) return memcmp(raw, zero, 4) == 0;
+    if (inet_pton(AF_INET6, text, raw) != 1) return true; // it was read before, so this does not happen
+    return memcmp(raw, zero, 16) == 0 || (memcmp(raw, mapped, 12) == 0 && memcmp(raw + 12, zero, 4) == 0);
 }
 
 #define REFUSE(...) return fail(a, err, 0, __VA_ARGS__)
@@ -689,10 +708,10 @@ static bool validate(Arena *a, const Config *c, Err *err) {
         REFUSE("listen = \"%.*s\" would accept connections from every network. The server trusts the tailnet instead "
                "of tokens, so it only binds specific addresses: keep 127.0.0.1 and set tailscale = true",
                STR_ARG(c->listen));
-    if (!str_starts(c->data_dir, S("/")))
+    if (!path_is_absolute(c->data_dir))
         REFUSE("data_dir must be an absolute path (or start with ~/), got %.*s", STR_ARG(c->data_dir));
     Str folder = c->print_log.folder;
-    if (str_is_some(folder) && !str_starts(folder, S("/")))
+    if (str_is_some(folder) && !path_is_absolute(folder))
         REFUSE("[print_log] folder must be an absolute path (or start with ~/), got %.*s", STR_ARG(folder));
     if (!valid_model_name(c->print_log.summary_model)) {
         Str got = quoted(a, c->print_log.summary_model);
@@ -700,7 +719,7 @@ static bool validate(Arena *a, const Config *c, Err *err) {
                "e.g. \"haiku\", got %.*s",
                STR_ARG(got));
     }
-    if (str_is_some(c->sims_dir) && !str_starts(c->sims_dir, S("/")))
+    if (str_is_some(c->sims_dir) && !path_is_absolute(c->sims_dir))
         REFUSE("[sims] dir must be an absolute path (or start with ~/), got %.*s", STR_ARG(c->sims_dir));
     if (c->max_parallel_runs < 1 || c->max_parallel_runs > MAX_PARALLEL_RUNS)
         REFUSE("[sims] max_parallel_runs must be between 1 and %d, got %zu", MAX_PARALLEL_RUNS, c->max_parallel_runs);
@@ -734,6 +753,11 @@ bool config_parse(Arena *a, Str text, Config *out, Err *err) {
     return validate(a, out, err);
 }
 
+Str config_folder(Arena *a) {
+    Str base = env_get("XDG_CONFIG_HOME");
+    return base.len ? path_from_outside(a, base) : path_join(a, home(a), S(".config"));
+}
+
 bool config_load(Arena *a, Str flag, LoadedConfig *out, Err *err) {
     Str env = env_get("PHYSICAL_CONFIG");
     bool explicit = true;
@@ -743,12 +767,7 @@ bool config_load(Arena *a, Str flag, LoadedConfig *out, Err *err) {
     } else if (env.len) {
         path = tilde(a, env);
     } else {
-        Str base = env_get("XDG_CONFIG_HOME");
-        if (!base.len) {
-            Str home = env_get("HOME");
-            base = path_join(a, home.len ? home : S("/"), S(".config"));
-        }
-        path = path_join(a, base, S("physical-tools/server.toml"));
+        path = path_join(a, config_folder(a), S("physical-tools/server.toml"));
         explicit = false;
     }
     *out = (LoadedConfig){.path = path};
@@ -776,17 +795,11 @@ void config_roots(Arena *a, const Config *c, StrList *out) {
     list_for(Str, r, &c->roots) list_push(a, out, tilde(a, *r));
 }
 
-Str config_notify_send(Arena *a, const Config *c) {
-    if (c->notify_desktop.has && !c->notify_desktop.v) return STR_NONE;
-    return str_is_some(c->notify_send) ? c->notify_send : S("notify-send");
-}
+bool config_notifies(const Config *c) { return !c->notify_desktop.has || c->notify_desktop.v; }
 
 Str config_cad_program(Arena *a, const Config *c) {
     if (str_is_some(c->cad_program)) return c->cad_program;
-    char self[4096];
-    ssize_t n = readlink("/proc/self/exe", self, sizeof self);
-    Str dir = n > 0 && (size_t)n < sizeof self ? path_dir((Str){self, (size_t)n}) : STR_NONE;
-    return path_join(a, str_is_some(dir) ? dir : S("."), S("physical-cad"));
+    return path_join(a, path_dir(self_exe(a)), S("physical-cad" EXE));
 }
 
 Str config_print_log_file(Arena *a, const Config *c) { return path_join(a, c->data_dir, S("print-log.jsonl")); }

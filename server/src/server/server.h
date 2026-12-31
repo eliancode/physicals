@@ -39,7 +39,8 @@ bool config_load(Arena *a, Str flag, LoadedConfig *out,
                  Err *err); // flag optional; else $PHYSICAL_CONFIG, else the default path
 bool config_parse(Arena *a, Str text, Config *out, Err *err);
 void config_roots(Arena *a, const Config *c, StrList *out);
-Str config_notify_send(Arena *a, const Config *c); // STR_NONE: no desktop notifications
+Str config_folder(Arena *a);           // $XDG_CONFIG_HOME, else ~/.config: on every system, so the docs name one place
+bool config_notifies(const Config *c); // whether desktop notifications are wanted
 Str config_cad_program(Arena *a, const Config *c);
 Str config_print_log_file(Arena *a, const Config *c);
 Str config_print_log_folder(Arena *a, const Config *c);
@@ -47,6 +48,17 @@ Str config_sims_dir(Arena *a, const Config *c);
 bool config_takes_photos(const Config *c);
 bool config_shows_photos(const Config *c);
 Str config_summary_model(const Config *c); // STR_NONE: off
+
+// What the person types to restart the installed server, to see whether it runs, and to read its log.
+#ifdef __linux__
+#define RESTART_HINT "systemctl --user restart physical-server"
+#define STATUS_HINT "systemctl --user status physical-server"
+#define LOG_HINT "journalctl --user -u physical-server | grep photo"
+#else
+#define RESTART_HINT "physical-server restart"
+#define STATUS_HINT "physical-server status"
+#define LOG_HINT "~/.local/share/physical-tools/server.log"
+#endif
 
 // ---- checks.c: for `doctor` and /health -----------------------------------------------------------------------------
 typedef enum CheckLevel { CHECK_OK, CHECK_WARN, CHECK_FAIL } CheckLevel;
@@ -68,7 +80,7 @@ App *app_start(Arena *a, const Config *c, bool demo, Router *router, Cancel *shu
 void app_stop(App *app); // ends every thread it started, in the right order
 // Waits while a print start is being sent to a printer, so that whoever asked for it still gets the answer.
 void app_finish_starts(App *app);
-int serve(Str config_path, bool demo);
+int serve(Str config_path, Str log_file, bool demo); // log_file: optional
 
 // ---- demo.c: what `run --demo` uses instead of the event log, the files and the printers
 // ------------------------------
@@ -89,13 +101,14 @@ void demo_close(Demo *d);                      // the parts app_stop has not clo
 void follow_events(EventStore *events, Sub *sub, int64_t after, Cancel *stop, bool drain,
                    void (*on_row)(void *ctx, const StoredEvent *row), void *ctx);
 typedef struct BedPrompts BedPrompts; // desktop.c: "bed clear? print next" as a desktop notification
-typedef struct Desktop {              // how to ask; tests replace it. Returns the clicked action or STR_NONE
+typedef struct Desktop {              // how to ask, in plain text; tests replace it. The clicked action or STR_NONE
     Str (*ask)(void *ctx, Arena *a, Str title, Str body, const StrPair *actions, size_t count, Cancel *cancel);
     void *ctx;
 } Desktop;
 BedPrompts *bed_prompts_start(EventStore *events, PrintManager *printing, Desktop desktop);
 void bed_prompts_stop(BedPrompts *b);
-Desktop desktop_notify_send(Str program); // keeps a copy
+Desktop desktop_system(void);             // the system's own way to ask: desktop_<system>.c
+Desktop desktop_notify_send(Str program); // a program that takes notify-send's arguments; keeps a copy
 
 typedef struct PrintPhotos PrintPhotos; // photos.c: the camera while a print runs, and once after it
 PrintPhotos *print_photos_new(PrintLog *log, PrintManager *printing, Devices *devices,
@@ -116,6 +129,6 @@ int command_health(Str url, Str config_path);
 int command_doctor(Str config_path);
 int command_print_schema(void);
 int command_print_log(bool json, Str config_path);
-int command_allow_roots(Str config_path);                            // unit.c
-void closed_folders(Arena *a, const StrList *folders, StrList *out); // folders the systemd service may not write to
+int command_allow_roots(Str config_path);                            // unit_linux.c, install.c
+void closed_folders(Arena *a, const StrList *folders, StrList *out); // folders the installed service may not write to
 int command_sim(int argc, char **argv);                              // sim.c: `physical-server sim ...`

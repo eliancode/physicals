@@ -73,7 +73,7 @@ bool tailscale_ipv4(Arena *a, Str *ip, Str *problem) {
     return true;
 }
 
-// The same search as the slicer's own: `slicer.orca_path`, an AppImage in ~/Applications, then PATH.
+// The same search as the slicer's own.
 static void orca(Arena *a, const Config *c, CheckList *out) {
     OrcaConfig cfg = {.binary = c->orca_path, .work_root = STR_NONE};
     Str binary;
@@ -98,9 +98,7 @@ static void roots(Arena *a, const Config *c, CheckList *out) {
     if (closed.len) {
         Str list = str_join(a, closed.items, closed.len, S(", "));
         add(a, out, CHECK_WARN, "roots",
-            str_fmt(a,
-                    "the service may not write in %.*s: run `physical-server allow-roots`, then `systemctl --user "
-                    "restart physical-server`",
+            str_fmt(a, "the service may not write in %.*s: run `physical-server allow-roots`, then `" RESTART_HINT "`",
                     STR_ARG(list)));
         return;
     }
@@ -190,8 +188,8 @@ static void print_log(Arena *a, const Config *c, CheckList *out) {
     if (closed.len) {
         add(a, out, CHECK_WARN, "print log",
             str_fmt(a,
-                    "%.*s. But the service may not write there: run `physical-server allow-roots`, then `systemctl "
-                    "--user restart physical-server`",
+                    "%.*s. But the service may not write there: run `physical-server allow-roots`, then `" RESTART_HINT
+                    "`",
                     STR_ARG(summary)));
         return;
     }
@@ -202,8 +200,8 @@ static void print_log(Arena *a, const Config *c, CheckList *out) {
     }
     add(a, out, CHECK_FAIL, "print log",
         str_fmt(a,
-                "%.*s. But the last print has no photos (%.*s): check that the printer's camera works; `journalctl "
-                "--user -u physical-server | grep photo` says why. This clears once a print gets a photo",
+                "%.*s. But the last print has no photos (%.*s): check that the printer's camera works; `" LOG_HINT
+                "` says why. This clears once a print gets a photo",
                 STR_ARG(summary), STR_ARG(print)));
 }
 
@@ -226,11 +224,13 @@ static void tailscale(Arena *a, const Config *c, CheckList *out) {
 
 void check_tools(Arena *a, const Config *c, CheckList *out) {
     orca(a, c, out);
+#ifdef __linux__
     Str python = find_on_path(a, "python3");
     if (str_is_some(python))
         add(a, out, CHECK_OK, "python3", python);
     else
         add(a, out, CHECK_WARN, "python3", S("python3 not found on PATH (physical-update needs it)"));
+#endif
     roots(a, c, out);
     cad(a, c, out);
     print_log(a, c, out);

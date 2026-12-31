@@ -173,14 +173,14 @@ static void same_text(Arena *a, Str got, Str want, Str where) {
     while (at < got.len && at < want.len && got.ptr[at] == want.ptr[at]) at++;
     size_t from = at < 60 ? 0 : at - 60;
     Str g = str_sub(got, from, at + 100), w = str_sub(want, from, at + 100);
-    FAILED("%.*s: differs at byte %zu (%zu and %zu bytes)\n   got  %.*s\n   want %.*s", STR_ARG(where), at, got.len,
-           want.len, STR_ARG(g), STR_ARG(w));
+    CHECK_FAILED("%.*s: differs at byte %zu (%zu and %zu bytes)\n   got  %.*s\n   want %.*s", STR_ARG(where), at,
+                 got.len, want.len, STR_ARG(g), STR_ARG(w));
 }
 
 static void match(const Replay *r, Arena *a, const Json *want, const Json *got, Str where) {
     if (!got) {
         test_checks++;
-        FAILED("%.*s: missing", STR_ARG(where));
+        CHECK_FAILED("%.*s: missing", STR_ARG(where));
         return;
     }
     if (want->type == J_STR) {
@@ -190,19 +190,19 @@ static void match(const Replay *r, Arena *a, const Json *want, const Json *got, 
             test_checks++;
             if (got->type != J_FLOAT || got->f != number) {
                 Str text = json_text(a, got);
-                FAILED("%.*s: got %.*s, want %.*s", STR_ARG(where), STR_ARG(text), STR_ARG(w));
+                CHECK_FAILED("%.*s: got %.*s, want %.*s", STR_ARG(where), STR_ARG(text), STR_ARG(w));
             }
             return;
         }
         if (str_eq(w, S("<TIME>")) || str_eq(w, S("<VERSION>")) || str_eq(w, S("<TS>"))) {
             test_checks++;
-            if (got->type != J_STR && got->type != J_INT) FAILED("%.*s: not %.*s", STR_ARG(where), STR_ARG(w));
+            if (got->type != J_STR && got->type != J_INT) CHECK_FAILED("%.*s: not %.*s", STR_ARG(where), STR_ARG(w));
             return;
         }
         if (got->type != J_STR) {
             Str text = json_text(a, got);
             test_checks++;
-            FAILED("%.*s: got %.*s, want a string", STR_ARG(where), STR_ARG(text));
+            CHECK_FAILED("%.*s: got %.*s, want a string", STR_ARG(where), STR_ARG(text));
             return;
         }
         same_text(a, as_golden(r, a, got->s), w, where);
@@ -214,7 +214,7 @@ static void match(const Replay *r, Arena *a, const Json *want, const Json *got, 
         Err err = {};
         test_checks++;
         if (got->type != J_STR || !json_parse(a, got->s, &parsed, &err))
-            FAILED("%.*s: not JSON in a string", STR_ARG(where));
+            CHECK_FAILED("%.*s: not JSON in a string", STR_ARG(where));
         else
             match(r, a, inner, &parsed, where);
         return;
@@ -223,7 +223,7 @@ static void match(const Replay *r, Arena *a, const Json *want, const Json *got, 
     if (str_is_some(hash)) {
         test_checks++;
         if (got->type != J_STR)
-            FAILED("%.*s: not a string", STR_ARG(where));
+            CHECK_FAILED("%.*s: not a string", STR_ARG(where));
         else
             same_text(a, as_golden(r, a, got->s), large(a, hash), where);
         return;
@@ -232,8 +232,8 @@ static void match(const Replay *r, Arena *a, const Json *want, const Json *got, 
     if (want->type == J_OBJ) {
         if (got->type != J_OBJ || got->obj.len != want->obj.len) {
             Str g = json_text(a, got), w = json_text(a, want);
-            FAILED("%.*s:\n   got  %.*s\n   want %.*s", STR_ARG(where), (int)MIN(g.len, 1500), g.ptr,
-                   (int)MIN(w.len, 1500), w.ptr);
+            CHECK_FAILED("%.*s:\n   got  %.*s\n   want %.*s", STR_ARG(where), (int)MIN(g.len, 1500), g.ptr,
+                         (int)MIN(w.len, 1500), w.ptr);
             return;
         }
         for (size_t i = 0; i < want->obj.len; i++) {
@@ -243,14 +243,14 @@ static void match(const Replay *r, Arena *a, const Json *want, const Json *got, 
         }
     } else if (want->type == J_ARR) {
         if (got->type != J_ARR || got->arr.len != want->arr.len) {
-            FAILED("%.*s: got %zu items, want %zu", STR_ARG(where), json_len(got), want->arr.len);
+            CHECK_FAILED("%.*s: got %zu items, want %zu", STR_ARG(where), json_len(got), want->arr.len);
             return;
         }
         for (size_t i = 0; i < want->arr.len; i++)
             match(r, a, &want->arr.items[i], &got->arr.items[i], str_fmt(a, "%.*s[%zu]", STR_ARG(where), i));
     } else if (!json_eq(want, got)) {
         Str g = json_text(a, got), w = json_text(a, want);
-        FAILED("%.*s: got %.*s, want %.*s", STR_ARG(where), STR_ARG(g), STR_ARG(w));
+        CHECK_FAILED("%.*s: got %.*s, want %.*s", STR_ARG(where), STR_ARG(g), STR_ARG(w));
     }
 }
 
@@ -286,7 +286,7 @@ static void step(Replay *r, const Json *entry, Str body) {
     Err err = {};
     test_checks++;
     if (!http_call(a, r->client, &call, &reply, &err)) {
-        FAILED("no answer: %.*s", STR_ARG(err.msg));
+        CHECK_FAILED("no answer: %.*s", STR_ARG(err.msg));
         arena_free(a);
         return;
     }
@@ -315,7 +315,7 @@ static void step(Replay *r, const Json *entry, Str body) {
     } else if (json_get(want, "json")) {
         Json got;
         if (!json_parse(a, reply.body, &got, &err))
-            FAILED("the body is not JSON: %.*s", (int)MIN(reply.body.len, 300), reply.body.ptr);
+            CHECK_FAILED("the body is not JSON: %.*s", (int)MIN(reply.body.len, 300), reply.body.ptr);
         else
             match(r, a, json_get(want, "json"), &got, S("body"));
     } else if (json_get(want, "text")) {

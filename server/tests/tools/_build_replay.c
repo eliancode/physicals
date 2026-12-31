@@ -50,9 +50,17 @@ static bool has_placeholder(Str s) {
 
 // Whether `got` is `want`, where placeholders and the values that differ from run to run match anything.
 static bool matches(BuildReplay *p, Str key, const Json *want, const Json *got) {
-    static const char *const varying[] = {"duration_s", "updated_at", "store", "stdout", "stderr"};
+    static const char *const varying[] = {"duration_s", "updated_at", "store", "stdout", "stderr", "freed_bytes"};
     for (size_t i = 0; i < COUNT_OF(varying); i++)
         if (str_eq(key, str_from(varying[i]))) return true;
+#ifndef __linux__ // where some simulators do not exist, and the note says so
+    ptrdiff_t cut = got->type == J_STR ? str_find(got->s, S("Not available for this computer")) : -1;
+    Json shorter;
+    if (str_eq(key, S("note")) && cut >= 0) {
+        shorter = json_from_str(str_trim(str_sub(got->s, 0, (size_t)cut)));
+        got = &shorter;
+    }
+#endif
     if (want->type == J_STR && got->type == J_STR) {
         if (str_eq(want->s, got->s)) return true;
         if (!has_placeholder(want->s)) return false;
@@ -83,7 +91,10 @@ size_t build_replay(BuildReplay *p, const char *transcript) {
     Json steps;
     Err err = {};
     Str path = str_fmt(a, "server/transcripts/%s.json", transcript);
-    if (!json_parse(a, golden_read(a, str_c(a, path)), &steps, &err)) die("%.*s", STR_ARG(err.msg));
+    Str text = str_replace(a, golden_read(a, str_c(a, path)), S("/etc/hostname"), S(OUTSIDE_FILE));
+    text = str_replace(a, str_replace(a, text, S("\"/etc\""), S("\"" OUTSIDE_FOLDER "\"")), S("`/etc`"),
+                       S("`" OUTSIDE_FOLDER "`"));
+    if (!json_parse(a, text, &steps, &err)) die("%.*s", STR_ARG(err.msg));
     size_t ran = 0;
     for (size_t i = 0; i < steps.arr.len; i++) {
         const Json *step = &steps.arr.items[i];
@@ -107,16 +118,17 @@ size_t build_replay(BuildReplay *p, const char *transcript) {
             want = rename_all(p, str_from_pos(want, S("ERROR. ").len));
             list_for(StrPair, pair, &p->names) want = str_replace(a, want, pair->key, pair->value);
             if (!str_is_some(error) || (!str_eq(error, want) && !has_placeholder(want)))
-                FAILED("want error:\n   %.*s\ngot %s\n   %.*s", STR_ARG(want), str_is_some(error) ? "error" : "result",
-                       STR_ARG(str_is_some(error) ? error : json_text(a, &got)));
+                CHECK_FAILED("want error:\n   %.*s\ngot %s\n   %.*s", STR_ARG(want),
+                             str_is_some(error) ? "error" : "result",
+                             STR_ARG(str_is_some(error) ? error : json_text(a, &got)));
         } else if (str_is_some(error)) {
-            FAILED("unexpected error: %.*s", STR_ARG(error));
+            CHECK_FAILED("unexpected error: %.*s", STR_ARG(error));
         } else {
             if (json_get(&got, "image") && json_get(&got, "image")->type != J_NULL)
                 json_remove(&got, "image"); // its own MCP block
             Json want = prepare(p, json_get(result, "structuredContent"));
             if (!matches(p, S(""), &want, &got))
-                FAILED("want\n   %.*s\ngot\n   %.*s", STR_ARG(json_text(a, &want)), STR_ARG(json_text(a, &got)));
+                CHECK_FAILED("want\n   %.*s\ngot\n   %.*s", STR_ARG(json_text(a, &want)), STR_ARG(json_text(a, &got)));
         }
     }
     return ran;

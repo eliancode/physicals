@@ -11,7 +11,13 @@ static bool says(Str error, const char *part) { return str_is_some(error) && str
 TEST(the_golden_transcript_with_nothing_installed) {
     BuildSims *s = build_sims_new(true);
     BuildReplay replay = {.registry = s->r, .kit = s->k};
-    CHECK_INT(build_replay(&replay, "sims_nothing_installed"), 26);
+    int steps = 26;
+#ifndef __linux__ // the recorded lists hold what only Linux has
+    list_push(s->k->a, &replay.skip, S("list"));
+    list_push(s->k->a, &replay.skip, S("list fea"));
+    steps -= 2;
+#endif
+    CHECK_INT(build_replay(&replay, "sims_nothing_installed"), steps);
     build_sims_free(s);
 }
 
@@ -19,6 +25,24 @@ TEST(the_golden_transcript_with_nothing_installed) {
     "# vtk DataFile Version 3.0\ntet\nASCII\nDATASET UNSTRUCTURED_GRID\nPOINTS 4 float\n0 0 0 1 0 0 0 1 0 0 0 1\n"     \
     "CELLS 1 5\n4 0 1 2 3\nCELL_TYPES 1\n10\nPOINT_DATA 4\nSCALARS stress float 1\nLOOKUP_TABLE default\n1 2 3 4\n"    \
     "VECTORS disp float\n0 0 0 0.1 0 0 0 0.1 0 0 0 0.1\n"
+
+PROCESS(ccx) {
+    Str first = args->len ? args->items[0] : S("");
+    if (str_eq(first, S("-v"))) {
+        puts("Version 2.24");
+    } else if (str_eq(first, S("fail"))) {
+        fputs("*ERROR: no\n", stderr);
+        return 3;
+    } else if (str_eq(first, S("slow"))) {
+        sleep(30);
+    } else {
+        Str words = str_join(a, args->items, args->len, S(" "));
+        printf("ran %.*s\n", STR_ARG(words));
+        Err err = {};
+        if (!file_write(a, S("job.vtk"), S(VTK), 0644, &err)) die("%.*s", STR_ARG(err.msg));
+    }
+    return 0;
+}
 
 static BuildSims *silent_runs; // the simulators of the replay below
 
@@ -42,10 +66,7 @@ TEST(the_golden_transcript_with_a_stand_in_calculix) {
     BuildSims *s = build_sims_new(true);
     Arena *a = s->k->a;
     Str env = sim_env_dir(a, &s->store, S("calculix"));
-    build_put(a, path_join(a, env, S("bin/ccx")),
-              "#!/bin/sh\ncase \"$1\" in\n  -v) echo 'Version 2.24';;\n  fail) echo '*ERROR: no' >&2; exit 3;;\n"
-              "  slow) while :; do :; done;;\n  *) echo \"ran $*\"; printf '%s' '" VTK "' > job.vtk;;\nesac\n",
-              0755);
+    stand_in_process(a, path_join(a, env, S("bin/ccx")), "ccx");
     build_put(a, sim_receipt_path(a, &s->store, S("calculix")),
               "{\"id\": \"calculix\", \"catalog_version\": \"2.24\", \"specs\": [\"calculix ==2.24\"], \"packages\": "
               "[], \"installed_at\": \"2026-12-01T10:00:00+00:00\", \"check_output\": \"Version 2.24\", "

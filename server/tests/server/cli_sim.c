@@ -1,51 +1,69 @@
 // `physical-server sim` against tests/golden/sims/cli.json (crates/physical-sims/examples/golden_cli.py), and Ctrl-C.
 // Nothing here installs a simulator or uses the network: the stores hold stand-ins.
-#include <regex.h>
+#include <ctype.h>
 #include <signal.h>
 #include <stdio.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
 #include "server/_cli_run.h"
+#include "sims/sims.h"
 
-// Replaces every match of `pattern` by `with`, where "\1" stands for the first group.
-static Str replace_all(Arena *a, Str text, const char *pattern, const char *with) {
-    regex_t re;
-    if (regcomp(&re, pattern, REG_EXTENDED)) die("bad pattern %s", pattern);
-    const char *at = str_c(a, text);
-    Buf b = {};
-    regmatch_t m[3];
-    while (regexec(&re, at, COUNT_OF(m), m, 0) == 0 && m[0].rm_eo > m[0].rm_so) {
-        buf_str(&b, (Str){at, (size_t)m[0].rm_so});
-        for (const char *w = with; *w; w++) {
-            if (*w == '\\' && w[1] == '1') {
-                buf_str(&b, (Str){at + m[1].rm_so, (size_t)(m[1].rm_eo - m[1].rm_so)});
-                w++;
-            } else {
-                buf_char(&b, *w);
-            }
+// How much of the start of `text` fits `pattern`, or 0. In it, `#` is a digit, `X` a hex digit, `N` a number and `S` a
+// word.
+static size_t fits(const char *pattern, Str text) {
+    size_t at = 0;
+    for (const char *p = pattern; *p; p++) {
+        size_t from = at;
+        if (*p == 'N' || *p == 'S') {
+            while (at < text.len && (*p == 'S' ? !isspace((unsigned char)text.ptr[at])
+                                               : isdigit((unsigned char)text.ptr[at]) || text.ptr[at] == '.'))
+                at++;
+        } else if (at < text.len) {
+            unsigned char c = (unsigned char)text.ptr[at];
+            at += *p == '#' ? isdigit(c) != 0 : *p == 'X' ? isxdigit(c) != 0 : c == (unsigned char)*p;
         }
-        at += m[0].rm_eo;
+        if (at == from) return 0;
     }
-    buf_str(&b, str_from(at));
-    regfree(&re);
+    return at;
+}
+
+static Str replace_all(Arena *a, Str text, const char *pattern, const char *with) {
+    Buf b = {};
+    for (size_t i = 0; i < text.len;) {
+        size_t len = fits(pattern, str_from_pos(text, i));
+        if (len)
+            buf_str(&b, str_from(with));
+        else
+            buf_char(&b, text.ptr[i]);
+        i += MAX(len, 1);
+    }
     return buf_take(&b, a);
 }
 
 static Str scrub(World *w, Str text) {
-    Arena *a = w->a;
-    text = str_replace(a, text, w->tmp, S("{ROOT}"));
-    text = replace_all(a, text, "run_[0-9a-f]{12}", "run_<id>");
-    // The stand-in installs are dated 2026-12-08 and keep their date.
-    text = str_replace(a, text, S("2026-12-08"), S("@STAND_IN@"));
-    text = replace_all(a, text, "[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?(Z|\\+00:00)?)?",
-                       "<time>");
-    text = str_replace(a, text, S("@STAND_IN@"), S("2026-12-08"));
-    text = replace_all(a, text, "(duration +)[^[:space:]]+ s", "\\1<secs> s");
-    text = replace_all(a, text, "\"pid\": [0-9.]+", "\"pid\": \"<pid>\"");
-    text = replace_all(a, text, "\"pid_start_time\": [0-9.]+", "\"pid_start_time\": \"<pid_start_time>\"");
-    text = replace_all(a, text, "\"duration_s\": [0-9.]+", "\"duration_s\": \"<duration_s>\"");
-    return replace_all(a, text, "[0-9]+\\.[0-9] s(  \\{ROOT\\})", "<secs> s\\1");
+    static const char *const rules[][2] = {
+        {"run_XXXXXXXXXXXX", "run_<id>"},
+        {"####-##-##T##:##:NZ", "<time>"},
+        {"####-##-##T##:##:N+00:00", "<time>"},
+        {"####-##-##T##:##", "<time>"},
+        {"####-##-## ##:##:N", "<time>"},
+        {"####-##-## ##:##", "<time>"},
+        {"duration  S s", "duration  <secs> s"},
+        {"duration   S s", "duration   <secs> s"},
+        {"which N S is only in", "which <size> is only in"},
+        {"x, freed N S", "x, freed <size>"},
+        {"2, freed N S", "2, freed <size>"},
+        {"\"pid\": N", "\"pid\": \"<pid>\""},
+        {"\"pid_start_time\": N", "\"pid_start_time\": \"<pid_start_time>\""},
+        {"\"duration_s\": N", "\"duration_s\": \"<duration_s>\""},
+        {"N s  {ROOT}", "<secs> s  {ROOT}"},
+        {"N s     {ROOT}", "<secs> s     {ROOT}"},
+    };
+    text = str_replace(w->a, text, w->tmp, S("{ROOT}"));
+    text = str_replace(w->a, text, S("2026-12-08"), S("@@@")); // the stand-in installs keep their date
+    for (size_t i = 0; i < COUNT_OF(rules); i++) text = replace_all(w->a, text, rules[i][0], rules[i][1]);
+    return str_replace(w->a, text, S("@@@"), S("2026-12-08"));
 }
 
 static World sim_world(Arena *a) {
@@ -60,14 +78,30 @@ static World sim_world(Arena *a) {
     return w;
 }
 
-static void script(World *w, const char *sim, const char *text) {
+// What `ccx` of a stand-in does.
+PROCESS(says_its_version) {
+    puts("This is Version 2.24");
+    return 0;
+}
+PROCESS(fails) {
+    puts("partial");
+    fputs("oops\n", stderr);
+    return 2;
+}
+PROCESS(takes_long) {
+    Err err = {};
+    if (args->len && !file_write(a, args->items[0], S("started\n"), 0644, &err)) die("%.*s", STR_ARG(err.msg));
+    sleep_ms(30000);
+    return 0;
+}
+
+static void ccx(World *w, const char *sim, const char *process) {
     Str rel = str_fmt(w->a, "data/sims/envs/%s/bin/ccx", sim);
-    Str path = world_write(w, str_c(w->a, rel), str_from(text));
-    if (chmod(str_c(w->a, path), 0755)) die("chmod");
+    stand_in_process(w->a, world_path(w, str_c(w->a, rel)), process);
 }
 
 static void fake_install(World *w, const char *sim, const char *version, const char *specs) {
-    script(w, sim, "#!/bin/sh\necho 'This is Version 2.24'\n");
+    ccx(w, sim, "says_its_version");
     Str receipt = str_fmt(w->a,
                           "{\n  \"id\": \"%s\",\n  \"catalog_version\": \"%s\",\n  \"specs\": [\n    \"%s\"\n  ],\n"
                           "  \"packages\": [],\n  \"installed_at\": \"2026-12-08T10:00:00+00:00\",\n"
@@ -107,6 +141,7 @@ static void collect(World *w, Str dir, Str prefix, StrList *out) {
     Err err = {};
     if (!list_dir(w->a, dir, &names, &err)) return;
     list_for(Str, name, &names) {
+        if (str_eq(*name, S("cache.gate"))) continue; // only on Windows
         Str rel = str_fmt(w->a, "%.*s/%.*s", STR_ARG(prefix), STR_ARG(*name));
         list_push(w->a, out, rel);
         Str path = path_join(w->a, dir, *name);
@@ -123,8 +158,8 @@ static void check_call(World *w, const Json *call, Run got) {
     if (code != got.code && test_failures++ < 30)
         fprintf(stderr, "[%s] exit %d, want %lld\n%.*s%.*s\n", test_context, got.code, (long long)code,
                 STR_ARG(got.out), STR_ARG(got.err));
-    CHECK_TEXT(scrub(w, got.out), json_str(json_get(call, "stdout")));
-    CHECK_TEXT(scrub(w, got.err), json_str(json_get(call, "stderr")));
+    CHECK_TEXT(scrub(w, got.out), scrub(w, json_str(json_get(call, "stdout"))));
+    CHECK_TEXT(scrub(w, got.err), scrub(w, json_str(json_get(call, "stderr"))));
 }
 
 TEST(recorded_calls) {
@@ -149,6 +184,9 @@ TEST(recorded_calls) {
                 CHECK_TEXT(found.items[k], json_str(json_at(files, k)));
             continue;
         }
+#ifndef __linux__ // where some simulators do not exist: see the test below
+        if (strncmp(name, "list", 4) == 0) continue;
+#endif
         const char *config = strcmp(name, "unknown_subcommand") == 0 ? nullptr : "server.toml";
         if (strcmp(name, "config_missing_file") == 0) config = "absent.toml";
         if (strncmp(name, "config_", 7) == 0 && strcmp(name, "config_missing_file") != 0) {
@@ -170,9 +208,11 @@ TEST(recorded_calls) {
             REQUIRE(runs.len > 0);
             run_id = runs.items[0];
         }
-        if (strcmp(name, "fake_run_fails") == 0)
-            script(&w, "calculix", "#!/bin/sh\necho partial; echo oops >&2; exit 2\n");
-        if (strcmp(name, "fake_run_times_out") == 0) script(&w, "calculix", "#!/bin/sh\nsleep 30\n");
+        if (strcmp(name, "fake_run_fails") == 0) ccx(&w, "calculix", "fails");
+        if (strcmp(name, "fake_run_times_out") == 0) ccx(&w, "calculix", "takes_long");
+#ifndef __linux__
+        if (strncmp(name, "fake_list", 9) == 0) continue;
+#endif
         bool running = strcmp(name, "fake_status_running") == 0 || strcmp(name, "fake_cancel_running") == 0;
         StrList argv = words_of(&w, json_get(call, "args"), config, running ? detached : run_id);
         Run got = world_run_argv(&w, &argv);
@@ -186,12 +226,13 @@ TEST(recorded_calls) {
     world_end(&w);
 }
 
+#ifndef _WIN32 // where only a console sends it
 // Ctrl-C ends the run this command waits for, and the command reports it.
 TEST(interrupt_cancels_the_run) {
     Arena *a = arena_new();
     World w = sim_world(a);
     fake_install(&w, "calculix", "2.24", "calculix ==2.24");
-    script(&w, "calculix", "#!/bin/sh\necho started > started\nsleep 30\n");
+    ccx(&w, "calculix", "takes_long");
     ProcSpec spec = {.cwd = w.cwd,
                      .env = &w.env,
                      .in = FD_NULL,
@@ -199,10 +240,10 @@ TEST(interrupt_cancels_the_run) {
                      .err = FD_PIPE,
                      .own_group = true,
                      .die_with_parent = true};
-    const char *const words[] = {"/proc/self/exe", "sim", "run",           "--config", "",         "--question", "q",
-                                 "--decision",     "d",   "--assumptions", "a",        "calculix", "ccx"};
+    const char *const words[] = {"",           "sim", "run",           "--config", "",         "--question", "q",
+                                 "--decision", "d",   "--assumptions", "a",        "calculix", "ccx",        "started"};
     for (size_t i = 0; i < COUNT_OF(words); i++)
-        list_push(a, &spec.argv, i == 4 ? world_path(&w, "server.toml") : str_from(words[i]));
+        list_push(a, &spec.argv, i == 0 ? self_exe(a) : i == 4 ? world_path(&w, "server.toml") : str_from(words[i]));
     Proc p;
     Err err = {};
     REQUIRE(proc_start(a, &spec, &p, &err));
@@ -222,6 +263,24 @@ TEST(interrupt_cancels_the_run) {
     proc_close(&p);
     Run runs = world_run(&w, "sim\nruns\n--config\n@server.toml");
     CHECK(str_find(runs.out, S("cancelled")) >= 0);
+    world_end(&w);
+}
+
+#endif
+
+TEST(what_this_computer_cannot_run_is_named_not_listed) {
+    Arena *a = arena_new();
+    World w = sim_world(a);
+    Run got = world_run(&w, "sim\nlist\n--config\n@server.toml");
+    CHECK_INT(got.code, 0);
+    CHECK(str_has(got.out, S("\ncalculix ")));
+#ifdef __linux__
+    CHECK(str_has(got.out, S("\nopenfoam ")) && !str_has(got.out, S("Not available for this computer")));
+#else
+    Str note = str_fmt(a, "\nNot available for this computer (%s): code-aster, elmer, ", host_platform());
+    CHECK(str_has(got.out, note));
+    CHECK(!str_has(got.out, S("\nopenfoam ")));
+#endif
     world_end(&w);
 }
 

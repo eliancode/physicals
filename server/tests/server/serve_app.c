@@ -4,9 +4,10 @@
 #include "server/server.h"
 #include "test.h"
 
+#include <errno.h>
+#include <fcntl.h>
 #include <signal.h>
 #include <sys/stat.h>
-#include <sys/wait.h>
 #include <unistd.h>
 
 #define LIVE_PORT 7878 // the real server of this computer: never touched
@@ -29,7 +30,8 @@ typedef struct World {
     Arena *a;
     Str dir, data, config;
     uint16_t port;
-    pid_t pid;
+    pid_t pid; // 0: none runs
+    Proc proc;
 } World;
 
 static Str in_world(World *w, const char *name) { return path_join(w->a, w->dir, str_from(name)); }
@@ -59,10 +61,7 @@ static void world_open(World *w, const char *sections) {
 }
 
 static void world_close(World *w) {
-    if (w->pid > 0) {
-        kill(w->pid, SIGKILL);
-        waitpid(w->pid, nullptr, 0);
-    }
+    if (w->pid > 0) { proc_close(&w->proc); }
     Err err = {};
     remove_tree(w->a, w->dir, &err);
     arena_free(w->a);
@@ -71,33 +70,40 @@ static void world_close(World *w) {
 // ---- a server in a child process
 // -------------------------------------------------------------------------------------
 
+PROCESS(server) {
+    setvbuf(stderr, nullptr, _IONBF, 0);
+    int code = serve(args->items[0], STR_NONE, str_eq(args->items[1], S("demo")));
+    fflush(stdout);
+    return code;
+}
+
 static void spawn(World *w, bool demo) {
     Str log = in_world(w, "server.log");
-    fflush(stdout);
-    fflush(stderr);
-    w->pid = fork();
-    if (w->pid < 0) die("cannot fork");
-    if (w->pid == 0) {
-        if (!freopen(str_c(w->a, log), "a", stdout) || dup2(STDOUT_FILENO, STDERR_FILENO) < 0) _exit(99);
-        setvbuf(stderr, nullptr, _IONBF, 0);
-        int code = serve(w->config, demo);
-        fflush(stdout);
-        _exit(code);
-    }
+    int out = open(str_c(w->a, log), O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0600);
+    if (out < 0) die("cannot write the log");
+    StrList args = {};
+    list_push(w->a, &args, w->config);
+    list_push(w->a, &args, demo ? S("demo") : S("real"));
+    w->proc = process_start(w->a, "server", args, out);
+    w->pid = w->proc.pid;
+    close(out);
 }
 
 // The exit code, 1000 + the signal that ended it, or -1 when it still runs after `ms`.
 static int wait_exit(World *w, int64_t ms) {
-    int64_t until = mono_ms() + ms;
-    for (;;) {
-        int status = 0;
-        if (waitpid(w->pid, &status, WNOHANG) == w->pid) {
-            w->pid = 0;
-            return WIFEXITED(status) ? WEXITSTATUS(status) : 1000 + WTERMSIG(status);
-        }
-        if (mono_ms() >= until) return -1;
-        sleep_ms(10);
-    }
+    int code = process_end(&w->proc, ms);
+    if (code >= 0) w->pid = 0;
+    return code;
+}
+
+// SIGTERM, which on Windows is an event the server waits for, or Ctrl-C.
+static bool ask_to_end(World *w, int sig) {
+#ifdef _WIN32
+    proc_signal_pid((uint32_t)w->pid, sig);
+    return true;
+#else
+    return kill(w->pid, sig) == 0;
+#endif
 }
 
 typedef struct Answer {
@@ -125,10 +131,7 @@ static bool ready(World *w) {
     for (int64_t until = mono_ms() + 20000; mono_ms() < until; sleep_ms(20)) {
         Answer health = call(w->a, w, "GET", "/health", nullptr);
         if (health.status == 200) return true;
-        if (waitpid(w->pid, nullptr, WNOHANG) == w->pid) {
-            w->pid = 0;
-            break;
-        }
+        if (wait_exit(w, 0) >= 0) break;
     }
     Str log = read_file(w, in_world(w, "server.log"));
     fprintf(stderr, "the server did not start:\n%.*s\n", STR_ARG(log));
@@ -151,7 +154,7 @@ static void stops_with_an_open_websocket(int sig, const char *said, bool demo) {
     int code = 0;
     if (ws) CHECK_INT(ws_recv(ws, w.a, &data, &code, 5000, -1), WS_TEXT);
     int64_t began = mono_ms();
-    CHECK_INT(kill(w.pid, sig), 0);
+    CHECK(ask_to_end(&w, sig));
     CHECK_INT(wait_exit(&w, 6000), 0);
     CHECK(mono_ms() - began < 5000);
     if (ws) {
@@ -171,7 +174,10 @@ TEST(sigterm_stops_it_with_an_open_websocket) {
     stops_with_an_open_websocket(SIGTERM, "SIGTERM received, shutting down", false);
 }
 
+TEST(a_demo_server_stops_too) { stops_with_an_open_websocket(SIGTERM, "SIGTERM received, shutting down", true); }
+#ifndef _WIN32 // where only a console sends it
 TEST(sigint_stops_a_demo_server) { stops_with_an_open_websocket(SIGINT, "SIGINT received, shutting down", true); }
+#endif
 
 // A client that announced a body and sends none of it: the request stays under way.
 static Conn *half_an_upload(World *w) {
@@ -195,7 +201,7 @@ TEST(a_running_upload_does_not_hold_up_the_stop_for_long) {
         Conn *upload = half_an_upload(&w);
         CHECK(upload != nullptr);
         int64_t began = mono_ms();
-        kill(w.pid, SIGTERM);
+        ask_to_end(&w, SIGTERM);
         CHECK_INT(wait_exit(&w, 8000), 0);
         CHECK(mono_ms() - began < 6000);
         if (upload) conn_close(upload);
@@ -212,9 +218,9 @@ TEST(a_second_sigterm_changes_nothing) {
     if (ready(&w)) {
         Conn *upload = half_an_upload(&w);
         CHECK(upload != nullptr);
-        kill(w.pid, SIGTERM);
+        ask_to_end(&w, SIGTERM);
         CHECK_INT(wait_exit(&w, 300), -1); // it waits for the upload
-        kill(w.pid, SIGTERM);
+        ask_to_end(&w, SIGTERM);
         CHECK_INT(wait_exit(&w, 300), -1);
         if (upload) conn_close(upload);
         CHECK_INT(wait_exit(&w, 3000), 0);
@@ -224,6 +230,7 @@ TEST(a_second_sigterm_changes_nothing) {
     world_close(&w);
 }
 
+#ifndef _WIN32
 TEST(a_second_ctrl_c_ends_it_at_once) {
     World w;
     world_open(&w, "");
@@ -231,10 +238,10 @@ TEST(a_second_ctrl_c_ends_it_at_once) {
     if (ready(&w)) {
         Conn *upload = half_an_upload(&w);
         CHECK(upload != nullptr);
-        kill(w.pid, SIGINT);
+        ask_to_end(&w, SIGINT);
         CHECK_INT(wait_exit(&w, 300), -1); // it waits for the upload
         int64_t began = mono_ms();
-        kill(w.pid, SIGINT);
+        ask_to_end(&w, SIGINT);
         CHECK_INT(wait_exit(&w, 3000), 128 + SIGINT);
         CHECK(mono_ms() - began < 1000);
         if (upload) conn_close(upload);
@@ -244,6 +251,8 @@ TEST(a_second_ctrl_c_ends_it_at_once) {
     world_close(&w);
 }
 
+#endif
+
 TEST(a_port_that_is_taken_is_reported) {
     World w;
     world_open(&w, "");
@@ -252,10 +261,10 @@ TEST(a_port_that_is_taken_is_reported) {
     CHECK(holder >= 0);
     spawn(&w, false);
     CHECK_INT(wait_exit(&w, 20000), 1);
-    Str want =
-        str_fmt(w.a, "physical-server: cannot listen on 127.0.0.1:%u: Address already in use (os error 98)\n", w.port);
+    Str why = os_error(w.a, EADDRINUSE);
+    Str want = str_fmt(w.a, "physical-server: cannot listen on 127.0.0.1:%u: %.*s\n", w.port, STR_ARG(why));
     Str log = read_file(&w, in_world(&w, "server.log"));
-    CHECK(str_has(log, want));
+    if (!str_has(log, want)) CHECK_STR(log, want);
     if (holder >= 0) close(holder);
     world_close(&w);
 }
@@ -333,9 +342,10 @@ TEST(a_print_start_that_is_being_sent_is_finished_first) {
     Str toml = read_file(&w, w.config);
     write_file(&w, w.config,
                str_fmt(w.a,
-                       "%.*s\n[[plugins]]\nid = \"slow\"\ncommand = [\"/usr/bin/python3\", \"-I\", \"%.*s\", "
+                       "%.*s\n[[plugins]]\nid = \"slow\"\ncommand = [\"%.*s\", \"-I\", \"%.*s\", "
                        "\"%.*s\"]\n[[devices]]\nid = \"dev_slow\"\ndriver = \"slow\"\n",
-                       STR_ARG(toml), STR_ARG(script), STR_ARG(asked)));
+                       STR_ARG(toml), STR_ARG(find_program(w.a, S("python3"), env_get("PATH"))), STR_ARG(script),
+                       STR_ARG(asked)));
     queue_one(&w);
     spawn(&w, false);
     if (ready(&w)) {
@@ -344,7 +354,7 @@ TEST(a_print_start_that_is_being_sent_is_finished_first) {
         for (int64_t until = mono_ms() + 10000; mono_ms() < until; sleep_ms(20))
             if (str_has(read_file(&w, asked), S("upload"))) break;
         CHECK(str_has(read_file(&w, asked), S("upload")));
-        kill(w.pid, SIGTERM);
+        ask_to_end(&w, SIGTERM);
         CHECK_INT(wait_exit(&w, 15000), 0);
         thread_join(t);
         CHECK_INT(start.answer.status, 200);

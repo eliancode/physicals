@@ -5,6 +5,7 @@
 
 #include "base/hash.h"
 #include "test.h"
+#include "workers/_fake_orca.h"
 #include "workers/internal.h"
 
 static Json golden_json(Arena *a, const char *path) {
@@ -30,10 +31,9 @@ typedef struct Root {
 } Root;
 
 static Root new_root(Arena *a) {
-    Root r = {.a = a, .root = temp_dir(a, "physical-orca-test-")};
-    r.fake = path_join(a, r.root, S("orca-slicer"));
+    Root r = {.a = a, .root = path_real(a, temp_dir(a, "physical-orca-test-"))};
+    r.fake = fake_orca(a, path_join(a, r.root, S("orca-slicer")));
     r.work = path_join(a, r.root, S("work"));
-    put_file(a, r.fake, golden_read(a, "workers/orca/fake-orca.sh"), 0755);
     put_file(a, path_join(a, r.root, S("preview-project.3mf")), golden_read(a, "workers/orca/preview-project.3mf"),
              0644);
     Err err = {};
@@ -96,13 +96,28 @@ static Str without_library_detail(Arena *a, Str log) {
     return buf_take(&b, a);
 }
 
-static bool alive(Arena *a, Str pid) {
-    Str stat;
-    Err err = {};
-    if (!file_read(a, str_fmt(a, "/proc/%.*s/stat", STR_ARG(str_trim(pid))), 4096, &stat, &err)) return false;
-    ptrdiff_t paren = str_rfind_char(stat, ')');
-    Str after = str_trim(str_from_pos(stat, (size_t)paren + 1));
-    return after.len && after.ptr[0] != 'Z';
+static bool alive(Str pid) {
+    uint64_t number, start;
+    return str_to_u64(str_trim(pid), &number) && proc_alive((uint32_t)number, &start);
+}
+
+// The goldens were made on Linux.
+static Str with_our_hint(Arena *a, Str text) {
+    ptrdiff_t at = str_find(text, S("; install OrcaSlicer 2.5.2"));
+    return at < 0 ? text : str_fmt(a, "%.*s; " ORCA_INSTALL_HINT, (int)at, text.ptr);
+}
+
+static bool runs_here(const Json *c) {
+#ifdef _WIN32
+    // No signals, no modes, no scripts that are programs.
+    static const char *const elsewhere[] = {"not_executable", "bad_interpreter", "wrong_local_path", "put_fails"};
+    Str kind = text_of(c, "binary"), store = text_of(c, "store");
+    for (size_t i = 0; i < COUNT_OF(elsewhere); i++)
+        if (str_eq(kind, str_from(elsewhere[i])) || str_eq(store, str_from(elsewhere[i]))) return false;
+    return !str_has(text_of(c, "model_text"), S("SIGNAL"));
+#else
+    return c != nullptr;
+#endif
 }
 
 static Str record(Root *r, const char *name) {
@@ -158,7 +173,7 @@ static void run_case(const Json *c) {
     if (str_eq(kind, S("directory"))) binary = r.root;
     if (str_eq(kind, S("not_executable"))) {
         binary = path_join(a, r.root, S("plain"));
-        put_file(a, binary, golden_read(a, "workers/orca/fake-orca.sh"), 0644);
+        put_file(a, binary, S("#!/bin/sh\n"), 0644);
     }
     if (str_eq(kind, S("bad_interpreter"))) {
         binary = path_join(a, r.root, S("broken"));
@@ -196,7 +211,7 @@ static void run_case(const Json *c) {
     const Json *want = json_get(c, "result"), *error = json_get(want, "error");
     CHECK_INT(ok, !error);
     if (!ok && error) {
-        Str text = clean(a, failure.msg, r.root), expected = text_of(error, "text");
+        Str text = clean(a, failure.msg, r.root), expected = with_our_hint(a, text_of(error, "text"));
         // The real store words these differently from the one that recorded the goldens.
         if (str_eq(store, S("no_local_path")))
             expected = str_replace(a, expected, S("not found: "), S("not found: blob "));
@@ -228,7 +243,7 @@ static void run_case(const Json *c) {
         CHECK_STR(without_library_detail(a, clean(a, result.log, r.root)),
                   without_library_detail(a, text_of(c, "log")));
     } else if (!ok) {
-        FAILED("%.*s", STR_ARG(failure.msg));
+        CHECK_FAILED("%.*s", STR_ARG(failure.msg));
     }
     check_calls(&r, json_get(c, "calls"));
     const Json *files = json_get(c, "files");
@@ -241,7 +256,7 @@ static void run_case(const Json *c) {
         Str pid = record(&r, "sleep.pid");
         REQUIRE(str_is_some(pid));
         sleep_ms(100);
-        CHECK_INT(alive(a, pid), json_bool(json_get(c, "grandchild_alive_after"), true));
+        CHECK_INT(alive(pid), json_bool(json_get(c, "grandchild_alive_after"), true));
     }
     orca_free(orca);
     drop_root(&r);
@@ -252,7 +267,8 @@ TEST(golden_slices) {
     Arena *a = arena_new();
     Json cases = golden_json(a, "workers/orca/cases.json");
     CHECK_INT(json_len(&cases), 44);
-    for (size_t i = 0; i < json_len(&cases); i++) run_case(json_at(&cases, i));
+    for (size_t i = 0; i < json_len(&cases); i++)
+        if (runs_here(json_at(&cases, i))) run_case(json_at(&cases, i));
     arena_free(a);
 }
 
@@ -320,7 +336,7 @@ TEST(cancelling_in_the_middle) {
     CHECK_STR(job.err.msg, S("the slice was cancelled"));
     CHECK_INT(work_dirs_left(&r), 0);
     sleep_ms(100);
-    CHECK(str_is_some(pid) && !alive(a, pid));
+    CHECK(str_is_some(pid) && !alive(pid));
     // Already cancelled: nothing is run.
     CHECK(!orca_slice(orca, job.a, &job.request, job.cancel, &job.result, &job.err));
     CHECK_STR(job.err.msg, S("the slice was cancelled"));
@@ -349,42 +365,54 @@ TEST(a_timeout_in_seconds) {
 
 TEST(finding_the_program) {
     Arena *outer = arena_new();
-    Str home = str_dup(outer, env_get("HOME")), path = str_dup(outer, env_get("PATH"));
+    Str home = str_dup(outer, env_get(HOME_VAR)), path = str_dup(outer, env_get("PATH"));
     Json cases = golden_json(outer, "workers/orca/find_binary.json");
     CHECK_INT(json_len(&cases), 9);
     for (size_t i = 0; i < json_len(&cases); i++) {
         Arena *a = arena_new();
         const Json *c = json_at(&cases, i);
         test_context = str_c(a, text_of(c, "name"));
+#ifndef __linux__
+        // No AppImages, and names that differ in case only are one there.
+        if (str_eq(text_of(c, "name"), S("last_appimage_by_name")) ||
+            str_eq(text_of(c, "name"), S("path_second_name"))) {
+            arena_free(a);
+            continue;
+        }
+#endif
         Str root = temp_dir(a, "physical-find-");
         const Json *dirs = json_get(c, "directories"), *files = json_get(c, "files"), *entries = json_get(c, "PATH");
         Err err = {};
         for (size_t j = 0; j < json_len(dirs); j++)
             CHECK(make_dirs(a, path_join(a, root, json_str(json_at(dirs, j))), 0777, &err));
         for (size_t j = 0; j < json_len(files); j++)
-            put_file(a, path_join(a, root, json_str(json_at(files, j))), S("x"), 0644);
+            put_file(a, str_fmt(a, "%.*s/%.*s" EXE, STR_ARG(root), STR_ARG(json_str(json_at(files, j)))), S("x"), 0755);
         Buf joined = {};
         for (size_t j = 0; j < json_len(entries); j++) {
-            if (j) buf_char(&joined, ':');
+            if (j) buf_str(&joined, S(PATH_SEP));
             buf_str(&joined, path_join(a, root, json_str(json_at(entries, j))));
         }
-        setenv("HOME", str_c(a, path_join(a, root, text_of(c, "HOME"))), 1);
+        setenv(HOME_VAR, str_c(a, path_join(a, root, text_of(c, "HOME"))), 1);
         setenv("PATH", str_c(a, buf_view(&joined)), 1);
         buf_free(&joined);
         Str configured = text_of(c, "configured");
-        OrcaConfig config = {.binary = str_is_some(configured) ? path_join(a, root, configured) : STR_NONE};
+        OrcaConfig config = {.binary = STR_NONE};
+        if (str_is_some(configured)) config.binary = str_fmt(a, "%.*s/%.*s" EXE, STR_ARG(root), STR_ARG(configured));
         Str binary;
         bool ok = orca_find(a, &config, &binary, &err);
         const Json *want = json_get(c, "result"), *error = json_get(want, "error");
         CHECK_INT(ok, !error);
-        if (ok)
-            CHECK_STR(clean(a, binary, root), text_of(want, "ok"));
-        else
-            CHECK_STR(clean(a, err.msg, root), text_of(error, "text"));
+        if (ok) {
+            Str expected = str_fmt(a, "%.*s" EXE, STR_ARG(text_of(want, "ok")));
+            CHECK(str_eq_nocase(clean(a, binary, root), expected));
+        } else {
+            CHECK_STR(str_replace(a, clean(a, err.msg, root), S(EXE " does not"), S(" does not")),
+                      with_our_hint(a, text_of(error, "text")));
+        }
         CHECK(remove_tree(a, root, &err));
         arena_free(a);
     }
-    setenv("HOME", str_c(outer, home), 1);
+    setenv(HOME_VAR, str_c(outer, home), 1);
     setenv("PATH", str_c(outer, path), 1);
     arena_free(outer);
 }

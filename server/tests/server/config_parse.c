@@ -2,6 +2,12 @@
 #include "server/server.h"
 #include "test.h"
 
+#ifdef _WIN32
+#define DRIVE "D:"
+#else
+#define DRIVE ""
+#endif
+
 static bool parse(Arena *a, const char *text, Config *out, Str *why) {
     Err err = {};
     bool ok = config_parse(a, str_from(text), out, &err);
@@ -18,7 +24,7 @@ static Str first_line(Str s) {
 TEST(defaults_and_accessors) {
     Arena *a = arena_new();
     Config c;
-    Str why, home = env_get("HOME");
+    Str why, home = home_dir(a);
     REQUIRE(parse(a, "", &c, &why));
     CHECK_STR(c.listen, S("127.0.0.1:7878"));
     CHECK_STR(c.listen_ip, S("127.0.0.1"));
@@ -31,8 +37,8 @@ TEST(defaults_and_accessors) {
     CHECK_STR(config_sims_dir(a, &c), path_join(a, c.data_dir, S("sims")));
     CHECK_STR(config_print_log_file(a, &c), path_join(a, c.data_dir, S("print-log.jsonl")));
     CHECK_STR(config_print_log_folder(a, &c), path_join(a, c.data_dir, S("print-log")));
-    CHECK_STR(config_notify_send(a, &c), S("notify-send"));
-    CHECK(str_ends(config_cad_program(a, &c), S("/physical-cad")));
+    CHECK(config_notifies(&c) && !str_is_some(c.notify_send));
+    CHECK(str_ends(config_cad_program(a, &c), S("/physical-cad" EXE)));
     CHECK(!config_takes_photos(&c) && !config_shows_photos(&c));
     CHECK(!str_is_some(config_summary_model(&c)));
     StrList roots = {};
@@ -44,10 +50,10 @@ TEST(defaults_and_accessors) {
 TEST(every_field_is_read) {
     Arena *a = arena_new();
     Config c;
-    Str why, home = env_get("HOME");
+    Str why, home = home_dir(a);
     REQUIRE(parse(
         a,
-        "listen = \"[0:0::1]:09000\"\ntailscale = true\ndata_dir = \"/srv/p\"\n"
+        "listen = \"[0:0::1]:09000\"\ntailscale = true\ndata_dir = \"" DRIVE "/srv/p\"\n"
         "permissions = { mode = \"design\", extra = [\"simulate\", \"camera\"] }\n"
         "slicer.orca_path = \"/o\"\ncad.program = \"~/cad\"\nnotify = { notify_send = \"/n\" }\n"
         "sims = { max_parallel_runs = 3 }\n"
@@ -64,7 +70,8 @@ TEST(every_field_is_read) {
     CHECK_INT(c.permissions.extra, (1U << CAP_SIMULATE) | (1U << CAP_CAMERA));
     CHECK_STR(c.orca_path, S("/o"));
     CHECK_STR(config_cad_program(a, &c), path_join(a, home, S("cad")));
-    CHECK_STR(config_notify_send(a, &c), S("/n"));
+    CHECK(config_notifies(&c));
+    CHECK_STR(c.notify_send, S("/n"));
     CHECK_INT(c.max_parallel_runs, 3);
     CHECK(config_shows_photos(&c));
     CHECK_STR(config_summary_model(&c), S("claude-haiku-5-5"));
@@ -81,7 +88,7 @@ TEST(every_field_is_read) {
     CHECK_INT(p->upload_timeout_ms, 300000);
     CHECK_INT(p->inline_upload_max_bytes, 256 * 1024);
     REQUIRE(parse(a, "[notify]\ndesktop = false\n", &c, &why));
-    CHECK(!str_is_some(config_notify_send(a, &c)));
+    CHECK(!config_notifies(&c));
     arena_free(a);
 }
 

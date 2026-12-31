@@ -3,8 +3,6 @@
 // Open in every mode and never ask the person: they only add to and read a file of the server's own. An agent names its
 // project by folder; the folder is resolved like any other path, so the same project always gets the same key.
 #include "tools/internal.h"
-#include <locale.h>
-#include <wctype.h>
 
 #define COMPONENT "physical_tools"
 // One fact per observation: long enough for a sentence or three, short enough to scan a list of them.
@@ -175,7 +173,7 @@ static bool record_call(const ToolContext *ctx, Arena *a, const Json *input, Jso
 }
 
 // Lower case for all of Unicode, as Rust's str::to_lowercase: a capital sigma that ends a word becomes a final one.
-static Str lowercase(Arena *a, Str s, locale_t locale) {
+static Str lowercase(Arena *a, Str s) {
     Buf out = {};
     uint32_t before = 0;
     for (size_t pos = 0; pos < s.len;) {
@@ -189,10 +187,10 @@ static Str lowercase(Arena *a, Str s, locale_t locale) {
             if (cp >= 'A' && cp <= 'Z') low = cp + ('a' - 'A');
         } else if (cp == 0x3A3) {
             size_t peek = pos;
-            bool ends = peek >= s.len || !iswalpha_l((wint_t)utf8_next(s, &peek), locale);
-            low = ends && before && iswalpha_l((wint_t)before, locale) ? 0x3C2 : 0x3C3;
-        } else if (locale) {
-            low = (uint32_t)towlower_l((wint_t)cp, locale);
+            bool ends = peek >= s.len || !char_is_alpha(utf8_next(s, &peek));
+            low = ends && before && char_is_alpha(before) ? 0x3C2 : 0x3C3;
+        } else {
+            low = char_to_lower(cp);
         }
         char bytes[4];
         buf_add(&out, bytes, utf8_encode(low, bytes));
@@ -206,18 +204,15 @@ static bool recall_call(const ToolContext *ctx, Arena *a, const Json *input, Jso
     if (!tool_input(a, "recall_observations", &T_RECALL_INPUT, input, &in, err)) return false;
     Str project;
     if (!project_key(ctx, a, in.project, &project, err)) return false;
-    locale_t locale = newlocale(LC_CTYPE_MASK, "C.UTF-8", (locale_t)0);
     StrList words = {};
     Str rest = str_is_some(in.query) ? in.query : S(""), word;
-    while (str_next_word(&rest, &word)) list_push(a, &words, lowercase(a, word, locale));
+    while (str_next_word(&rest, &word)) list_push(a, &words, lowercase(a, word));
     uint64_t limit = in.limit.has ? in.limit.v : DEFAULT_LIMIT;
     limit = limit < 1 ? 1 : MIN(limit, MAX_LIMIT);
     ObservationList all = {};
     Err e = {};
-    if (!world_read(ctx->deps->world, a, &all, &e)) {
-        if (locale) freelocale(locale);
+    if (!world_read(ctx->deps->world, a, &all, &e))
         return fail(a, err, TOOL_FAILED, "Reading the observations: %.*s", STR_ARG(e.msg));
-    }
     size_t matching = 0;
     Json shown = json_arr();
     for (size_t i = all.len; i > 0; i--) {
@@ -226,7 +221,7 @@ static bool recall_call(const ToolContext *ctx, Arena *a, const Json *input, Jso
         if (in.kind.has && in.kind.v != o->kind) continue;
         bool every = true;
         if (words.len) {
-            Str text = lowercase(a, o->text, locale);
+            Str text = lowercase(a, o->text);
             list_for(Str, w, &words) every = every && str_has(text, *w);
         }
         if (!every) continue;
@@ -243,7 +238,6 @@ static bool recall_call(const ToolContext *ctx, Arena *a, const Json *input, Jso
         if (str_is_some(o->print_request_id)) json_set(a, &v, "print_request_id", json_from_str(o->print_request_id));
         json_push(a, &shown, v);
     }
-    if (locale) freelocale(locale);
     *out = json_obj();
     json_set(a, out, "matching", json_from_u64(matching));
     json_set(a, out, "observations", shown);

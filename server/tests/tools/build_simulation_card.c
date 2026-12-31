@@ -77,12 +77,13 @@ TEST(mistakes_are_refused_with_what_to_do) {
     BuildSims *s = build_sims_new(false);
     Arena *a = s->k->a;
     Str id = finished_run(s), error;
+    build_put(a, path_join(a, path_dir(s->k->workspace), S("beside.vtk")), TET, 0644);
     struct {
         const char *key, *value, *part;
     } cases[] = {
         {"fields", "[{\"array\":\"S\"}]", "no array `S`"},
         {"view", "\"compare\"", "2 to 4"},
-        {"results", "[{\"run_id\":\"ID\",\"path\":\"../../../../../../etc/hostname\"}]", "outside"},
+        {"results", "[{\"run_id\":\"ID\",\"path\":\"../beside.vtk\"}]", "outside"},
         {"scale", "{\"mode\":\"fixed\",\"min\":3}", "`min` and `max`"},
         {"results", "[{\"run_id\":\"run_missing\",\"path\":\"tet.vtk\"}]", "run_missing"},
         {"title", "\"   \"", "`title` is empty."},

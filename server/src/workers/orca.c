@@ -6,8 +6,9 @@
 // with its whole process group. The G-code is read back, checked for the stability alert Orca gives when supports are
 // off, and stored in the blob store.
 //
-// The binary is found, in order: the configured path, an OrcaSlicer*.AppImage in ~/Applications, `orca-slicer` on PATH.
-// Nothing else is tried: a configured path that does not exist is an error, not a fallback.
+// The binary is the configured path, or else: on Linux an OrcaSlicer*.AppImage in ~/Applications, then `orca-slicer` on
+// PATH; on macOS and Windows one on PATH, which is there because somebody wanted it, then where its installer puts it.
+// A configured path that does not exist is an error, not a fallback.
 #include <errno.h>
 #include <fcntl.h>
 #include <stdatomic.h>
@@ -19,17 +20,12 @@
 #include "workers/internal.h"
 
 #define COMPONENT "orca"
-#define INSTALL_HINT                                                                                                   \
-    "install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the binary in the "     \
-    "server config (`slicer.orca_path`), or put `orca-slicer` on PATH"
 // Lines of Orca's output kept in the log of a slice, per pass.
 #define LOG_LINES 40
 #define DEFAULT_TIMEOUT_MS 600000
 #define MAX_RESULT_JSON ((size_t)16 * 1024 * 1024)
 // Orca's warnings that mean a part collapses or floats without support.
 static const char *const STABILITY_ALERTS[] = {"floating", "cantilever"};
-
-extern char **environ;
 
 struct Orca {
     Arena *arena; // the strings below
@@ -45,10 +41,7 @@ Orca *orca_new(BlobStore *blobs, const OrcaConfig *config) {
     o->blobs = blobs;
     o->binary = str_dup(o->arena, config->binary);
     o->work_root = str_dup(o->arena, config->work_root);
-    if (!str_is_some(o->work_root)) {
-        Str tmp = env_get("TMPDIR");
-        o->work_root = path_join(o->arena, tmp.len ? tmp : S("/tmp"), S("physical-orca"));
-    }
+    if (!str_is_some(o->work_root)) o->work_root = path_join(o->arena, temp_root(o->arena), S("physical-orca"));
     o->timeout_ms = config->timeout_ms > 0 ? config->timeout_ms : DEFAULT_TIMEOUT_MS;
     atomic_init(&o->slices, 0);
     return o;
@@ -67,13 +60,33 @@ static bool is_file(Arena *a, Str path) {
 }
 
 static bool unavailable(Arena *a, Err *err, Str why) {
-    return fail(a, err, WORKER_UNAVAILABLE, "worker orca is not available: %.*s; " INSTALL_HINT, STR_ARG(why));
+    return fail(a, err, WORKER_UNAVAILABLE, "worker orca is not available: %.*s; " ORCA_INSTALL_HINT, STR_ARG(why));
 }
 
-// The last by name of the AppImages in ~/Applications, or none.
-static Str app_image(Arena *a) {
-    Str home = env_get("HOME");
+// Where OrcaSlicer is when it was installed as its makers say.
+static Str installed(Arena *a) {
+#ifdef _WIN32
+    static const char *const vars[] = {"ProgramFiles", "ProgramW6432"}; // the second for a 32-bit or emulated parent
+    for (size_t i = 0; i < COUNT_OF(vars); i++) {
+        Str programs = env_get(vars[i]);
+        if (!str_is_some(programs)) continue;
+        Str path = path_join(a, path_from_outside(a, programs), S("OrcaSlicer/orca-slicer.exe"));
+        if (is_file(a, path)) return path;
+    }
+    return STR_NONE;
+#elifdef __APPLE__
+    Str home = home_dir(a);
+    Str folders[] = {str_is_some(home) ? path_join(a, home, S("Applications")) : STR_NONE, S("/Applications")};
+    for (size_t i = 0; i < COUNT_OF(folders); i++) {
+        if (!str_is_some(folders[i])) continue;
+        Str path = path_join(a, folders[i], S("OrcaSlicer.app/Contents/MacOS/OrcaSlicer"));
+        if (is_file(a, path)) return path;
+    }
+    return STR_NONE;
+#else
+    Str home = home_dir(a);
     if (!str_is_some(home)) return STR_NONE;
+    // The last by name of the AppImages.
     Str dir = path_join(a, home, S("Applications"));
     StrList names = {};
     Err ignored = {};
@@ -83,6 +96,17 @@ static Str app_image(Arena *a) {
         if (!str_starts(name, S("OrcaSlicer")) || !str_ends(name, S(".AppImage")) || !utf8_valid(name)) continue;
         Str path = path_join(a, dir, name);
         if (is_file(a, path)) return path;
+    }
+    return STR_NONE;
+#endif
+}
+
+static Str on_path(Arena *a) {
+    static const char *const names[] = {"orca-slicer", "orcaslicer", "OrcaSlicer"};
+    Str path_var = env_get("PATH");
+    for (size_t i = 0; i < COUNT_OF(names) && str_is_some(path_var); i++) {
+        Str path = find_program(a, str_from(names[i]), path_var);
+        if (str_is_some(path)) return path;
     }
     return STR_NONE;
 }
@@ -95,24 +119,14 @@ static bool find_binary(Arena *a, Str configured, Str *binary, Err *err) {
         }
         return unavailable(a, err, str_fmt(a, "the configured OrcaSlicer %.*s does not exist", STR_ARG(configured)));
     }
-    Str image = app_image(a);
-    if (str_is_some(image)) {
-        *binary = image;
-        return true;
-    }
-    static const char *const names[] = {"orca-slicer", "orcaslicer", "OrcaSlicer"};
-    Str path_var = env_get("PATH");
-    for (size_t i = 0; i < COUNT_OF(names) && str_is_some(path_var); i++) {
-        Str rest = path_var, dir;
-        while (str_next_split(&rest, ':', &dir)) {
-            Str path = path_join(a, dir, str_from(names[i]));
-            if (is_file(a, path)) {
-                *binary = path;
-                return true;
-            }
-        }
-    }
-    return unavailable(a, err, S("no OrcaSlicer was found"));
+#ifdef __linux__
+    *binary = installed(a);
+    if (!str_is_some(*binary)) *binary = on_path(a);
+#else
+    *binary = on_path(a);
+    if (!str_is_some(*binary)) *binary = installed(a);
+#endif
+    return str_is_some(*binary) || unavailable(a, err, S("no OrcaSlicer was found"));
 }
 
 bool orca_find(Arena *a, const OrcaConfig *config, Str *binary, Err *err) {
@@ -208,20 +222,20 @@ static Str tail(Arena *a, Str text) {
 
 // The environment of a pass. AppImages need FUSE to mount themselves; APPIMAGE_EXTRACT_AND_RUN makes them unpack to a
 // temporary folder instead (sandboxes have no FUSE).
-static StrMap environment(Arena *a) {
-    StrMap env = {};
-    for (char **e = environ; *e; e++) {
-        Str name, value;
-        if (str_cut(str_from(*e), S("="), &name, &value)) strmap_set(a, &env, name, value);
-    }
-    strmap_set(a, &env, S("APPIMAGE_EXTRACT_AND_RUN"), S("1"));
+static StrMap *environment(Arena *a) {
+    StrMap *env = env_all(a);
+    strmap_set(a, env, S("APPIMAGE_EXTRACT_AND_RUN"), S("1"));
     return env;
 }
 
 static bool run_pass(Slice *s, Str program, const StrList *argv, ProcResult *out) {
-    StrMap env = environment(s->tmp);
-    ProcSpec spec = {
-        .argv = *argv, .cwd = s->work, .env = &env, .in = FD_NULL, .out = FD_PIPE, .err = FD_PIPE, .own_group = true};
+    ProcSpec spec = {.argv = *argv,
+                     .cwd = s->work,
+                     .env = environment(s->tmp),
+                     .in = FD_NULL,
+                     .out = FD_PIPE,
+                     .err = FD_PIPE,
+                     .own_group = true};
     ProcLimits limits = {.timeout_ms = s->orca->timeout_ms, .keep_tail = true, .cancel = s->cancel};
     Err err = {};
     if (!proc_run(s->tmp, spec, limits, out, &err)) {

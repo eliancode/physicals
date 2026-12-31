@@ -9,11 +9,23 @@ void build_put(Arena *a, Str path, const char *data, mode_t mode) {
     chmod(str_c(a, path), mode);
 }
 
+PROCESS(work) {
+    (void)a, (void)args;
+    puts("done");
+    return 0;
+}
+
+PROCESS(sleepy) {
+    (void)a, (void)args;
+    sleep(30);
+    return 0;
+}
+
 static void fake_engine(BuildSims *s) {
     Arena *a = s->k->a;
     Str env = sim_env_dir(a, &s->store, S("fake"));
-    build_put(a, path_join(a, env, S("bin/work")), "#!/bin/sh\necho done\n", 0755);
-    build_put(a, path_join(a, env, S("bin/sleepy")), "#!/bin/sh\nsleep 30\n", 0755);
+    stand_in_process(a, path_join(a, env, S("bin/work")), "work");
+    stand_in_process(a, path_join(a, env, S("bin/sleepy")), "sleepy");
     build_put(a, sim_receipt_path(a, &s->store, S("fake")),
               "{\"id\":\"fake\",\"catalog_version\":\"1.0\",\"specs\":[\"fake ==1.0\"],\"packages\":[],"
               "\"installed_at\":\"2026-12-08T10:00:00+00:00\",\"check_output\":\"1\",\"size_bytes\":1234,"
@@ -23,7 +35,8 @@ static void fake_engine(BuildSims *s) {
         S("fake.toml"),
         S("id = \"fake\"\nname = \"Fake\"\nversion = \"1.0\"\nsummary = \"A stand-in.\"\ndomains = [\"fea\"]\n"
           "homepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\n"
-          "platforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"fake ==1.0\"]\n"
+          "platforms = [\"linux-64\", \"osx-arm64\", \"win-64\"]\n"
+          "channels = [\"conda-forge\"]\nspecs = [\"fake ==1.0\"]\n"
           "programs = [\"work\", \"sleepy\"]\n[results]\nformats = [\"vtu\"]\nhow = \"Test.\"\n"
           "[check]\nprogram = \"work\"\nargs = []\nexpect = \"1\"\n[usage]\nnotes = \"Test.\"\n")};
     Err err = {};

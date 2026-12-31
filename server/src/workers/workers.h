@@ -56,7 +56,7 @@ bool slice_plan(Arena *a, const SliceRequest *r, SlicePlan *out, Err *err); // p
 
 typedef struct Orca Orca; // safe to use from many threads; each slice has a folder of its own
 typedef struct OrcaConfig {
-    Str binary; // optional; else an AppImage in ~/Applications, else `orca-slicer` on PATH
+    Str binary; // optional; else it is looked for (orca.c)
     Str work_root;
     int64_t timeout_ms; // per pass; 0: 10 minutes
 } OrcaConfig;

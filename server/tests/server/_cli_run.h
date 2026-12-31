@@ -6,7 +6,8 @@
 
 typedef struct World {
     Arena *a;
-    Str tmp, stubs;
+    Str tmp;
+    Str orca, cad; // the stubs of the slicer and the CAD program
     Str cwd;       // where the program runs; unset: tmp
     uint16_t port; // free when the world was made, never 7878
     StrMap env;

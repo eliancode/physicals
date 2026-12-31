@@ -134,9 +134,10 @@ static bool start_printing(Arena *a, const Config *c, App *app, bool may_start, 
     app->world = world_new(path_join(a, c->data_dir, S("observations.jsonl")));
     app->logger = print_logger_start(app->events, app->world, app->printing, app->devices, app->log, app->photos);
     // Asking the person for a clear bed, only where this server may start prints at all.
-    Str notify = config_notify_send(a, c);
-    if (may_start && str_is_some(notify))
-        app->prompts = bed_prompts_start(app->events, app->printing, desktop_notify_send(notify));
+    if (may_start && config_notifies(c)) {
+        Desktop desktop = str_is_some(c->notify_send) ? desktop_notify_send(c->notify_send) : desktop_system();
+        app->prompts = bed_prompts_start(app->events, app->printing, desktop);
+    }
     print_watch(app->printing);
     return true;
 }

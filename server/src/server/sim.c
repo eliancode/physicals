@@ -243,7 +243,7 @@ static bool list(Sims *s, const Args *args) {
     for (size_t i = 0; i < COUNT_OF(headers); i++) list_push(a, &cells, str_from(headers[i]));
     size_t shown = 0;
     list_for(Simulator, e, &s->catalog.entries) {
-        if (str_is_some(domain) && !strlist_has(&e->domains, domain)) continue;
+        if (!sim_available(e) || (str_is_some(domain) && !strlist_has(&e->domains, domain))) continue;
         SimStatus state = {};
         sim_status(a, &s->store, e, &state);
         if (installed_only && state.status == SIM_STATE_NOT_INSTALLED) continue;
@@ -274,6 +274,8 @@ static bool list(Sims *s, const Args *args) {
         print_table(a, &cells, COUNT_OF(headers));
     else
         puts("No simulator matches. `physical-server sim list` shows all of them.");
+    Str elsewhere = sims_elsewhere(a, &s->catalog);
+    if (elsewhere.len) printf("%.*s\n", STR_ARG(elsewhere));
     SimDiskUsage usage = {};
     sim_disk_usage(a, &s->store, &usage);
     // What the whole store takes on disk, with shared files counted once.
@@ -654,12 +656,15 @@ static bool absolute(Arena *a, Str dir, Str *out) {
         *out = str_dup(a, str_from(here));
         return true;
     }
-    Str full = path_join(a, str_from(here), dir), part;
+    Str full = path_join(a, str_from(here), path_from_outside(a, dir)), part;
     Buf b = {};
     Str rest = full;
+#ifdef _WIN32
+    if (str_starts(full, S("//"))) buf_char(&b, '/'); // \\server\share
+#endif
     while (str_next_split(&rest, '/', &part)) {
         if (!part.len || str_eq(part, S("."))) continue;
-        buf_char(&b, '/');
+        if (b.len || str_starts(full, S("/"))) buf_char(&b, '/'); // Windows: C:/x
         buf_str(&b, part);
     }
     if (!b.len || str_ends(full, S("/"))) buf_char(&b, '/');
@@ -676,10 +681,11 @@ static bool detach(Sims *s, const Args *args, Str cwd) {
                      .out = FD_PIPE,
                      .err = FD_PIPE,
                      // Its own process group: a Ctrl-C in this terminal does not reach the run.
-                     .own_group = true};
+                     .own_group = true,
+                     .outlives = true};
     // Values may start with a hyphen, so options are passed as `--x=v` and the rest comes after `--`.
-    const char *start[] = {"/proc/self/exe", "sim", "run", "--supervise"};
-    for (size_t i = 0; i < COUNT_OF(start); i++) list_push(a, &spec.argv, str_from(start[i]));
+    const Str start[] = {self_exe(a), S("sim"), S("run"), S("--supervise")};
+    for (size_t i = 0; i < COUNT_OF(start); i++) list_push(a, &spec.argv, start[i]);
     const StrPair options[] = {{S("cwd"), cwd},
                                {S("timeout"), str_is_some(timeout) ? timeout : S(STRINGIFY(SIM_DEFAULT_TIMEOUT_S))},
                                {S("question"), args_option(args, "question")},
@@ -762,8 +768,6 @@ static void on_interrupt(int sig) { interrupted = 1; }
 static bool follow(Arena *a, SimRuns *manager, Str id, Str dir, RunView *view, Err *err) {
     Str out_path = path_join(a, dir, S("stdout.log")), err_path = path_join(a, dir, S("stderr.log"));
     off_t out_at = 0, err_at = 0;
-    struct sigaction on = {.sa_handler = on_interrupt, .sa_flags = SA_RESTART};
-    sigaction(SIGINT, &on, nullptr);
     Arena *each = arena_new(); // one view per look, so a long run does not grow
     bool ok = true;
     for (;;) {
@@ -808,6 +812,7 @@ static bool run_program(Sims *s, SimRuns *manager, const Args *args, Err *err) {
         .purpose = {args_option(args, "question"), args_option(args, "decision"), args_option(args, "assumptions")},
     };
     RunRecord record;
+    if (!supervise) catch_signal(SIGINT, on_interrupt); // before the run exists, or Ctrl-C could leave it behind
     if (!sim_run_start(manager, a, &request, &record, err)) return complain(err);
     Str dir = path_join(a, sim_runs_dir(a, &s->store), record.id);
     printf("run %.*s started (logs: %.*s)\n", STR_ARG(record.id), STR_ARG(dir));

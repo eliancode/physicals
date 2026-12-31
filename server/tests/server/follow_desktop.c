@@ -15,6 +15,7 @@ typedef struct Recorder {
     LIST(Shown) shown;
     bool press; // press the button when there is one
     bool hold;  // answer only when cancelled
+    Str ended;  // the print asked about; nobody presses faster than the print manager takes note of its end
     void (*before_press)(Shop *s);
     Shop *shop;
 } Recorder;
@@ -28,6 +29,7 @@ static Str recorder_ask(void *ctx, Arena *a, Str title, Str body, const StrPair 
     unlock(&r->mutex);
     if (hold) cancel_wait(cancel, 10000);
     if (!count || !press) return STR_NONE;
+    for (int i = 0; i < 1000 && r->ended.len && shop_state(r->shop, r->ended) == PRINT_RUNNING; i++) sleep_ms(5);
     if (r->before_press) r->before_press(r->shop);
     return str_dup(a, actions[0].key);
 }
@@ -76,6 +78,7 @@ static void print_and_next(Prompts *p, Str *first, Str *next) {
     *first = shop_file(&p->shop, "Egg");
     *next = shop_file(&p->shop, "Pencil <1>");
     CHECK(shop_start(&p->shop, *first));
+    p->desktop.ended = *first;
     prompts_start(p);
 }
 
@@ -88,7 +91,7 @@ TEST(pressing_the_button_starts_the_print_it_names) {
     UNTIL(shown(&p.desktop) == 1);
     Shown s = shown_at(&p.desktop, 0);
     CHECK_STR(s.title, S("Finished: Egg"));
-    CHECK_STR(s.body, S("Next on cc2: Pencil &lt;1&gt; (30 min)\nClear the bed and check that PLA is loaded."));
+    CHECK_STR(s.body, S("Next on cc2: Pencil <1> (30 min)\nClear the bed and check that PLA is loaded."));
     CHECK_INT(s.buttons, 1);
     UNTIL(shop_state(&p.shop, next) == PRINT_RUNNING);
     prompts_close(&p);
@@ -128,7 +131,7 @@ TEST(a_start_that_did_not_happen_is_told) {
     UNTIL(shown(&p.desktop) == 1);
     Shown s = shown_at(&p.desktop, 0);
     CHECK_STR(s.title, S("Print not started"));
-    CHECK(str_has(s.body, S("Egg &lt;b&gt; is back in the queue. Start it again when the bed is clear.\n")));
+    CHECK(str_has(s.body, S("Egg <b> is back in the queue. Start it again when the bed is clear.\n")));
     CHECK(str_has(s.body, S("no answer")));
     CHECK_INT(s.buttons, 0);
     prompts_close(&p);
@@ -208,7 +211,7 @@ TEST(a_refused_press_says_why) {
     UNTIL(shown(&p.desktop) == 2);
     Shown s = shown_at(&p.desktop, 1);
     CHECK_STR(s.title, S("Not started"));
-    CHECK(str_starts(s.body, S("Pencil &lt;1&gt;: refused: ")));
+    CHECK(str_starts(s.body, S("Pencil <1>: refused: ")));
     prompts_close(&p);
 }
 
@@ -341,26 +344,42 @@ TEST(draining_handles_what_was_written_before_the_stop) {
 // ---- notify-send
 // -----------------------------------------------------------------------------------------------------
 
-static Str stub(Arena *a, Str dir, const char *script) {
-    Str path = path_join(a, dir, S("notify-send"));
+static Str stub(Arena *a, Str dir, const char *process) { // each in a folder of its own
+    return stand_in_process(a, path_join(a, dir, str_fmt(a, "%s/notify-send", process)), process);
+}
+
+PROCESS(pressed) { // and writes down what it was given
+    Str log = env_get("NOTIFY_LOG");
     Err err = {};
-    remove_tree(a, path, &err);
-    if (!file_write(a, path, str_from(script), 0700, &err)) die("stub: %.*s", STR_ARG(err.msg));
-    return path;
+    list_for(Str, arg, args) if (!file_append(a, log, str_fmt(a, "%.*s\n", STR_ARG(*arg)), &err)) return 9;
+    puts("start");
+    return 0;
+}
+PROCESS(dismissed) { return 0; }
+PROCESS(no_bus) {
+    puts("start");
+    fputs("no bus\n", stderr);
+    return 1;
+}
+PROCESS(waits) {
+    sleep_ms(30000);
+    puts("start");
+    return 0;
 }
 
 TEST(notify_send_is_asked_with_the_button_and_says_what_was_pressed) {
     Arena *a = arena_new();
     Str dir = temp_dir(a, "physical-notify-");
-    Str program = stub(a, dir, "#!/bin/sh\nfor x in \"$@\"; do echo \"$x\" >> \"$0.log\"; done\necho start\n");
-    Desktop d = desktop_notify_send(program);
+    Str record = path_join(a, dir, S("log"));
+    setenv("NOTIFY_LOG", str_c(a, record), 1);
+    Desktop d = desktop_notify_send(stub(a, dir, "pressed"));
     StrPair button = {S("start"), S("Bed clear, print now")};
-    CHECK_STR(d.ask(d.ctx, a, S("-t"), S("--body"), &button, 1, nullptr), S("start"));
+    CHECK_STR(d.ask(d.ctx, a, S("-t"), S("--body <b>"), &button, 1, nullptr), S("start"));
     Str log;
     Err err = {};
-    CHECK(file_read(a, str_fmt(a, "%.*s.log", STR_ARG(program)), 4096, &log, &err));
+    CHECK(file_read(a, record, 4096, &log, &err));
     CHECK_STR(log, S("--app-name=Physical tools\n--icon=printer\n--urgency=critical\n--wait\n"
-                     "--action=start=Bed clear, print now\n--\n-t\n--body\n"));
+                     "--action=start=Bed clear, print now\n--\n-t\n--body &lt;b&gt;\n"));
     // Without a button nothing is waited for and nothing counts as pressed.
     CHECK_STR(d.ask(d.ctx, a, S("t"), S("b"), nullptr, 0, nullptr), STR_NONE);
     remove_tree(a, dir, &err);
@@ -371,9 +390,9 @@ TEST(a_closed_or_failing_notification_is_not_a_press) {
     Arena *a = arena_new();
     Str dir = temp_dir(a, "physical-notify-");
     StrPair button = {S("start"), S("Go")};
-    Desktop closed = desktop_notify_send(stub(a, dir, "#!/bin/sh\nexit 0\n"));
+    Desktop closed = desktop_notify_send(stub(a, dir, "dismissed"));
     CHECK_STR(closed.ask(closed.ctx, a, S("t"), S("b"), &button, 1, nullptr), STR_NONE);
-    Desktop broken = desktop_notify_send(stub(a, dir, "#!/bin/sh\necho start\necho no bus >&2\nexit 1\n"));
+    Desktop broken = desktop_notify_send(stub(a, dir, "no_bus"));
     CHECK_STR(broken.ask(broken.ctx, a, S("t"), S("b"), &button, 1, nullptr), STR_NONE);
     Desktop missing = desktop_notify_send(path_join(a, dir, S("nothing-here")));
     CHECK_STR(missing.ask(missing.ctx, a, S("t"), S("b"), &button, 1, nullptr), STR_NONE);
@@ -398,7 +417,7 @@ static void fire_later(void *arg) {
 TEST(a_waiting_notify_send_is_ended_by_the_cancel) {
     Arena *a = arena_new();
     Str dir = temp_dir(a, "physical-notify-");
-    Desktop d = desktop_notify_send(stub(a, dir, "#!/bin/sh\nsleep 30\necho start\n"));
+    Desktop d = desktop_notify_send(stub(a, dir, "waits"));
     StrPair button = {S("start"), S("Go")};
     Later later = {cancel_new(), 200};
     Thread *t = thread_start("cancel", fire_later, &later);

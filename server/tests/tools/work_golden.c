@@ -5,6 +5,7 @@
 #include "test.h"
 #include "tools/_work_printer.h"
 #include "tools/internal.h"
+#include "workers/_fake_orca.h"
 #include "workers/workers.h"
 #include <ctype.h>
 #include <sys/stat.h>
@@ -51,9 +52,7 @@ static World *world_open(void) {
     w->printing = print_open(a, w->events, w->blobs, w->devices, &config, &err);
     if (!w->printing) die("%.*s", STR_ARG(err.msg));
 
-    Str orca = path_join(a, w->root, S("orca/orca-slicer"));
-    put(w, "orca/orca-slicer", golden_read(a, "workers/orca/fake-orca.sh"));
-    chmod(str_c(a, orca), 0755);
+    Str orca = fake_orca(a, path_join(a, w->root, S("orca/orca-slicer")));
     OrcaConfig slicer = {.binary = orca, .work_root = path_join(a, w->root, S("data/slicer-work"))};
     w->orca = orca_new(w->blobs, &slicer);
 
@@ -112,6 +111,7 @@ static Str normalize(World *w, Str text) {
     } KINDS[] = {{"preq_", "preq"}, {"spool_", "spool"}, {"fb_", "fb"}, {"obs_", "obs"}};
     text = str_replace(a, text, w->root, S("<TMP>"));
     text = str_replace(a, text, S("pid=1"), S("pid=<PID>"));
+    text = str_replace(a, text, S("`" OUTSIDE_FOLDER "`"), S("`/etc`"));
     Buf out = {};
     for (size_t i = 0; i < text.len;) {
         size_t taken = 0;
@@ -154,6 +154,7 @@ static Json arguments(World *w, const Json *v) {
     if (v->type == J_STR) {
         Str s = concrete(w, v->s);
         double f;
+        if (str_eq(s, S("/etc"))) return json_lit(OUTSIDE_FOLDER);
         if (str_starts(s, S("f:")) && str_to_f64(str_from_pos(s, 2), &f)) return json_from_f64(f);
         return json_from_str(s);
     }
@@ -192,8 +193,8 @@ static void compare(World *w, const Json *got, const Json *want, const char *at)
     }
     test_checks++;
     if (!got || (got->type != want->type && !(got->type == J_UINT && want->type == J_INT))) {
-        FAILED("%s: got %.*s, want %.*s", at, STR_ARG(got ? json_text(a, got) : S("nothing")),
-               STR_ARG(json_text(a, want)));
+        CHECK_FAILED("%s: got %.*s, want %.*s", at, STR_ARG(got ? json_text(a, got) : S("nothing")),
+                     STR_ARG(json_text(a, want)));
         return;
     }
     if (want->type == J_OBJ) {
@@ -204,7 +205,7 @@ static void compare(World *w, const Json *got, const Json *want, const char *at)
         }
         for (size_t i = 0; i < got->obj.len; i++)
             if (!json_get_str(want, got->obj.fields[i].key))
-                FAILED("%s: an extra key %.*s", at, STR_ARG(got->obj.fields[i].key));
+                CHECK_FAILED("%s: an extra key %.*s", at, STR_ARG(got->obj.fields[i].key));
     } else if (want->type == J_ARR) {
         CHECK_INT(got->arr.len, want->arr.len);
         for (size_t i = 0; i < want->arr.len && i < got->arr.len; i++)
@@ -212,7 +213,7 @@ static void compare(World *w, const Json *got, const Json *want, const char *at)
     } else if (want->type == J_STR) {
         CHECK_STR(got->s, want->s);
     } else if (!json_eq(got, want)) {
-        FAILED("%s: got %.*s, want %.*s", at, STR_ARG(json_text(a, got)), STR_ARG(json_text(a, want)));
+        CHECK_FAILED("%s: got %.*s, want %.*s", at, STR_ARG(json_text(a, got)), STR_ARG(json_text(a, want)));
     }
 }
 
@@ -256,7 +257,7 @@ static void replay_step(World *w, const Json *step) {
         Str got = str_fmt(a, "%s. %.*s", err.kind == TOOL_DENIED ? "DENIED" : "ERROR", STR_ARG(err.msg));
         CHECK_STR(normalize(w, got), want);
     } else if (!ok) {
-        FAILED("unexpected refusal: %.*s", STR_ARG(err.msg));
+        CHECK_FAILED("unexpected refusal: %.*s", STR_ARG(err.msg));
     }
 }
 
@@ -416,7 +417,7 @@ static void check_listing(World *w, const char *name) {
         CHECK_INT(seen, mine.arr.len);
         return;
     }
-    FAILED("%s has no tool list", name);
+    CHECK_FAILED("%s has no tool list", name);
 }
 
 TEST(descriptions_and_schemas) {
