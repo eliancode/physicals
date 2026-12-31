@@ -8,8 +8,8 @@ its own and cannot do the one irreversible thing, starting a print, without a pe
 1. **Capabilities at the tool call.** `start_print` (which also covers `cancel_print`) and `camera`
    are not part of any permission mode; only `extra = ["start_print", "camera"]` in `server.toml` grants them. Without that line the server
    refuses the call itself.
-2. **The harness asks the person, every call.** `deploy/install.sh` installs a Claude Code `PreToolUse` hook
-   (`~/.claude/hooks/physical-ask-print.sh`) on `mcp__physical__(start_print|cancel_print|printer_snapshot|export_time_lapse)` that
+2. **The harness asks the person, every call.** The installer sets a Claude Code `PreToolUse` hook
+   (`~/.claude/hooks/physical-ask-print.sh`; on macOS and Windows `physical-server ask-hook`) on `mcp__physical__(start_print|cancel_print|printer_snapshot|export_time_lapse)` that
    answers "ask". The harness then shows its own approval prompt in the thread. This holds in "full access" modes too:
    a hook's decision is enforced even when ordinary permission prompts are skipped.
 3. **The server's own G-code review.** `file_print_request` parses the G-code itself and refuses to file a request that
@@ -22,7 +22,8 @@ its own and cannot do the one irreversible thing, starting a print, without a pe
 4. **Approval stands for a physical statement.** By approving `start_print`, the person confirms the bed is clear and
    the filament is loaded. The agent cannot make that statement; it is the whole point of the prompt.
 5. **File access is fenced.** Tools take absolute paths and refuse anything outside the configured `roots` after
-   resolving `..` and symlinks.
+   resolving `..` and symlinks. On Windows, a path on another computer (`\\server\share`) is refused without asking that
+   computer, unless a root is on it: asking would already send it your login.
 6. **Network exposure is small.** Loopback by default, optionally the Tailscale address, never `0.0.0.0`. The printer's
    access code is in its own mode-600 file, never in `server.toml` or the repository.
 
@@ -53,6 +54,8 @@ keeps them from being a way around the prompt:
 - Cards load their current page from `GET /viewer/app`, which any web page may read, so the token is not in that
   answer: the saved card fills in its own. A card runs what that address returns inside the chat's sandbox, so it
   trusts whatever program listens there, as it already does when it sends the token.
+- The notification stays until it is answered on macOS and Windows. Return and Escape mean "Not now" there, so a key
+  meant for another window starts nothing.
 - The notification names one print and is void if the printer has been used since it was shown. Only the button
   counts, not a click on the notification.
 - A later start ("not before 7:00") is for one request and one clear bed: it is dropped if the printer starts anything
@@ -107,13 +110,16 @@ a real one. The printer gives no live "recording" status: whether it recorded sh
 - **An agent that edits its own guardrails.** The agent runs as your OS user, which also owns `~/.claude/settings.json`,
   `server.toml` and the access code. These rules guard against mistakes, not against an agent set on getting round
   them.
-  - The stronger place for the ask rule is Claude Code's *managed settings* (`/etc/claude-code/managed-settings.json`),
+  - The stronger place for the ask rule is Claude Code's *managed settings* (on Linux `/etc/claude-code/managed-settings.json`),
     which is root-owned, so the agent cannot change it. The installer does not do this because it needs `sudo`.
   - The server's config should likewise not be writable by the agent's user if you rely on the capability layer.
 - **The HTTP API.** `/v1/...` on the listen address has no authentication, including the route that starts the next
   queued print. An agent with shell access could call it.
 - **Other harnesses.** The ask-every-time guarantee is verified for Claude Code (including through T3 Code). Other
   providers enforce permissions differently; check each before trusting it.
+- **macOS and Windows have no second fence around the server's files.** On Linux, systemd lets the service write only in
+  the folders the unit names. Elsewhere only the server's own check of `roots` stands between a tool and the rest of your
+  files.
 - **"Done" does not mean "good".** The server knows the printer finished the job. Whether the part is any good is the
   person's call, and the agent's instructions say so.
 - **Pause, resume and stop** have not been verified against real hardware (see [roadmap.md](roadmap.md)).
@@ -146,8 +152,10 @@ them.
 
 ## Turning things off
 
-Remove `start_print` or `camera` from `extra` in `server.toml` and run `systemctl --user restart physical-server`;
+Remove `start_print` or `camera` from `extra` in `server.toml` and restart the server (`systemctl --user restart
+physical-server`, or `physical-server restart` on macOS and Windows);
 `physical-server doctor` reports the effective permissions. Restarting without `start_print` also stops background
 uploads and calls off scheduled starts. The requests stay queued; restoring the permission does not reschedule them.
 `[print_log] enabled = false` stops the [print log](print-log.md) and its photos.
-`deploy/uninstall.sh` removes the service and keeps your config and data.
+`deploy/uninstall.sh`, or `physical-server uninstall` on macOS and Windows, removes the service and keeps your config and
+data.

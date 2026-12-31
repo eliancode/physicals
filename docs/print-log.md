@@ -45,7 +45,7 @@ Then apply it and check what is on:
 
 ```sh
 physical-server allow-roots                  # lets the service write in a folder you chose
-systemctl --user restart physical-server
+systemctl --user restart physical-server   # macOS, Windows: physical-server restart
 physical-server doctor                       # the "print log" line says what is kept, where, and who sees it
 ```
 

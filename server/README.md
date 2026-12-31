@@ -13,7 +13,8 @@ physical-server doctor      # config, data dir, project roots, orca/python3/tail
 physical-server sim list    # simulation engines: list, info, install, run, runs, status, cancel, result (sim --help)
 physical-server print-log   # the opt-in, local-only print log, one line per print (off unless [print_log] enabled = true)
 physical-server print-schema  # JSON Schema of the HTTP API and event types
-deploy/install.sh [--enable]   # systemd user service
+deploy/install.sh [--enable]   # Linux: systemd user service
+build/release/physical-server install [--enable]   # macOS and Windows; also uninstall, start, stop, restart, status
 ```
 
 Config: `~/.config/physical-tools/server.toml` (every field is in `src/server/server.h`). It listens on `127.0.0.1:7878`
@@ -52,8 +53,9 @@ tests use a sandboxed mock host and intercept queue requests. The 3D test needs 
 
 ## Status
 
-`make test` runs the tests, against fakes. Checked on a real machine and a real Elegoo CC2: `cad_build`, `slice_model` (OrcaSlicer
-2.5.2, stock CC2 presets), `file_print_request` (all 13 G-code checks), the viewer rendering that G-code, a read-only
+`make test` runs the tests, against fakes, on Linux, macOS and Windows; CI also installs the server on the last two
+([what was tested there](docs/install.md#tested-on-macos-and-windows)). Checked on Linux, on a real
+machine and a real Elegoo CC2: `cad_build`, `slice_model` (OrcaSlicer 2.5.2, stock CC2 presets), `file_print_request` (all 13 G-code checks), the viewer rendering that G-code, a read-only
 status of the printer, and one complete print through `start_print` (upload, start, end, filament deducted).
 **Not yet checked:** pause, resume and stop on the printer, tailnet binding.
 

@@ -5,14 +5,11 @@ can be dropped. If you want to work on something listed, open an issue first so 
 
 ## Not built yet
 
-- **macOS and Windows. Top priority.** physicals only runs on Linux with systemd today, and simulation only on
-  x86-64 Linux. The parts that are Linux-only:
-  - the installer and updater: systemd user units, `flock`, GNU `stat`, cgroup v2
-  - finding OrcaSlicer: by default it looks for an AppImage in `~/Applications`
-  - desktop notifications: `notify-send`
-  - the simulation store: `host_platform` and the catalog only know `linux-64`, and the PyPI resolver assumes Linux
-  - run tracking: it reads `/proc`
-  - the worker processes: they are stopped through Unix process groups, which Windows does not have
+- **More of macOS and Windows.** Both work since 2026-12-31 ([install guide](../server/docs/install.md)). Open:
+  - somebody using them with a real printer, on their own computer
+  - an updater there; `physical-update` is built on systemd
+  - ready-made programs, so nobody has to build from source: signed and notarized for macOS, signed for Windows
+  - Windows on ARM, Macs with an Intel processor, and simulation engines for them
 - **Digital twins.** The next big direction: a model of the person's physical world (the printers, the parts that
   exist, the room) that agents can reason and simulate against. It starts small, with the shared
   [memory of the physical world](agents.md#the-memory-of-the-physical-world): a plain list of observations every

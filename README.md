@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/eliancode/physicals/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/eliancode/physicals?color=ee4800"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
-  <img alt="Runs on Linux with systemd" src="https://img.shields.io/badge/platform-Linux-lightgrey">
+  <img alt="Runs on Linux, macOS and Windows" src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey">
   <a href="https://modelcontextprotocol.io"><img alt="An MCP server" src="https://img.shields.io/badge/MCP-server-1f2328"></a>
 </p>
 
@@ -41,7 +41,7 @@ the model and scrub through its layers in the chat, and nothing prints until you
 - **An optional print log.** Keep a [record of each print, with photos](docs/print-log.md), in a folder on your own
   computer. It's off by default, and nobody else gets it.
 - **Simulation.** When a question needs it, the agent can install one of
-  [17 engines](docs/simulation.md), such as CalculiX, OpenFOAM or MuJoCo.
+  [17 engines](docs/simulation.md), such as CalculiX, OpenFOAM or MuJoCo (13 on macOS, 11 on Windows).
 - **Memory.** Measurements, decisions and test fits are saved next to each part. Observations are shared between
   threads, so the next session can continue where the last one stopped.
 
@@ -62,10 +62,14 @@ it asks which ones to install on. It asks for the printer's access code through 
 
 ### Or by hand
 
-You'll need Linux with systemd, `make`, a C and C++ compiler (Clang 19+ or GCC 15+), the development files of OpenSSL
-and OpenCASCADE 7.9, `jq`, Python 3.11+ (for updates) and an
-[OrcaSlicer](https://github.com/SoftFever/OrcaSlicer/releases) AppImage in `~/Applications`. The compiler is also needed
-later: parts are compiled when they are built.
+You build it from source, on the computer that will run it. The compiler is also needed later: parts are compiled when
+they are built.
+
+| | You'll need |
+| --- | --- |
+| **Linux** | systemd, `make`, Clang 19+ or GCC 15+, the development files of OpenSSL and OpenCASCADE 7.9 or 8.0, `jq`, Python 3.11+ (for updates) and an [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer/releases) AppImage in `~/Applications` |
+| **macOS** 26, Apple silicon | [Homebrew](https://brew.sh), then `brew install make llvm openssl@3 opencascade` and `brew install --cask orcaslicer` |
+| **Windows** 10 or 11, x86-64 | [MSYS2](https://www.msys2.org) with [these packages](server/docs/install.md#install-on-windows), and OrcaSlicer's installer |
 
 1. [Describe your printer](server/docs/install.md#describe-your-printer) in `~/.config/physical-tools/printer.env`.
    Keep its access code out of the repo.
@@ -79,12 +83,20 @@ later: parts are compiled when they are built.
    physical-server doctor
    ```
 
+   On [macOS](server/docs/install.md#install-on-macos) and [Windows](server/docs/install.md#install-on-windows), instead
+   of the script:
+
+   ```sh
+   make -j MODE=release          # gmake on macOS
+   build/release/physical-server install --enable
+   ```
+
 3. In **T3 Code → Settings → MCP servers**, add `physical` at `http://127.0.0.1:7878/mcp`.
 4. Open a new thread and ask: **“What's on the printer, and how much filament is left?”**
 
-**Updates.** By default, `physical-update` installs the latest numbered release. Since you built `main`, run
+**Updates.** On Linux, `physical-update` installs by default the latest numbered release. Since you built `main`, run
 `physical-update --track dev` once to stay on `main`. `physical-update --auto on` checks hourly and waits until a
-restart is safe. See the [install guide](server/docs/install.md#updates).
+restart is safe. On macOS and Windows you update by hand. See the [install guide](server/docs/install.md#updates).
 
 ## How it works
 
@@ -180,6 +192,8 @@ The [safety model](docs/safety.md) covers the details and
 - **Tested on a real machine:** `cad_build`, `slice_model` with OrcaSlicer, and all 13 G-code checks.
 - **Tested on a real CC2, before the server was rewritten in C:** printer status and one complete print through
   `start_print`. The C server has so far only talked to a simulated CC2.
+- **macOS and Windows** are new (2026-12-31). [Each change is tested](server/docs/install.md#tested-on-macos-and-windows)
+  on both, with the real OrcaSlicer, but no real printer has been driven from either yet.
 - **Not tested on hardware yet:** pause, resume and stop. See the [roadmap](docs/roadmap.md#needs-verification-on-hardware).
 
 <details>

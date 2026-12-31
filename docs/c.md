@@ -18,6 +18,26 @@ Not ours, on purpose: OpenCASCADE, OrcaSlicer and the simulation engines. The CA
 | One table per struct gives reading, writing and copying (`base/json.h`) | Nobody writes the same twenty fields three times |
 | G-code the checks cannot read is refused, not skipped | A skipped line can move the machine |
 
+## Three systems
+
+Windows and macOS were added on 2026-12-31. It is one source, native on each: no WSL, no Cygwin, no container.
+
+| Decision | Why |
+|---|---|
+| The code is written against POSIX. On Windows, `server/src/win/` provides the part of POSIX it uses, on top of Windows's own calls: files, sockets, threads' extras, `poll` | Few files know about Windows, and the rest stay as they were. A portability library would be a dependency in the place of 2,000 lines |
+| A file that ends in `_linux`, `_mac`, `_posix` or `_win` is only built there. `#ifdef` stays for single lines | What differs is in one place per system: processes, services, notifications, activating a simulator |
+| Paths have forward slashes inside the program. What comes from outside (a person, an agent, the environment) is turned once, where it comes in | One form to compare, to check against `roots` and to store. Windows takes both |
+| Windows builds with MSYS2's CLANG64: Clang, the C runtime every Windows has, and a packaged OpenCASCADE | The same compiler and Makefile as elsewhere. Visual Studio would need a second build system and has no C23 `#embed` |
+| `physical-server install` does on macOS and Windows what `deploy/install.sh` does on Linux | No scripts in a language those systems lack, and tested like the rest |
+| The server runs as the person: a launch agent on macOS, a program started at login on Windows, with a small keeper that starts it again after a crash | A Windows service runs as another user, without the person's files, desktop or OrcaSlicer, and needs administrator rights to install |
+| No updater there | `physical-update` is built on systemd. Three commands do it by hand; a real one can follow when somebody misses it |
+
+Numbers come out the same: floating point is not contracted (`-ffp-contract=off`), and where the CAD kernel gives equal
+walls or pieces in another order, the report sorts them.
+
+Tests are the same files too. A test that needs another program starts itself in a role (`PROCESS(name)` in `test.h`),
+because Windows has neither `fork` nor shell scripts. Files named `_posix` are the exceptions.
+
 ## How the C code is written
 
 - `server/src/<component>/`. The headers are the contract between components; tests are in `server/tests/<component>/`.
@@ -30,7 +50,7 @@ Not ours, on purpose: OpenCASCADE, OrcaSlicer and the simulation engines. The CA
 - State shared between threads names its mutex.
 - No warnings from Clang, GCC or clang-tidy. Tests run under the address and undefined-behaviour sanitizers, and
   parsers of outside input also get mutated and cut-off input.
-- A crash in the server ends it, and systemd starts it again. What can crash through no fault of ours (the CAD kernel,
+- A crash in the server ends it, and the system starts it again. What can crash through no fault of ours (the CAD kernel,
   the slicer, simulators, plugins) runs in processes of its own.
 
 ## The CAD library
@@ -41,7 +61,8 @@ Not ours, on purpose: OpenCASCADE, OrcaSlicer and the simulation engines. The CA
 | `src/cad/occ.h`, `occ_*.cc` | OpenCASCADE seen from C. The only C++ |
 | `src/cad/internal.h` | Who offers what inside `physical-cad` |
 
-`physical-cad build` compiles the part with the system's `cc`, loads it in a child process and runs it there. When the
+`physical-cad build` compiles the part with the system's `cc` (on Windows with the Clang that built the server), loads
+it in a child process and runs it there. When the
 kernel crashes or hangs, the parent still answers, and names the last call and its line. The letters in pictures are the
 font Aileron ("No Rights Reserved.", says its name table), drawn by our own code.
 

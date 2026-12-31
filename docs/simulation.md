@@ -112,13 +112,21 @@ them for the card, and notes for agents (under 1500 characters). `server/sims/ca
 
 - After changing an engine's version or specs, run `cd server && make lock-sims && build/debug/lock-sims ENGINE`.
 - It needs micromamba on the `PATH` or `--solver PATH`; it reads package indexes and PyPI and downloads no package.
-- `src/sims/locks/<id>.json` assumes x86-64-v3, the oldest glibc that solves and no GPU; `<id>.cuda.json` adds a GPU.
+- `src/sims/locks/<platform>/<id>.json` assumes x86-64-v3 or an Apple M1, the oldest glibc or macOS that solves, and no
+  GPU; `<id>.cuda.json` adds a GPU. A program has the lockfiles of its own platform inside.
+- `platforms` in the engine's TOML file lists where it can be installed: each needs a lockfile. The workflow
+  `simulators` installs every engine for macOS and Windows and runs its check. It downloads a lot, so it runs only when
+  somebody starts it.
 - A new engine also goes into `src/sims/catalog.c`, `src/sims/lock.c`, `tests/sims/install_machine.c` and, for a GPU build from conda, `CUDA_BUILDS` in `dev/lock_sims.c`.
 - Check the locks with `make test-sims T=install_machine`, then install the engine once.
 
 ### Engines
 
-Seventeen engines, with their pinned versions:
+Seventeen engines, with their pinned versions. All run on Linux (x86-64). On **macOS** (Apple silicon) there are
+thirteen: all but Code_Aster, Elmer FEM, OpenFOAM and SU2. On **Windows** (x86-64) there are eleven: those without
+FEniCSx and Genesis. The missing ones have no packages there that fit together, or, like Elmer FEM, are built from source
+with tools of Linux. For Macs with an Intel processor and for ARM computers with Linux or Windows there are none yet.
+`list_simulators` shows only what the computer can install and names the rest.
 
 | Engine | Version | Domains | Programs | Installed from |
 |---|---|---|---|---|
