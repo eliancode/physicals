@@ -10,7 +10,6 @@
 #include <BRepFilletAPI_MakeFillet.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
 #include <NCollection_Map.hxx>
-#include <TopTools_ListOfShape.hxx>
 #include <gp_Ax2.hxx>
 
 #include <sstream>
@@ -43,7 +42,7 @@ std::vector<TopoDS_Shape> pieces(const Occ *items, int count) {
 
 TopoDS_Shape run(BRepAlgoAPI_BooleanOperation &operation, const std::vector<TopoDS_Shape> &arguments,
                  const std::vector<TopoDS_Shape> &tools) {
-    TopTools_ListOfShape a, b;
+    ShapeList a, b;
     for (const TopoDS_Shape &shape : arguments) a.Append(shape);
     for (const TopoDS_Shape &shape : tools) b.Append(shape);
     operation.SetArguments(a);
@@ -143,10 +142,7 @@ TopoDS_Shape edging(Occ s, const Occ *edges, int count, double size, Edging kind
                 if (!make.IsDone()) refuse("%s", why);
                 result = make.Shape();
             }
-        } catch (const Standard_Failure &e) {
-            refuse("%s (the kernel: %.200s)", why,
-                   e.GetMessageString() && *e.GetMessageString() ? e.GetMessageString() : e.DynamicType()->Name());
-        }
+        } catch (const Standard_Failure &e) { refuse("%s (the kernel: %.200s)", why, words_of(e)); }
         if (result.IsNull() || !valid(result) || !(volume(result) > 0)) refuse("%s", why);
         part = unwrap(result);
     }

@@ -50,6 +50,15 @@ typedef struct Grid {
     uint32_t *items;
 } Grid;
 
+// Whether root^3 is less than (-1), equal to or more than (1) cube * 2^108, exactly: 165 bits, more than any type every
+// compiler has.
+static int cube_compare(uint64_t root, uint64_t cube) {
+    typedef unsigned __int128 Wide;
+    Wide square = (Wide)root * root, low = (Wide)root * (uint64_t)square;
+    Wide high = (Wide)root * (uint64_t)(square >> 64) + (low >> 64), want = (Wide)cube << 44;
+    return high != want ? (high < want ? -1 : 1) : (uint64_t)low != 0;
+}
+
 // The cube root, correctly rounded. Rust links its own, which is; glibc's can be one bit off, and that shows in every
 // streamline, since steps are measured in it.
 static double cube_root(double v) {
@@ -59,16 +68,14 @@ static double cube_root(double v) {
     int rest = ((e % 3) + 3) % 3;
     m = ldexp(m, rest); // [0.5, 4), so the root is in [0.79, 1.59)
     // Roots and the points halfway between them are whole numbers of 2^-54; their cubes are compared exactly.
-    typedef unsigned _BitInt(192) Wide;
-    Wide cube = (Wide)(uint64_t)ldexp(m, 54) << 108;
+    uint64_t cube = (uint64_t)ldexp(m, 54);
     double y = cbrt(m);
     for (;;) {
         double below = nextafter(y, 0.0), above = nextafter(y, 2.0);
         uint64_t at = (uint64_t)ldexp(y, 54);
-        Wide low = (at + (uint64_t)ldexp(below, 54)) / 2, high = (at + (uint64_t)ldexp(above, 54)) / 2;
-        if (high * high * high < cube)
+        if (cube_compare((at + (uint64_t)ldexp(above, 54)) / 2, cube) < 0)
             y = above;
-        else if (low * low * low > cube)
+        else if (cube_compare((at + (uint64_t)ldexp(below, 54)) / 2, cube) > 0)
             y = below;
         else
             break;

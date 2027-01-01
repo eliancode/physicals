@@ -1,7 +1,6 @@
 // STEP and BREP files, and the numbers of the recorded shapes against those the Python worker gave on OpenCASCADE 8.
 #include "cad/occ.h"
 #include "test.h"
-#include <dirent.h>
 #include <math.h>
 #include <unistd.h>
 
@@ -9,7 +8,7 @@
     do {                                                                                                               \
         double g_ = (got), w_ = (want);                                                                                \
         test_checks++;                                                                                                 \
-        if (!(fabs(g_ - w_) <= (tol))) FAILED("%s: got %.12g, want %.12g", #got, g_, w_);                              \
+        if (!(fabs(g_ - w_) <= (tol))) CHECK_FAILED("%s: got %.12g, want %.12g", #got, g_, w_);                        \
     } while (0)
 
 static int count(Occ s, OccKind kind) {
@@ -68,17 +67,20 @@ static const Json *recorded(Arena *a, Str folder, const char *run) {
     return json_get(file, "answer");
 }
 
+static Str temp_path(Arena *a, const char *end) {
+    return path_join(a, temp_root(a), str_fmt(a, "occ_files_test.%d%s", (int)getpid(), end));
+}
+
 TEST(goldens) {
     Arena *a = arena_new();
     Str cases = golden(a, "cad/cases");
-    struct dirent **names;
-    int n = scandir(cases.ptr, &names, nullptr, alphasort);
-    REQUIRE(n > 0);
-    Str tmp = str_fmt(a, "/tmp/occ_files_test.%d", (int)getpid());
+    StrList names = {};
+    REQUIRE(list_dir(a, cases, &names, nullptr) && names.len);
+    Str tmp = temp_path(a, "");
     Str step_again = str_fmt(a, "%.*s.step", STR_ARG(tmp)), brep_again = str_fmt(a, "%.*s.brep", STR_ARG(tmp));
     int shapes = 0;
-    for (int i = 0; i < n; i++) {
-        const char *name = names[i]->d_name;
+    for (size_t i = 0; i < names.len; i++) {
+        const char *name = str_c(a, names.items[i]);
         if (name[0] == '.') continue;
         static char context[300];
         snprintf(context, sizeof context, "%s", name);
@@ -161,7 +163,7 @@ static Mat shift(double x, double y, double z) { return (Mat){{{1, 0, 0, x}, {0,
 
 TEST(assembly_names_colors_places) {
     Arena *a = arena_new();
-    Str path = str_fmt(a, "/tmp/occ_files_test.%d.asm.step", (int)getpid());
+    Str path = temp_path(a, ".asm.step");
     Occ box = occ_box((V){0, 0, 0}, (V){10, 10, 2});
     Occ pin = occ_cylinder(2, 8);
     REQUIRE(box && pin);
@@ -233,21 +235,23 @@ TEST(assembly_names_colors_places) {
 }
 
 TEST(errors) {
+    Arena *a = arena_new();
     Occ box = occ_box((V){0, 0, 0}, (V){1, 1, 1});
     CHECK(!occ_read_step("/nonexistent/part.step"));
     CHECK(strstr(occ_error(), "there is no file /nonexistent/part.step"));
     CHECK(!occ_read_brep("/nonexistent/x.brep"));
-    CHECK(!occ_read_step("/tmp"));
+    CHECK(!occ_read_step(str_c(a, temp_root(a))));
     OccTree root = {.shape = box, .name = "x"};
     CHECK(!occ_write_step(&root, "/nonexistent/x.step"));
     CHECK(strstr(occ_error(), "STEP"));
     CHECK(!occ_write_brep(box, "/nonexistent/x.brep"));
     OccTree empty = {.shape = occ_join(nullptr, 0)};
-    CHECK(!occ_write_step(&empty, "/tmp/never.step"));
+    CHECK(!occ_write_step(&empty, str_c(a, temp_path(a, ".never"))));
     CHECK(strstr(occ_error(), "empty"));
     OccTree color = {.shape = box, .color = "red"};
-    CHECK(!occ_write_step(&color, "/tmp/never.step"));
+    CHECK(!occ_write_step(&color, str_c(a, temp_path(a, ".never"))));
     CHECK(strstr(occ_error(), "colour"));
+    arena_free(a);
 }
 
 // A STEP or BREP file is outside input: cut and scrambled copies must be refused or read, never crash.
@@ -256,7 +260,7 @@ TEST(broken_files) {
     const char *kinds[] = {"step", "brep"};
     Occ box = occ_cut(occ_box((V){0, 0, 0}, (V){10, 10, 10}), (Occ[]){occ_cylinder(2, 20)}, 1);
     for (int k = 0; k < 2; k++) {
-        Str path = str_fmt(a, "/tmp/occ_files_test.%d.broken.%s", (int)getpid(), kinds[k]);
+        Str path = temp_path(a, str_c(a, str_fmt(a, ".broken.%s", kinds[k])));
         OccTree root = {.shape = box, .name = "x"};
         CHECK(k == 0 ? occ_write_step(&root, path.ptr) : occ_write_brep(box, path.ptr));
         Str text = slurp(a, path);

@@ -4,8 +4,11 @@
 
 #include <signal.h>
 #include <stdatomic.h>
-#include <sys/wait.h>
+#include <stdio.h>
 #include <unistd.h>
+#ifndef _WIN32
+#include <sys/wait.h>
+#endif
 
 void fixture_new(Arena *a, const Json *runs, Str *root, SimStore *store, Str *work);
 void fixture_catalog(Arena *a, Catalog *out);
@@ -18,12 +21,45 @@ typedef struct Fx {
     Catalog catalog;
 } Fx;
 
+// What the stand-in simulator runs.
+PROCESS(work) {
+    puts("done");
+    return 0;
+}
+PROCESS(sleepy) {
+    sleep_ms(30000);
+    return 0;
+}
+PROCESS(makes_a_file) {
+    Err err = {};
+    if (!file_write(a, S("made.txt"), S("hi\n"), 0644, &err)) die("%.*s", STR_ARG(err.msg));
+    sleep_ms(30000);
+    return 0;
+}
+PROCESS(brief) {
+    sleep_ms(1000);
+    return 0;
+}
+
+static void program(Fx *f, const char *name, const char *process) {
+    Str bin = path_join(f->a, sim_env_dir(f->a, &f->store, S("fake")), S("bin"));
+    stand_in_process(f->a, path_join(f->a, bin, str_from(name)), process);
+}
+
 static void fx_new(Fx *f) {
     f->a = arena_new();
     Json runs;
     golden_runs_json(f->a, &runs);
     fixture_new(f->a, &runs, &f->root, &f->store, &f->work);
     fixture_catalog(f->a, &f->catalog);
+    program(f, "work", "work");
+    program(f, "sleepy", "sleepy");
+}
+
+// The same in another process, which was given the folder.
+static void fx_open(Fx *f, Arena *a, Str root) {
+    *f = (Fx){.a = a, .root = root, .work = path_join(a, root, S("work")), .store = {path_join(a, root, S("sims"))}};
+    fixture_catalog(a, &f->catalog);
 }
 
 static void fx_free(Fx *f) {
@@ -39,10 +75,50 @@ static SimRunRequest request(Fx *f, const char *program, double timeout) {
                            .purpose = {S("q"), S("d"), S("a")}};
 }
 
-static void write_script(Fx *f, const char *program, const char *body) {
+// What a program is given and what is kept of it: its arguments as they are, the folder, an empty stdin, the
+// environment without what this one keeps to itself.
+PROCESS(tells) {
+    list_for(Str, arg, args) printf("[%.*s]\n", STR_ARG(*arg));
+    printf("%.*s\n", STR_ARG(path_real(a, S("."))));
+    printf("%s\n", getchar() == EOF ? "stdin is closed" : "stdin is open");
+    printf("%s\n", getenv("SECRET_TOKEN") ? "the secret is known" : "no secret");
+    printf("%s\n", getenv("CONDA_PREFIX") ? "activated" : "not activated");
     Err err = {};
-    Str path = path_join(f->a, sim_env_dir(f->a, &f->store, S("fake")), str_fmt(f->a, "bin/%s", program));
-    if (!file_write(f->a, path, str_from(body), 0755, &err)) die("%.*s", STR_ARG(err.msg));
+    if (!file_write(a, S("made.txt"), S("hi\n"), 0644, &err)) die("%.*s", STR_ARG(err.msg));
+    fputs("boom\n", stderr);
+    return 3;
+}
+
+TEST(what_a_program_sees) {
+    Fx f;
+    fx_new(&f);
+    program(&f, "args", "tells");
+    setenv("SECRET_TOKEN", "must-not-reach-a-run", 1);
+    SimRuns *m = sim_runs_new(&f.store, &f.catalog, 1);
+    static const char *const given[] = {"-a", "b c", "$HOME", "%PATH%", "", "é", "say \"hi\"", "back\\slash\\"};
+    SimRunRequest q = request(&f, "args", 600);
+    Buf want = {};
+    for (size_t i = 0; i < COUNT_OF(given); i++) {
+        list_push(f.a, &q.args, str_from(given[i]));
+        buf_fmt(&want, "[%s]\n", given[i]);
+    }
+    buf_fmt(&want, "%.*s\nstdin is closed\nno secret\nactivated\n", STR_ARG(f.work));
+    Err err = {};
+    RunRecord record;
+    RunView view;
+    REQUIRE(sim_run_start(m, f.a, &q, &record, &err));
+    REQUIRE(sim_run_wait(m, f.a, record.id, 30000, nullptr, &view, &err));
+    CHECK_INT(view.record.state, RUN_FAILED);
+    CHECK(view.record.exit_code.has && view.record.exit_code.v == 3);
+    Buf got = {};
+    list_for(Str, line, &view.stdout_tail) buf_fmt(&got, "%.*s\n", STR_ARG(*line));
+    CHECK_STR(buf_take(&got, f.a), buf_take(&want, f.a));
+    REQUIRE(view.stderr_tail.len == 1);
+    CHECK_STR(view.stderr_tail.items[0], S("boom"));
+    REQUIRE(view.record.files_changed.len == 1);
+    CHECK_STR(view.record.files_changed.items[0].path, S("made.txt"));
+    sim_runs_free(m);
+    fx_free(&f);
 }
 
 enum { THREADS = 8, ROUNDS = 6 };
@@ -181,134 +257,150 @@ TEST(many_on_one_run) {
 }
 
 // The parallel limit holds across processes that start at the same moment.
+PROCESS(starts_one) {
+    Fx f;
+    fx_open(&f, a, args->items[0]);
+    SimRuns *m = sim_runs_new(&f.store, &f.catalog, 2);
+    puts("ready");
+    fflush(stdout);
+    Str go = path_join(a, f.root, S("go"));
+    for (int64_t until = mono_ms() + 20000; !file_exists(go);) {
+        if (mono_ms() > until) return 9;
+        sleep_ms(1);
+    }
+    Err err = {};
+    SimRunRequest q = request(&f, "sleepy", 600);
+    RunRecord record;
+    if (!sim_run_start(m, a, &q, &record, &err)) {
+        sim_runs_free(m);
+        return err.kind == SIM_TOO_MANY_RUNS ? 11 : 2;
+    }
+    sleep_ms(2000);
+    RunView view;
+    bool ok = sim_run_cancel(m, a, record.id, &view, &err);
+    sim_runs_free(m);
+    return ok ? 10 : 4;
+}
+
+// The next `count` bytes a process prints.
+static Str prints(Arena *a, Proc *p, size_t count) {
+    char *bytes = arena_alloc(a, count);
+    size_t have = 0;
+    while (have < count) {
+        ssize_t n = read(p->out, bytes + have, count - have);
+        if (n <= 0) die("the other process ended early");
+        have += (size_t)n;
+    }
+    return (Str){bytes, count};
+}
+
+static Proc other_process(Fx *f, const char *process) {
+    ProcSpec spec = {.cwd = STR_NONE, .in = FD_NULL, .out = FD_PIPE, .err = FD_INHERIT};
+    list_push(f->a, &spec.argv, self_exe(f->a));
+    list_push(f->a, &spec.argv, S("--process"));
+    list_push(f->a, &spec.argv, str_from(process));
+    list_push(f->a, &spec.argv, f->root);
+    Proc p;
+    Err err = {};
+    if (!proc_start(f->a, &spec, &p, &err)) die("%.*s", STR_ARG(err.msg));
+    return p;
+}
+
 TEST(limit_between_processes) {
     Fx f;
     fx_new(&f);
     enum { PROCESSES = 6 };
-    int ready[2], go[2];
-    REQUIRE(pipe(ready) == 0 && pipe(go) == 0);
-    pid_t children[PROCESSES];
-    for (int p = 0; p < PROCESSES; p++) {
-        children[p] = fork();
-        if (children[p] != 0) continue;
-        close(go[1]);
-        SimRuns *m = sim_runs_new(&f.store, &f.catalog, 2);
-        char byte;
-        if (read(go[0], &byte, 1) != 0) _exit(9); // all start when the parent closes its end
-        Err err = {};
-        SimRunRequest q = request(&f, "sleepy", 600);
-        RunRecord record;
-        bool ok = sim_run_start(m, f.a, &q, &record, &err);
-        int result = ok ? 0 : err.kind == SIM_TOO_MANY_RUNS ? 1 : 2;
-        if (write(ready[1], "x", 1) != 1) result = 3;
-        if (ok) {
-            sleep_ms(2000);
-            RunView view;
-            if (!sim_run_cancel(m, f.a, record.id, &view, &err)) result = 4;
-        }
-        sim_runs_free(m);
-        _exit(result);
-    }
-    close(go[1]);
+    Proc children[PROCESSES];
+    for (int i = 0; i < PROCESSES; i++) children[i] = other_process(&f, "starts_one");
+    for (int i = 0; i < PROCESSES; i++) CHECK_STR(prints(f.a, &children[i], 5), S("ready"));
+    Err err = {};
+    REQUIRE(file_write(f.a, path_join(f.a, f.root, S("go")), S(""), 0644, &err)); // now all of them start
     int started = 0, refused = 0;
-    for (int p = 0; p < PROCESSES; p++) {
-        int status = 0;
-        REQUIRE(waitpid(children[p], &status, 0) == children[p]);
-        if (WEXITSTATUS(status) == 0)
-            started++;
-        else if (WEXITSTATUS(status) == 1)
-            refused++;
+    for (int i = 0; i < PROCESSES; i++) {
+        int code = process_end(&children[i], 60000);
+        started += code == 10;
+        refused += code == 11;
     }
     CHECK_INT(started, 2);
     CHECK_INT(refused, PROCESSES - 2);
-    close(go[0]);
-    close(ready[0]);
-    close(ready[1]);
     fx_free(&f);
 }
 
 // Another process watches; this one cancels. The watcher writes the record, with all it knows.
+PROCESS(watches_until_cancelled) {
+    Fx f;
+    fx_open(&f, a, args->items[0]);
+    SimRuns *m = sim_runs_new(&f.store, &f.catalog, 2);
+    Err err = {};
+    SimRunRequest q = request(&f, "sleepy", 600);
+    RunRecord record;
+    if (!sim_run_start(m, a, &q, &record, &err)) die("%.*s", STR_ARG(err.msg));
+    printf("%.*s", STR_ARG(record.id));
+    fflush(stdout);
+    RunView view;
+    CHECK(sim_run_wait(m, a, record.id, 30000, nullptr, &view, &err));
+    CHECK_INT(view.record.state, RUN_CANCELLED);
+    CHECK(view.record.signal.has);
+    CHECK_INT(view.record.files_changed.len, 1);
+    sim_runs_free(m);
+    return 0;
+}
+
 TEST(cancel_from_another_process) {
     Fx f;
     fx_new(&f);
-    write_script(&f, "sleepy", "#!/bin/sh\necho hi > made.txt\nsleep 30\n");
-    int ids[2];
-    REQUIRE(pipe(ids) == 0);
-    pid_t owner = fork();
-    if (owner == 0) {
-        SimRuns *m = sim_runs_new(&f.store, &f.catalog, 2);
-        Err err = {};
-        SimRunRequest q = request(&f, "sleepy", 600);
-        RunRecord record;
-        if (!sim_run_start(m, f.a, &q, &record, &err) || write(ids[1], record.id.ptr, 16) != 16) _exit(1);
-        RunView view;
-        bool ok = sim_run_wait(m, f.a, record.id, 30000, nullptr, &view, &err) && view.record.state == RUN_CANCELLED &&
-                  view.record.signal.has && view.record.files_changed.len == 1;
-        sim_runs_free(m);
-        _exit(ok ? 0 : 2);
-    }
-    char id[16];
-    REQUIRE(read(ids[0], id, sizeof id) == sizeof id);
-    sleep_ms(300);
+    program(&f, "sleepy", "makes_a_file");
+    Proc owner = other_process(&f, "watches_until_cancelled");
+    Str id = prints(f.a, &owner, 16);
+    for (int i = 0; i < 1000 && !file_exists(path_join(f.a, f.work, S("made.txt"))); i++) sleep_ms(10);
     SimRuns *m = sim_runs_new(&f.store, &f.catalog, 2);
     Err err = {};
     RunView view;
-    REQUIRE(sim_run_cancel(m, f.a, (Str){id, sizeof id}, &view, &err));
+    REQUIRE(sim_run_cancel(m, f.a, id, &view, &err));
     CHECK_INT(view.record.state, RUN_CANCELLED);
-    CHECK(view.record.signal.has && view.record.signal.v == 15);
+    CHECK(view.record.signal.has && view.record.signal.v == SIGTERM);
     CHECK_INT(view.record.files_changed.len, 1);
-    int status = 0;
-    REQUIRE(waitpid(owner, &status, 0) == owner);
-    CHECK_INT(WEXITSTATUS(status), 0);
+    CHECK_INT(process_end(&owner, 30000), 0);
     sim_runs_free(m);
-    close(ids[0]);
-    close(ids[1]);
     fx_free(&f);
 }
 
 // The watcher is killed. The run goes on, can be cancelled, and one that ends by itself is lost.
+PROCESS(starts_two_and_waits) {
+    Fx f;
+    fx_open(&f, a, args->items[0]);
+    SimRuns *m = sim_runs_new(&f.store, &f.catalog, 4);
+    Err err = {};
+    SimRunRequest q = request(&f, "sleepy", 600), brief = request(&f, "work", 600);
+    RunRecord record, short_one;
+    if (!sim_run_start(m, a, &q, &record, &err) || !sim_run_start(m, a, &brief, &short_one, &err))
+        die("%.*s", STR_ARG(err.msg));
+    printf("%.*s%.*s", STR_ARG(record.id), STR_ARG(short_one.id));
+    fflush(stdout);
+    sleep_ms(30000);
+    return 0;
+}
+
 TEST(watcher_gone) {
     Fx f;
     fx_new(&f);
-    write_script(&f, "work", "#!/bin/sh\nsleep 1\n");
-    int ids[2];
-    REQUIRE(pipe(ids) == 0);
-    pid_t owner = fork();
-    if (owner == 0) {
-        SimRuns *m = sim_runs_new(&f.store, &f.catalog, 4);
-        Err err = {};
-        SimRunRequest q = request(&f, "sleepy", 600), brief = request(&f, "work", 600);
-        RunRecord record, short_one;
-        if (!sim_run_start(m, f.a, &q, &record, &err) || !sim_run_start(m, f.a, &brief, &short_one, &err) ||
-            write(ids[1], record.id.ptr, 16) != 16 || write(ids[1], short_one.id.ptr, 16) != 16)
-            _exit(1);
-        pause();
-        _exit(0);
-    }
-    char id[32];
-    size_t have = 0;
-    while (have < sizeof id) {
-        ssize_t n = read(ids[0], id + have, sizeof id - have);
-        REQUIRE(n > 0);
-        have += (size_t)n;
-    }
-    kill(owner, SIGKILL);
-    int status = 0;
-    REQUIRE(waitpid(owner, &status, 0) == owner);
+    program(&f, "work", "brief");
+    Proc owner = other_process(&f, "starts_two_and_waits");
+    Str ids = prints(f.a, &owner, 32), first = str_sub(ids, 0, 16), second = str_sub(ids, 16, 32);
+    proc_signal(&owner, SIGKILL);
+    CHECK_INT(process_end(&owner, 10000), 1000 + SIGKILL);
     SimRuns *m = sim_runs_new(&f.store, &f.catalog, 4);
     Err err = {};
     RunView view;
-    REQUIRE(sim_run_get(m, f.a, (Str){id, 16}, &view, &err));
+    REQUIRE(sim_run_get(m, f.a, first, &view, &err));
     CHECK_INT(view.record.state, RUN_RUNNING);
-    REQUIRE(sim_run_cancel(m, f.a, (Str){id, 16}, &view, &err));
+    REQUIRE(sim_run_cancel(m, f.a, first, &view, &err));
     CHECK_INT(view.record.state, RUN_CANCELLED);
     CHECK(view.record.ended_at.len > 0 && !view.record.signal.has);
-    REQUIRE(sim_run_wait(m, f.a, (Str){id + 16, 16}, 10000, nullptr, &view, &err));
+    REQUIRE(sim_run_wait(m, f.a, second, 10000, nullptr, &view, &err));
     CHECK_INT(view.record.state, RUN_LOST);
-    CHECK(!sim_run_cancel(m, f.a, (Str){id + 16, 16}, &view, &err) && err.kind == SIM_RUN_NOT_RUNNING);
+    CHECK(!sim_run_cancel(m, f.a, second, &view, &err) && err.kind == SIM_RUN_NOT_RUNNING);
     sim_runs_free(m);
-    close(ids[0]);
-    close(ids[1]);
     fx_free(&f);
 }
 
@@ -331,16 +423,25 @@ TEST(abandoned) {
     CHECK_INT(view.record.state, RUN_RUNNING);
     REQUIRE(sim_run_cancel(m, f.a, record.id, &view, &err));
     CHECK_INT(view.record.state, RUN_CANCELLED);
+#ifndef _WIN32
     waitpid((pid_t)record.pid.v, nullptr, 0);
+#endif
     sim_runs_free(m);
     fx_free(&f);
 }
 
+#ifndef _WIN32 // where a program cannot refuse to end
 // The time limit has passed and the program is still being stopped: a cancel does not change what happened.
+PROCESS(ignores_sigterm) {
+    signal(SIGTERM, SIG_IGN);
+    sleep_ms(30000);
+    return 0;
+}
+
 TEST(cancel_during_time_out) {
     Fx f;
     fx_new(&f);
-    write_script(&f, "stubborn", "#!/bin/sh\ntrap '' TERM\nwhile :; do sleep 1; done\n");
+    program(&f, "stubborn", "ignores_sigterm");
     SimRuns *m = sim_runs_new(&f.store, &f.catalog, 2), *other = sim_runs_new(&f.store, &f.catalog, 2);
     Err err = {};
     SimRunRequest q = request(&f, "stubborn", 0.5);
@@ -360,5 +461,6 @@ TEST(cancel_during_time_out) {
     sim_runs_free(m);
     fx_free(&f);
 }
+#endif
 
 TEST_MAIN

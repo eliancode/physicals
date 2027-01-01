@@ -102,9 +102,9 @@ static void check_shortest(Arena *a, double x, bool single) {
     const char *c = str_c(a, text);
     test_checks++;
     if (single ? strtof(c, nullptr) != (float)x : strtod(c, nullptr) != x)
-        FAILED("%a printed as %s does not read back", x, c);
+        CHECK_FAILED("%a printed as %s does not read back", x, c);
     int n = significant_digits(text);
-    if (n > 1 && fits_in(x, n - 1, single)) FAILED("%a printed as %s: not the shortest", x, c);
+    if (n > 1 && fits_in(x, n - 1, single)) CHECK_FAILED("%a printed as %s: not the shortest", x, c);
 }
 
 TEST(floats_are_the_shortest) {
@@ -435,10 +435,10 @@ static void try_document(Arena *a, const char *bytes, size_t len) {
     if (json_parse(a, (Str){exact, len}, &v, &err)) {
         Str text = json_text(a, &v);
         test_checks++;
-        if (!json_parse(a, text, &back, &err)) FAILED("own output refused: %.*s", STR_ARG(err.msg));
+        if (!json_parse(a, text, &back, &err)) CHECK_FAILED("own output refused: %.*s", STR_ARG(err.msg));
     } else {
         test_checks++;
-        if (!str_has(err.msg, S(" at line "))) FAILED("no position: %.*s", STR_ARG(err.msg));
+        if (!str_has(err.msg, S(" at line "))) CHECK_FAILED("no position: %.*s", STR_ARG(err.msg));
     }
     JsonParser p;
     jp_init(&p, a, (Str){exact, len});

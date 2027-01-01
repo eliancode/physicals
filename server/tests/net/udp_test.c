@@ -7,6 +7,11 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+#ifdef __APPLE__
+#define BIG 9000 // it sends nothing larger than net.inet.udp.maxdgram, 9216
+#else
+#define BIG 60000
+#endif
 #define QUESTION "{\"id\":0,\"method\":7000}" // tests/golden/cc2/tables/discovery.json
 
 typedef struct Responder {
@@ -66,9 +71,9 @@ static bool collect(void *ctx, Str from_ip, Str data) {
 
 TEST(asks_and_collects_until_the_time_is_over) {
     Arena *a = arena_new();
-    char *big = arena_alloc(a, 60000);
-    memset(big, 'x', 60000);
-    Responder r = {.replies = {S("{\"result\":{}}"), {"", 0}, {big, 60000}}, .reply_count = 3};
+    char *big = arena_alloc(a, BIG);
+    memset(big, 'x', BIG);
+    Responder r = {.replies = {S("{\"result\":{}}"), {"", 0}, {big, BIG}}, .reply_count = 3};
     REQUIRE(responder_start(&r));
     Replies got = {};
     Err err = {};
@@ -78,7 +83,7 @@ TEST(asks_and_collects_until_the_time_is_over) {
     CHECK_INT(got.count, 3);
     CHECK_INT(got.lengths[0], 13);
     CHECK_INT(got.lengths[1], 0);
-    CHECK_INT(got.lengths[2], 60000);
+    CHECK_INT(got.lengths[2], BIG);
     CHECK_STR(str_from(got.first), S("{\"result\":{}}"));
     CHECK_STR(str_from(got.from), S("127.0.0.1"));
     responder_stop(&r);

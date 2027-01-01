@@ -9,8 +9,8 @@ static void check_pose(Place place, const double want[7]) {
     for (int i = 0; i < 7; i++) {
         test_checks++;
         if (fabs(got[i] - want[i]) > 1e-9)
-            FAILED("turn (%g, %g, %g) [%d]: %.9g, want %.9g", place.turn.x, place.turn.y, place.turn.z, i, got[i],
-                   want[i]);
+            CHECK_FAILED("turn (%g, %g, %g) [%d]: %.9g, want %.9g", place.turn.x, place.turn.y, place.turn.z, i, got[i],
+                         want[i]);
     }
 }
 
@@ -113,7 +113,7 @@ TEST(a_design_with_everything) {
             fprintf(stderr, "  ours: %.*s\n", STR_ARG(*one));
         list_for(Str, one, &found[1]) {
             test_checks++;
-            if (!strlist_has(&found[0], *one)) FAILED("the STEP file lacks %.*s", STR_ARG(*one));
+            if (!strlist_has(&found[0], *one)) CHECK_FAILED("the STEP file lacks %.*s", STR_ARG(*one));
         }
     }
     remove_tree(a, folder, &err);

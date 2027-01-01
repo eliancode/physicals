@@ -13,6 +13,11 @@ python3 compare.py --only inspect,look,compare,clashes ./cad-worker    # what ne
 `record.py` and `dump.py` run the Python worker; `corpus.py` holds every case's source. `compare.py` reads only
 `cases/`.
 
+**Changed on 2026-12-31**, for macOS and Windows: where walls or pieces are equally thick or large, their order came from
+how the kernel happened to list them, which differs between computers. Now they are sorted by place. That changed the
+order in `fillets_chamfers`, `odd_faces` and `overhangs` (`inspect0.json`) and `row_plain` (both `compare_*.json`),
+nothing else. Triangle counts may differ by 1 % between versions of the kernel and between processors.
+
 ## The cases
 
 ```

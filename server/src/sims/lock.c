@@ -1,75 +1,120 @@
-// The lockfiles (locks/<id>.json and, for NVIDIA GPUs, locks/<id>.cuda.json, embedded), and which of them this computer
-// can run. A lock was solved for the oldest computer it supports, described by virtual packages such as __glibc and
+// The lockfiles (<id>.json and, for NVIDIA GPUs, <id>.cuda.json, embedded), and which of them this computer can run. A
+// lock was solved for the oldest computer it supports, described by virtual packages such as __glibc and
 // __cuda; nothing is solved again, so a computer that lacks what the packages ask for is refused before anything is
 // downloaded.
 #include "sims/parts.h"
 
 #include <ctype.h>
 #include <dlfcn.h>
-#include <gnu/libc-version.h>
 #include <limits.h>
+#ifdef __linux__
+#include <gnu/libc-version.h>
 #include <sys/utsname.h>
+#endif
+#ifdef __APPLE__
+#include <sys/sysctl.h>
+#endif
 
 #define MAX_PACKAGES 4096
 
 // ---- the embedded files ---------------------------------------------------------------------------------------------
 
+// Of the platform this is built for (locks/<platform>/, which the Makefile adds to the places #embed looks in). An
+// engine that does not exist there has none.
 static const char lock_calculix[] = {
-#embed "locks/calculix.json"
+#if __has_embed("calculix.json")
+#embed "calculix.json"
+#endif
 };
 static const char lock_chrono[] = {
-#embed "locks/chrono.json"
+#if __has_embed("chrono.json")
+#embed "chrono.json"
+#endif
 };
 static const char lock_code_aster[] = {
-#embed "locks/code-aster.json"
+#if __has_embed("code-aster.json")
+#embed "code-aster.json"
+#endif
 };
 static const char lock_elmer[] = {
-#embed "locks/elmer.json"
+#if __has_embed("elmer.json")
+#embed "elmer.json"
+#endif
 };
 static const char lock_fenicsx[] = {
-#embed "locks/fenicsx.json"
+#if __has_embed("fenicsx.json")
+#embed "fenicsx.json"
+#endif
 };
 static const char lock_genesis[] = {
-#embed "locks/genesis.json"
+#if __has_embed("genesis.json")
+#embed "genesis.json"
+#endif
 };
 static const char lock_genesis_cuda[] = {
-#embed "locks/genesis.cuda.json"
+#if __has_embed("genesis.cuda.json")
+#embed "genesis.cuda.json"
+#endif
 };
 static const char lock_gmsh[] = {
-#embed "locks/gmsh.json"
+#if __has_embed("gmsh.json")
+#embed "gmsh.json"
+#endif
 };
 static const char lock_meshio[] = {
-#embed "locks/meshio.json"
+#if __has_embed("meshio.json")
+#embed "meshio.json"
+#endif
 };
 static const char lock_mujoco[] = {
-#embed "locks/mujoco.json"
+#if __has_embed("mujoco.json")
+#embed "mujoco.json"
+#endif
 };
 static const char lock_openfoam[] = {
-#embed "locks/openfoam.json"
+#if __has_embed("openfoam.json")
+#embed "openfoam.json"
+#endif
 };
 static const char lock_pybullet[] = {
-#embed "locks/pybullet.json"
+#if __has_embed("pybullet.json")
+#embed "pybullet.json"
+#endif
 };
 static const char lock_pyvista[] = {
-#embed "locks/pyvista.json"
+#if __has_embed("pyvista.json")
+#embed "pyvista.json"
+#endif
 };
 static const char lock_scikit_fem[] = {
-#embed "locks/scikit-fem.json"
+#if __has_embed("scikit-fem.json")
+#embed "scikit-fem.json"
+#endif
 };
 static const char lock_sfepy[] = {
-#embed "locks/sfepy.json"
+#if __has_embed("sfepy.json")
+#embed "sfepy.json"
+#endif
 };
 static const char lock_su2[] = {
-#embed "locks/su2.json"
+#if __has_embed("su2.json")
+#embed "su2.json"
+#endif
 };
 static const char lock_taichi[] = {
-#embed "locks/taichi.json"
+#if __has_embed("taichi.json")
+#embed "taichi.json"
+#endif
 };
 static const char lock_warp[] = {
-#embed "locks/warp.json"
+#if __has_embed("warp.json")
+#embed "warp.json"
+#endif
 };
 static const char lock_warp_cuda[] = {
-#embed "locks/warp.cuda.json"
+#if __has_embed("warp.cuda.json")
+#embed "warp.cuda.json"
+#endif
 };
 
 #define LOCK(id, data) {id, data, sizeof(data)}
@@ -81,7 +126,7 @@ typedef struct Embedded {
 
 static Str embedded(const Embedded *locks, size_t count, Str id) {
     for (size_t i = 0; i < count; i++)
-        if (str_eq(id, str_from(locks[i].id))) return (Str){locks[i].data, locks[i].len};
+        if (locks[i].len && str_eq(id, str_from(locks[i].id))) return (Str){locks[i].data, locks[i].len};
     return STR_NONE;
 }
 
@@ -391,15 +436,23 @@ static void detect_nvml(Arena *a, void *library, Machine *m) {
     stop();
 }
 
+#ifdef _WIN32
+#define NVML "nvml.dll"
+#define CUDA "nvcuda.dll"
+#else
+#define NVML "libnvidia-ml.so.1"
+#define CUDA "libcuda.so.1"
+#endif
+
 static void detect_cuda(Arena *a, Machine *m) {
     // RTLD_NODELETE: unloaded, NVIDIA's libraries lose what they allocated, again on every check.
-    void *library = dlopen("libnvidia-ml.so.1", RTLD_NOW | RTLD_LOCAL | RTLD_NODELETE);
+    void *library = dlopen(NVML, RTLD_NOW | RTLD_LOCAL | RTLD_NODELETE);
     if (library) {
         detect_nvml(a, library, m);
         dlclose(library);
     }
     if (str_is_some(m->cuda)) return;
-    library = dlopen("libcuda.so.1", RTLD_NOW | RTLD_LOCAL | RTLD_NODELETE);
+    library = dlopen(CUDA, RTLD_NOW | RTLD_LOCAL | RTLD_NODELETE);
     if (!library) return;
     int (*driver)(int *) = nullptr;
     int version = 0;
@@ -409,9 +462,19 @@ static void detect_cuda(Arena *a, Machine *m) {
 }
 
 void machine_detect(Arena *a, Machine *out) {
-    *out = (Machine){.glibc = str_dup(a, str_from(gnu_get_libc_version())), .cpu_level = cpu_level()};
+    *out = (Machine){.cpu_level = cpu_level()};
+#ifdef __linux__
+    out->glibc = str_dup(a, str_from(gnu_get_libc_version()));
     struct utsname u;
     if (uname(&u) == 0) out->kernel = str_dup(a, (Str){u.release, strspn(u.release, "0123456789.")});
+#elifdef __APPLE__
+    char version[32] = "";
+    size_t len = sizeof version - 1;
+    if (sysctlbyname("kern.osproductversion", version, &len, nullptr, 0) == 0)
+        out->macos = str_dup(a, str_from(version));
+#elifdef _WIN32
+    out->windows = S("10"); // the server itself runs on nothing older, and no package asks for more
+#endif
     detect_cuda(a, out);
 }
 
@@ -419,8 +482,8 @@ void machine_detect(Arena *a, Machine *out) {
 
 // What this computer lacks for a lock: of each kind, the most any package asks for.
 typedef struct Lacks {
-    Str glibc, kernel, cuda_arch; // the oldest version that would do
-    Str cuda;                     // the same; empty when any driver would
+    Str glibc, kernel, macos, cuda_arch; // the oldest version that would do
+    Str cuda;                            // the same; empty when any driver would
     int cpu_level;
     Str other; // a requirement this code cannot put into words, as written
 } Lacks;
@@ -458,7 +521,9 @@ static int cpu_needed(int level, Str build) {
 
 // The version of a virtual package on this machine; none when it is absent.
 static Str virtual_version(const Machine *m, Str name) {
-    if (str_eq(name, S("__unix"))) return S("0");
+    if (str_eq(name, S("__unix"))) return str_is_some(m->windows) ? STR_NONE : S("0");
+    if (str_eq(name, S("__osx"))) return m->macos;
+    if (str_eq(name, S("__win"))) return m->windows;
     if (str_eq(name, S("__linux"))) return m->kernel;
     if (str_eq(name, S("__glibc"))) return m->glibc;
     if (str_eq(name, S("__cuda"))) return m->cuda;
@@ -507,6 +572,8 @@ static void check_virtual(Str spec, bool required, const Machine *m, Lacks *lack
         at_least(&lacks->glibc, bound);
     else if (str_eq(name, S("__linux")) && str_is_some(bound))
         at_least(&lacks->kernel, bound);
+    else if (str_eq(name, S("__osx")) && present && str_is_some(bound))
+        at_least(&lacks->macos, bound);
     else
         lacks->other = spec;
 }
@@ -537,6 +604,23 @@ static Str wheel_glibc(Arena *a, const Wheel *w) {
     return oldest;
 }
 
+// The same for macOS: "macosx_11_0_arm64" and "macosx_10_9_universal2" ask for 11.0 and 10.9.
+static Str wheel_macos(Arena *a, const Wheel *w) {
+    Str tags = w->filename, tag, oldest = STR_NONE;
+    if (str_ends(tags, S(".whl"))) tags = str_sub(tags, 0, tags.len - 4);
+    tags = str_from_pos(tags, (size_t)(str_rfind_char(tags, '-') + 1));
+    while (str_next_split(&tags, '.', &tag)) {
+        if (str_eq(tag, S("any"))) return STR_NONE;
+        Str rest = tag, part[3] = {};
+        for (size_t i = 0; i < COUNT_OF(part); i++)
+            if (!str_next_split(&rest, '_', &part[i])) part[i] = S("");
+        if (!str_eq(part[0], S("macosx")) || !part[1].len || !part[2].len) continue;
+        Str version = str_fmt(a, "%.*s.%.*s", STR_ARG(part[1]), STR_ARG(part[2]));
+        if (!str_is_some(oldest) || version_compare(version, oldest) < 0) oldest = version;
+    }
+    return oldest;
+}
+
 // "`x` needs glibc 2.39 or newer; this computer has 2.31."
 static bool refuse(Arena *a, Str id, const Machine *m, const Lacks *lacks, Err *err) {
     StrList needs = {}, has = {};
@@ -547,6 +631,10 @@ static bool refuse(Arena *a, Str id, const Machine *m, const Lacks *lacks, Err *
     if (str_is_some(lacks->kernel)) {
         list_push(a, &needs, str_fmt(a, "Linux %.*s or newer", STR_ARG(lacks->kernel)));
         list_push(a, &has, str_fmt(a, "Linux %.*s", STR_ARG(m->kernel)));
+    }
+    if (str_is_some(lacks->macos)) {
+        list_push(a, &needs, str_fmt(a, "macOS %.*s or newer", STR_ARG(lacks->macos)));
+        list_push(a, &has, str_fmt(a, "macOS %.*s", STR_ARG(m->macos)));
     }
     if (lacks->cpu_level) {
         list_push(a, &needs,
@@ -593,10 +681,12 @@ bool lockfile_check_machine(Arena *a, const Lockfile *l, const Machine *m, Err *
             check_virtual(*spec, false, m, &lacks);
     }
     list_for(Wheel, w, &l->wheels) {
-        Str glibc = wheel_glibc(a, w);
+        Str glibc = str_is_some(m->glibc) ? wheel_glibc(a, w) : STR_NONE;
         if (str_is_some(glibc) && version_compare(m->glibc, glibc) < 0) at_least(&lacks.glibc, glibc);
+        Str macos = str_is_some(m->macos) ? wheel_macos(a, w) : STR_NONE;
+        if (str_is_some(macos) && version_compare(m->macos, macos) < 0) at_least(&lacks.macos, macos);
     }
-    if (str_is_some(lacks.glibc) || str_is_some(lacks.kernel) || str_is_some(lacks.cuda) ||
+    if (str_is_some(lacks.glibc) || str_is_some(lacks.kernel) || str_is_some(lacks.macos) || str_is_some(lacks.cuda) ||
         str_is_some(lacks.cuda_arch) || str_is_some(lacks.other) || lacks.cpu_level)
         return refuse(a, l->id, m, &lacks, err);
     return true;
@@ -611,7 +701,8 @@ bool lockfile_select(Arena *a, Str id, const Machine *m, Lockfile *out, Err *err
     }
     Str text = lockfile_text(id);
     if (!str_is_some(text))
-        return err_catalog(a, err,
-                           str_fmt(a, "`%.*s` has no lockfile (src/sims/locks/%.*s.json)", STR_ARG(id), STR_ARG(id)));
+        return err_catalog(
+            a, err,
+            str_fmt(a, "`%.*s` has no lockfile (src/sims/locks/<platform>/%.*s.json)", STR_ARG(id), STR_ARG(id)));
     return lockfile_parse(a, text, out, err) && lockfile_check_machine(a, out, m, err);
 }

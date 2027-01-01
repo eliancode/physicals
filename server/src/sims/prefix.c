@@ -90,6 +90,7 @@ static void find_text(Arena *a, Str data, const Encoded as[ENCODINGS], Patches *
     }
 }
 
+#ifndef _WIN32 // where nothing reads such a line
 // `^#![ ]*(/(?:\\ |[^ \n\r\t])*)(.*)$`: the interpreter's path and what follows it.
 static bool split_shebang(Str line, Str *path, Str *args) {
     if (!str_starts(line, S("#!"))) return false;
@@ -147,9 +148,11 @@ static Str replace_shebang(Arena *a, Str line, Str placeholder, Str prefix) {
     if (!str_starts(replaced, S("#!")) || replaced.len <= MAX_SHEBANG) return replaced;
     return shebang_to_env(a, replaced);
 }
+#endif
 
 static void replace_text(Arena *a, Str data, const Encoded as[ENCODINGS], Str placeholder, Str prefix, Buf *out) {
     size_t done = 0;
+#ifndef _WIN32
     if (str_starts(data, S("#!"))) {
         ptrdiff_t newline = str_find_char(data, '\n');
         size_t end = newline < 0 ? data.len : (size_t)newline;
@@ -157,6 +160,7 @@ static void replace_text(Arena *a, Str data, const Encoded as[ENCODINGS], Str pl
         done = newline < 0 ? data.len : end + 1;
         if (newline >= 0) buf_char(out, '\n');
     }
+#endif
     size_t from = done;
     Patches patches = {};
     find_text(a, data, as, &patches);

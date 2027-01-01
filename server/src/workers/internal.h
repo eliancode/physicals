@@ -11,6 +11,21 @@ typedef struct Triangles {
     size_t len;
 } Triangles;
 
+// The end of the message when there is no OrcaSlicer.
+#ifdef _WIN32
+#define ORCA_INSTALL_HINT                                                                                              \
+    "install OrcaSlicer 2.5.2 or later with its installer, or set the path to orca-slicer.exe in the server config "   \
+    "(`slicer.orca_path`), or put its folder on PATH"
+#elifdef __APPLE__
+#define ORCA_INSTALL_HINT                                                                                              \
+    "install OrcaSlicer 2.5.2 or later: put OrcaSlicer.app in /Applications and open it once, or set the path to the " \
+    "program inside it in the server config (`slicer.orca_path`)"
+#else
+#define ORCA_INSTALL_HINT                                                                                              \
+    "install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the binary in the "     \
+    "server config (`slicer.orca_path`), or put `orca-slicer` on PATH"
+#endif
+
 // Every printed triangle of the project 3MF at `path`. err->kind is WORKER_OTHER.
 bool project_triangles(Arena *a, Str path, Triangles *out, Err *err);
 

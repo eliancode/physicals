@@ -27,12 +27,8 @@
 #include <NCollection_String.hxx>
 #include <StdPrs_BRepFont.hxx>
 #include <StdPrs_BRepTextBuilder.hxx>
-#include <TColStd_HArray1OfReal.hxx>
-#include <TColgp_Array1OfPnt.hxx>
 #include <TColgp_HArray1OfPnt.hxx>
 #include <TopExp.hxx>
-#include <TopTools_IndexedDataMapOfShapeListOfShape.hxx>
-#include <TopTools_ListOfShape.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Elips.hxx>
@@ -42,6 +38,12 @@
 
 using namespace occ;
 
+#if OCC_VERSION_MAJOR >= 8
+using SharedPoints = NCollection_HArray1<gp_Pnt>;
+#else
+using SharedPoints = TColgp_HArray1OfPnt;
+#endif
+
 namespace {
 
 TopoDS_Edge edge_done(BRepBuilderAPI_MakeEdge &make) {
@@ -49,8 +51,8 @@ TopoDS_Edge edge_done(BRepBuilderAPI_MakeEdge &make) {
     return make.Edge();
 }
 
-TColgp_Array1OfPnt points_of(const V *points, int count) {
-    TColgp_Array1OfPnt list(1, count);
+Points points_of(const V *points, int count) {
+    Points list(1, count);
     for (int i = 0; i < count; i++) {
         list(i + 1) = pnt(points[i]);
         if (i > 0 && list(i + 1).Distance(list(i)) < 1e-6)
@@ -59,7 +61,7 @@ TColgp_Array1OfPnt points_of(const V *points, int count) {
     return list;
 }
 
-void edges_in(const TopoDS_Shape &shape, TopTools_ListOfShape &out) {
+void edges_in(const TopoDS_Shape &shape, ShapeList &out) {
     if (shape.ShapeType() == TopAbs_WIRE) {
         for (BRepTools_WireExplorer it(TopoDS::Wire(shape)); it.More(); it.Next()) out.Append(it.Current());
         return;
@@ -70,7 +72,7 @@ void edges_in(const TopoDS_Shape &shape, TopTools_ListOfShape &out) {
     for (const TopoDS_Shape &edge : found) out.Append(edge);
 }
 
-TopoDS_Wire wire_from(const TopTools_ListOfShape &edges) {
+TopoDS_Wire wire_from(const ShapeList &edges) {
     if (edges.IsEmpty()) refuse("there are no lines to join");
     BRepBuilderAPI_MakeWire make;
     make.Add(edges);
@@ -83,7 +85,7 @@ TopoDS_Wire wire_from(const TopTools_ListOfShape &edges) {
 }
 
 TopoDS_Wire closed_wire(const TopoDS_Shape &shape, const char *what) {
-    TopTools_ListOfShape edges;
+    ShapeList edges;
     edges_in(shape, edges);
     TopoDS_Wire wire = wire_from(edges);
     if (!BRep_Tool::IsClosed(wire)) refuse("%s must be closed: it has to end where it starts", what);
@@ -226,7 +228,7 @@ void offset_face(const TopoDS_Face &face, double by, std::vector<TopoDS_Shape> &
     gp_Pln plane = plane_of_face(face);
     TopoDS_Wire outline = BRepTools::OuterWire(face);
     if (outline.IsNull()) refuse("the flat shape has no outline");
-    TopTools_ListOfShape bodies, holes;
+    ShapeList bodies, holes;
     for (const TopoDS_Wire &wire : offset_outline(plane, outline, by)) bodies.Append(face_from(plane, wire, {}));
     if (bodies.IsEmpty()) return;
     for (TopoDS_Iterator it(face); it.More(); it.Next()) {
@@ -236,7 +238,7 @@ void offset_face(const TopoDS_Face &face, double by, std::vector<TopoDS_Shape> &
             holes.Append(face_from(plane, wire, {}));
     }
     if (holes.IsEmpty()) {
-        for (TopTools_ListOfShape::Iterator it(bodies); it.More(); it.Next()) out.push_back(it.Value());
+        for (ShapeList::Iterator it(bodies); it.More(); it.Next()) out.push_back(it.Value());
         return;
     }
     BRepAlgoAPI_Cut cut;
@@ -276,6 +278,8 @@ void system_font(StdPrs_BRepFont &font, double size) {
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
         "/usr/share/fonts/noto/NotoSans-Regular.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "C:/Windows/Fonts/arial.ttf",
     };
     struct stat found;
     for (const char *file : files)
@@ -290,11 +294,11 @@ void system_font(StdPrs_BRepFont &font, double size) {
 // Rounds the corners of the face one outline encloses, and returns its new outline.
 TopoDS_Wire rounded_outline(const gp_Pln &plane, const TopoDS_Wire &wire, double r) {
     TopoDS_Face face = face_from(plane, wire, {});
-    TopTools_IndexedDataMapOfShapeListOfShape meets;
+    ShapeListMap meets;
     TopExp::MapShapesAndAncestors(face, TopAbs_VERTEX, TopAbs_EDGE, meets);
     std::vector<TopoDS_Vertex> corners;
     for (int i = 1; i <= meets.Extent(); i++) {
-        const TopTools_ListOfShape &edges = meets.FindFromIndex(i);
+        const ShapeList &edges = meets.FindFromIndex(i);
         if (edges.Extent() != 2 || edges.First().IsSame(edges.Last())) continue;
         TopoDS_Vertex vertex = TopoDS::Vertex(meets.FindKey(i));
         if (!smooth_at(TopoDS::Edge(edges.First()), TopoDS::Edge(edges.Last()), vertex)) corners.push_back(vertex);
@@ -400,7 +404,7 @@ Occ occ_ellipse_arc(V at, V normal, V x, double rx, double ry, double from_degre
 Occ occ_bezier(const V *points, int count) {
     return guard("curve", "", Occ{}, [&] {
         if (count < 2 || count > 26) refuse("a Bezier curve takes 2 to 26 points, not %d", count);
-        TColgp_Array1OfPnt list(1, count);
+        Points list(1, count);
         bool apart = false;
         for (int i = 0; i < count; i++) {
             list(i + 1) = pnt(points[i]);
@@ -416,11 +420,11 @@ Occ occ_bezier(const V *points, int count) {
 Occ occ_spline(const V *points, int count) {
     return guard("smooth curve", "two points may be the same, or the curve may have to double back", Occ{}, [&] {
         if (count < 2) refuse("a smooth curve needs at least two points");
-        TColgp_Array1OfPnt list = points_of(points, count);
+        Points list = points_of(points, count);
         // Back where it started: one closed curve, smooth there too.
         const bool closed = count > 3 && list(1).Distance(list(count)) < 1e-6;
         const int used = closed ? count - 1 : count;
-        Handle(TColgp_HArray1OfPnt) through = new TColgp_HArray1OfPnt(1, used);
+        Handle(SharedPoints) through = new SharedPoints(1, used);
         for (int i = 1; i <= used; i++) through->SetValue(i, list(i));
         GeomAPI_Interpolate fit(through, closed, 1e-6);
         fit.Perform();
@@ -450,7 +454,7 @@ Occ occ_helix(double r, double pitch, double height) {
 
 Occ occ_wire(const Occ *edges, int count) {
     return guard("wire", "", Occ{}, [&] {
-        TopTools_ListOfShape list;
+        ShapeList list;
         for (int i = 0; i < count; i++) edges_in(shape_of(edges[i]), list);
         return wrap(wire_from(list));
     });

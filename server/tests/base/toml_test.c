@@ -103,7 +103,7 @@ TEST(valid_documents) {
         if (ok)
             CHECK_STR(json_text(a, &out), str_from(valid[i].json));
         else
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
     }
     arena_free(a);
 }
@@ -291,7 +291,7 @@ TEST(invalid_documents) {
         if (ok) continue;
         char want[80];
         snprintf(want, sizeof(want), "TOML parse error at line %d, column %d\n", invalid[i].line, invalid[i].column);
-        if (!str_starts(err.msg, str_from(want))) FAILED("want %s got\n%.*s", want, STR_ARG(err.msg));
+        if (!str_starts(err.msg, str_from(want))) CHECK_FAILED("want %s got\n%.*s", want, STR_ARG(err.msg));
         CHECK(!toml_parse(a, text, &out, nullptr));
     }
     arena_free(a);
@@ -374,7 +374,7 @@ static void same(const Json *got, const Json *want) {
         CHECK_INT(got->arr.len, want->arr.len);
         for (size_t i = 0; i < MIN(got->arr.len, want->arr.len); i++) same(&got->arr.items[i], &want->arr.items[i]);
     } else {
-        if (!json_eq(got, want)) FAILED("%.*s", STR_ARG(json_str(got)));
+        if (!json_eq(got, want)) CHECK_FAILED("%.*s", STR_ARG(json_str(got)));
     }
 }
 
@@ -394,7 +394,7 @@ TEST(sim_catalog_matches_the_golden) {
         REQUIRE(file_read(a, path, SIZE_MAX, &text, &err));
         Json got;
         if (!toml_parse(a, text, &got, &err)) {
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
             continue;
         }
         same(&got, want);

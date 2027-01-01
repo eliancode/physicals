@@ -318,7 +318,20 @@ static bool name_taken(Arena *a, const Diagnostics *all, Str folder, CadCompiled
     return true;
 }
 
-static void read_messages(Arena *a, Str output, Str header_dir, Str folder, bool failed, CadCompiled *out) {
+Str cad_missing_symbol(Str message) {
+    static const char *const before[] = {"undefined symbol: ", "undefined reference to `", "flat namespace '_"};
+    for (size_t i = 0; i < COUNT_OF(before); i++) {
+        ptrdiff_t at = str_find(message, str_from(before[i]));
+        if (at < 0) continue;
+        Str name = str_from_pos(message, (size_t)at + strlen(before[i]));
+        size_t len = 0;
+        while (len < name.len && (isalnum((unsigned char)name.ptr[len]) || name.ptr[len] == '_')) len++;
+        return str_sub(name, 0, len);
+    }
+    return STR_NONE;
+}
+
+static void read_messages(Arena *a, Str output, Str header_dir, Str folder, Str source, bool failed, CadCompiled *out) {
     Diagnostics all = parse(a, output, header_dir);
     if (failed && (left_open(a, &all, folder, out) || name_taken(a, &all, folder, out))) return;
     Buf tail = {};
@@ -358,7 +371,8 @@ static void read_messages(Arena *a, Str output, Str header_dir, Str folder, bool
     if (more) list_push(a, &out->warnings, str_fmt(a, "and %d more", more));
     if (failed && !str_is_some(out->error)) {
         // No line of the form we know, such as the linker's: its first lines say what there is to say.
-        Str rest = output, line;
+        Str rest = output, line, missing = cad_missing_symbol(output);
+        if (str_is_some(missing)) out->error = str_fmt(a, CAD_MISSING, STR_ARG(source), STR_ARG(missing));
         while (str_next_line(&rest, &line) && lines < MAX_TAIL_LINES) {
             if (!str_trim(line).len) continue;
             if (!str_is_some(out->error)) out->error = str_dup(a, str_trim(line));
@@ -392,12 +406,22 @@ static bool knows_no_c23(Str said) {
     return str_has(said, S("gnu23")) && (str_has(said, S("unrecognized")) || str_has(said, S("invalid value")));
 }
 
+#ifdef _WIN32
+#define PART "part.dll"
+#else
+#define PART "part.so"
+#endif
+// The compiler this program was built with, by its full path: on macOS and Windows it is often not on the PATH.
+#ifndef PHYSICAL_CC
+#define PHYSICAL_CC ""
+#endif
+
 bool cad_compile(Arena *a, Str source, Str work, int64_t timeout_ms, CadCompiled *out) {
     *out = (CadCompiled){};
     int64_t deadline = mono_ms() + timeout_ms;
     Str folder = path_dir(source), file = path_name(source);
     if (str_starts(file, S("-"))) file = str_fmt(a, "./%.*s", STR_ARG(file));
-    Str headers = path_join(a, work, S("include")), library = path_join(a, work, S("part.so"));
+    Str headers = path_join(a, work, S("include")), library = path_join(a, work, S(PART));
     Err err = {};
     if (!make_dirs(a, headers, 0700, &err) ||
         !file_write(a, path_join(a, headers, S("cad.h")), (Str){CAD_H, sizeof CAD_H - 1}, 0600, &err)) {
@@ -406,7 +430,7 @@ bool cad_compile(Arena *a, Str source, Str work, int64_t timeout_ms, CadCompiled
     }
     setenv("LC_ALL", "C", 1); // the messages are read below, and passed on to the agent
     const char *wanted = getenv("PHYSICAL_CAD_CC");
-    const char *candidates[] = {wanted, "cc", "clang", "gcc"};
+    const char *candidates[] = {wanted, "cc", "clang", "gcc", PHYSICAL_CC};
     for (size_t i = 0; i < COUNT_OF(candidates); i++) {
         if (!candidates[i] || !candidates[i][0]) continue;
         StrList version = {};
@@ -416,12 +440,19 @@ bool cad_compile(Arena *a, Str source, Str work, int64_t timeout_ms, CadCompiled
         if (!run(a, version, STR_NONE, deadline - mono_ms(), &said, &err)) continue; // not installed
         bool clang = str_has(said.out, S("clang"));
 
-        static const char *const FLAGS[] = {
-            "-std=gnu23", "-shared", "-fPIC", "-O1", "-g", "-Wall", "-Werror=unused-result",
-            "-Werror=implicit-function-declaration", "-Werror=return-type", "-Wno-missing-field-initializers",
-            "-Wno-unused-const-variable", "-fdiagnostics-color=never",
-            // What the part defines is what it uses, even if the program has the name too.
-            "-fno-semantic-interposition", "-Wl,-Bsymbolic"};
+        static const char *const FLAGS[] = {"-std=gnu23", "-shared", "-O1", "-g", "-Wall", "-Werror=unused-result",
+                                            "-Werror=implicit-function-declaration", "-Werror=return-type",
+                                            "-Wno-missing-field-initializers", "-Wno-unused-const-variable",
+                                            "-fdiagnostics-color=never",
+#ifdef __APPLE__
+                                            // The functions of cad.h are in the program that loads the part.
+                                            "-fPIC", "-Wl,-undefined,dynamic_lookup"
+#elifndef _WIN32
+                                            // What the part defines is what it uses, even if the program has the name
+                                            // too.
+                                            "-fPIC", "-fno-semantic-interposition", "-Wl,-Bsymbolic"
+#endif
+        };
         StrList argv = {};
         list_push(a, &argv, str_from(candidates[i]));
         for (size_t k = 0; k < COUNT_OF(FLAGS); k++) list_push(a, &argv, str_from(FLAGS[k]));
@@ -435,6 +466,11 @@ bool cad_compile(Arena *a, Str source, Str work, int64_t timeout_ms, CadCompiled
         list_push(a, &argv, library);
         list_push(a, &argv, file);
         list_push(a, &argv, S("-lm"));
+#ifdef _WIN32
+        // The functions of cad.h are in this program; the library that says so lies beside it.
+        Str program = self_exe(a);
+        list_push(a, &argv, str_fmt(a, "%.*slib", STR_ARG(str_sub(program, 0, program.len - 3))));
+#endif
         ProcResult result;
         if (!run(a, argv, folder, deadline - mono_ms(), &result, &err)) break;
         if (result.timed_out) {
@@ -443,7 +479,7 @@ bool cad_compile(Arena *a, Str source, Str work, int64_t timeout_ms, CadCompiled
         }
         bool failed = result.exit_code != 0;
         if (failed && knows_no_c23(result.err)) continue;
-        read_messages(a, utf8_lossy(a, result.err), headers, folder, failed, out);
+        read_messages(a, utf8_lossy(a, result.err), headers, folder, path_name(source), failed, out);
         if (!failed) out->library = library;
         return !failed;
     }

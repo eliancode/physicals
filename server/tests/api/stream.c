@@ -56,7 +56,7 @@ static int64_t next_seq(Ws *ws) {
     int64_t seq = -1;
     if (f.kind != WS_TEXT || !str_eq(json_str(json_get(&f.json, "type")), S("event")) ||
         !json_i64(json_path(&f.json, "event.seq"), &seq))
-        FAILED("not a row: kind %d %.*s", (int)f.kind, (int)MIN(f.data.len, 300), f.data.ptr);
+        CHECK_FAILED("not a row: kind %d %.*s", (int)f.kind, (int)MIN(f.data.len, 300), f.data.ptr);
     arena_free(a);
     return seq;
 }

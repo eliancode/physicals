@@ -1,14 +1,21 @@
 // Many threads on the registry and its printers while devices come and go, and that ending things is prompt and leaves
 // no process behind.
 #include "support.h"
-#include <errno.h>
 #include <stdatomic.h>
-#include <sys/wait.h>
 #include <unistd.h>
 
-static bool no_children(void) {
-    // Every child has been waited for: there is nothing left to wait for.
-    return waitpid(-1, nullptr, WNOHANG) == -1 && errno == ECHILD;
+// The first start is the plugin that is given; every later one never says a word.
+PROCESS(silent_later) {
+    if (file_exists(args->items[0])) {
+        sleep_ms(60000);
+        return 0;
+    }
+    Err err = {};
+    if (!file_write(a, args->items[0], S(""), 0600, &err)) return 1;
+    ProcSpec spec = {.cwd = STR_NONE, .in = FD_INHERIT, .out = FD_INHERIT, .err = FD_INHERIT, .die_with_parent = true};
+    for (size_t i = 1; i < args->len; i++) list_push(a, &spec.argv, args->items[i]);
+    Proc p;
+    return proc_start(a, &spec, &p, &err) ? process_end(&p, -1) : 1;
 }
 
 static atomic_int connects;
@@ -189,11 +196,10 @@ TEST(ending_while_a_restart_hangs_and_cancelling_an_upload) {
     Str flag = path_join(a, dir, S("started"));
     PluginConfig mock = mock_plugin(a, path_join(a, dir, S("log")), "never", "upload");
     PluginConfig plugin = mock;
-    // The first start is the plugin; every later one never says a word.
     plugin.command = (StrList){};
-    list_push(a, &plugin.command, S("sh"));
-    list_push(a, &plugin.command, S("-c"));
-    list_push(a, &plugin.command, S("if [ -e \"$0\" ]; then exec sleep 60; fi; : > \"$0\"; exec \"$@\""));
+    list_push(a, &plugin.command, self_exe(a));
+    list_push(a, &plugin.command, S("--process"));
+    list_push(a, &plugin.command, S("silent_later"));
     list_push(a, &plugin.command, flag);
     list_for(Str, arg, &mock.command) list_push(a, &plugin.command, *arg);
     plugin.upload_timeout_ms = 60000;
@@ -226,7 +232,7 @@ TEST(ending_while_a_restart_hangs_and_cancelling_an_upload) {
     REQUIRE(devices_add_device(d, a, S("dev_c"), S("crashing"), S("C"), nullptr, &info, &err));
     p = devices_get(d, S("dev_c"));
     CHECK(!printer_pause(p, a, &err));
-    sleep_ms(300); // the restarted process is now `sleep`, in its handshake
+    sleep_ms(300); // the restarted process says nothing now, in its handshake
     printer_unref(p);
     began = mono_ms();
     devices_free(d);

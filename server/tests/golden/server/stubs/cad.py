@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Fake CAD worker, run as `<this> <script> <args...>`. A `behave:<word>` in the input file picks what it does."""
+"""Fake CAD worker, run as `<this> <script> <args...>` or, by the tests in C, as `<this> build|inspect|look <args...>`. A `behave:<word>` in the input file picks what it does."""
 import json, os, re, sys, time
-args = sys.argv[2:]
+args = sys.argv[1:] if sys.argv[1] in ("build", "inspect", "look") else sys.argv[2:]
 home = os.environ["HOME"] + "/.."
 with open(home + "/cad.log", "a") as f:
     f.write(json.dumps(args) + "\n")
@@ -38,9 +38,9 @@ if not building:
 
 out, name = opt("--out-dir"), opt("--name") or os.path.splitext(os.path.basename(source))[0]
 step, stl = f"{out}/{name}.step", f"{out}/{name}.stl"
-open(step, "w").write("ISO-10303-21;\nHEADER;\nENDSEC;\n" + ("behave:ok\n"))
+open(step, "w", newline="\n").write("ISO-10303-21;\nHEADER;\nENDSEC;\n" + ("behave:ok\n"))
 solid = "solid part\n facet normal 0 0 1\n  outer loop\n   vertex 0 0 0\n   vertex 10 0 0\n   vertex 0 10 0\n  endloop\n endfacet\nendsolid part\n"
-open(stl, "w").write(solid)
+open(stl, "w", newline="\n").write(solid)
 report = {"ok": True, "name": name, "step": step, "stl": stl, "bbox": {"size": [10.0, 20.5, 3.125]}, "volume_mm3": 640.625,
           "solid_mass_pla_g": 0.794, "warnings": ["thin wall"], "triangles": 12, "solids": 1, "watertight": True, "valid": False}
 if behave == "assembly":

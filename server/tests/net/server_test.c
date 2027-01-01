@@ -703,7 +703,7 @@ static Str curl(Arena *a, Str input, const char *const *args) {
     ProcResult result;
     Err err = {};
     if (!proc_run(a, spec, (ProcLimits){.timeout_ms = 15000, .input = input}, &result, &err)) return STR_NONE;
-    if (result.exit_code != 0) FAILED("curl: %.*s", STR_ARG(result.err));
+    if (result.exit_code != 0) CHECK_FAILED("curl: %.*s", STR_ARG(result.err));
     return result.out;
 }
 
@@ -827,10 +827,10 @@ TEST(mutated_heads_do_no_harm) {
             complete++;
             if ((size_t)used > b.len || head.headers.len > HTTP_MAX_HEADERS || !head.method.len ||
                 (head.chunked && head.has_length) || !str_is_some(head.path))
-                FAILED("a head that should not be: %.*s", (int)b.len, b.ptr);
+                CHECK_FAILED("a head that should not be: %.*s", (int)b.len, b.ptr);
         } else if (used < 0) {
             refused++;
-            if (used != -400 && used != -414 && used != -431) FAILED("status %td", used);
+            if (used != -400 && used != -414 && used != -431) CHECK_FAILED("status %td", used);
         }
     }
     CHECK(complete > 1000 && refused > 1000);
@@ -851,7 +851,7 @@ TEST(mutated_requests_do_no_harm) {
         shutdown(fd, SHUT_WR);
         bool closed;
         receive(a, fd, 5000, &closed);
-        if (!closed) FAILED("the connection stayed open for: %.*s", (int)b.len, b.ptr);
+        if (!closed) CHECK_FAILED("the connection stayed open for: %.*s", (int)b.len, b.ptr);
         close(fd);
     }
     CHECK_INT(status_of(ask(a, &s, S("GET /hello HTTP/1.1\r\nConnection: close\r\n\r\n"), 5000, nullptr)), 200);

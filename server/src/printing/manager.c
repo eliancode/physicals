@@ -20,12 +20,10 @@ PrintConfig print_config_default(void) {
     };
 }
 
-// Not CLOCK_MONOTONIC: a suspended computer sees nothing of its printer either.
+// Not mono_ms: a suspended computer sees nothing of its printer either.
 int64_t pm_reach_now(const PrintManager *m) {
     if (m->config.reach_clock) return m->config.reach_clock(m->config.reach_clock_ctx);
-    struct timespec t;
-    clock_gettime(CLOCK_BOOTTIME, &t);
-    return (int64_t)t.tv_sec * 1000 + t.tv_nsec / 1000000;
+    return boot_ms();
 }
 
 Str print_error_text(Arena *a, const Err *err) {

@@ -94,9 +94,27 @@ bool catalog_builtin(Arena *a, Catalog *out, Err *err) {
 const char *host_platform(void) {
 #if defined(__linux__) && defined(__x86_64__)
     return "linux-64";
+#elif defined(__APPLE__) && defined(__aarch64__)
+    return "osx-arm64";
+#elif defined(_WIN32) && defined(__x86_64__)
+    return "win-64";
 #else
     return nullptr;
 #endif
+}
+
+bool sim_available(const Simulator *s) {
+    const char *platform = host_platform();
+    return platform && strlist_has(&s->platforms, str_from(platform));
+}
+
+Str sims_elsewhere(Arena *a, const Catalog *c) {
+    StrList ids = {};
+    list_for(Simulator, s, &c->entries) if (!sim_available(s)) list_push(a, &ids, s->id);
+    if (!ids.len) return S("");
+    const char *platform = host_platform();
+    Str list = str_join(a, ids.items, ids.len, S(", "));
+    return str_fmt(a, "Not available for this computer (%s): %.*s.", platform ? platform : "unknown", STR_ARG(list));
 }
 
 // ---- validation -----------------------------------------------------------------------------------------------------

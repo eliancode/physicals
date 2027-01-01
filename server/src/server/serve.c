@@ -34,17 +34,8 @@ static bool catch_signals(Arena *a, Err *err) {
         Str why = os_error(a, errno);
         return fail(a, err, 0, "cannot listen for signals: %.*s", STR_ARG(why));
     }
-    struct sigaction action = {.sa_handler = on_signal, .sa_flags = SA_RESTART};
-    sigemptyset(&action.sa_mask);
-    sigaddset(&action.sa_mask, SIGINT);
-    sigaddset(&action.sa_mask, SIGTERM);
-    sigaction(SIGINT, &action, nullptr);
-    sigaction(SIGTERM, &action, nullptr);
-    sigset_t unblocked;
-    sigemptyset(&unblocked);
-    sigaddset(&unblocked, SIGINT);
-    sigaddset(&unblocked, SIGTERM);
-    pthread_sigmask(SIG_UNBLOCK, &unblocked, nullptr);
+    catch_signal(SIGINT, on_signal);
+    catch_signal(SIGTERM, on_signal);
     return true;
 }
 
@@ -129,12 +120,12 @@ static bool run(Arena *a, Str config_path, bool demo, Err *err) {
     return ok;
 }
 
-int serve(Str config_path, bool demo) {
+int serve(Str config_path, Str log_file, bool demo) {
     signal(SIGPIPE, SIG_IGN); // a client that goes away is an error at the write, not the end of the server
     log_init();
     Arena *a = arena_new();
     Err err = {};
-    bool ok = run(a, config_path, demo, &err);
+    bool ok = (!str_is_some(log_file) || log_to_file(a, log_file, &err)) && run(a, config_path, demo, &err);
     if (!ok) fprintf(stderr, "physical-server: %.*s\n", STR_ARG(err.msg));
     arena_free(a);
     return ok ? 0 : 1;

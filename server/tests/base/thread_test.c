@@ -19,12 +19,16 @@ typedef struct Shared {
 
 static void worker(void *p) {
     Shared *s = p;
+    lock(&s->m);
+#ifdef _WIN32 // has no signals to block
+    s->blocked_int = s->blocked_term = s->blocked_pipe = true;
+#else
     sigset_t mask;
     pthread_sigmask(SIG_SETMASK, nullptr, &mask);
-    lock(&s->m);
     s->blocked_int = sigismember(&mask, SIGINT);
     s->blocked_term = sigismember(&mask, SIGTERM);
     s->blocked_pipe = sigismember(&mask, SIGPIPE);
+#endif
     pthread_getname_np(pthread_self(), s->name, sizeof s->name);
     s->value = 1;
     cond_wake(&s->c);
@@ -44,10 +48,12 @@ TEST(threads) {
     unlock(&s.m);
     thread_join(t);
     CHECK(s.blocked_int && s.blocked_term && s.blocked_pipe);
-    CHECK_STR(str_from(s.name), S("a-very-long-thr"));
+    CHECK(str_starts(S("a-very-long-thread-name"), str_from(s.name)) && strlen(s.name) == 15);
+#ifndef _WIN32
     sigset_t mask;
     pthread_sigmask(SIG_SETMASK, nullptr, &mask);
     CHECK(!sigismember(&mask, SIGINT));
+#endif
 }
 
 static void fire_later(void *p) {

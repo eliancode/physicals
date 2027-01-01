@@ -118,7 +118,7 @@ static void check_consistent(const Dataset *d) {
     CHECK(d->cell_offsets.len == d->cell_types.len + 1);
     CHECK(d->cell_offsets.items[d->cell_offsets.len - 1] == d->connectivity.len);
     for (size_t i = 0; i < d->connectivity.len; i++)
-        if (d->connectivity.items[i] >= d->points.len) FAILED("point out of range");
+        if (d->connectivity.items[i] >= d->points.len) CHECK_FAILED("point out of range");
     CHECK(d->steps.len >= 1);
     list_for(Step, s, &d->steps) list_for(Array, x, &s->point_data)
         CHECK(x->values.len == x->components * d->points.len);

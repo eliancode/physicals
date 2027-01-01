@@ -5,8 +5,9 @@
 // ---- connections (conn.c) -------------------------------------------------------------------------------------------
 // The next reads give these bytes first.
 void conn_unread(Conn *c, const void *data, size_t len);
-// Waits until the connection has something to read (bit 1) or `also_fd` is readable (bit 2). 0: the time ran out.
-int conn_wait(Conn *c, int also_fd, int64_t timeout_ms, Cancel *cancel);
+// Waits until the connection has something to read (bit 1) or one of `also` is readable (bit 2; -1 is passed over). 0:
+// the time ran out.
+int conn_wait(Conn *c, const int *also, size_t count, int64_t timeout_ms, Cancel *cancel);
 // Fills err with a constant message.
 bool net_fail(Err *err, int kind, const char *message);
 

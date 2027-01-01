@@ -1,5 +1,6 @@
 // TCP and TLS connections. TLS is tried against a local OpenSSL server with certificates made here: the client must
 // accept one from a root in SSL_CERT_FILE and refuse an unknown issuer, a wrong name, an expired one and old TLS.
+#include "_wake.h"
 #include "net/internal.h"
 #include "test.h"
 
@@ -49,9 +50,9 @@ TEST(sends_both_ways) {
     // Bytes given back are read first, in order.
     conn_unread(p.client, "cd", 2);
     conn_unread(p.client, "ab", 2);
-    CHECK_INT(conn_wait(p.client, -1, 0, nullptr), 1);
+    CHECK_INT(conn_wait(p.client, nullptr, 0, 0, nullptr), 1);
     CHECK_STR(read_some(a, p.client, 0, &err), S("abcd"));
-    CHECK_INT(conn_wait(p.client, -1, 0, nullptr), 0);
+    CHECK_INT(conn_wait(p.client, nullptr, 0, 0, nullptr), 0);
     // The end of the stream.
     conn_shutdown(p.server);
     CHECK_STR(read_some(a, p.client, 1000, &err), S(""));
@@ -165,6 +166,7 @@ typedef struct Tls {
     Mode mode;
     Thread *thread;
     atomic_int connections;
+    atomic_bool stopping;
 } Tls;
 
 static void tls_serve(Tls *t, SSL *ssl) {
@@ -184,15 +186,42 @@ static void tls_serve(Tls *t, SSL *ssl) {
     }
 }
 
+// OpenSSL's own socket BIO does not know the descriptors of our Windows layer.
+static int fd_write(BIO *b, const char *data, int len) {
+    return (int)send((int)(intptr_t)BIO_get_data(b), data, (size_t)len, MSG_NOSIGNAL);
+}
+static int fd_read(BIO *b, char *data, int len) {
+    return (int)recv((int)(intptr_t)BIO_get_data(b), data, (size_t)len, 0);
+}
+static long fd_ctrl(BIO *b, int cmd, long num, void *ptr) { return cmd == BIO_CTRL_FLUSH; }
+
+static void use_fd(SSL *ssl, int fd) {
+    static BIO_METHOD *method;
+    if (!method) {
+        method = BIO_meth_new(BIO_get_new_index() | BIO_TYPE_SOURCE_SINK, "test");
+        BIO_meth_set_write(method, fd_write);
+        BIO_meth_set_read(method, fd_read);
+        BIO_meth_set_ctrl(method, fd_ctrl);
+    }
+    BIO *bio = BIO_new(method);
+    BIO_set_data(bio, (void *)(intptr_t)fd);
+    BIO_set_init(bio, 1);
+    SSL_set_bio(ssl, bio, bio);
+}
+
 static void tls_run(void *arg) {
     Tls *t = arg;
     int fd;
     while ((fd = accept(t->listener, nullptr, nullptr)) >= 0) {
+        if (atomic_load(&t->stopping)) {
+            close(fd);
+            return;
+        }
         atomic_fetch_add(&t->connections, 1);
         struct timeval limit = {.tv_sec = 5};
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &limit, sizeof limit);
         SSL *ssl = SSL_new(t->ctx);
-        SSL_set_fd(ssl, fd);
+        use_fd(ssl, fd);
         if (SSL_accept(ssl) == 1) tls_serve(t, ssl);
         ERR_clear_error();
         SSL_free(ssl);
@@ -222,7 +251,8 @@ static Tls *tls_start(Arena *a, const char *dir, const char *name, Mode mode, in
 }
 
 static void tls_stop(Tls *t) {
-    shutdown(t->listener, SHUT_RDWR);
+    atomic_store(&t->stopping, true);
+    wake_accept(t->port);
     thread_join(t->thread);
     close(t->listener);
     SSL_CTX_free(t->ctx);
@@ -238,7 +268,7 @@ static bool openssl(Arena *a, const char *dir, const char *const *args) {
     ProcResult result;
     Err err = {};
     if (!proc_run(a, spec, (ProcLimits){.timeout_ms = 30000}, &result, &err) || result.exit_code != 0) {
-        FAILED("openssl: %.*s%.*s", STR_ARG(err.msg), STR_ARG(result.err));
+        CHECK_FAILED("openssl: %.*s%.*s", STR_ARG(err.msg), STR_ARG(result.err));
         return false;
     }
     return true;
@@ -332,7 +362,7 @@ TEST(tls_checks_the_certificate) {
         Tls *t = tls_start(a, dir, refused[i].cert, ECHO, 0);
         CHECK(!dial_tls(a, refused[i].host, t->port, &err));
         CHECK_INT(err.kind, NET_TLS);
-        if (!str_has(err.msg, str_from(refused[i].why))) FAILED("message: %.*s", STR_ARG(err.msg));
+        if (!str_has(err.msg, str_from(refused[i].why))) CHECK_FAILED("message: %.*s", STR_ARG(err.msg));
         tls_stop(t);
     }
     test_context = "TLS 1.1";

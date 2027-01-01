@@ -53,7 +53,9 @@
       "gpu": "none",
       "approx_size_mb": 100,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -100,7 +102,9 @@
       "gpu": "none",
       "approx_size_mb": 1420,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -286,7 +290,8 @@
       "gpu": "none",
       "approx_size_mb": 2050,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64"
       ],
       "channels": [
         "conda-forge"
@@ -339,7 +344,8 @@
       "gpu": "optional",
       "approx_size_mb": 6000,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64"
       ],
       "channels": [
         "conda-forge"
@@ -385,7 +391,9 @@
       "gpu": "none",
       "approx_size_mb": 3450,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -436,7 +444,9 @@
       "gpu": "none",
       "approx_size_mb": 350,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -485,7 +495,9 @@
       "gpu": "none",
       "approx_size_mb": 360,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -579,7 +591,9 @@
       "gpu": "none",
       "approx_size_mb": 570,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -626,7 +640,9 @@
       "gpu": "none",
       "approx_size_mb": 2600,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -676,7 +692,9 @@
       "gpu": "none",
       "approx_size_mb": 3900,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -727,7 +745,9 @@
       "gpu": "none",
       "approx_size_mb": 3600,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -828,7 +848,9 @@
       "gpu": "optional",
       "approx_size_mb": 300,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"
@@ -880,7 +902,9 @@
       "gpu": "optional",
       "approx_size_mb": 730,
       "platforms": [
-        "linux-64"
+        "linux-64",
+        "osx-arm64",
+        "win-64"
       ],
       "channels": [
         "conda-forge"

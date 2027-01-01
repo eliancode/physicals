@@ -11,8 +11,8 @@ static void data_same(Str got, Str want) {
     if (at == got.len && at == want.len) return;
     size_t from = at > 80 ? at - 80 : 0;
     Str g = str_sub(got, from, at + 80), w = str_sub(want, from, at + 80);
-    FAILED("differs at byte %zu (%zu and %zu long)\n   got  %.*s\n   want %.*s", at, got.len, want.len, STR_ARG(g),
-           STR_ARG(w));
+    CHECK_FAILED("differs at byte %zu (%zu and %zu long)\n   got  %.*s\n   want %.*s", at, got.len, want.len,
+                 STR_ARG(g), STR_ARG(w));
 }
 
 static void same(Arena *a, Str got, const char *file) {
@@ -47,7 +47,7 @@ TEST(sections) {
         Dataset d = {};
         Err err = {};
         if (!read_dataset(a, golden(a, in_case(a, "cut", *name, "in.vtu")), &d, &err)) {
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
             continue;
         }
         Buf out = {};
@@ -113,7 +113,7 @@ TEST(streamline_cases) {
         Json j = {};
         if (!read_dataset(a, golden(a, in_case(a, "streamlines", *name, "in.vtu")), &d, &err) ||
             !json_parse(a, args, &j, &err)) {
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
             continue;
         }
         F64List values = data_numbers(a, expected, "velocity_values"), seeds = data_numbers(a, args, "seeds");

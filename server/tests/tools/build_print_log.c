@@ -58,7 +58,7 @@ static PrintLogEntryList read_log(PrintLog *l, Arena *a) {
 static Str text_of(Arena *a, Str path) {
     Str out = S("");
     Err err = {};
-    if (!file_read(a, path, SIZE_MAX, &out, &err)) FAILED("%.*s", STR_ARG(err.msg));
+    if (!file_read(a, path, SIZE_MAX, &out, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
     return out;
 }
 
@@ -67,7 +67,7 @@ static Str only_entry(Arena *a, Str dir) {
     StrList names = {};
     Err err = {};
     if (!list_dir(a, dir, &names, &err) || names.len != 1) {
-        FAILED("want one entry in %.*s, got %zu", STR_ARG(dir), names.len);
+        CHECK_FAILED("want one entry in %.*s, got %zu", STR_ARG(dir), names.len);
         return S("");
     }
     return path_join(a, dir, names.items[0]);

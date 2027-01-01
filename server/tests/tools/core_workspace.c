@@ -2,6 +2,7 @@
 #include "test.h"
 #include "tools/_core_kit.h"
 
+#include <fcntl.h>
 #include <stdatomic.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -79,8 +80,23 @@ TEST(inside_a_root_is_accepted_outside_is_not) {
         CHECK(str_has(why, str_fmt(w.a, "`%.*s`", STR_ARG(w.root))));
         CHECK_INT(kind, TOOL_INVALID);
     }
-    CHECK(str_has(refusal(&w, S("/etc/passwd"), nullptr), S("outside the folders")));
-    CHECK(str_has(refusal(&w, S("/proc/self/environ"), nullptr), S("outside the folders")));
+    CHECK(str_has(refusal(&w, S(OUTSIDE_FILE), nullptr), S("outside the folders")));
+#ifdef _WIN32
+    // Not even asked for: these names would go to another computer, with the person's login.
+    static const char *const elsewhere[] = {"\\\\localhost\\c$\\Windows\\win.ini", "//localhost/c$/Windows/win.ini",
+                                            "\\\\?\\C:\\Windows\\win.ini", "\\\\.\\C:\\Windows\\win.ini"};
+    for (size_t i = 0; i < COUNT_OF(elsewhere); i++) {
+        test_context = elsewhere[i];
+        CHECK(str_has(refusal(&w, str_from(elsewhere[i]), nullptr), S("on another computer")));
+    }
+    // A root on one computer opens no other one.
+    StrList roots = {};
+    list_push(w.a, &roots, S("//nas.example/parts"));
+    Str found;
+    err = (Err){};
+    CHECK(!resolve_existing(w.a, &roots, S("//localhost/c$/Windows/win.ini"), &found, &err));
+    CHECK(str_has(err.msg, S("on another computer")));
+#endif
     ws_free(&w);
 }
 
@@ -97,10 +113,14 @@ TEST(what_is_no_path_is_refused_with_advice) {
     CHECK(str_starts(why, S("There is no file at `")) && str_has(why, S("to an existing file.")));
     int kind = 0;
     why = refusal(&w, at(&w, "ws/sub/part.stl/x"), &kind);
+#ifdef _WIN32 // which says only that there is nothing
+    CHECK(str_starts(why, S("There is no file at `")));
+#else
     CHECK(str_starts(why, S("Cannot open `")) && str_has(why, S("Not a directory")));
     CHECK_INT(kind, TOOL_FAILED);
-    Str long_name = str_fmt(w.a, "/%05000d", 0);
-    CHECK(str_starts(refusal(&w, long_name, nullptr), S("Cannot open `")));
+#endif
+    why = refusal(&w, str_fmt(w.a, "%.*s/%05000d", STR_ARG(w.root), 0), nullptr);
+    CHECK(str_starts(why, S("Cannot open `")) || str_starts(why, S("There is no file at `")));
     ws_free(&w);
 }
 
@@ -112,7 +132,12 @@ TEST(symlinks_are_followed_before_the_check) {
     link_to(&w, "ws", "alias");
     CHECK(str_has(refusal(&w, at(&w, "ws/link.stl"), nullptr), S("outside")));
     CHECK(str_has(refusal(&w, at(&w, "ws/dirlink/part.stl"), nullptr), S("outside")));
+#ifdef _WIN32 // `..` goes back to ws there, wherever the link leads
+    CHECK(str_has(refusal(&w, at(&w, "ws/dirlink/../secret.stl"), nullptr), S("There is no file at")));
+    CHECK(str_has(refusal(&w, at(&w, "ws/dirlink/../../secret.stl"), nullptr), S("outside")));
+#else
     CHECK(str_has(refusal(&w, at(&w, "ws/dirlink/../secret.stl"), nullptr), S("outside")));
+#endif
     Str path;
     Err err = {};
     REQUIRE(resolve_existing(w.a, &w.roots, at(&w, "ws/inner.stl"), &path, &err));
@@ -175,13 +200,16 @@ TEST(reading_checks_what_was_opened) {
 
     CHECK(!read_workspace_file(w.a, at(&w, "ws/sub"), &data, &err));
     CHECK(str_has(err.msg, S("is not a file.")) && err.kind == TOOL_INVALID);
+#ifndef _WIN32
     REQUIRE(mkfifo(str_c(w.a, at(&w, "ws/pipe")), 0600) == 0);
     CHECK(!read_workspace_file(w.a, at(&w, "ws/pipe"), &data, &err)); // and it does not wait for a writer
     CHECK(str_has(err.msg, S("is not a file.")));
+#endif
     CHECK(!read_workspace_file(w.a, at(&w, "ws/gone"), &data, &err));
     CHECK(str_has(err.msg, S("(os error 2)")));
     put(&w, "ws/big.stl", "");
-    REQUIRE(truncate(str_c(w.a, at(&w, "ws/big.stl")), (off_t)MAX_FILE_BYTES + 1) == 0);
+    int big = open(str_c(w.a, at(&w, "ws/big.stl")), O_WRONLY | O_CLOEXEC);
+    REQUIRE(big >= 0 && ftruncate(big, (off_t)MAX_FILE_BYTES + 1) == 0 && close(big) == 0);
     CHECK(!read_workspace_file(w.a, at(&w, "ws/big.stl"), &data, &err));
     CHECK(str_has(err.msg, S("is too large (268435457 bytes; the limit is 268435456).")));
     put(&w, "ws/empty.stl", "");
@@ -278,12 +306,14 @@ TEST(a_folder_that_cannot_be_written_is_named) {
     CHECK_INT(err.kind, TOOL_FAILED);
     link_to(&w, "out", "ws/dirlink");
     CHECK(!ensure_writable(w.a, at(&w, "ws/dirlink"), &err));
+#ifndef _WIN32 // whose folders have no mode
     if (geteuid() != 0) {
         REQUIRE(chmod(str_c(w.a, at(&w, "ws/sub")), 0500) == 0);
         CHECK(!ensure_writable(w.a, at(&w, "ws/sub"), &err));
         CHECK(str_has(err.msg, S("(os error 13)")));
         chmod(str_c(w.a, at(&w, "ws/sub")), 0700);
     }
+#endif
     ws_free(&w);
 }
 

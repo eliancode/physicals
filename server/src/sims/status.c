@@ -10,11 +10,6 @@ static bool is_there(Arena *a, Str path) {
     return stat(str_c(a, path), &st) == 0;
 }
 
-static bool is_executable(Arena *a, Str path) {
-    struct stat st;
-    return stat(str_c(a, path), &st) == 0 && S_ISREG(st.st_mode) && (st.st_mode & 0111);
-}
-
 const char *sim_state_name(SimState s) {
     static const char *const names[] = {"not_installed", "installing", "installed", "outdated", "broken"};
     return (size_t)s < COUNT_OF(names) ? names[s] : "unknown";
@@ -73,9 +68,9 @@ static Str system_copy(Arena *a, const SimStore *s, const Simulator *e) {
     if (!str_is_some(path)) return STR_NONE;
     list_for(Str, program, &e->system_programs) {
         Str rest = path, dir;
-        while (str_next_split(&rest, ':', &dir)) {
-            Str candidate = path_join(a, dir, *program);
-            if (!below_root(candidate, s->root) && is_executable(a, candidate)) return candidate;
+        while (str_next_split(&rest, PATH_SEP[0], &dir)) {
+            Str found = find_program(a, *program, dir);
+            if (str_is_some(found) && !below_root(found, s->root)) return found;
         }
     }
     return STR_NONE;

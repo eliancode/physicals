@@ -7,7 +7,7 @@ homepage = "https://fenicsproject.org"
 license = "LGPL-3.0-or-later"
 gpu = "none"
 approx_size_mb = 2050
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64"]
 channels = ["conda-forge"]
 specs = ["fenics-dolfinx ==0.11.0", "python 3.12.*", "numpy", "meshio", "python-gmsh", "mpich"]
 programs = ["python", "mpirun"]

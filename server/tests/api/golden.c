@@ -131,7 +131,7 @@ static void run(const Plan *plan) {
         ran++;
         test_checks++;
         if (r.status != status) {
-            FAILED("status %d, want %d: %.*s", r.status, status, STR_ARG(r.body));
+            CHECK_FAILED("status %d, want %d: %.*s", r.status, status, STR_ARG(r.body));
             continue;
         }
         const Json *wanted_headers = json_get(response, "headers");
@@ -146,7 +146,7 @@ static void run(const Plan *plan) {
         test_checks++;
         if (json_get(want, "json")) {
             if (!matches(&ids, json_get(want, "json"), &r.json))
-                FAILED("body %.*s, want %.*s", STR_ARG(r.body), STR_ARG(json_text(h->a, json_get(want, "json"))));
+                CHECK_FAILED("body %.*s, want %.*s", STR_ARG(r.body), STR_ARG(json_text(h->a, json_get(want, "json"))));
         } else if (json_get(want, "text")) {
             CHECK_STR(r.body, json_str(json_get(want, "text")));
         } else if (!want || want->type == J_NULL) {

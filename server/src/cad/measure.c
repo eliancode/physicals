@@ -73,9 +73,14 @@ typedef struct Found {
     size_t order;
 } Found;
 
+// Equally thick places differ in the last digits, and not the same way on every computer or version of the kernel.
+// They count as equal, and the first one found stays first, so that a part gets the same answer everywhere.
+static double same_everywhere(double mm) { return round(mm * 1e6); }
+
 static int thinnest_first(const void *x, const void *y) {
     const Found *a = x, *b = y;
-    if (a->wall.mm != b->wall.mm) return a->wall.mm < b->wall.mm ? -1 : 1;
+    double p = same_everywhere(a->wall.mm), q = same_everywhere(b->wall.mm);
+    if (p != q) return p < q ? -1 : 1;
     return a->order < b->order ? -1 : 1;
 }
 
@@ -116,7 +121,7 @@ bool thin_walls(Arena *a, Occ s, double limit, WallList *out, Err *err) {
             if (!index_get(pairs, bytes, &at)) {
                 index_put(pairs, str_dup(a, bytes), walls.len);
                 list_push(a, &walls, (Found){{mm, middle, normal}, walls.len});
-            } else if (mm < walls.items[at].wall.mm) {
+            } else if (same_everywhere(mm) < same_everywhere(walls.items[at].wall.mm)) {
                 walls.items[at].wall = (Wall){mm, middle, normal};
             }
         }
@@ -136,12 +141,17 @@ bool wall_too_thin(const Wall *w) { return w->mm < (fabs(w->normal.z) > 0.7 ? 0.
 typedef struct Piece {
     Occ solid;
     double volume; // without its sign
+    Bounds box;
     size_t order;
 } Piece;
 
 static int largest_first(const void *x, const void *y) {
     const Piece *a = x, *b = y;
-    if (a->volume != b->volume) return a->volume > b->volume ? -1 : 1;
+    // Pieces as large as each other go by their place: see `same_everywhere`.
+    const double p[] = {-round_to(a->volume, 3), a->box.min.x, a->box.min.y, a->box.min.z};
+    const double q[] = {-round_to(b->volume, 3), b->box.min.x, b->box.min.y, b->box.min.z};
+    for (size_t i = 0; i < COUNT_OF(p); i++)
+        if (round_to(p[i], 3) != round_to(q[i], 3)) return p[i] < q[i] ? -1 : 1;
     return a->order < b->order ? -1 : 1;
 }
 
@@ -153,19 +163,21 @@ double pieces_of(Arena *a, const Occ *shapes, int count, int limit, Json *out) {
         int n = occ_subs(shapes[i], OCC_SOLID, &solids);
         for (int j = 0; j < n; j++) {
             double volume = fabs(occ_volume(solids[j]));
-            if (volume > 1e-3) list_push(a, &pieces, (Piece){solids[j], volume, pieces.len});
+            if (volume <= 1e-3) continue;
+            Bounds box = {};
+            occ_bounds(solids[j], &box);
+            list_push(a, &pieces, (Piece){solids[j], volume, box, pieces.len});
         }
     }
     if (pieces.len) qsort(pieces.items, pieces.len, sizeof *pieces.items, largest_first);
     *out = json_arr();
     size_t most = (size_t)MAX(limit, 0);
     for (size_t i = 0; i < pieces.len && i < most; i++) {
-        Bounds box = {};
-        occ_bounds(pieces.items[i].solid, &box);
+        const Bounds *box = &pieces.items[i].box;
         Json entry = json_obj();
         json_set(a, &entry, "mm3", json_from_f64(round_to(pieces.items[i].volume, 3)));
-        json_set(a, &entry, "min", point_json(a, box.min, 2));
-        json_set(a, &entry, "max", point_json(a, box.max, 2));
+        json_set(a, &entry, "min", point_json(a, box->min, 2));
+        json_set(a, &entry, "max", point_json(a, box->max, 2));
         json_push(a, out, entry);
     }
     if (pieces.len > most) {

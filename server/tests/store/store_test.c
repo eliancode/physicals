@@ -34,7 +34,7 @@ static EventStore *open_log(Arena *a, Str path) {
 
 static void drop_temp(Arena *a, Str tmp) {
     Err err = {};
-    if (!remove_tree(a, tmp, &err)) FAILED("%.*s", STR_ARG(err.msg));
+    if (!remove_tree(a, tmp, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
 }
 
 static Str event_json(Arena *a, const StoredEvent *e) {
@@ -256,7 +256,7 @@ TEST(odd_read_jsonl) {
             CHECK(!events_append(a, s, (StreamId){STREAM_SERVER, STR_NONE}, &empty, 1, nullptr, &err));
             CHECK_STR(err.msg, field(&line, "error"));
         } else {
-            FAILED("unknown line");
+            CHECK_FAILED("unknown line");
         }
     }
     CHECK_INT(row, all.len);
@@ -356,7 +356,10 @@ static void check_tree(Arena *a, Str blobs, const Json *want) {
         Str path = path_join(a, blobs, field(entry, "path"));
         REQUIRE(stat(str_c(a, path), &st) == 0);
         CHECK_INT(S_ISDIR(st.st_mode), json_bool(json_get(entry, "dir"), false));
-        CHECK_STR(str_fmt(a, "%o", (unsigned)(st.st_mode & 07777)), field(entry, "mode"));
+        unsigned mode = 0;
+        for (Str left = field(entry, "mode"); left.len; left = str_from_pos(left, 1))
+            mode = mode * 8 + (unsigned)(left.ptr[0] - '0');
+        CHECK_MODE(st.st_mode, mode);
         if (json_get(entry, "size")) CHECK_INT(st.st_size, number(entry, "size"));
     }
 }

@@ -1,17 +1,30 @@
-// The embedded lockfiles, versions, and the check that a machine can run a lock.
+// The lockfiles of every platform, versions, and the check that a machine can run a lock.
 #include "_install_support.h"
 
-#include <fnmatch.h>
+static const char *const PLATFORMS[] = {"linux-64", "osx-arm64", "win-64"};
 
-static const char *const ENGINES[] = {"calculix",   "chrono", "code-aster", "elmer",    "fenicsx",  "genesis",
-                                      "gmsh",       "meshio", "mujoco",     "openfoam", "pybullet", "pyvista",
-                                      "scikit-fem", "sfepy",  "su2",        "taichi",   "warp"};
-
-static bool one_of(const char *id, const char *first, const char *second) {
-    return strcmp(id, first) == 0 || strcmp(id, second) == 0;
+// The lockfile of a platform in the source; the program holds those of its own.
+static Str lock_file(Arena *a, const char *platform, Str id, bool cuda) {
+    Str text, path = str_fmt(a, "%s/src/sims/locks/%s/%.*s%s.json", PHYSICAL_ROOT, platform, STR_ARG(id),
+                             cuda ? ".cuda" : "");
+    return file_read(a, path, SIZE_MAX, &text, nullptr) ? text : STR_NONE;
 }
 
-static bool has_cuda_lock(const char *id) { return one_of(id, "genesis", "warp"); }
+#ifdef __linux__
+static bool one_of(Str id, const char *first, const char *second) {
+    return str_eq(id, str_from(first)) || str_eq(id, str_from(second));
+}
+#endif
+
+// Whether all of `text` fits `pattern`, in which `*` is anything.
+static bool fits(Str pattern, Str text) {
+    if (!pattern.len) return !text.len;
+    if (pattern.ptr[0] != '*')
+        return text.len && pattern.ptr[0] == text.ptr[0] && fits(str_from_pos(pattern, 1), str_from_pos(text, 1));
+    for (size_t i = 0; i <= text.len; i++)
+        if (fits(str_from_pos(pattern, 1), str_from_pos(text, i))) return true;
+    return false;
+}
 
 static Machine machine(const char *glibc, int cpu_level, const char *cuda) {
     return (Machine){.glibc = str_from(glibc),
@@ -32,7 +45,7 @@ static void same_list(const StrList *got, const StrList *want) {
 
 // "name", "name version", "name version build" or "name ==version=build", held against the packages of a lock. A
 // package that is not there satisfies a constraint, and no dependency.
-static bool satisfied(Arena *a, const Lockfile *l, const Index *by_name, Str spec, bool required) {
+static bool satisfied(const Lockfile *l, const Index *by_name, Str spec, bool required) {
     Str fields[3] = {STR_NONE, STR_NONE, STR_NONE};
     size_t n = 0;
     for (size_t at = 0; at < spec.len && n < 3;) {
@@ -55,7 +68,7 @@ static bool satisfied(Arena *a, const Lockfile *l, const Index *by_name, Str spe
     }
     const Package *p = &l->packages.items[i];
     if (str_is_some(version) && !version_matches(p->version, version)) return false;
-    return !str_is_some(build) || fnmatch(str_c(a, build), str_c(a, p->build), 0) == 0;
+    return !str_is_some(build) || fits(build, p->build);
 }
 
 static void check_closed(Arena *a, const Lockfile *l) {
@@ -63,127 +76,168 @@ static void check_closed(Arena *a, const Lockfile *l) {
     for (size_t i = 0; i < l->packages.len; i++) index_put(by_name, l->packages.items[i].name, i);
     list_for(Str, spec, &l->specs) {
         test_checks++;
-        if (!satisfied(a, l, by_name, *spec, true)) FAILED("the spec `%.*s` is not met", STR_ARG(*spec));
+        if (!satisfied(l, by_name, *spec, true)) CHECK_FAILED("the spec `%.*s` is not met", STR_ARG(*spec));
     }
     list_for(Package, p, &l->packages) {
         list_for(Str, spec, &p->depends) {
             if (str_starts(*spec, S("__"))) continue;
             test_checks++;
-            if (!satisfied(a, l, by_name, *spec, true))
-                FAILED("%.*s needs `%.*s`, which the lock does not hold", STR_ARG(p->name), STR_ARG(*spec));
+            if (!satisfied(l, by_name, *spec, true))
+                CHECK_FAILED("%.*s needs `%.*s`, which the lock does not hold", STR_ARG(p->name), STR_ARG(*spec));
         }
         list_for(Str, spec, &p->constrains) {
             if (str_starts(*spec, S("__"))) continue;
             test_checks++;
-            if (!satisfied(a, l, by_name, *spec, false))
-                FAILED("%.*s excludes what the lock holds: `%.*s`", STR_ARG(p->name), STR_ARG(*spec));
+            if (!satisfied(l, by_name, *spec, false))
+                CHECK_FAILED("%.*s excludes what the lock holds: `%.*s`", STR_ARG(p->name), STR_ARG(*spec));
         }
     }
 }
 
 // The oldest computer a lock says it was solved for. Only that is recorded: nothing about the computer that solved.
-static Machine assumed_by(Arena *a, Str text, bool cuda) {
+static Machine assumed_by(Arena *a, Str text, const char *platform, bool cuda) {
     Json root;
     Err err = {};
     if (!json_parse(a, text, &root, &err)) die("lock: %.*s", STR_ARG(err.msg));
     const Json *list = json_get(&root, "virtual_packages");
     Machine m = {};
-    CHECK_INT(json_len(list), cuda ? 5 : 4);
+    bool on_linux = strcmp(platform, "linux-64") == 0, on_windows = strcmp(platform, "win-64") == 0;
+    CHECK_INT(json_len(list), (on_linux ? 4 : on_windows ? 2 : 3) + cuda);
     for (size_t i = 0; i < json_len(list); i++) {
         Str name = json_str(json_get(json_at(list, i), "name"));
         Str version = json_str(json_get(json_at(list, i), "version"));
         Str build = json_str(json_get(json_at(list, i), "build"));
-        if (str_eq(name, S("__unix"))) {
+        if (str_eq(name, S("__unix")) && !on_windows) {
             CHECK_STR(version, S("0"));
-        } else if (str_eq(name, S("__linux"))) {
+        } else if (str_eq(name, S("__linux")) && on_linux) {
             CHECK_STR(version, S("0")); // no kernel in particular
             m.kernel = version;
-        } else if (str_eq(name, S("__glibc"))) {
+        } else if (str_eq(name, S("__glibc")) && on_linux) {
             CHECK(version_compare(version, S("2.28")) >= 0 && version_compare(version, S("2.39")) <= 0);
             m.glibc = version;
+        } else if (str_eq(name, S("__osx")) && !on_linux && !on_windows) {
+            CHECK(version_compare(version, S("11.0")) >= 0 && version_compare(version, S("13.0")) <= 0);
+            m.macos = version;
+        } else if (str_eq(name, S("__win")) && on_windows) {
+            CHECK_STR(version, S("10"));
+            m.windows = version;
         } else if (str_eq(name, S("__archspec"))) {
-            CHECK_STR(build, S("x86_64_v3"));
-            m.cpu_level = 3;
+            CHECK_STR(build, on_linux || on_windows ? S("x86_64_v3") : S("m1"));
+            m.cpu_level = on_linux || on_windows ? 3 : 0;
         } else if (str_eq(name, S("__cuda"))) {
             CHECK(cuda);
             m.cuda = version;
         } else {
-            FAILED("a lock assumes `%.*s`", STR_ARG(name));
+            CHECK_FAILED("a lock assumes `%.*s`", STR_ARG(name));
         }
     }
     return m;
 }
 
-TEST(embedded_locks) {
+static void check_lock(Arena *a, const Simulator *e, const char *platform, Str text, bool cuda) {
+    Lockfile l;
+    Err err = {};
+    test_checks++;
+    if (!lockfile_parse(a, text, &l, &err)) {
+        CHECK_FAILED("%.*s", STR_ARG(err.msg));
+        return;
+    }
+    CHECK_STR(l.id, e->id);
+    same_list(&l.specs, &e->specs);
+    same_list(&l.pypi, &e->pypi);
+    CHECK(l.wheels.len >= l.pypi.len);
+    CHECK_INT(asks_for_cuda(&l), cuda);
+    list_for(Package, p, &l.packages) CHECK(str_eq(p->subdir, str_from(platform)) || str_eq(p->subdir, S("noarch")));
+    check_closed(a, &l);
+    Machine m = assumed_by(a, text, platform, cuda);
+    test_checks++;
+    if (!lockfile_check_machine(a, &l, &m, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
+}
+
+// A simulator has a lock for each platform its entry lists, and for no other.
+TEST(locks) {
     Arena *a = arena_new();
     Err err = {};
     Catalog catalog;
     REQUIRE(catalog_builtin(a, &catalog, &err));
-    CHECK_INT(catalog.entries.len, COUNT_OF(ENGINES));
-    for (size_t i = 0; i < COUNT_OF(ENGINES); i++) {
-        Str id = str_from(ENGINES[i]);
-        const Simulator *e = catalog_get(&catalog, id);
-        REQUIRE(e != nullptr);
-        CHECK_INT(str_is_some(lockfile_cuda_text(id)), has_cuda_lock(ENGINES[i]));
-        for (int cuda = 0; cuda <= has_cuda_lock(ENGINES[i]); cuda++) {
-            test_context = str_c(a, str_fmt(a, "%s%s", ENGINES[i], cuda ? ".cuda" : ""));
-            Str text = cuda ? lockfile_cuda_text(id) : lockfile_text(id);
-            REQUIRE(str_is_some(text));
-            Lockfile l;
-            err = (Err){};
-            if (!lockfile_parse(a, text, &l, &err)) {
-                FAILED("%.*s", STR_ARG(err.msg));
-                continue;
+    list_for(Simulator, e, &catalog.entries) {
+        for (size_t p = 0; p < COUNT_OF(PLATFORMS); p++) {
+            for (int cuda = 0; cuda < 2; cuda++) {
+                const char *platform = PLATFORMS[p];
+                test_context = str_c(a, str_fmt(a, "%s %.*s%s", platform, STR_ARG(e->id), cuda ? ".cuda" : ""));
+                Str text = lock_file(a, platform, e->id, cuda);
+                if (!cuda) CHECK_INT(str_is_some(text), strlist_has(&e->platforms, str_from(platform)));
+                if (cuda && str_is_some(text)) CHECK(strlist_has(&e->platforms, str_from(platform)));
+                if (str_is_some(text)) check_lock(a, e, platform, text, cuda);
+                if (strcmp(platform, host_platform()) == 0)
+                    CHECK(str_eq(text, cuda ? lockfile_cuda_text(e->id) : lockfile_text(e->id)));
             }
-            CHECK_STR(l.id, id);
-            same_list(&l.specs, &e->specs);
-            same_list(&l.pypi, &e->pypi);
-            CHECK(l.wheels.len >= l.pypi.len);
-            CHECK_INT(asks_for_cuda(&l), cuda);
-            check_closed(a, &l);
-            Machine m = assumed_by(a, text, cuda);
-            test_checks++;
-            if (!lockfile_check_machine(a, &l, &m, &err)) FAILED("%.*s", STR_ARG(err.msg));
         }
     }
-    test_context = "embedded_locks";
+    test_context = "locks";
+    CHECK(str_is_some(lock_file(a, "linux-64", S("genesis"), true)));
+    CHECK(str_is_some(lock_file(a, "linux-64", S("warp"), true)));
+    CHECK(str_is_some(lock_file(a, "win-64", S("warp"), true)));
     CHECK(!str_is_some(lockfile_text(S("nothing"))));
     CHECK(!str_is_some(lockfile_text(S("../calculix"))));
     arena_free(a);
 }
 
+TEST(what_the_other_systems_refuse) {
+    Arena *a = arena_new();
+    Lockfile l;
+    Err err = {};
+    REQUIRE(lockfile_parse(a, lock_file(a, "osx-arm64", S("genesis"), false), &l, &err));
+    CHECK(!lockfile_check_machine(a, &l, &(Machine){.macos = S("12.7.6")}, &err));
+    CHECK_INT(err.kind, SIM_PLATFORM);
+    CHECK_STR(err.msg, S("`genesis` needs macOS 13.0 or newer; this computer has macOS 12.7.6."));
+    CHECK(lockfile_check_machine(a, &l, &(Machine){.macos = S("26.2")}, &err));
+    REQUIRE(lockfile_parse(a, lock_file(a, "win-64", S("warp"), true), &l, &err));
+    err = (Err){};
+    CHECK(!lockfile_check_machine(a, &l, &(Machine){.windows = S("10"), .cpu_level = 3}, &err));
+    CHECK_STR(err.msg, S("`warp` needs an NVIDIA GPU with its driver; this computer has none."));
+    // A lock of another system than this one's.
+    REQUIRE(lockfile_parse(a, lock_file(a, "linux-64", S("calculix"), false), &l, &err));
+    CHECK(!lockfile_check_machine(a, &l, &(Machine){.macos = S("26.2")}, &err));
+    CHECK(!lockfile_check_machine(a, &l, &(Machine){.windows = S("10"), .cpu_level = 4}, &err));
+    arena_free(a);
+}
+
+#ifdef __linux__
 // Four made-up computers, and the lock each of them gets for every engine.
 TEST(choosing_a_variant) {
     Arena *a = arena_new();
     const Machine old_cpu = machine("2.39", 2, nullptr), no_gpu = machine("2.28", 3, nullptr),
                   gpu = machine("2.28", 3, "12.0"), old_glibc = machine("2.12", 4, "13.5");
-    for (size_t i = 0; i < COUNT_OF(ENGINES); i++) {
-        const char *id = ENGINES[i];
-        test_context = id;
+    Catalog catalog;
+    REQUIRE(catalog_builtin(a, &catalog, &(Err){}));
+    list_for(Simulator, e, &catalog.entries) {
+        const Str id = e->id;
+        test_context = str_c(a, id);
         Lockfile l;
         Err err = {};
-        if (!lockfile_select(a, str_from(id), &no_gpu, &l, &err)) FAILED("%.*s", STR_ARG(err.msg));
+        if (!lockfile_select(a, id, &no_gpu, &l, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
         CHECK(!asks_for_cuda(&l));
 
         err = (Err){};
-        if (!lockfile_select(a, str_from(id), &gpu, &l, &err)) FAILED("%.*s", STR_ARG(err.msg));
-        CHECK_INT(asks_for_cuda(&l), has_cuda_lock(id));
+        if (!lockfile_select(a, id, &gpu, &l, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
+        CHECK_INT(asks_for_cuda(&l), one_of(id, "genesis", "warp"));
 
         err = (Err){};
         bool needs_v3 = one_of(id, "openfoam", "fenicsx");
-        CHECK_INT(lockfile_select(a, str_from(id), &old_cpu, &l, &err), !needs_v3);
+        CHECK_INT(lockfile_select(a, id, &old_cpu, &l, &err), !needs_v3);
         if (needs_v3) {
             CHECK_INT(err.kind, SIM_PLATFORM);
             CHECK_STR(err.msg, str_fmt(a,
-                                       "`%s` needs an x86-64-v3 processor (with AVX2, as most since 2013 have); this "
+                                       "`%.*s` needs an x86-64-v3 processor (with AVX2, as most since 2013 have); this "
                                        "computer has an x86-64-v2 one.",
-                                       id));
+                                       STR_ARG(id)));
         }
 
         err = (Err){};
-        CHECK(!lockfile_select(a, str_from(id), &old_glibc, &l, &err));
+        CHECK(!lockfile_select(a, id, &old_glibc, &l, &err));
         CHECK_INT(err.kind, SIM_PLATFORM);
-        CHECK(str_starts(err.msg, str_fmt(a, "`%s` needs glibc 2.", id)));
+        CHECK(str_starts(err.msg, str_fmt(a, "`%.*s` needs glibc 2.", STR_ARG(id))));
         CHECK(str_ends(err.msg, S(" or newer; this computer has 2.12.")));
     }
     test_context = "choosing_a_variant";
@@ -216,6 +270,8 @@ TEST(refusals) {
                          "2013 have); this computer has glibc 2.12 and an x86-64-v2 one."));
     arena_free(a);
 }
+
+#endif
 
 static bool check_one(Arena *a, const char *kind, const char *spec, Machine m, Err *err) {
     Str text = str_fmt(a,
@@ -277,7 +333,7 @@ TEST(versions) {
         for (size_t j = 0; j < COUNT_OF(ORDER); j++) {
             int got = version_compare(str_from(texts[i]), str_from(texts[j]));
             int want = (ranks[i] > ranks[j]) - (ranks[i] < ranks[j]);
-            if ((got > 0) - (got < 0) != want) FAILED("%s against %s: %d", texts[i], texts[j], got);
+            if ((got > 0) - (got < 0) != want) CHECK_FAILED("%s against %s: %d", texts[i], texts[j], got);
             test_checks++;
         }
     CHECK_INT(version_compare(S("1.0"), S("1")), 0);
@@ -299,7 +355,7 @@ TEST(virtual_packages_of_this_machine) {
     for (size_t i = 0; i < json_len(packages); i++)
         if (str_eq(json_str(json_get(json_at(packages, i), "name")), S("__linux")))
             kernel = json_str(json_get(json_at(packages, i), "version"));
-    if (!str_eq(m.kernel, kernel)) {
+    if (!str_is_some(m.kernel) || !str_eq(m.kernel, kernel)) {
         printf("skipped: another machine than the golden's\n");
         arena_free(a);
         return;

@@ -19,7 +19,8 @@ TEST(goldens) {
             json_set_str(a, &answer, got.obj.fields[i].key, got.obj.fields[i].value);
         Buf why = {};
         test_checks++;
-        if (!json_near(json_get(&run->recorded, "answer"), &answer, &why)) FAILED("\n%.*s", (int)why.len, why.ptr);
+        if (!json_near(json_get(&run->recorded, "answer"), &answer, &why))
+            CHECK_FAILED("\n%.*s", (int)why.len, why.ptr);
         buf_free(&why);
     }
     arena_free(a);

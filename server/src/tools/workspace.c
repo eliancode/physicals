@@ -6,7 +6,6 @@
 
 #include <errno.h>
 #include <fcntl.h>
-#include <limits.h>
 #include <stdio.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -15,8 +14,32 @@
 
 // Path::starts_with: whole components only.
 static bool inside(Str path, Str root) {
-    if (str_eq(root, S("/"))) return true;
-    return str_starts(path, root) && (path.len == root.len || path.ptr[root.len] == '/');
+    if (!str_starts(path, root)) return false;
+    // A root such as "/" or "C:/" ends with the slash itself.
+    return path.len == root.len || root.ptr[root.len - 1] == '/' || path.ptr[root.len] == '/';
+}
+
+// Windows opens "//computer/share/file" by asking that computer, which gets the person's login name and a proof of the
+// password. A path alone must not cause that, unless the person has a root on that computer.
+static bool asks_another_computer(Arena *a, const StrList *roots, Str path) {
+#ifdef _WIN32
+    Str computer, rest, there;
+    if (!str_starts(path, S("//"))) return false;
+    // "//?/" and "//./" are other ways to write any path at all.
+    if (!str_cut(str_from_pos(path, 2), S("/"), &computer, &rest) || str_eq(computer, S("?")) ||
+        str_eq(computer, S(".")))
+        return true;
+    list_for(const Str, root, roots) {
+        Str at = path_from_outside(a, *root);
+        if (str_starts(at, S("//")) && str_cut(str_from_pos(at, 2), S("/"), &there, &rest) &&
+            str_eq_nocase(there, computer))
+            return false;
+    }
+    return true;
+#else
+    (void)a, (void)roots, (void)path;
+    return false;
+#endif
 }
 
 static bool resolve_inside(Arena *a, const StrList *roots, Str requested, const char *kind, Str *path, Err *err) {
@@ -24,10 +47,16 @@ static bool resolve_inside(Arena *a, const StrList *roots, Str requested, const 
         return fail(a, err, TOOL_INVALID,
                     "The path is empty or contains invalid characters. Give the absolute path of a file in your "
                     "project, such as " EXAMPLE ".");
-    if (requested.ptr[0] != '/')
+    requested = path_from_outside(a, requested);
+    if (!path_is_absolute(requested))
         return fail(a, err, TOOL_INVALID,
                     "`%.*s` is a relative path. Pass an ABSOLUTE path to a file in your project, such as " EXAMPLE
                     ". Relative paths are not resolved.",
+                    STR_ARG(requested));
+    if (asks_another_computer(a, roots, requested))
+        return fail(a, err, TOOL_INVALID,
+                    "`%.*s` names a file on another computer, as a path with two slashes in front does, and no folder "
+                    "this server may use is there. Copy the file into your project and pass its path there.",
                     STR_ARG(requested));
     char *resolved = realpath(str_c(a, requested), nullptr);
     if (!resolved) {
@@ -84,7 +113,7 @@ bool resolve_folder(Arena *a, const StrList *roots, Str requested, Str *path, Er
 // Opens a resolved path. `path` was free of symlinks when it was resolved; if a folder on the way has been swapped for
 // one since, what was opened is somewhere else, and it is refused. Returns -1 with errno set (ELOOP for a swap).
 static int open_resolved(Str path, int flags) {
-    char buf[PATH_MAX];
+    char buf[4096];
     if (path.len >= sizeof buf || str_find_char(path, '\0') >= 0) {
         errno = ENAMETOOLONG;
         return -1;
@@ -93,10 +122,10 @@ static int open_resolved(Str path, int flags) {
     buf[path.len] = '\0';
     int fd = open(buf, flags | O_NOFOLLOW | O_CLOEXEC);
     if (fd < 0) return -1;
-    char link[64], real[PATH_MAX];
-    snprintf(link, sizeof link, "/proc/self/fd/%d", fd);
-    ssize_t n = readlink(link, real, sizeof real);
-    if (n < 0 || !str_eq((Str){real, (size_t)n}, path)) {
+    Arena *a = arena_new();
+    bool same = str_eq(fd_path(a, fd), path);
+    arena_free(a);
+    if (!same) {
         close(fd);
         errno = ELOOP;
         return -1;
@@ -165,12 +194,14 @@ bool ensure_writable(Arena *a, Str dir, Err *err) {
         close(folder);
     }
     if (!error) return true;
+#ifdef __linux__ // where systemd shows the server a read-only file system outside its folders
     if (error == EROFS)
         return fail(a, err, TOOL_FAILED,
                     "The server may read `%.*s` but not write there, because its system service is not allowed to. "
                     "Your file is fine. Ask the person to run `physical-server allow-roots` and then `systemctl --user "
                     "restart physical-server`, once.",
                     STR_ARG(dir));
+#endif
     Str why = os_error(a, error);
     return fail(a, err, TOOL_FAILED, "The server cannot write in `%.*s`: %.*s. Nothing was made.", STR_ARG(dir),
                 STR_ARG(why));

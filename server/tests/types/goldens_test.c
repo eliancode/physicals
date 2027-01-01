@@ -1,5 +1,4 @@
 // Replays the goldens of tests/golden/types that are about types.h: what reads, what it writes back, what is refused.
-#include <regex.h>
 
 #include "test.h"
 #include "types/types.h"
@@ -432,7 +431,7 @@ TEST(functions_jsonl) {
             PrintReach got = reach_further(reach_of(a, json_get(&line, "self")), reach_of(a, json_get(&line, "other")));
             CHECK_STR(encode(a, &T_PRINT_REACH, &got, false), field(&line, "result"));
         } else {
-            FAILED("unknown function");
+            CHECK_FAILED("unknown function");
         }
     }
     CHECK_INT(lines, 250);
@@ -448,11 +447,18 @@ TEST(ids_json) {
     CHECK_STR(str_fmt(a, "%.*s_", STR_ARG(json_str(json_path(&ids, "prefixes.PrintRequestId")))),
               S(PRINT_REQUEST_PREFIX));
     CHECK_STR(str_fmt(a, "%.*s_", STR_ARG(json_str(json_path(&ids, "prefixes.SpoolId")))), S(SPOOL_PREFIX));
-    regex_t re;
-    REQUIRE(regcomp(&re, str_c(a, json_str(json_get(&ids, "new_id_regex"))), REG_EXTENDED | REG_NOSUB) == 0);
+    // What the pattern says, by hand: Windows has no regular expressions.
+    CHECK_STR(json_str(json_get(&ids, "new_id_regex")),
+              S("^(dev|preq|spool)_[0-9a-f]{12}7[0-9a-f]{3}[89ab][0-9a-f]{15}$"));
     const char *const prefixes[] = {DEVICE_PREFIX, PRINT_REQUEST_PREFIX, SPOOL_PREFIX};
-    for (size_t i = 0; i < 300; i++) CHECK(regexec(&re, str_c(a, id_new(a, prefixes[i % 3])), 0, nullptr, 0) == 0);
-    regfree(&re);
+    for (size_t i = 0; i < 300; i++) {
+        Str id = id_new(a, prefixes[i % 3]);
+        REQUIRE(str_starts(id, str_from(prefixes[i % 3])));
+        id = str_from_pos(id, strlen(prefixes[i % 3]));
+        REQUIRE(id.len == 32);
+        for (size_t k = 0; k < id.len; k++) CHECK(strchr("0123456789abcdef", id.ptr[k]));
+        CHECK(id.ptr[12] == '7' && strchr("89ab", id.ptr[16]));
+    }
     arena_free(a);
 }
 

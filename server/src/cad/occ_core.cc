@@ -17,8 +17,6 @@
 #include <ShapeFix_Solid.hxx>
 #include <ShapeUpgrade_UnifySameDomain.hxx>
 #include <TopExp.hxx>
-#include <TopTools_IndexedDataMapOfShapeListOfShape.hxx>
-#include <TopTools_ListOfShape.hxx>
 
 #include <cstdarg>
 
@@ -217,7 +215,7 @@ static void compound_volume(const TopoDS_Shape &compound, double &solids, double
 
 // build123d: a free shell counts only when every edge of it joins exactly two faces.
 static double shell_volume(const TopoDS_Shape &shell) {
-    TopTools_IndexedDataMapOfShapeListOfShape faces;
+    ShapeListMap faces;
     TopExp::MapShapesAndAncestors(shell, TopAbs_EDGE, TopAbs_FACE, faces);
     if (faces.Extent() == 0) return 0;
     for (int i = 1; i <= faces.Extent(); i++) {

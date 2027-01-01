@@ -69,7 +69,7 @@ static void same_pages(Arena *a, Str stored, bool has_pages, bool pages_failed) 
     SimResult r;
     Err err = {};
     bool ok = simres_read(a, stored, &r, &err);
-    if (!ok) FAILED("cannot read: %.*s", STR_ARG(err.msg));
+    if (!ok) CHECK_FAILED("cannot read: %.*s", STR_ARG(err.msg));
     CHECK(ok);
     if (!ok) return;
     // Numbers are read as serde_json reads them, which is not always correctly rounded: a rewrite may differ in the

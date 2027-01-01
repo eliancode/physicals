@@ -11,6 +11,7 @@ Json outcome_golden(Arena *a, bool ok, const Err *err); // {"ok": true} or {"err
 Json apply_op(Arena *a, Printer *p, const Json *op);
 // Every status pending on the subscription.
 Json drain(Arena *a, Sub *sub);
+bool no_children(void); // every process this one started has ended and has been waited for
 Json replace_all(Arena *a, const Json *v, Str from, Str to); // in every string
 #define CHECK_JSON(got, want) check_json(__FILE__, __LINE__, (got), (want))
 void check_json(const char *file, int line, const Json *got, const Json *want);

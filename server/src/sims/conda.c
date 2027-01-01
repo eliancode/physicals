@@ -1,14 +1,12 @@
 // Conda packages: unpacking them into the shared cache (pkgs/) and reading what they list. An archive is hostile
-// input, so everything it names is opened below the folder it belongs to: openat2 with RESOLVE_BENEATH makes the
-// kernel refuse a path that leaves it, whether by "..", an absolute name or a symbolic link on the way.
+// input, so everything it names is opened below the folder it belongs to: open_beneath refuses a path that leaves it,
+// whether by "..", an absolute name or a symbolic link on the way.
 #include "codec/codec.h"
 #include "sims/parts.h"
 
 #include <errno.h>
 #include <fcntl.h>
-#include <linux/openat2.h>
 #include <sys/file.h>
-#include <sys/syscall.h>
 #include <unistd.h>
 
 #define OLDEST_MTIME 315532800 // 1980, what zip can hold; older times in archives are raised to it
@@ -20,6 +18,9 @@
 
 bool rel_is_safe(Str rel) {
     if (!rel.len || rel.ptr[0] == '/' || memchr(rel.ptr, 0, rel.len)) return false;
+#ifdef _WIN32 // a second separator, drives and the streams of a file
+    if (memchr(rel.ptr, '\\', rel.len) || memchr(rel.ptr, ':', rel.len)) return false;
+#endif
     Str rest = rel, part;
     while (str_next_split(&rest, '/', &part))
         if (!part.len || str_eq(part, S(".")) || str_eq(part, S(".."))) return false;
@@ -27,13 +28,7 @@ bool rel_is_safe(Str rel) {
 }
 
 int beneath_open(Arena *a, int root, Str rel, int flags) {
-    struct open_how how = {.flags = (uint64_t)(flags | O_CLOEXEC), .resolve = RESOLVE_BENEATH | RESOLVE_NO_MAGICLINKS};
-    const char *path = rel.len ? str_c(a, rel) : ".";
-    for (int attempt = 0;; attempt++) {
-        long fd = syscall(SYS_openat2, root, path, &how, sizeof how);
-        // EAGAIN: something was renamed while the kernel walked the path.
-        if (fd >= 0 || (errno != EAGAIN && errno != EINTR) || attempt == 100) return (int)fd;
-    }
+    return open_beneath(root, rel.len ? str_c(a, rel) : "", flags);
 }
 
 int beneath_parent(Arena *a, int root, Str rel, Str *name) {
@@ -280,7 +275,7 @@ static bool fill(Arena *a, HttpClient *client, Str pkgs, const Package *p, Str f
 }
 
 // Waits for another process (or thread) that is writing the same folder.
-static bool lock_folder(Arena *a, int fd, Str path, Cancel *cancel, Err *err) {
+static bool wait_for_cache(Arena *a, int fd, Str path, Cancel *cancel, Err *err) {
     while (flock(fd, LOCK_EX | LOCK_NB) != 0) {
         if (errno != EWOULDBLOCK && errno != EINTR) return err_io_at(a, err, path, errno);
         if (cancel_wait(cancel, 50)) return fail(a, err, SIM_DOWNLOAD, "waiting for the package cache was cancelled");
@@ -299,7 +294,7 @@ bool cache_fetch(Arena *a, HttpClient *client, Str pkgs, const Package *p, Meter
     if (global >= 0) close(global);
     int fd = open(str_c(a, lock_path), O_RDWR | O_CREAT | O_CLOEXEC, 0666);
     if (fd < 0) return err_io_at(a, err, lock_path, errno);
-    bool ok = lock_folder(a, fd, lock_path, cancel, err);
+    bool ok = wait_for_cache(a, fd, lock_path, cancel, err);
     uint8_t found[40] = {}, wanted[32];
     Str digest;
     if (ok && (!hex_decode(a, p->sha256, &digest) || digest.len != 32)) ok = fail(a, err, SIM_DOWNLOAD, "a bad sha256");

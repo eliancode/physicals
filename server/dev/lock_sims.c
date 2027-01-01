@@ -1,10 +1,11 @@
-// Writes the lockfiles of engines: src/sims/locks/<id>.json, and <id>.cuda.json for those that gain from an NVIDIA GPU
-// through conda packages. A developer's tool (`make lock-sims`); the server never solves anything.
+// Writes the lockfiles of engines: src/sims/locks/<platform>/<id>.json, and <id>.cuda.json for those that gain from an
+// NVIDIA GPU through conda packages. A developer's tool (`make lock-sims`); the server never solves anything.
 //
-//     lock-sims [--solver PATH] ENGINE...
+//     lock-sims [--solver PATH] [--platform linux-64|osx-arm64|win-64] ENGINE...
 //
-// Each lock is solved for a stated oldest computer, never for the one this runs on: an x86-64-v3 processor, the oldest
-// glibc that solves, no particular kernel, and no GPU, or the oldest CUDA driver that solves. The solver is micromamba
+// Without a platform each engine gets the locks of all it lists. Each lock is solved for a stated oldest computer,
+// never for the one this runs on: an x86-64-v3 processor or an Apple M1, the oldest glibc or macOS that solves, no
+// particular kernel, and no GPU, or the oldest CUDA driver that solves. The solver is micromamba
 // (or what takes its arguments and prints its JSON); it reads package indexes and downloads no package. PyPI wheels are
 // the pinned ones, taken from PyPI's JSON API; what they require must already be in the engine's conda specs.
 #include "base/base.h"
@@ -16,11 +17,20 @@
 #define SOLVE_TIMEOUT_MS (20 * 60 * 1000)
 #define MAX_ANSWER ((size_t)64 * 1024 * 1024)
 
-// The oldest first. 2.28 is what RHEL 8 and Debian 10 ship.
-static const char *const GLIBC[] = {"2.28", "2.34", "2.35", "2.39"};
+typedef struct Platform {
+    const char *name, *archspec;
+    const char *virtual;   // the package that stands for the system's version, which `oldest` lists, the oldest first
+    const char *oldest[5];
+    const char *variable;  // how the solver is told
+} Platform;
+static const Platform PLATFORMS[] = {
+    // 2.28 is what RHEL 8 and Debian 10 ship.
+    {"linux-64", "x86_64_v3", "__glibc", {"2.28", "2.34", "2.35", "2.39"}, "CONDA_OVERRIDE_GLIBC"},
+    {"osx-arm64", "m1", "__osx", {"11.0", "12.0", "13.0", "14.0"}, "CONDA_OVERRIDE_OSX"},
+    {"win-64", "x86_64_v3", "__win", {"10"}, "CONDA_OVERRIDE_WIN"},
+};
 static const char *const CUDA[] = {"11.8", "12.0", "12.1", "12.2", "12.3", "12.4",
                                    "12.5", "12.6", "12.8", "12.9", "13.0", "13.1"};
-static const char ARCHSPEC[] = "x86_64_v3";
 
 // The engines with a second lock for NVIDIA GPUs, each with what makes a solution the CUDA one. Every engine that uses
 // a GPU through conda packages must be here; what comes from PyPI brings CUDA in its wheel.
@@ -29,10 +39,11 @@ static const struct {
 } CUDA_BUILDS[] = {{"genesis", "pytorch * cuda*"}, {"warp", "warp-lang * cuda*"}},
   // Where solvers break a tie between builds differently and one choice costs users: the MPI Code_Aster is heavier and
   // needs AVX2.
-    VARIANTS[] = {{"code-aster", "code-aster * *nompi*"}};
+    VARIANTS[] = {{"code-aster", "code-aster * *nompi*"}}; // on Linux; elsewhere there is one build
 
 typedef struct Target {
-    const char *glibc, *cuda; // cuda: "" for a computer without an NVIDIA GPU
+    const Platform *on;
+    const char *system, *cuda; // the version of glibc, macOS or Windows; "" for a computer without an NVIDIA GPU
 } Target;
 
 static Str scratch; // the solver's home, root and cache: set once in main, removed however the program ends
@@ -64,9 +75,9 @@ static StrMap solver_env(Arena *a, Target target) {
     for (size_t i = 0; i < COUNT_OF(kept); i++)
         if (str_is_some(env_get(kept[i]))) strmap_set(a, &env, str_from(kept[i]), env_get(kept[i]));
     strmap_set(a, &env, S("MAMBA_ADD_PIP_AS_PYTHON_DEPENDENCY"), S("false")); // as conda-forge declares python
-    strmap_set(a, &env, S("CONDA_OVERRIDE_GLIBC"), str_from(target.glibc));
+    strmap_set(a, &env, str_from(target.on->variable), str_from(target.system));
     strmap_set(a, &env, S("CONDA_OVERRIDE_LINUX"), S("0"));
-    strmap_set(a, &env, S("CONDA_OVERRIDE_ARCHSPEC"), S(ARCHSPEC));
+    strmap_set(a, &env, S("CONDA_OVERRIDE_ARCHSPEC"), str_from(target.on->archspec));
     strmap_set(a, &env, S("CONDA_OVERRIDE_CUDA"), str_from(target.cuda)); // empty: there is no __cuda
     return env;
 }
@@ -81,8 +92,6 @@ static const Json *solve(Arena *a, Str solver, const Simulator *e, Target target
                                         "--json",
                                         "--no-rc",
                                         "--yes",
-                                        "--platform",
-                                        "linux-64",
                                         "--override-channels",
                                         "--channel-priority",
                                         "strict",
@@ -90,6 +99,8 @@ static const Json *solve(Arena *a, Str solver, const Simulator *e, Target target
                                         "lock"};
     list_push(a, &spec.argv, solver);
     for (size_t i = 0; i < COUNT_OF(fixed); i++) list_push(a, &spec.argv, str_from(fixed[i]));
+    list_push(a, &spec.argv, S("--platform"));
+    list_push(a, &spec.argv, str_from(target.on->name));
     list_for(Str, channel, &e->channels) {
         list_push(a, &spec.argv, S("--channel"));
         list_push(a, &spec.argv, *channel);
@@ -142,27 +153,33 @@ static Json record_of(Arena *a, Str engine, const Json *from) {
     return out;
 }
 
-// "2.28" as 2028, so that versions of glibc compare as numbers; -1 when it is not "major<sep>minor".
-static int glibc_number(Str version, const char *sep) {
+// "2.28" as 2028, so that versions compare as numbers; -1 when it is not "major<sep>minor".
+static int version_number(Str version, const char *sep) {
     Str major, minor;
     uint64_t x = 0, y = 0;
     bool read = str_cut(version, str_from(sep), &major, &minor) && str_to_u64(major, &x) && str_to_u64(minor, &y);
     return read && x < 1000 && y < 1000 ? (int)(x * 1000 + y) : -1;
 }
 
-// The glibc a platform tag asks for, as major * 1000 + minor; 0 for "any", -1 for another platform.
-static int tag_glibc(Arena *a, Str tag) {
+// The glibc or macOS a platform tag asks for, as major * 1000 + minor; 0 when it asks for none, -1 for another platform.
+static int tag_asks(const Platform *on, Str tag) {
     if (str_eq(tag, S("any"))) return 0;
+    if (str_eq(str_from(on->name), S("win-64"))) return str_eq(tag, S("win_amd64")) ? 0 : -1;
+    if (str_eq(str_from(on->name), S("osx-arm64"))) {
+        bool fits = str_starts(tag, S("macosx_")) && (str_ends(tag, S("_arm64")) || str_ends(tag, S("_universal2")));
+        return fits ? version_number(str_sub(tag, 7, (size_t)str_rfind_char(tag, '_')), "_") : -1;
+    }
     if (!str_ends(tag, S("_x86_64")) || !str_starts(tag, S("manylinux"))) return -1;
     Str libc = str_sub(tag, 9, tag.len - 7);
     if (str_eq(libc, S("1"))) return 2005;
     if (str_eq(libc, S("2010"))) return 2012;
     if (str_eq(libc, S("2014"))) return 2017;
-    return str_starts(libc, S("_")) ? glibc_number(str_from_pos(libc, 1), "_") : -1;
+    return str_starts(libc, S("_")) ? version_number(str_from_pos(libc, 1), "_") : -1;
 }
 
-// How well a wheel fits CPython `cp` ("cp312") on a glibc: the newest glibc it was built for that is old enough, or -1.
-static int wheel_fit(Arena *a, Str filename, Str cp, int glibc) {
+// How well a wheel fits CPython `cp` ("cp312") on a system: the newest version of it that the wheel was built for and
+// that is old enough, or -1.
+static int wheel_fit(Arena *a, const Platform *on, Str filename, Str cp, int system) {
     if (!str_ends(filename, S(".whl"))) return -1;
     StrList parts = {};
     Str rest = str_sub(filename, 0, filename.len - 4), part;
@@ -174,8 +191,8 @@ static int wheel_fit(Arena *a, Str filename, Str cp, int glibc) {
     int best = -1;
     Str tag;
     while (runs && str_next_split(&tags, '.', &tag)) {
-        int asks = tag_glibc(a, tag);
-        if (asks >= 0 && asks <= glibc && asks > best) best = asks;
+        int asks = tag_asks(on, tag);
+        if (asks >= 0 && asks <= system && asks > best) best = asks;
     }
     return best;
 }
@@ -191,7 +208,7 @@ static Str package_name(Arena *a, Str requirement) {
 }
 
 // The wheel of "name ==version". `packages` are the lock's conda records: they must cover what the wheel requires.
-static Json wheel_of(Arena *a, HttpClient *client, Str engine, Str pin, const Json *packages, const char *glibc) {
+static Json wheel_of(Arena *a, HttpClient *client, Str engine, Str pin, const Json *packages, Target target) {
     Str name, version, python = STR_NONE;
     if (!str_cut(pin, S("=="), &name, &version))
         fatal(engine, str_fmt(a, "pin `%.*s` as \"name ==version\"", STR_ARG(pin)));
@@ -223,15 +240,17 @@ static Json wheel_of(Arena *a, HttpClient *client, Str engine, Str pin, const Js
             fatal(engine, str_fmt(a, "%.*s requires `%.*s`: add it to the specs", STR_ARG(name), STR_ARG(requirement)));
     }
 
-    int wanted = glibc_number(str_from(glibc), "."), best = -1;
+    // Windows' "10" has no minor version, and its tags ask for none.
+    int wanted = MAX(0, version_number(str_from(target.system), ".")), best = -1;
     const Json *files = json_get(&release, "urls"), *chosen = nullptr;
     for (size_t i = 0; i < json_len(files); i++) {
         const Json *f = json_at(files, i);
-        int fit = wheel_fit(a, json_str(json_get(f, "filename")), cp, wanted);
+        int fit = wheel_fit(a, target.on, json_str(json_get(f, "filename")), cp, wanted);
         if (fit > best && !json_bool(json_get(f, "yanked"), false)) best = fit, chosen = f;
     }
     if (!chosen)
-        fatal(engine, str_fmt(a, "PyPI has no wheel of %.*s for %.*s and glibc %s", STR_ARG(pin), STR_ARG(cp), glibc));
+        fatal(engine, str_fmt(a, "PyPI has no wheel of %.*s for %.*s on %s with %s %s", STR_ARG(pin), STR_ARG(cp),
+                              target.on->name, target.on->virtual, target.system));
     Json out = json_obj();
     json_set(a, &out, "name", json_from_str(name));
     json_set(a, &out, "version", json_from_str(version));
@@ -261,8 +280,9 @@ static void lines(Arena *a, Buf *out, const char *key, const Json *items) {
     buf_str(out, S("  ]"));
 }
 
-static Str lock_path(Arena *a, const Simulator *e, bool cuda) {
-    return str_fmt(a, "%s/src/sims/locks/%.*s%s.json", PHYSICAL_ROOT, STR_ARG(e->id), cuda ? ".cuda" : "");
+static Str lock_path(Arena *a, const Simulator *e, const Platform *on, bool cuda) {
+    return str_fmt(a, "%s/src/sims/locks/%s/%.*s%s.json", PHYSICAL_ROOT, on->name, STR_ARG(e->id),
+                   cuda ? ".cuda" : "");
 }
 
 static void write_lock(Arena *a, const Simulator *e, Target target, const Json *link) {
@@ -276,19 +296,21 @@ static void write_lock(Arena *a, const Simulator *e, Target target, const Json *
     }
     HttpClient *client = http_client_new();
     list_for(Str, pin, &e->pypi) {
-        Json wheel = wheel_of(a, client, e->id, *pin, &packages, target.glibc);
+        Json wheel = wheel_of(a, client, e->id, *pin, &packages, target);
         if (json_u64(json_get(&wheel, "size"), &size)) bytes += size;
         json_push(a, &wheels, wheel);
     }
     http_client_free(client);
 
     Json virtuals = json_arr();
-    const char *assumed[][3] = {{"__unix", "0", "0"},
-                                {"__linux", "0", "0"},
-                                {"__glibc", target.glibc, "0"},
-                                {"__archspec", "1", ARCHSPEC},
-                                {"__cuda", target.cuda, "0"}};
-    for (size_t i = 0; i < COUNT_OF(assumed) - !cuda; i++) {
+    bool linux_ = strcmp(target.on->virtual, "__glibc") == 0, windows = strcmp(target.on->virtual, "__win") == 0;
+    const char *assumed[][3] = {{windows ? nullptr : "__unix", "0", "0"},
+                                {linux_ ? "__linux" : nullptr, "0", "0"},
+                                {target.on->virtual, target.system, "0"},
+                                {"__archspec", "1", target.on->archspec},
+                                {cuda ? "__cuda" : nullptr, target.cuda, "0"}};
+    for (size_t i = 0; i < COUNT_OF(assumed); i++) {
+        if (!assumed[i][0]) continue;
         Json v = json_obj();
         json_set(a, &v, "name", json_lit(assumed[i][0]));
         json_set(a, &v, "version", json_lit(assumed[i][1]));
@@ -306,18 +328,56 @@ static void write_lock(Arena *a, const Simulator *e, Target target, const Json *
     lines(a, &out, "packages", &packages);
     if (json_len(&wheels)) lines(a, &out, "wheels", &wheels);
     buf_str(&out, S("\n}\n"));
-    Str path = lock_path(a, e, cuda);
+    Str path = lock_path(a, e, target.on, cuda);
     Err err = {};
-    if (!file_write_atomic(a, path, buf_view(&out), 0644, &err)) fatal(e->id, err.msg);
-    printf("%.*s%s: %zu packages, glibc %s%s%s, %llu MB\n", STR_ARG(e->id), cuda ? ".cuda" : "",
-           json_len(&packages) + json_len(&wheels), target.glibc, cuda ? ", cuda " : "", target.cuda,
+    if (!make_dirs(a, path_dir(path), 0755, &err) || !file_write_atomic(a, path, buf_view(&out), 0644, &err))
+        fatal(e->id, err.msg);
+    printf("%s/%.*s%s: %zu packages, %s %s%s%s, %llu MB\n", target.on->name, STR_ARG(e->id), cuda ? ".cuda" : "",
+           json_len(&packages) + json_len(&wheels), target.on->virtual, target.system, cuda ? ", cuda " : "", target.cuda,
            (unsigned long long)((bytes + 999999) / 1000000));
     buf_free(&out);
 }
 
 // ---- one engine -----------------------------------------------------------------------------------------------------
 
-static void lock_engine(Str solver, Str id) {
+// The oldest system it solves for; none sets `why`.
+static const Json *solve_oldest(Arena *a, Str solver, const Simulator *e, Target *target, const char *extra, Str *why) {
+    for (size_t i = 0; i < COUNT_OF(target->on->oldest) && target->on->oldest[i]; i++) {
+        target->system = target->on->oldest[i];
+        const Json *link = solve(a, solver, e, *target, extra, why);
+        if (link) return link;
+    }
+    return nullptr;
+}
+
+static void lock_platform(Arena *a, Str solver, const Simulator *e, const Platform *on, const char *cuda_build) {
+    const char *variant = nullptr;
+    for (size_t i = 0; i < COUNT_OF(VARIANTS); i++)
+        if (str_eq(e->id, str_from(VARIANTS[i].engine)) && on == &PLATFORMS[0]) variant = VARIANTS[i].spec;
+    if (strcmp(on->virtual, "__osx") == 0) cuda_build = nullptr;
+
+    Str why = S("");
+    Target target = {.on = on, .cuda = ""};
+    const Json *link = solve_oldest(a, solver, e, &target, variant, &why);
+    if (!link)
+        fatal(e->id, str_fmt(a, "no solution for %s without a GPU; the solver's last answer: %.*s", on->name,
+                             STR_ARG(why)));
+    write_lock(a, e, target, link);
+
+    link = nullptr;
+    for (size_t c = 0; cuda_build && !link && c < COUNT_OF(CUDA); c++) {
+        target.cuda = CUDA[c];
+        link = solve_oldest(a, solver, e, &target, cuda_build, &why);
+    }
+    if (link)
+        write_lock(a, e, target, link);
+    else if (cuda_build)
+        fatal(e->id, str_fmt(a, "no CUDA solution for %s; the solver's last answer: %.*s", on->name, STR_ARG(why)));
+    else
+        remove(str_c(a, lock_path(a, e, on, true)));
+}
+
+static void lock_engine(Str solver, Str only, Str id) {
     Arena *a = arena_new();
     Str file = str_fmt(a, "%.*s.toml", STR_ARG(id)), text;
     Err err = {};
@@ -332,47 +392,36 @@ static void lock_engine(Str solver, Str id) {
     if (!cuda_build != (e->gpu == GPU_NONE || e->pypi.len))
         fatal(id, S("say in CUDA_BUILDS (dev/lock_sims.c) what its CUDA solution must hold"));
 
-    const char *variant = nullptr;
-    for (size_t i = 0; i < COUNT_OF(VARIANTS); i++)
-        if (str_eq(e->id, str_from(VARIANTS[i].engine))) variant = VARIANTS[i].spec;
-
-    Str why = S("");
-    const Json *link = nullptr;
-    Target target = {.cuda = ""};
-    for (size_t g = 0; !link && g < COUNT_OF(GLIBC); g++) {
-        target.glibc = GLIBC[g];
-        link = solve(a, solver, e, target, variant, &why);
+    size_t locked = 0;
+    for (size_t i = 0; i < COUNT_OF(PLATFORMS); i++) {
+        Str name = str_from(PLATFORMS[i].name);
+        if (!strlist_has(&e->platforms, name) || (str_is_some(only) && !str_eq(only, name))) continue;
+        lock_platform(a, solver, e, &PLATFORMS[i], cuda_build);
+        locked++;
     }
-    if (!link) fatal(id, str_fmt(a, "no solution without a GPU; the solver's last answer: %.*s", STR_ARG(why)));
-    write_lock(a, e, target, link);
-
-    link = nullptr;
-    for (size_t c = 0; cuda_build && !link && c < COUNT_OF(CUDA); c++)
-        for (size_t g = 0; !link && g < COUNT_OF(GLIBC); g++) {
-            target = (Target){GLIBC[g], CUDA[c]};
-            link = solve(a, solver, e, target, cuda_build, &why);
-        }
-    if (link)
-        write_lock(a, e, target, link);
-    else if (cuda_build)
-        fatal(id, str_fmt(a, "no CUDA solution; the solver's last answer: %.*s", STR_ARG(why)));
-    else
-        remove(str_c(a, lock_path(a, e, true)));
+    if (!locked) fatal(id, S("its `platforms` hold none that was asked for"));
     arena_free(a);
 }
 
 int main(int argc, char **argv) {
-    Str solver = S("micromamba");
+    Str solver = S("micromamba"), only = STR_NONE;
     int first = 1;
-    if (argc > 2 && strcmp(argv[1], "--solver") == 0) solver = str_from(argv[2]), first = 3;
+    for (; first + 1 < argc && argv[first][0] == '-'; first += 2) {
+        if (strcmp(argv[first], "--solver") == 0)
+            solver = str_from(argv[first + 1]);
+        else if (strcmp(argv[first], "--platform") == 0)
+            only = str_from(argv[first + 1]);
+        else
+            break;
+    }
     if (first >= argc || argv[first][0] == '-') {
-        fprintf(stderr, "usage: lock-sims [--solver PATH] ENGINE...\n");
+        fprintf(stderr, "usage: lock-sims [--solver PATH] [--platform PLATFORM] ENGINE...\n");
         return 2;
     }
     static Arena *kept; // holds `scratch` until the exit handler has used it
     kept = arena_new();
     scratch = temp_dir(kept, "physical-lock-");
     atexit(remove_scratch);
-    for (int i = first; i < argc; i++) lock_engine(solver, str_from(argv[i]));
+    for (int i = first; i < argc; i++) lock_engine(solver, only, str_from(argv[i]));
     return 0;
 }

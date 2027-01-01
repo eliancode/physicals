@@ -7,7 +7,7 @@ homepage = "https://www.taichi-lang.org"
 license = "Apache-2.0"
 gpu = "optional"
 approx_size_mb = 300
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
 channels = ["conda-forge"]
 pypi = ["taichi ==1.7.4"]
 specs = ["python 3.12.*", "numpy", "colorama", "dill", "rich"]

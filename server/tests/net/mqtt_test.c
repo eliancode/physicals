@@ -380,7 +380,7 @@ static void expect_no_login(Script script, int kind, const char *message, int64_
     Mqtt *m = mqtt_connect(a, &o, nullptr, &err);
     test_checks++;
     if (m || err.kind != kind || !str_has(err.msg, str_from(message)))
-        FAILED("line %d: kind %d, `%.*s`", line, err.kind, STR_ARG(err.msg));
+        CHECK_FAILED("line %d: kind %d, `%.*s`", line, err.kind, STR_ARG(err.msg));
     mqtt_close(m);
     broker_stop(b);
     arena_free(a);
@@ -474,7 +474,7 @@ TEST(delivers_split_and_joined_packets_and_acknowledges_them) {
 static void expect_lost(Str bytes, size_t max_packet, const char *reason, int line) {
     Link l;
     if (!link_open(&l, (Script){}, 30, max_packet)) {
-        FAILED("line %d: no connection", line);
+        CHECK_FAILED("line %d: no connection", line);
         return;
     }
     broker_got(l.b, l.a, 1);
@@ -484,7 +484,7 @@ static void expect_lost(Str bytes, size_t max_packet, const char *reason, int li
     lock(&l.seen.lock);
     test_checks++;
     if (lost != 1 || l.seen.lost != 1 || !strstr(l.seen.reason, reason) || l.seen.count)
-        FAILED("line %d: lost %d times, `%s`, %zu messages", line, l.seen.lost, l.seen.reason, l.seen.count);
+        CHECK_FAILED("line %d: lost %d times, `%s`, %zu messages", line, l.seen.lost, l.seen.reason, l.seen.count);
     unlock(&l.seen.lock);
     link_close(&l);
 }
@@ -689,7 +689,7 @@ TEST(mutated_streams_do_no_harm) {
         if (m) {
             connected++;
             // The broker hangs up after the stream, so every accepted one ends in a loss.
-            if (seen_lost(&seen, 3000) != 1) FAILED("round %d: not reported as lost", round);
+            if (seen_lost(&seen, 3000) != 1) CHECK_FAILED("round %d: not reported as lost", round);
             mqtt_close(m);
         }
         broker_stop(b);

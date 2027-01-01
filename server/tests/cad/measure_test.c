@@ -69,7 +69,7 @@ TEST(builds) {
         if (!stl_write(built.shape, stl, &err) ||
             !measure_json(one, built.shape, stl, S("part"), S("part.step"), &report, &err) ||
             !describe_json(one, built.shape, &report, &err)) {
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
             arena_free(one);
             continue;
         }
@@ -95,7 +95,7 @@ TEST(builds) {
                     json_lit("shape is not valid; check for self-intersections or bad booleans");
         Buf why = {};
         test_checks++;
-        if (!json_near(&want, &got, &why)) FAILED("\n%.*s", (int)MIN(why.len, 3000), why.ptr);
+        if (!json_near(&want, &got, &why)) CHECK_FAILED("\n%.*s", (int)MIN(why.len, 3000), why.ptr);
         buf_free(&why);
 
         // The STL has the recorded triangles, as far as the kernel's version allows.
@@ -134,7 +134,7 @@ TEST(a_box) {
            "\"watertight\":true,\"triangles\":12,\"solid_mass_pla_g\":0.155,\"warnings\":[]}");
     json_set(a, &want, "stl", json_from_str(path_join(a, folder, S("measured.stl"))));
     Buf why = {};
-    if (!json_near(&want, &got, &why)) FAILED("\n%.*s", (int)why.len, why.ptr);
+    if (!json_near(&want, &got, &why)) CHECK_FAILED("\n%.*s", (int)why.len, why.ptr);
     buf_free(&why);
     arena_free(a);
 }

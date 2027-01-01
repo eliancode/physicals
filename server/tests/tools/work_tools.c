@@ -3,6 +3,7 @@
 #include "test.h"
 #include "tools/_core_kit.h"
 #include "tools/_work_printer.h"
+#include "workers/_fake_orca.h"
 #include "workers/workers.h"
 #include <sys/stat.h>
 #include <unistd.h>
@@ -52,13 +53,13 @@ static double number_at(const Json *v, const char *path) {
 #define CHECK_OK(c)                                                                                                    \
     do {                                                                                                               \
         test_checks++;                                                                                                 \
-        if (!(c).ok) FAILED("refused: %.*s", STR_ARG((c).err.msg));                                                    \
+        if (!(c).ok) CHECK_FAILED("refused: %.*s", STR_ARG((c).err.msg));                                              \
     } while (0)
 static void check_refused(Kit *k, Call c, int kind, const char *part, int line) {
     test_checks++;
     if (!c.ok && c.err.kind == kind && str_has(c.err.msg, str_from(part))) return;
     Str got = c.ok ? json_text(k->a, &c.out) : c.err.msg;
-    FAILED("line %d: want a refusal with \"%s\", got %.*s", line, part, STR_ARG(got));
+    CHECK_FAILED("line %d: want a refusal with \"%s\", got %.*s", line, part, STR_ARG(got));
 }
 #define CHECK_REFUSED(c, kind_, part) check_refused(k, (c), (kind_), (part), __LINE__)
 
@@ -564,10 +565,7 @@ TEST(refuses_a_print_nobody_asked_to_record_one_that_waits_and_a_folder_outside)
 // ----------------------------------------------------------------------------------------------------------
 
 static Orca *slicer(Kit *k) {
-    Str binary = path_join(k->a, k->dir, S("orca-slicer"));
-    Err err = {};
-    if (!file_write(k->a, binary, golden_read(k->a, "workers/orca/fake-orca.sh"), 0755, &err)) die("orca");
-    chmod(str_c(k->a, binary), 0755);
+    Str binary = fake_orca(k->a, path_join(k->a, k->dir, S("orca-slicer")));
     OrcaConfig config = {.binary = binary, .work_root = path_join(k->a, k->dir, S("work"))};
     k->deps.slicer = orca_new(k->blobs, &config);
     return k->deps.slicer;

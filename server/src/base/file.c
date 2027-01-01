@@ -4,8 +4,6 @@
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
-#include <pwd.h>
-#include <sys/random.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
 #include <unistd.h>
@@ -236,8 +234,12 @@ static int empty_dir(int fd) {
                 continue;
             }
             if (errno == ENOENT) continue;
-            if (errno != EISDIR) {
-                result = errno;
+            int e = errno;
+            // Linux answers EISDIR for a folder, macOS EPERM, which a file may give as well.
+            struct stat st;
+            if (e == EPERM && fstatat(fd, name, &st, AT_SYMLINK_NOFOLLOW) == 0 && S_ISDIR(st.st_mode)) e = EISDIR;
+            if (e != EISDIR) {
+                result = e;
                 break;
             }
             int child = openat(fd, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
@@ -304,7 +306,7 @@ bool list_dir(Arena *a, Str path, StrList *names, Err *err) {
 // ---- paths ----------------------------------------------------------------------------------------------------------
 
 Str path_join(Arena *a, Str dir, Str name) {
-    if (name.len && name.ptr[0] == '/') return str_dup(a, name);
+    if (path_is_absolute(name)) return str_dup(a, name);
     bool slash = dir.len && dir.ptr[dir.len - 1] != '/';
     size_t len = dir.len + (slash ? 1 : 0) + name.len;
     char *p = arena_alloc(a, len + 1);
@@ -314,9 +316,12 @@ Str path_join(Arena *a, Str dir, Str name) {
     return (Str){p, len};
 }
 
+// How much of a path is its root: "/", or "C:/" on Windows. 1 for a relative one, of which one byte always stays.
+static size_t root_len(Str p) { return path_is_absolute(p) && p.ptr[0] != '/' ? 3 : 1; }
+
 // Drops trailing slashes and "." components, which std::path does not count. The root and a leading "." stay.
 static Str trim_path(Str p) {
-    while (p.len > 1) {
+    while (p.len > root_len(p)) {
         if (p.ptr[p.len - 1] == '/' || (p.ptr[p.len - 1] == '.' && p.ptr[p.len - 2] == '/'))
             p.len--;
         else
@@ -325,7 +330,7 @@ static Str trim_path(Str p) {
     return p;
 }
 
-static bool is_root(Str p) { return p.len == 1 && p.ptr[0] == '/'; }
+static bool is_root(Str p) { return p.len == root_len(p) && path_is_absolute(p); }
 
 Str path_dir(Str path) {
     Str t = trim_path(path);
@@ -372,20 +377,9 @@ Str path_real(Arena *a, Str path) {
 // ---- places ---------------------------------------------------------------------------------------------------------
 
 Str temp_dir(Arena *a, const char *prefix) {
-    Str base = env_get("TMPDIR");
-    if (!str_is_some(base) || base.len == 0) base = S("/tmp");
-    char *path = str_c(a, path_join(a, base, str_fmt(a, "%sXXXXXX", prefix)));
+    char *path = str_c(a, path_join(a, temp_root(a), str_fmt(a, "%sXXXXXX", prefix)));
     if (!mkdtemp(path)) die("cannot create a temporary folder `%s`: %s", path, strerror(errno));
     return str_from(path);
-}
-
-Str home_dir(Arena *a) {
-    Str home = env_get("HOME");
-    if (str_is_some(home) && home.len) return str_dup(a, home);
-    struct passwd entry, *found = nullptr;
-    char buf[4096];
-    if (getpwuid_r(getuid(), &entry, buf, sizeof buf, &found) == 0 && found) return str_dup(a, str_from(found->pw_dir));
-    return S("/");
 }
 
 Str expand_home(Arena *a, Str path) {
@@ -402,15 +396,31 @@ static bool is_program(const char *p) {
     return stat(p, &st) == 0 && S_ISREG(st.st_mode) && access(p, X_OK) == 0;
 }
 
+// Whether `path` is a program. On Windows its name may leave out the ".exe", which is then added.
+static bool program_at(Arena *a, Str *path) {
+    const char *p = c_path(a, *path);
+    if (p && is_program(p)) return true;
+#ifdef _WIN32
+    Str full = str_fmt(a, "%.*s.exe", STR_ARG(*path));
+    if (p && is_program(str_c(a, full))) {
+        *path = full;
+        return true;
+    }
+#endif
+    return false;
+}
+
 Str find_program(Arena *a, Str name, Str path_var) {
     if (name.len == 0 || !c_path(a, name)) return STR_NONE;
-    if (str_find_char(name, '/') >= 0) return is_program(str_c(a, name)) ? str_dup(a, name) : STR_NONE;
+    if (str_find_char(name, '/') >= 0) {
+        Str full = str_dup(a, name);
+        return program_at(a, &full) ? full : STR_NONE;
+    }
     Str rest = path_var, dir;
-    while (str_next_split(&rest, ':', &dir)) {
+    while (str_next_split(&rest, PATH_SEP[0], &dir)) {
         if (dir.len == 0) continue; // an empty entry means the current folder, which is never wanted here
-        Str full = path_join(a, dir, name);
-        const char *p = c_path(a, full);
-        if (p && is_program(p)) return full;
+        Str full = path_join(a, path_from_outside(a, dir), name);
+        if (program_at(a, &full)) return full;
     }
     return STR_NONE;
 }
@@ -423,15 +433,4 @@ bool disk_free(Str path, uint64_t *bytes) {
     if (ok) *bytes = (uint64_t)st.f_bavail * st.f_frsize;
     arena_free(a);
     return ok;
-}
-
-void random_bytes(void *out, size_t len) {
-    char *p = out;
-    while (len) {
-        ssize_t n = getrandom(p, len, 0);
-        if (n < 0 && errno == EINTR) continue;
-        if (n <= 0) die("getrandom: %s", strerror(errno));
-        p += n;
-        len -= (size_t)n;
-    }
 }

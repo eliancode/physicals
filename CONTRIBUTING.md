@@ -23,8 +23,9 @@ All changes, including agent-written ones, go through a pull request against `ma
 
 ## Development setup
 
-You need `make`, Clang 19+ (GCC 15+ also builds it) and the development files of OpenSSL and OpenCASCADE 7.9.
-`make check` also needs `clang-format`, `clang-tidy` and GCC.
+You need `make`, Clang 19+ (GCC 15+ also builds it) and the development files of OpenSSL and OpenCASCADE 7.9 or 8.0.
+`make check` also needs `clang-format`, `clang-tidy` and GCC. On macOS and Windows the packages are in the
+[install guide](server/docs/install.md); on macOS the command is `gmake`.
 
 ```sh
 cd server
@@ -33,11 +34,15 @@ make test                       # every test, all against fakes, with the saniti
 make check                      # formatting, clang-tidy and a GCC build, all without warnings
 ```
 
-`make help` lists the rest, such as testing one component.
+`make help` lists the rest, such as testing one component. Every pull request is built and tested on Linux, macOS and
+Windows. If you only have one of them, that is where you find out about the others; [docs/c.md](docs/c.md#three-systems)
+says how the code keeps them apart.
 
 `physical-server run --demo` starts the API with in-memory fakes and no hardware. For the real thing you need OrcaSlicer
 (see [server/docs/install.md](server/docs/install.md)). After changing anything under `server/`, re-run
-`server/deploy/install.sh --enable` so a locally installed service matches the code; it never overwrites `server.toml`.
+`server/deploy/install.sh --enable` (macOS and Windows: `physical-server install --enable` from the build folder) so a
+locally installed service matches the code; it never overwrites `server.toml`. `make try-server` builds a small client
+that uses a running server as an agent does, without printing.
 
 ## Trying it in a realistic project
 

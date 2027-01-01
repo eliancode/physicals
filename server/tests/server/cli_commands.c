@@ -1,14 +1,14 @@
 // The command line against the recorded transcripts cli_*: help and argument errors, `health`, `doctor`, `print-log`,
 // `print-schema`, `allow-roots` (with the stub systemctl only) and the ways `run` refuses to start.
 #include <arpa/inet.h>
-#include <pthread.h>
+#include <fcntl.h>
 #include <stdio.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
-#include <sys/time.h>
 #include <unistd.h>
 
 #include "server/_cli_run.h"
+#include "server/server.h"
 
 static bool is_file_step(World *w, const char *transcript, const char *step, const char *rel) {
     const Json *entry = transcript_step(w->a, transcript, step);
@@ -17,6 +17,25 @@ static bool is_file_step(World *w, const char *transcript, const char *step, con
 }
 
 // ---- help and arguments ---------------------------------------------------------------------------------------------
+
+// The commands that only the other systems have; on Linux systemctl and the scripts in deploy/ do that.
+static Str without_install(Arena *a, Str text) {
+#ifndef __linux__
+    static const char *const names[] = {"install", "uninstall", "start",    "stop",
+                                        "restart", "status",    "ask-hook", "keep-running"};
+    if (!str_has(text, S("\n  allow-roots "))) return text;
+    for (size_t i = 0; i < COUNT_OF(names); i++) {
+        ptrdiff_t at = str_find(text, str_fmt(a, "\n  %s ", names[i]));
+        if (at < 0) continue;
+        Str rest = str_from_pos(text, (size_t)at + 1);
+        ptrdiff_t end = str_find_char(rest, '\n');
+        text = str_fmt(a, "%.*s%.*s", STR_ARG(str_sub(text, 0, (size_t)at)),
+                       STR_ARG(str_from_pos(rest, (size_t)MAX(end, 0))));
+    }
+#endif
+    (void)a;
+    return text;
+}
 
 TEST(help_and_arguments) {
     Arena *a = arena_new();
@@ -50,7 +69,12 @@ TEST(help_and_arguments) {
         "sim info",
         "sim install",
     };
-    for (size_t i = 0; i < COUNT_OF(steps); i++) CHECK_RECORDED(&w, "cli_help_and_arguments", steps[i]);
+    for (size_t i = 0; i < COUNT_OF(steps); i++) {
+        Run got = world_step(&w, "cli_help_and_arguments", steps[i]);
+        got.out = without_install(a, got.out);
+        got.err = without_install(a, got.err);
+        CHECK_STEP(&w, "cli_help_and_arguments", steps[i], got);
+    }
     world_end(&w);
 }
 
@@ -82,10 +106,13 @@ TEST(odd_arguments) {
         CHECK(str_find(got.err, str_from(cases[i].err_has)) >= 0);
     }
     // Any bytes as arguments end with an answer, never a crash. Nothing here can name `run`, so nothing serves.
-    static const char *const words[] = {"-",        "--",    "---",       "--=",       "=",          "-h=1",
-                                        "--help=",  "-V",    "--version", "help",      "sim",        "doctor",
-                                        "health",   "--url", "--config",  "--config=", "print-log",  "--json",
-                                        "\xff\xfe", "ü",     "a b",       "-\xc3",     "--\xc3\xa9", "info"};
+    static const char *const words[] = {"-",        "--",    "---",        "--=",       "=",         "-h=1",
+                                        "--help=",  "-V",    "--version",  "help",      "sim",       "doctor",
+                                        "health",   "--url", "--config",   "--config=", "print-log", "--json",
+#ifndef _WIN32 // where arguments are text
+                                        "\xff\xfe", "-\xc3",
+#endif
+                                        "ü",        "a b",   "--\xc3\xa9", "info"};
     uint32_t seed = 7;
     for (int round = 0; round < 250; round++) {
         StrList argv = {};
@@ -117,20 +144,27 @@ TEST(print_schema_command) {
 
 typedef struct Fake {
     int fd;
+    uint16_t port;
     const char *health; // the body of GET /health
+    _Atomic bool stop;
+    Thread *thread;
 } Fake;
 
-static void *fake_server(void *arg) {
+static void fake_server(void *arg) {
     Fake *f = arg;
     for (;;) {
         int c = accept(f->fd, nullptr, nullptr);
-        if (c < 0) return nullptr;
+        if (c < 0) return;
+        if (f->stop) {
+            close(c);
+            return;
+        }
         struct timeval limit = {.tv_sec = 5};
         setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &limit, sizeof limit);
         char request[4096] = {};
         size_t have = 0;
         while (have < sizeof request - 1 && !strstr(request, "\r\n\r\n")) {
-            ssize_t n = read(c, request + have, sizeof request - 1 - have);
+            ssize_t n = recv(c, request + have, sizeof request - 1 - have, 0);
             if (n <= 0) break;
             have += (size_t)n;
         }
@@ -141,7 +175,10 @@ static void *fake_server(void *arg) {
             status = "404 Not Found";
             body = "not found";
         }
-        dprintf(c, "HTTP/1.1 %s\r\nContent-Length: %zu\r\nConnection: close\r\n\r\n%s", status, strlen(body), body);
+        char reply[4096];
+        int len = snprintf(reply, sizeof reply, "HTTP/1.1 %s\r\nContent-Length: %zu\r\nConnection: close\r\n\r\n%s",
+                           status, strlen(body), body);
+        CHECK_INT(send(c, reply, (size_t)len, MSG_NOSIGNAL), len);
         close(c);
     }
 }
@@ -160,22 +197,35 @@ static int listen_on(uint16_t port) {
     "]}"
 #define MOCK(reachable) "{\"device_id\":\"dev_mock\",\"name\":\"Mock\",\"reachable\":" reachable "}"
 
+static void fake_start(Fake *f, World *w, const char *health) {
+    *f = (Fake){.fd = listen_on(w->port), .port = w->port, .health = health};
+    f->thread = thread_start("fake", fake_server, f);
+}
+
+static void fake_stop(Fake *f) {
+    f->stop = true;
+    // Closing or shutting down the listener wakes the other thread on Linux only; a connection does everywhere.
+    struct sockaddr_in at = {
+        .sin_family = AF_INET, .sin_port = htons(f->port), .sin_addr.s_addr = htonl(INADDR_LOOPBACK)};
+    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    CHECK_INT(connect(fd, (struct sockaddr *)&at, sizeof at), 0);
+    thread_join(f->thread);
+    close(fd);
+    close(f->fd);
+}
+
 static Run health_against(World *w, const char *body, const char *transcript_name, const char *step) {
-    Fake fake = {listen_on(w->port), body};
-    pthread_t thread;
-    if (pthread_create(&thread, nullptr, fake_server, &fake)) die("thread");
+    Fake fake;
+    fake_start(&fake, w, body);
     Run got = world_step(w, transcript_name, step);
-    shutdown(fake.fd, SHUT_RDWR);
-    pthread_join(thread, nullptr);
-    close(fake.fd);
+    fake_stop(&fake);
     return got;
 }
 
 // The recorded argv holds <PORT>, which world_step must fill in.
 static void check_health(World *w, const char *body, const char *step) {
-    Fake fake = {listen_on(w->port), body};
-    pthread_t thread;
-    if (pthread_create(&thread, nullptr, fake_server, &fake)) die("thread");
+    Fake fake;
+    fake_start(&fake, w, body);
     const Json *entry = transcript_step(w->a, "cli_health", step);
     StrList argv = {};
     const Json *args = json_get(entry, "argv");
@@ -183,9 +233,7 @@ static void check_health(World *w, const char *body, const char *step) {
         list_push(w->a, &argv,
                   str_replace(w->a, json_str(json_at(args, i)), S("<PORT>"), str_fmt(w->a, "%u", w->port)));
     CHECK_STEP(w, "cli_health", step, world_run_argv(w, &argv));
-    shutdown(fake.fd, SHUT_RDWR);
-    pthread_join(thread, nullptr);
-    close(fake.fd);
+    fake_stop(&fake);
 }
 
 TEST(health) {
@@ -202,7 +250,7 @@ TEST(health) {
     // Nothing listens on the world's port now.
     Run got = world_run(&w, "health\n--config\n@server.toml");
     CHECK_INT(got.code, 1);
-    CHECK(str_find(got.out, S("Connection refused. Check: systemctl --user status physical-server")) >= 0);
+    CHECK(str_find(got.out, S("Connection refused. Check: " STATUS_HINT)) >= 0);
     // A health report with a failing status is printed, and fails.
     got = health_against(&w, "{\"ok\":false}", "cli_health", "not a url");
     CHECK_INT(got.code, 1);
@@ -236,7 +284,7 @@ TEST(doctor) {
     CHECK_RECORDED(&w, "cli_doctor", "tailscale prints every address");
     world_write(&w, "tailscale.fail", S(""));
     CHECK_RECORDED(&w, "cli_doctor", "tailscale fails");
-    unlink(str_c(a, world_path(&w, "bin/tailscale")));
+    unlink(str_c(a, world_path(&w, "bin/tailscale" EXE)));
     CHECK_RECORDED(&w, "cli_doctor", "tailscale missing");
 
     world_config(&w, "plan", "", "", "[print_log]\nenabled = true\nphotos = true\nphoto_every_s = 0");
@@ -246,19 +294,19 @@ TEST(doctor) {
     Err err = {};
     Str photos = world_path(&w, "data/print-log/2026-01-01_x/photos");
     CHECK(make_dirs(a, photos, 0777, &err));
-    struct timeval old[2] = {{.tv_sec = 1}, {.tv_sec = 1}};
-    CHECK_INT(utimes(str_c(a, photos), old), 0);
+    struct timespec old[2] = {{.tv_sec = 1}, {.tv_sec = 1}};
+    CHECK_INT(utimensat(AT_FDCWD, str_c(a, photos), old, 0), 0);
     world_config(&w, "plan", "", "", "[print_log]\nenabled = true\nphotos = true");
     CHECK_RECORDED(&w, "cli_doctor", "last print has no photos");
 
     world_config(&w, "plan", "", "", "");
-    Str orca = path_join(a, w.stubs, S("orca")), cad = path_join(a, w.stubs, S("cad.py"));
-    replace_in_config(&w, str_c(a, orca), "/nope/orca");
-    replace_in_config(&w, str_c(a, cad), "/nope/cad");
+    replace_in_config(&w, str_c(a, w.orca), "/nope/orca");
+    replace_in_config(&w, str_c(a, w.cad), "/nope/cad");
     Str roots = str_fmt(a, "roots = [\"%.*s\"]", STR_ARG(world_path(&w, "project")));
     replace_in_config(&w, str_c(a, roots), "roots = [\"/nope/root\"]");
     CHECK_RECORDED(&w, "cli_doctor", "missing tools and roots");
     replace_in_config(&w, "roots = [\"/nope/root\"]", "roots = []");
+#ifdef __linux__ // /proc, and a service that may write only where it is allowed to
     replace_in_config(&w, str_c(a, world_path(&w, "data")), "/proc/nope");
     CHECK_RECORDED(&w, "cli_doctor", "no roots, data not writable");
 
@@ -272,6 +320,7 @@ TEST(doctor) {
                 str_fmt(a, "LoadState=loaded\nProtectHome=read-only\nProtectSystem=strict\nReadWritePaths=-%.*s\n",
                         STR_ARG(w.tmp)));
     CHECK_RECORDED(&w, "cli_doctor", "the service may write");
+#endif
     world_end(&w);
 }
 
@@ -296,6 +345,7 @@ TEST(doctor_with_simulators) {
 
 // ---- allow-roots ----------------------------------------------------------------------------------------------------
 
+#ifdef __linux__
 #define DROP_IN "xdg/systemd/user/physical-server.service.d/roots.conf"
 
 TEST(allow_roots) {
@@ -329,6 +379,19 @@ TEST(allow_roots) {
     CHECK_RECORDED(&w, "cli_allow_roots", "missing config");
     world_end(&w);
 }
+
+#else
+TEST(allow_roots_is_for_systemd) {
+    Arena *a = arena_new();
+    World w = world_new_cli(a);
+    world_config(&w, "plan", "", "", "");
+    Run got = world_run(&w, "allow-roots\n--config\n@server.toml");
+    CHECK_INT(got.code, 0);
+    CHECK(str_starts(got.out, S("Nothing to do")));
+    CHECK_TEXT(world_text(&w, "systemctl.log"), S(""));
+    world_end(&w);
+}
+#endif
 
 // ---- print-log ------------------------------------------------------------------------------------------------------
 
@@ -370,13 +433,15 @@ TEST(run_failures) {
     CHECK_RECORDED(&w, "cli_run_failures", "tailscale nonsense");
     world_write(&w, "tailscale.fail", S(""));
     CHECK_RECORDED(&w, "cli_run_failures", "tailscale fails");
-    unlink(str_c(a, world_path(&w, "bin/tailscale")));
+    unlink(str_c(a, world_path(&w, "bin/tailscale" EXE)));
     CHECK_RECORDED(&w, "cli_run_failures", "tailscale missing");
     CHECK_RECORDED(&w, "cli_run_failures", "missing config");
     CHECK_RECORDED(&w, "cli_run_failures", "missing config by environment");
     CHECK_RECORDED(&w, "cli_run_failures", "config is a folder");
+#ifdef __linux__
     world_write(&w, "server.toml", str_fmt(a, "listen = \"127.0.0.1:%u\"\ndata_dir = \"/proc/nope\"\n", w.port));
     CHECK_RECORDED(&w, "cli_run_failures", "data folder not writable");
+#endif
     close(busy);
     world_write(
         &w, "server.toml",

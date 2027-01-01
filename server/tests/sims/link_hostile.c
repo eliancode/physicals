@@ -100,7 +100,7 @@ static void refused(World *w, const char *message) {
     CHECK(!w->ok);
     CHECK_INT(w->error.kind, SIM_DOWNLOAD);
     if (!w->ok && !str_has(w->error.msg, str_from(message)))
-        FAILED("`%s` not in: %.*s", message, STR_ARG(w->error.msg));
+        CHECK_FAILED("`%s` not in: %.*s", message, STR_ARG(w->error.msg));
     nothing_escaped(w);
     arena_free(w->a);
 }
@@ -119,7 +119,7 @@ TEST(members_that_climb_are_left_out) {
                       FILE_("share/good", "fine")};
     add(&w, "p", files, COUNT_OF(files), entry(w.a, "share/good", "hardlink", ""), nullptr, "");
     install(&w);
-    if (!w.ok) FAILED("%.*s", STR_ARG(w.error.msg));
+    if (!w.ok) CHECK_FAILED("%.*s", STR_ARG(w.error.msg));
     CHECK(in_env(&w, "share/good"));
     nothing_escaped(&w);
     arena_free(w.a);
@@ -163,7 +163,7 @@ TEST(a_file_replaces_a_link_and_leaves_its_target) {
     ItFile files[] = {SYMLINK_("note", "../../outside/canary"), FILE_("note", "new")};
     add(&w, "p", files, 2, entry(w.a, "note", "hardlink", ""), nullptr, "");
     install(&w);
-    if (!w.ok) FAILED("%.*s", STR_ARG(w.error.msg));
+    if (!w.ok) CHECK_FAILED("%.*s", STR_ARG(w.error.msg));
     nothing_escaped(&w);
     arena_free(w.a);
 }
@@ -233,7 +233,7 @@ TEST(a_clobbered_link_is_not_written_through) {
     ItFile file[] = {FILE_("note", "mine")};
     add(&w, "q", file, 1, entry(w.a, "note", "hardlink", ""), nullptr, ",\"depends\":[\"p\"]");
     install(&w);
-    if (!w.ok) FAILED("%.*s", STR_ARG(w.error.msg));
+    if (!w.ok) CHECK_FAILED("%.*s", STR_ARG(w.error.msg));
     Str text = S("");
     CHECK(file_read(w.a, path_join(w.a, w.env, S("note")), SIZE_MAX, &text, nullptr));
     CHECK_STR(text, S("mine"));

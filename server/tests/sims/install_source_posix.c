@@ -47,10 +47,9 @@ static StrList words(Arena *a, const Json *list) {
 }
 
 static Str scrubbed(Arena *a, Str text) {
-    cpu_set_t set;
-    CHECK(sched_getaffinity(0, sizeof set, &set) == 0);
+    text = str_replace(a, text, S("/private" IT_SCRATCH), S(IT_SCRATCH)); // on macOS /tmp is a link
     text = str_replace(a, text, S(IT_SCRATCH), S("{SCRATCH}"));
-    return str_replace(a, text, str_fmt(a, "jobs=%d", CPU_COUNT(&set)), S("jobs={JOBS}"));
+    return str_replace(a, text, str_fmt(a, "jobs=%d", cpu_count()), S("jobs={JOBS}"));
 }
 
 TEST(golden_cases) {
@@ -75,7 +74,7 @@ TEST(golden_cases) {
         if (!ok && str_is_some(want))
             CHECK_STR(scrubbed(a, err.msg), want);
         else if (!ok)
-            FAILED("%.*s", STR_ARG(err.msg));
+            CHECK_FAILED("%.*s", STR_ARG(err.msg));
         const Json *receipt = json_get(c, "receipt_package");
         if (ok) {
             CHECK_STR(line.name, json_str(json_get(receipt, "name")));

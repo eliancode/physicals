@@ -7,7 +7,6 @@
 #include <dlfcn.h>
 #include <errno.h>
 #include <stdio.h>
-#include <sys/mman.h>
 #include <unistd.h>
 
 constexpr int COMPARE_TIMEOUT_S = 25;
@@ -45,10 +44,10 @@ typedef struct Child {
 } Child;
 
 static Child child_start(Arena *a, const char *command, const char *key1, Str value1, const char *key2, Str value2) {
-    Child child = {.answer = memfd_create("child", MFD_CLOEXEC)};
+    Child child = {.answer = temp_fd("child")};
     if (child.answer < 0) return child;
     ProcSpec spec = {.in = FD_NULL, .out = child.answer, .err = FD_NULL, .die_with_parent = true};
-    list_push(a, &spec.argv, S("/proc/self/exe"));
+    list_push(a, &spec.argv, self_exe(a));
     list_push(a, &spec.argv, str_from(command));
     list_push(a, &spec.argv, str_from(key1));
     list_push(a, &spec.argv, value1);
@@ -134,11 +133,8 @@ static bool run_part(const CadJob *job, Shape *result, Err *err) {
     cad_printing(false);
     if (!library) {
         Str why = str_from(dlerror());
-        ptrdiff_t at = str_find(why, S("undefined symbol: "));
-        if (at >= 0)
-            return fail(a, err, 0,
-                        "%.*s: `%.*s` is used but defined nowhere: a function that was declared and never written?",
-                        STR_ARG(file), STR_ARG(str_from_pos(why, (size_t)at + strlen("undefined symbol: "))));
+        Str missing = cad_missing_symbol(why);
+        if (str_is_some(missing)) return fail(a, err, 0, CAD_MISSING, STR_ARG(file), STR_ARG(missing));
         return fail(a, err, 0, "cannot load the compiled part: %.*s", STR_ARG(why));
     }
     if (!part)

@@ -489,12 +489,12 @@ TEST(mutated_frames_do_no_harm) {
             Str data;
             int code;
             WsKind kind = ws_recv(ws, a, &data, &code, 1000, -1);
-            if (kind == WS_TEXT && !utf8_valid(data)) FAILED("text that is not UTF-8");
+            if (kind == WS_TEXT && !utf8_valid(data)) CHECK_FAILED("text that is not UTF-8");
             if (kind == WS_TEXT || kind == WS_BINARY) {
                 messages++;
                 continue;
             }
-            if (kind == WS_TIMEOUT) FAILED("waits for more than the stream holds");
+            if (kind == WS_TIMEOUT) CHECK_FAILED("waits for more than the stream holds");
             if (kind == WS_GONE && code != 1006) violations++;
             break;
         }

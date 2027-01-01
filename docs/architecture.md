@@ -26,6 +26,8 @@ upstream). A fork remains the last resort if a feature ever needs a native panel
 
 ## The server
 
+It runs on Linux, macOS and Windows; [c.md](c.md#three-systems) says how one source does that.
+
 One binary, `physical-server`, written in C23, with threads and blocking calls. It uses two libraries, SQLite and
 OpenSSL; JSON, TOML, HTTP, WebSocket, MQTT and the archive formats are its own, so a library needs a reason. The CAD
 program `physical-cad` is a second binary. This is software for one person's workshop, not a scaled service, which
@@ -60,7 +62,7 @@ Each is a folder in `server/src/`; its header is its contract with the others.
 | `sims` | Simulation engines: the catalog, the store, the installers (conda-forge, PyPI, source), runs |
 | `simres` | Reads solver output (VTK, CalculiX, the JSON result format, CSV) into the card's result |
 | `tools` | The agent tools, the per-call permission check, the `/mcp` endpoint |
-| `api`, `server` | HTTP and WebSocket API; the binary, config, health, systemd unit |
+| `api`, `server` | HTTP and WebSocket API; the binary, config, health, and how each system runs and installs it |
 | `cad` | `physical-cad`: the library parts are written with, measuring and drawing |
 
 ## Devices
@@ -99,7 +101,8 @@ bed is clear, and the server owns the ways to say it, so none of them needs an a
 
 - **A scheduled start** is an event (`print_start_scheduled`), so it survives a restart. It names one request, so
   reordering the queue does not change what starts.
-- **A desktop notification** (`notify-send`) when a print ends and another is queued.
+- **A desktop notification** when a print ends and another is queued: `notify-send` on Linux, an alert on macOS, a
+  dialog on Windows.
 - **The print request's card and the queue card**, the viewer app under `file_print_request` and `show_card`.
 - **The printer's screen.** While a printer is free the server uploads its queued files, under the clean
   `file_name` the agent gave (`a8-front.gcode`; `a8-front-2.gcode` when that printer already got an `a8-front`). A

@@ -394,7 +394,7 @@ TEST(known_commands_pass) {
         test_context = LINES[i];
         GcodeReport r = run(a, str_from(LINES[i]));
         const GcodeCheck *c = check_named(&r, UNREAD);
-        if (c) FAILED("refused: %.*s", STR_ARG(c->detail));
+        if (c) CHECK_FAILED("refused: %.*s", STR_ARG(c->detail));
         CHECK(report_passed(&r));
         arena_reset(a);
     }
@@ -485,7 +485,7 @@ static void template_lines(Arena *a, Str text, const char *where, size_t *lines)
             gcode_read_command(code, &scratch, &c);
             test_checks++;
             (*lines)++;
-            if (c.unread) FAILED("%s: %s: %.*s", where, c.unread, STR_ARG(line));
+            if (c.unread) CHECK_FAILED("%s: %s: %.*s", where, c.unread, STR_ARG(line));
         }
     }
     buf_free(&scratch);

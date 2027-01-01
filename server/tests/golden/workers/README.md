@@ -25,7 +25,7 @@ file does not depend on the material; a filament file depends only on family and
 
 | File | Holds |
 |---|---|
-| `fake-orca.sh` | the stub CLI; a word in the model picks what it does |
+| `fake-orca.py` | the stub CLI; a word in the model picks what it does |
 | `preview-project.3mf` | the project the stub uses for the model `PREVIEW` (put it next to the script) |
 | `cases.json` | one slice each: request, result or error text, `log`, `calls` (argv, cwd, env, work directory listing at each pass), `files` written, `work_dirs_left`, `grandchild_alive_after` |
 | `files/<hash>.json` | the settings files the stub received, exact bytes |

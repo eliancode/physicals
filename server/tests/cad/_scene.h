@@ -120,6 +120,6 @@ static inline Scene scene_load(Arena *a, const char *name) {
     do {                                                                                                               \
         Buf why_ = {};                                                                                                 \
         test_checks++;                                                                                                 \
-        if (!json_near((want), (got), &why_)) FAILED("%.*s", (int)MIN(why_.len, 3000), why_.ptr ? why_.ptr : "");      \
+        if (!json_near((want), (got), &why_)) CHECK_FAILED("%.*s", (int)MIN(why_.len, 3000), why_.ptr ? why_.ptr : "");      \
         buf_free(&why_);                                                                                               \
     } while (0)

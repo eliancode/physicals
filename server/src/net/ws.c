@@ -245,6 +245,10 @@ static Parsed parse_frame(Ws *ws, Arena *a, Str *data, int *close_code, WsKind *
 }
 
 WsKind ws_recv(Ws *ws, Arena *a, Str *data, int *close_code, int64_t timeout_ms, int also_fd) {
+    return ws_recv_or(ws, a, data, close_code, timeout_ms, &also_fd, 1);
+}
+
+WsKind ws_recv_or(Ws *ws, Arena *a, Str *data, int *close_code, int64_t timeout_ms, const int *also, size_t count) {
     int64_t deadline = timeout_ms < 0 ? -1 : mono_ms() + MIN(timeout_ms, INT64_MAX / 4);
     bool polled = false, other = false;
     *data = S("");
@@ -267,7 +271,7 @@ WsKind ws_recv(Ws *ws, Arena *a, Str *data, int *close_code, int64_t timeout_ms,
         // What has arrived is handled before the caller is sent back to its other work.
         if (other || (polled && deadline >= 0 && mono_ms() >= deadline)) return WS_TIMEOUT;
         int64_t left = deadline < 0 ? -1 : MAX(deadline - mono_ms(), 0);
-        int ready = conn_wait(ws->conn, also_fd, left, nullptr);
+        int ready = conn_wait(ws->conn, also, count, left, nullptr);
         polled = true;
         other = ready & 2;
         if (!(ready & 1)) continue;

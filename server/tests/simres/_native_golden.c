@@ -68,8 +68,8 @@ void check_same(const char *what, Str got, Str want) {
     size_t at = 0;
     while (at < got.len && at < want.len && got.ptr[at] == want.ptr[at]) at++;
     Str g = str_sub(got, at > 60 ? at - 60 : 0, at + 80), w = str_sub(want, at > 60 ? at - 60 : 0, at + 80);
-    FAILED("%s differs at byte %zu (%zu and %zu bytes)\n   got  %.*s\n   want %.*s", what, at, got.len, want.len,
-           STR_ARG(g), STR_ARG(w));
+    CHECK_FAILED("%s differs at byte %zu (%zu and %zu bytes)\n   got  %.*s\n   want %.*s", what, at, got.len, want.len,
+                 STR_ARG(g), STR_ARG(w));
 }
 
 // A deterministic damaged copy of `data`: cut, or with a few bytes changed, removed or repeated.

@@ -5,7 +5,6 @@
 #include <poll.h>
 #include <signal.h>
 #include <stdatomic.h>
-#include <sys/eventfd.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -16,27 +15,16 @@ void mutex_init(Mutex *m) {
     if (e) die("cannot make a mutex: %s", strerror(e));
 }
 
+// Waits use the monotonic clock, so that setting the time does not stretch or cut them.
 void cond_init(Cond *c) {
     pthread_condattr_t attr;
     pthread_condattr_init(&attr);
+#ifdef __linux__ // the others have a wait for a span of time, below
     pthread_condattr_setclock(&attr, CLOCK_MONOTONIC);
+#endif
     int e = pthread_cond_init(c, &attr);
     pthread_condattr_destroy(&attr);
     if (e) die("cannot make a condition: %s", strerror(e));
-}
-
-// The monotonic time `ms` from now. Capped at some thirty years, so that adding cannot overflow.
-static struct timespec deadline_after(int64_t ms) {
-    struct timespec t;
-    clock_gettime(CLOCK_MONOTONIC, &t);
-    ms = MIN(ms, (int64_t)1000 * 1000 * 1000 * 1000);
-    t.tv_sec += ms / 1000;
-    t.tv_nsec += ms % 1000 * 1000000;
-    if (t.tv_nsec >= 1000000000) {
-        t.tv_sec++;
-        t.tv_nsec -= 1000000000;
-    }
-    return t;
 }
 
 bool cond_wait_ms(Cond *c, Mutex *m, int64_t ms) {
@@ -44,8 +32,21 @@ bool cond_wait_ms(Cond *c, Mutex *m, int64_t ms) {
         pthread_cond_wait(c, m);
         return true;
     }
-    struct timespec until = deadline_after(ms);
-    return pthread_cond_timedwait(c, m, &until) != ETIMEDOUT;
+    ms = MIN(ms, (int64_t)1000 * 1000 * 1000 * 1000); // some thirty years, so that adding cannot overflow
+    struct timespec t = {.tv_sec = ms / 1000, .tv_nsec = ms % 1000 * 1000000};
+#ifndef __linux__
+    return pthread_cond_timedwait_relative_np(c, m, &t) != ETIMEDOUT;
+#else
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    t.tv_sec += now.tv_sec;
+    t.tv_nsec += now.tv_nsec;
+    if (t.tv_nsec >= 1000000000) {
+        t.tv_sec++;
+        t.tv_nsec -= 1000000000;
+    }
+    return pthread_cond_timedwait(c, m, &t) != ETIMEDOUT;
+#endif
 }
 
 // ---- threads --------------------------------------------------------------------------------------------------------
@@ -63,7 +64,11 @@ typedef struct Start {
 static void *run_thread(void *p) {
     Start start = *(Start *)p;
     free(p);
+#ifdef __APPLE__
+    pthread_setname_np(start.name);
+#else
     pthread_setname_np(pthread_self(), start.name);
+#endif
     start.fn(start.arg);
     return nullptr;
 }
@@ -74,6 +79,9 @@ Thread *thread_start(const char *name, void (*fn)(void *), void *arg) {
     start->fn = fn;
     start->arg = arg;
     snprintf(start->name, sizeof start->name, "%s", name);
+#ifdef _WIN32 // has no signals to keep away from the thread
+    int e = pthread_create(&t->id, nullptr, run_thread, start);
+#else
     // The new thread inherits the mask. Faults stay unblocked, so that their handlers still run.
     sigset_t all, old;
     sigfillset(&all);
@@ -82,6 +90,7 @@ Thread *thread_start(const char *name, void (*fn)(void *), void *arg) {
     pthread_sigmask(SIG_SETMASK, &all, &old);
     int e = pthread_create(&t->id, nullptr, run_thread, start);
     pthread_sigmask(SIG_SETMASK, &old, nullptr);
+#endif
     if (e) die("cannot start the thread `%s`: %s", name, strerror(e));
     return t;
 }
@@ -96,26 +105,6 @@ void thread_detach(Thread *t) {
     if (!t) return;
     pthread_detach(t->id);
     free(t);
-}
-
-// ---- event descriptors ----------------------------------------------------------------------------------------------
-
-static int event_new(void) {
-    int fd = eventfd(0, EFD_CLOEXEC | EFD_NONBLOCK);
-    if (fd < 0) die("cannot make an eventfd: %s", strerror(errno));
-    return fd;
-}
-
-static void event_set(int fd) {
-    uint64_t one = 1;
-    while (write(fd, &one, sizeof one) < 0 && errno == EINTR) {}
-}
-
-static void event_clear(int fd) {
-    uint64_t count;
-    // Nonblocking, so it is safe under the topic's mutex.
-    // NOLINTNEXTLINE(clang-analyzer-unix.BlockInCriticalSection)
-    while (read(fd, &count, sizeof count) < 0 && errno == EINTR) {}
 }
 
 // ---- cancellation ---------------------------------------------------------------------------------------------------

@@ -75,7 +75,9 @@ const Simulator *catalog_get(const Catalog *c, Str id);                         
 const Simulator *catalog_require(Arena *a, const Catalog *c, Str id, Err *err);
 void simulator_problems(Arena *a, Str file, const Simulator *s, StrList *out); // empty when valid
 bool simulator_allows(const Simulator *s, Str program);
-const char *host_platform(void); // "linux-64", or null
+const char *host_platform(void);                // "linux-64", or null
+bool sim_available(const Simulator *s);         // for this computer
+Str sims_elsewhere(Arena *a, const Catalog *c); // a sentence naming the ones that are not; empty when all are
 
 // ---- the store ------------------------------------------------------------------------------------------------------
 typedef struct SimStore {

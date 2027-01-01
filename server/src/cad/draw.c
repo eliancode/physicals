@@ -244,6 +244,8 @@ static const char *system_sans(void) {
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
         "/usr/share/fonts/noto/NotoSans-Regular.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "C:/Windows/Fonts/arial.ttf",
     };
     for (size_t i = 0; i < COUNT_OF(places); i++)
         if (file_exists(str_from(places[i]))) return places[i];

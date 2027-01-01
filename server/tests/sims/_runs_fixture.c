@@ -36,7 +36,7 @@ static void install_fake(Arena *a, const SimStore *s, const Json *runs, const ch
 }
 
 void fixture_new(Arena *a, const Json *runs, Str *root, SimStore *store, Str *work) {
-    *root = temp_dir(a, "sim-runs");
+    *root = path_real(a, temp_dir(a, "sim-runs")); // as a program sees it: /tmp is a link on macOS
     store->root = path_join(a, *root, S("sims"));
     Err err = {};
     if (!sim_store_prepare(a, store, &err)) die("%.*s", STR_ARG(err.msg));
@@ -60,7 +60,8 @@ void fixture_catalog(Arena *a, Catalog *out) {
             a,
             "id = \"%s\"\nname = \"Fake %s\"\nversion = \"%s\"\nsummary = \"A stand-in.\"\ndomains = [\"fea\"]\n"
             "homepage = \"https://example.invalid\"\nlicense = \"MIT\"\ngpu = \"none\"\napprox_size_mb = 1\n"
-            "platforms = [\"linux-64\"]\nchannels = [\"conda-forge\"]\nspecs = [\"%s ==%s\"]\n"
+            "platforms = [\"linux-64\", \"osx-arm64\", \"win-64\"]\n"
+            "channels = [\"conda-forge\"]\nspecs = [\"%s ==%s\"]\n"
             "programs = [%.*s\"missing\", \"not-executable\"]\n[results]\nformats = [\"vtu\"]\nhow = \"Test.\"\n"
             "[check]\nprogram = \"work\"\nargs = []\nexpect = \"1\"\n[usage]\nnotes = \"Test.\"\n",
             id, id, v, id, v, (int)programs.len, programs.ptr);

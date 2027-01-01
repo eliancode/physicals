@@ -130,7 +130,7 @@ TEST(utf8) {
         Str s = {out, utf8_encode(cp, out)};
         size_t pos = 0;
         if (utf8_next(s, &pos) != cp || pos != s.len || !utf8_valid(s)) {
-            FAILED("code point %x", cp);
+            CHECK_FAILED("code point %x", cp);
             break;
         }
     }
@@ -302,7 +302,7 @@ static void golden_floats(const char *file, bool is_f32) {
             int m = decimal(str_dup(a, want), expected, &want_exp);
             test_checks++;
             if (n != m || memcmp(got, expected, (size_t)n) != 0 || got_exp != want_exp)
-                FAILED("%.*s: got %.*se%d, want %.*s", STR_ARG(field[1]), n, got, got_exp, STR_ARG(want));
+                CHECK_FAILED("%.*s: got %.*se%d, want %.*s", STR_ARG(field[1]), n, got, got_exp, STR_ARG(want));
         }
         lines++;
     }
@@ -351,9 +351,9 @@ static void against_simple(double v, bool is_f32) {
     test_checks++;
     bool reads = is_f32 ? strtof(text, nullptr) == (float)v : strtod(text, nullptr) == v;
     if (!reads || n > m)
-        FAILED("%a (f32 %d): %s is wrong or longer than %d digits", v, is_f32, text, m);
+        CHECK_FAILED("%a (f32 %d): %s is wrong or longer than %d digits", v, is_f32, text, m);
     else if (n == m && got_exp == want_exp && memcmp(got, want, (size_t)n) != 0)
-        FAILED("%a (f32 %d): got %.*s, want %.*s", v, is_f32, n, got, n, want);
+        CHECK_FAILED("%a (f32 %d): got %.*s, want %.*s", v, is_f32, n, got, n, want);
 }
 
 TEST(floats_random) {

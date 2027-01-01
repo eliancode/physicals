@@ -7,7 +7,7 @@ homepage = "https://github.com/NVIDIA/warp"
 license = "Apache-2.0"
 gpu = "optional"
 approx_size_mb = 730
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
 channels = ["conda-forge"]
 specs = ["warp-lang ==1.20.0", "python 3.12.*"]
 programs = ["python"]

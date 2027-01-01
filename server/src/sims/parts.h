@@ -36,9 +36,10 @@ int version_compare(Str a, Str b);
 bool version_matches(Str version, Str spec); // ">=2.17,<3.0.a0|3.1.*"
 
 typedef struct Machine {
-    Str glibc, kernel;   // versions
+    Str glibc, kernel;   // versions, on Linux
+    Str macos, windows;  // the same on those two
     Str cuda, cuda_arch; // none without an NVIDIA driver
-    int cpu_level;       // x86-64 microarchitecture level, 1 to 4
+    int cpu_level;       // x86-64 microarchitecture level, 1 to 4; 0 for another processor
 } Machine;
 void machine_detect(Arena *a, Machine *out);
 // Every virtual package and wheel tag the lock asks for. err->kind SIM_PLATFORM.
@@ -101,8 +102,36 @@ typedef void (*LinkedFn)(void *ctx);
 bool link_environment(Arena *a, Str pkgs, const PackageList *packages, Str prefix, LinkedFn linked, void *ctx,
                       Cancel *cancel, Err *err);
 
-// ---- activate.c -----------------------------------------------------------------------------------------------------
+// ---- layout.c: where things are in an environment
+// ----------------------------------------------------------------------
+#ifdef _WIN32
+#define ENV_SCRIPTS "Scripts/"  // where the commands of Python packages go
+#define SCRIPT_END "-script.py" // the end of such a command's file name
+#define SITE_PACKAGES "Lib/site-packages"
+#else
+#define ENV_SCRIPTS "bin/"
+#define SCRIPT_END ""
+#endif
+Str native_path(Arena *a, Str path); // with the system's own separators
+Str env_path(Arena *a, Str prefix);  // what the environment adds to PATH
+Str env_python(Arena *a, Str prefix);
+bool env_program(Arena *a, Str prefix, Str name, StrList *argv);   // the words that start a program of it
+void env_programs(Arena *a, Str prefix, size_t max, StrList *out); // the names of some that are there
+
+// ---- activate.c, and activate_posix.c or activate_win.c
+// ----------------------------------------------------------------
+#define ACTIVATION_SEPARATOR "____RATTLER_ENV_START____"
+typedef LIST(StrPair) ActivationVars;
+bool activation_vars(Arena *a, Str prefix, ActivationVars *out, Err *err); // what the packages declare
+// The files of `dir` that have `ext` (none: all), sorted.
+bool activation_files(Arena *a, Str dir, const char *ext, StrList *out, Err *err);
 Str activation_script(Arena *a, Str prefix, const StrMap *base, Err *err); // none on failure
+typedef struct ActivationRun { // what to run: it prints the environment, activates, and prints it again
+    Str file, text;            // a script, and the name it needs
+    StrList argv;              // from the folder with that file
+    char record_end;           // after each NAME=value
+} ActivationRun;
+void activation_run(Arena *a, Str script, ActivationRun *out);
 
 // ---- wheel.c --------------------------------------------------------------------------------------------------------
 typedef struct Schemes { // the environment's sysconfig folders

@@ -36,13 +36,13 @@ TEST(cases) {
             if (str_eq(said, err.msg))
                 passed++;
             else
-                FAILED("failed: %.*s (recorded: %.*s)", STR_ARG(err.msg), STR_ARG(said));
+                CHECK_FAILED("failed: %.*s (recorded: %.*s)", STR_ARG(err.msg), STR_ARG(said));
         } else {
             Buf why = {};
             if (json_near(want, &got, &why))
                 passed++;
             else
-                FAILED("\n%.*s", (int)MIN(why.len, 3000), why.ptr);
+                CHECK_FAILED("\n%.*s", (int)MIN(why.len, 3000), why.ptr);
             buf_free(&why);
         }
         if (getenv("CASE_TIMES")) fprintf(stderr, "%s: %lld ms\n", test_context, (long long)(mono_ms() - start));

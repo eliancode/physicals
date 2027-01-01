@@ -29,7 +29,7 @@ static void run_case(Arena *a, const char *folder, const char *env_rel, const ch
         it_package(a, stems[i], str_c(a, url), &p);
         list_push(a, &c->packages, p);
         CHECK(cache_fetch(a, client, c->pkgs, &p, (Meter){}, nullptr, &err));
-        if (err.msg.len) FAILED("fetch: %.*s", STR_ARG(err.msg));
+        if (err.msg.len) CHECK_FAILED("fetch: %.*s", STR_ARG(err.msg));
     }
     http_client_free(client);
     c->linked = link_environment(a, c->pkgs, &c->packages, c->env, one_linked, c, nullptr, &c->error);
@@ -38,7 +38,7 @@ static void run_case(Arena *a, const char *folder, const char *env_rel, const ch
 static void compare(Arena *a, const char *name, const Case *c) {
     Json want = it_golden_json(a, str_c(a, str_fmt(a, "sims/link/%s.json", name)));
     if (!c->linked) {
-        FAILED("%s: %.*s", name, STR_ARG(c->error.msg));
+        CHECK_FAILED("%s: %.*s", name, STR_ARG(c->error.msg));
         return;
     }
     CHECK_INT(c->calls, c->packages.len);
@@ -54,7 +54,7 @@ static void compare(Arena *a, const char *name, const Case *c) {
         Err err = {};
         Str path = path_join(a, path_join(a, c->env, S("conda-meta")), file);
         if (!file_read(a, path, SIZE_MAX, &text, &err)) {
-            FAILED("%s: %.*s", name, STR_ARG(err.msg));
+            CHECK_FAILED("%s: %.*s", name, STR_ARG(err.msg));
             continue;
         }
         const Json *wanted = &meta->obj.fields[i].value;
@@ -64,7 +64,7 @@ static void compare(Arena *a, const char *name, const Case *c) {
         }
         Json record;
         if (!json_parse(a, text, &record, &err)) {
-            FAILED("%.*s: %.*s", STR_ARG(file), STR_ARG(err.msg));
+            CHECK_FAILED("%.*s: %.*s", STR_ARG(file), STR_ARG(err.msg));
             continue;
         }
         Json scrubbed = it_scrubbed(a, &record);

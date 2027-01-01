@@ -7,7 +7,7 @@ homepage = "http://bulletphysics.org"
 license = "Zlib"
 gpu = "none"
 approx_size_mb = 570
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
 channels = ["conda-forge"]
 specs = ["pybullet ==3.25", "python 3.12.*"]
 programs = ["python"]

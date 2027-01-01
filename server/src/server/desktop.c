@@ -95,6 +95,13 @@ void follow_events(EventStore *events, Sub *sub, int64_t after, Cancel *stop, bo
 
 // ---- notify-send ----------------------------------------------------------------------------------------------------
 
+// Notification bodies may be read as markup, and titles come from agents.
+static Str plain(Arena *a, Str s) {
+    s = str_replace(a, s, S("&"), S("&amp;"));
+    s = str_replace(a, s, S("<"), S("&lt;"));
+    return str_replace(a, s, S(">"), S("&gt;"));
+}
+
 typedef struct NotifySend {
     size_t len;
     char program[];
@@ -123,7 +130,7 @@ static Str notify_ask(void *ctx, Arena *a, Str title, Str body, const StrPair *a
     }
     list_push(a, &spec.argv, S("--"));
     list_push(a, &spec.argv, title);
-    list_push(a, &spec.argv, body);
+    list_push(a, &spec.argv, plain(a, body));
     ProcLimits limits = {.max_out = MAX_REASON_OUTPUT, .max_err = MAX_REASON_OUTPUT, .cancel = cancel};
     ProcResult result = {};
     Err err = {};
@@ -176,16 +183,9 @@ typedef struct Prompt {
     Str id, why; // why: optional
 } Prompt;
 
-// Notification bodies may be read as markup, and titles come from agents.
-static Str plain(Arena *a, Str s) {
-    s = str_replace(a, s, S("&"), S("&amp;"));
-    s = str_replace(a, s, S("<"), S("&lt;"));
-    return str_replace(a, s, S(">"), S("&gt;"));
-}
-
 static void tell(Prompt *p, Str summary, Str body) {
     const Desktop *d = &p->b->desktop;
-    d->ask(d->ctx, p->a, summary, plain(p->a, body), nullptr, 0, p->b->stop);
+    d->ask(d->ctx, p->a, summary, body, nullptr, 0, p->b->stop);
 }
 
 static Str title_of(Prompt *p) {
@@ -243,8 +243,8 @@ static void print_ended(Prompt *p) {
                        STR_ARG(device), STR_ARG(next.title), minutes, STR_ARG(next.summary.material),
                        next.time_lapse ? "\nThe printer's camera records a time-lapse." : "");
     StrPair button = {S(ACTION), S(BUTTON)};
-    Str answer = b->desktop.ask(b->desktop.ctx, a, str_fmt(a, "%s: %.*s", how, STR_ARG(ended.title)), plain(a, body),
-                                &button, 1, b->stop);
+    Str answer =
+        b->desktop.ask(b->desktop.ctx, a, str_fmt(a, "%s: %.*s", how, STR_ARG(ended.title)), body, &button, 1, b->stop);
     // While the server stops, nothing new is started.
     if (!str_eq(answer, S(ACTION)) || cancel_fired(b->stop)) return;
     if (print_bed_uses(b->printing, device) != uses) {

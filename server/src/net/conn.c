@@ -18,10 +18,11 @@
 
 struct Conn {
     int fd;
-    SSL *ssl;     // null: plain TCP
-    Mutex tls;    // guards ssl: the reading and the writing thread share it
-    bool tls_eof; // the socket ended under TLS (set by the BIO, with `tls` held)
-    Buf unread;   // given back with conn_unread
+    SSL *ssl;      // null: plain TCP
+    Mutex tls;     // guards ssl: the reading and the writing thread share it
+    bool tls_eof;  // the socket ended under TLS (set by the BIO, with `tls` held)
+    bool new_root; // Windows has just learned the root the handshake lacked
+    Buf unread;    // given back with conn_unread
     size_t unread_pos;
 };
 
@@ -135,22 +136,30 @@ static bool has_buffered(Conn *c) {
     return pending;
 }
 
-int conn_wait(Conn *c, int also_fd, int64_t timeout_ms, Cancel *cancel) {
+int conn_wait(Conn *c, const int *also, size_t count, int64_t timeout_ms, Cancel *cancel) {
+    struct pollfd few[8], *p = count + 2 <= COUNT_OF(few) ? few : xmalloc((count + 2) * sizeof *p);
     bool buffered = has_buffered(c);
     int64_t deadline = buffered ? 0 : deadline_in(timeout_ms);
+    int bits;
     for (;;) {
         int64_t left = deadline < 0 ? -1 : MAX(deadline - mono_ms(), 0);
-        struct pollfd p[3] = {{.fd = c->fd, .events = POLLIN},
-                              {.fd = also_fd, .events = POLLIN},
-                              {.fd = cancel_fd(cancel), .events = POLLIN}};
-        int n = poll(p, 3, poll_ms(left));
-        int bits = buffered ? 1 : 0;
+        p[0] = (struct pollfd){.fd = c->fd, .events = POLLIN};
+        p[1] = (struct pollfd){.fd = cancel_fd(cancel), .events = POLLIN};
+        for (size_t i = 0; i < count; i++) p[2 + i] = (struct pollfd){.fd = also[i], .events = POLLIN};
+        int n = poll(p, (nfds_t)count + 2, poll_ms(left));
+        bits = buffered ? 1 : 0;
         if (n > 0 && p[0].revents) bits |= 1;
-        if (n > 0 && p[1].revents) bits |= 2;
-        if (bits || cancel_fired(cancel)) return bits;
-        if (n < 0 && errno != EINTR && errno != EAGAIN) return 1; // the read reports it
-        if (deadline >= 0 && mono_ms() >= deadline) return 0;
+        for (size_t i = 0; n > 0 && i < count; i++)
+            if (p[2 + i].revents) bits |= 2;
+        if (bits || cancel_fired(cancel)) break;
+        if (n < 0 && errno != EINTR && errno != EAGAIN) {
+            bits = 1; // the read reports it
+            break;
+        }
+        if (deadline >= 0 && mono_ms() >= deadline) break;
     }
+    if (p != few) free(p);
+    return bits;
 }
 
 // ---- reading and writing --------------------------------------------------------------------------------------------
@@ -286,6 +295,44 @@ static bool is_ip(const char *host) {
     return inet_pton(AF_INET, host, addr) == 1 || inet_pton(AF_INET6, host, addr) == 1;
 }
 
+// Besides OpenSSL's own list (SSL_CERT_FILE, or what its package brings), the system's.
+static void add_system_roots(SSL_CTX *ctx) {
+#ifdef _WIN32
+    SSL_CTX_load_verify_store(ctx, "org.openssl.winstore://");
+#elifdef __APPLE__
+    SSL_CTX_load_verify_locations(ctx, "/etc/ssl/cert.pem", nullptr);
+#endif
+    ERR_clear_error(); // without them the certificate is refused, which says enough
+}
+
+#ifdef _WIN32
+bool px_fetch_root(const unsigned char *const *certs, const int *sizes, int count); // src/win/roots.c
+
+// Called while a certificate is checked. It never changes the outcome: a root Windows did not have yet is fetched, and
+// conn_dial starts over.
+static int on_verify(int ok, X509_STORE_CTX *check) {
+    int e = X509_STORE_CTX_get_error(check);
+    bool no_root = e == X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY || e == X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT ||
+                   e == X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN || e == X509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE;
+    if (ok || !no_root) return ok;
+    enum { MAX_SENT = 8 };
+    const STACK_OF(X509) *sent = X509_STORE_CTX_get0_untrusted(check);
+    unsigned char *certs[MAX_SENT + 1] = {};
+    int sizes[MAX_SENT + 1], count = 0;
+    for (int i = -1; i < MIN(sk_X509_num(sent), MAX_SENT); i++) {
+        sizes[count] = i2d_X509(i < 0 ? X509_STORE_CTX_get0_cert(check) : sk_X509_value(sent, i), &certs[count]);
+        if (sizes[count] > 0) count++;
+    }
+    SSL *ssl = X509_STORE_CTX_get_ex_data(check, SSL_get_ex_data_X509_STORE_CTX_idx());
+    Conn *c = SSL_get_app_data(ssl);
+    c->new_root = px_fetch_root((const unsigned char *const *)certs, sizes, count);
+    for (int i = 0; i < count; i++) OPENSSL_free(certs[i]);
+    return ok;
+}
+#else
+static constexpr SSL_verify_cb on_verify = nullptr;
+#endif
+
 // The handshake. The server's certificate is checked against the system's roots and its name against `host`.
 static bool tls_start(Arena *a, Conn *c, const char *host, int64_t deadline, Cancel *cancel, Err *err) {
     pthread_once(&bio_once, bio_method_new);
@@ -295,12 +342,14 @@ static bool tls_start(Arena *a, Conn *c, const char *host, int64_t deadline, Can
         SSL_CTX_free(ctx);
         return fail(a, err, NET_TLS, "cannot set TLS up");
     }
-    SSL_CTX_set_verify(ctx, SSL_VERIFY_PEER, nullptr);
+    add_system_roots(ctx);
+    SSL_CTX_set_verify(ctx, SSL_VERIFY_PEER, on_verify);
     SSL_CTX_set_mode(ctx, SSL_MODE_ENABLE_PARTIAL_WRITE | SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER);
     c->ssl = SSL_new(ctx);
     SSL_CTX_free(ctx); // the SSL keeps it
     BIO *bio = c->ssl ? BIO_new(bio_method) : nullptr;
     if (!bio) return fail(a, err, NET_TLS, "cannot set TLS up");
+    SSL_set_app_data(c->ssl, c);
     BIO_set_data(bio, c);
     BIO_set_init(bio, 1);
     SSL_set_bio(c->ssl, bio, bio);
@@ -425,7 +474,8 @@ static int connect_one(const struct addrinfo *ai, int64_t deadline, Cancel *canc
     return fd;
 }
 
-Conn *conn_dial(Arena *a, Str host, uint16_t port, bool tls, int64_t timeout_ms, Cancel *cancel, Err *err) {
+static Conn *dial(Arena *a, Str host, uint16_t port, bool tls, int64_t deadline, Cancel *cancel, bool *new_root,
+                  Err *err) {
     char *name = str_c(a, host);
     if (!host.len || strlen(name) != host.len) {
         fail(a, err, NET_NAME, "`%s` is not a host name", name);
@@ -435,7 +485,6 @@ Conn *conn_dial(Arena *a, Str host, uint16_t port, bool tls, int64_t timeout_ms,
         fail(a, err, NET_CANCELLED, "cancelled");
         return nullptr;
     }
-    int64_t deadline = deadline_in(timeout_ms);
     Lookup *lookup = nullptr;
     struct addrinfo *list = resolve(a, name, port, deadline, cancel, &lookup, err);
     if (!list) return nullptr;
@@ -452,10 +501,18 @@ Conn *conn_dial(Arena *a, Str host, uint16_t port, bool tls, int64_t timeout_ms,
     }
     Conn *c = conn_from_fd(fd);
     if (tls && !tls_start(a, c, name, deadline, cancel, err)) {
+        *new_root = c->new_root;
         conn_close(c);
         return nullptr;
     }
     return c;
+}
+
+Conn *conn_dial(Arena *a, Str host, uint16_t port, bool tls, int64_t timeout_ms, Cancel *cancel, Err *err) {
+    int64_t deadline = deadline_in(timeout_ms);
+    bool new_root = false;
+    Conn *c = dial(a, host, port, tls, deadline, cancel, &new_root, err);
+    return c || !new_root ? c : dial(a, host, port, tls, deadline, cancel, &new_root, err);
 }
 
 // ---- listening ------------------------------------------------------------------------------------------------------

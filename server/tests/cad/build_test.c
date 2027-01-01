@@ -1,19 +1,15 @@
 // physical-cad as a whole: a part in C is compiled, run and answered for, whatever the part does. Each build is the
-// real command line in a child of its own.
+// real command line in a process of its own: this program, told by its environment to be physical-cad.
 #include "base/base.h"
 #include "base/json.h"
 #include "base/os.h"
 #include "cad/run.h"
 #include "test.h"
-#include <errno.h>
 #include <math.h>
-#include <signal.h>
 #include <stdlib.h>
-#include <sys/mman.h>
-#include <sys/wait.h>
-#include <unistd.h>
 
 #define HEAD "#include \"cad.h\"\n\n" // a part's own first line is line 3
+#define AS_PROGRAM "CAD_TEST_AS_PROGRAM"
 #define BLOCK HEAD "Shape part(void) { return box(10, 10, 10); }\n"
 
 typedef struct Built {
@@ -29,7 +25,7 @@ typedef struct Folder {
 } Folder;
 
 static Folder folder(Arena *a) {
-    Str root = temp_dir(a, "cad-build-test-");
+    Str root = path_real(a, temp_dir(a, "cad-build-test-"));
     return (Folder){a, root, path_join(a, root, S("part.c")), path_join(a, root, S("out"))};
 }
 
@@ -45,35 +41,21 @@ static void remove_folder(Folder *f) {
 
 // Runs physical-cad with these arguments, as the server does, and reads its one line.
 static Built run(Arena *a, const char *const *args, const char *memory_mb) {
-    Built built = {.code = -1};
-    char *argv[16] = {(char *)"physical-cad"};
-    int argc = 1;
-    while (args[argc - 1] && argc < 15) {
-        argv[argc] = (char *)args[argc - 1];
-        argc++;
-    }
-    int answer = memfd_create("answer", 0);
-    CHECK(answer >= 0);
-    if (answer < 0) return built;
-    fflush(nullptr);
+    ProcSpec spec = {.in = FD_NULL, .out = FD_PIPE, .err = FD_NULL};
+    list_push(a, &spec.argv, self_exe(a));
+    for (; *args; args++) list_push(a, &spec.argv, str_from(*args));
+    StrMap *env = env_all(a);
+    strmap_set(a, env, S(AS_PROGRAM), S("1"));
+    if (memory_mb) strmap_set(a, env, S("PHYSICAL_CAD_MEMORY_MB"), str_from(memory_mb));
+    spec.env = env;
     int64_t start = mono_ms();
-    pid_t child = fork();
-    if (child == 0) {
-        dup2(answer, 1);
-        if (memory_mb) setenv("PHYSICAL_CAD_MEMORY_MB", memory_mb, 1);
-        _exit(cad_main(argc, argv));
-    }
-    int status = 0;
-    while (waitpid(child, &status, 0) < 0 && errno == EINTR) {}
-    built.ms = mono_ms() - start;
-    built.code = WIFEXITED(status) ? WEXITSTATUS(status) : -WTERMSIG(status);
-    char *text = arena_alloc(a, 1 << 20);
-    ssize_t len = pread(answer, text, (1 << 20) - 1, 0);
-    close(answer);
-    built.raw = (Str){text, len > 0 ? (size_t)len : 0};
+    ProcResult result = {};
     Err err = {};
+    if (!proc_run(a, spec, (ProcLimits){.timeout_ms = 120000}, &result, &err)) CHECK_FAILED("%.*s", STR_ARG(err.msg));
+    Built built = {
+        .code = result.signal ? -result.signal : result.exit_code, .raw = result.out, .ms = mono_ms() - start};
     bool parsed = json_parse(a, str_trim(built.raw), &built.answer, &err);
-    if (!parsed) FAILED("no answer, exit %d: %.*s", built.code, STR_ARG(built.raw));
+    if (!parsed) CHECK_FAILED("no answer, exit %d: %.*s", built.code, STR_ARG(built.raw));
     built.error = json_str(json_get(&built.answer, "error"));
     built.tail = json_str(json_get(&built.answer, "traceback_tail"));
     built.output = json_str(json_get(&built.answer, "output"));
@@ -247,6 +229,25 @@ TEST(memory_that_runs_away_is_stopped) {
     arena_free(a);
 }
 
+#ifdef _WIN32
+TEST(memory_past_the_limit_is_not_given) {
+    Arena *a = arena_new();
+    Folder f = folder(a);
+    Built built = build_with(&f,
+                             HEAD "#include <stdlib.h>\n"
+                                  "Shape part(void) {\n"
+                                  "    char *volatile much = malloc((size_t)1700 << 20);\n"
+                                  "    return much ? box(1, 1, 1) : box(2, 2, 2);\n"
+                                  "}\n",
+                             "60", "1200");
+    double volume = 0;
+    CHECK_INT(built.code, 0);
+    CHECK(json_f64(json_get(&built.answer, "volume_mm3"), &volume) && fabs(volume - 8) < 0.001);
+    remove_folder(&f);
+    arena_free(a);
+}
+#endif
+
 TEST(exit_and_failed_checks_are_reported) {
     Arena *a = arena_new();
     Folder f = folder(a);
@@ -257,6 +258,9 @@ TEST(exit_and_failed_checks_are_reported) {
                                  "}\n");
     fails(&built, "the part called exit(3)");
     CHECK_STR(built.output, S("leaving"));
+    built = build(&f, HEAD "#include <stdlib.h>\n"
+                           "Shape part(void) { _Exit(4); }\n");
+    fails(&built, "the part ended the process with status 4");
     built = build(&f, HEAD "Shape part(void) {\n"
                            "    check(1 + 1 == 3, \"the wall is %d mm\", 2);\n"
                            "    return box(1, 1, 1);\n"
@@ -281,7 +285,7 @@ TEST(what_the_part_prints_comes_back) {
     CHECK(str_has(built.raw, S("red gr\\u00f6\\u00df \\ud83d\\udd29")));
     for (size_t i = 0; i < built.raw.len; i++)
         if ((unsigned char)built.raw.ptr[i] >= 0x80) {
-            FAILED("the answer is not plain ASCII at byte %zu", i);
+            CHECK_FAILED("the answer is not plain ASCII at byte %zu", i);
             break;
         }
     built = build(&f, HEAD "Shape part(void) {\n"
@@ -361,6 +365,18 @@ TEST(parts_of_a_design_are_checked_for_clashes) {
 TEST(processes_a_part_leaves_are_killed) {
     Arena *a = arena_new();
     Folder f = folder(a);
+#ifdef _WIN32
+    Built built = build(&f, HEAD "#include <process.h>\n"
+                                 "__declspec(dllimport) unsigned long __stdcall GetProcessId(void *process);\n"
+                                 "Shape part(void) {\n"
+                                 "    intptr_t child = _spawnlp(_P_NOWAIT, \"ping\", \"ping\", \"-n\", \"60\", "
+                                 "\"127.0.0.1\", nullptr);\n"
+                                 "    FILE *file = fopen(\"pid\", \"w\");\n"
+                                 "    fprintf(file, \"%lu\", GetProcessId((void *)child));\n"
+                                 "    fclose(file);\n"
+                                 "    return box(1, 1, 1);\n"
+                                 "}\n");
+#else
     Built built = build(&f, HEAD "#include <stdlib.h>\n"
                                  "#include <unistd.h>\n"
                                  "Shape part(void) {\n"
@@ -374,18 +390,19 @@ TEST(processes_a_part_leaves_are_killed) {
                                  "    fclose(file);\n"
                                  "    return box(1, 1, 1);\n"
                                  "}\n");
+#endif
     CHECK_INT(built.code, 0);
     Str text = {};
     Err err = {};
     int64_t pid = 0;
     REQUIRE(file_read(a, path_join(a, f.root, S("pid")), 64, &text, &err) && str_to_i64(text, &pid) && pid > 1);
-    CHECK(kill((pid_t)pid, 0) != 0 && errno == ESRCH);
+    uint64_t start;
+    CHECK(!proc_alive((uint32_t)pid, &start));
     remove_folder(&f);
     arena_free(a);
 }
 
-// The comparison and the search for clashes are this program again, started as `compare` and `clashes`.
 int main(int argc, char **argv) {
-    if (argc > 1 && (!strcmp(argv[1], "compare") || !strcmp(argv[1], "clashes"))) return cad_main(argc, argv);
+    if (getenv(AS_PROGRAM)) cad_main(argc, argv);
     return test_run(argc, argv);
 }

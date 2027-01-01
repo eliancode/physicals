@@ -110,12 +110,7 @@ static bool allow_roots(Arena *a, Str config_path, bool *reloaded, Err *err) {
         if (!make_dirs(a, log, 0700, &cause)) return cannot(a, err, "create", log, cause.kind);
         list_push(a, &roots, log);
     }
-    Str base = env_get("XDG_CONFIG_HOME");
-    if (!base.len) {
-        Str home = env_get("HOME");
-        base = path_join(a, home.len ? home : S("/"), S(".config"));
-    }
-    Str dir = path_join(a, base, S("systemd/user/" UNIT ".d"));
+    Str dir = path_join(a, config_folder(a), S("systemd/user/" UNIT ".d"));
     Str file = path_join(a, dir, S("roots.conf"));
     Str text = S("");
     if (!drop_in(a, &roots, &text, err)) return false;
@@ -139,7 +134,7 @@ static bool allow_roots(Arena *a, Str config_path, bool *reloaded, Err *err) {
         fflush(stdout);
         fputs("physical-server: `systemctl --user daemon-reload` failed; run it yourself\n", stderr);
     }
-    puts("Restart to apply it: systemctl --user restart physical-server");
+    puts("Restart to apply it: " RESTART_HINT);
     return true;
 }
 

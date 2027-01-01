@@ -127,6 +127,8 @@ Ws *ws_dial(Arena *a, Str url, int64_t timeout_ms, Err *err); // a client, for t
 typedef enum WsKind { WS_TEXT, WS_BINARY, WS_CLOSE, WS_TIMEOUT, WS_GONE } WsKind;
 WsKind ws_recv(Ws *ws, Arena *a, Str *data, int *close_code, int64_t timeout_ms,
                int also_fd); // answers pings; WS_TIMEOUT also when also_fd is readable
+WsKind ws_recv_or(Ws *ws, Arena *a, Str *data, int *close_code, int64_t timeout_ms, const int *also,
+                  size_t count); // the same for several descriptors; -1 is passed over
 bool ws_send_text(Ws *ws, Str text);
 void ws_close(Ws *ws, int code, Str reason); // sends a close frame, waits briefly for the other side, frees it
 

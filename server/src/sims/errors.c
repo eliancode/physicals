@@ -132,11 +132,16 @@ bool err_program_not_allowed(Arena *a, Err *err, Str id, Str program, const StrL
                        STR_ARG(program), STR_ARG(id), STR_ARG(list)));
 }
 
+#ifdef _WIN32
+#define ITS_PROGRAMS "Its programs are:"
+#else
+#define ITS_PROGRAMS "Its bin/ has:"
+#endif
 bool err_program_not_found(Arena *a, Err *err, Str id, Str program, const StrList *in_bin) {
     Str list = in_bin->len ? commas(a, in_bin) : S("nothing");
     return put(err, SIM_PROGRAM_NOT_FOUND,
                str_fmt(a,
-                       "`%.*s` is not in the environment of `%.*s`. Its bin/ has: %.*s. Check the program name; if "
+                       "`%.*s` is not in the environment of `%.*s`. " ITS_PROGRAMS " %.*s. Check the program name; if "
                        "the environment is incomplete, reinstall with `install_simulator` and `force` set to true.",
                        STR_ARG(program), STR_ARG(id), STR_ARG(list)));
 }

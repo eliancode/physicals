@@ -7,7 +7,7 @@ homepage = "https://github.com/nschloe/meshio"
 license = "MIT"
 gpu = "none"
 approx_size_mb = 350
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64", "win-64"]
 channels = ["conda-forge"]
 specs = ["meshio ==5.3.5", "python 3.12.*", "h5py", "netcdf4"]
 programs = ["meshio", "python"]

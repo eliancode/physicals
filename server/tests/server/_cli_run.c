@@ -7,13 +7,25 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#ifdef _WIN32
+#define NO_PROGRAM "C:/Windows/System32/where.exe" // ends at once, with an error
+#else
+#define NO_PROGRAM "/usr/bin/false"
+#endif
+
 #define main physical_server_main
 #include "server/main.c" // NOLINT(bugprone-suspicious-include)
 #undef main
 
+#include "workers/internal.h"
+
 // Before the test's own main: this process was started to be the server's program.
 [[gnu::constructor(65535)]] static void maybe_be_the_server(int argc, char **argv) {
-    if (!getenv("PHYSICAL_TEST_AS_SERVER")) return;
+#ifdef _WIN32
+    argc = __argc, argv = __argv; // a constructor gets no arguments there
+#endif
+    if (!getenv("PHYSICAL_TEST_AS_SERVER") || (argc > 1 && strcmp(argv[1], "--process") == 0)) return;
+    be_stand_in(argc, argv);
     int code = physical_server_main(argc, argv);
     fflush(stdout);
     fflush(stderr);
@@ -48,25 +60,32 @@ Str world_text(World *w, const char *rel) {
     return file_read(w->a, world_path(w, rel), SIZE_MAX, &out, &err) ? out : S("");
 }
 
-static void link_into_bin(World *w, const char *name, Str target) {
-    Str at = world_path(w, str_c(w->a, str_fmt(w->a, "bin/%s", name)));
-    if (symlink(str_c(w->a, target), str_c(w->a, at))) die("symlink %s", name);
-}
-
 World world_new_cli(Arena *a) {
     World w = {.a = a, .port = free_port()};
     w.tmp = path_real(a, temp_dir(a, "physical-cli"));
-    w.stubs = path_join(a, S(PHYSICAL_ROOT), S("tests/golden/server/stubs"));
+    const Str recorded = path_join(a, S(PHYSICAL_ROOT), S("tests/golden/server/stubs"));
     static const char *const dirs[] = {"home", "xdg", "data", "project", "bin", "tmp"};
     Err err = {};
     for (size_t i = 0; i < COUNT_OF(dirs); i++)
         if (!make_dirs(a, world_path(&w, dirs[i]), 0777, &err)) die("%.*s", STR_ARG(err.msg));
     static const char *const stubs[] = {"notify-send", "systemctl", "tailscale"};
-    for (size_t i = 0; i < COUNT_OF(stubs); i++) link_into_bin(&w, stubs[i], path_join(a, w.stubs, str_from(stubs[i])));
-    Str python = find_program(a, S("python3"), env_get("PATH"));
-    if (!str_is_some(python)) die("python3 runs the stubs and is not on PATH");
-    link_into_bin(&w, "python3", python);
+    for (size_t i = 0; i < COUNT_OF(stubs); i++)
+        stand_in_python(a, world_path(&w, str_c(a, str_fmt(a, "bin/%s", stubs[i]))),
+                        path_join(a, recorded, str_from(stubs[i])));
+    StrList python = {};
+    list_push(a, &python, find_program(a, S("python3"), env_get("PATH")));
+    stand_in(a, world_path(&w, "bin/python3"), python);
+    w.orca = path_join(a, recorded, S("orca")), w.cad = path_join(a, recorded, S("cad.py"));
+#ifdef _WIN32 // where a script is no program
+    w.orca = stand_in_python(a, world_path(&w, "stubs/orca"), w.orca);
+    w.cad = stand_in_python(a, world_path(&w, "stubs/cad.py"), w.cad);
+#endif
     strmap_set(a, &w.env, S("HOME"), world_path(&w, "home"));
+#ifdef _WIN32
+    strmap_set(a, &w.env, S(HOME_VAR), world_path(&w, "home"));
+    strmap_set(a, &w.env, S("TEMP"), world_path(&w, "tmp"));
+    strmap_set(a, &w.env, S("SystemRoot"), env_get("SystemRoot")); // Windows's own libraries need it
+#endif
     strmap_set(a, &w.env, S("XDG_CONFIG_HOME"), world_path(&w, "xdg"));
     strmap_set(a, &w.env, S("PATH"), world_path(&w, "bin"));
     strmap_set(a, &w.env, S("TMPDIR"), world_path(&w, "tmp"));
@@ -92,7 +111,7 @@ Run world_run_argv(World *w, const StrList *argv) {
                      .out = FD_PIPE,
                      .err = FD_PIPE,
                      .die_with_parent = true};
-    list_push(w->a, &spec.argv, S("/proc/self/exe"));
+    list_push(w->a, &spec.argv, self_exe(w->a));
     for (size_t i = 0; i < argv->len; i++) {
         Str word = argv->items[i];
         if (word.len && word.ptr[0] == '@') word = path_join(w->a, w->tmp, str_from_pos(word, 1));
@@ -149,6 +168,17 @@ Str world_scrub(World *w, Str text) {
     Str golden_dir = path_join(a, S(PHYSICAL_ROOT), S("tests/golden/server"));
     text = str_replace(a, text, golden_dir, S("<GOLDEN>"));
     text = str_replace(a, text, w->tmp, S("<TMP>"));
+#ifndef __linux__ // what the person is told to type there
+    text = str_replace(a, text, S(RESTART_HINT), S("systemctl --user restart physical-server"));
+    text = str_replace(a, text, S(LOG_HINT), S("journalctl --user -u physical-server | grep photo"));
+    text =
+        str_replace(a, text, S(ORCA_INSTALL_HINT),
+                    S("install OrcaSlicer 2.5.2 or later: put its AppImage in ~/Applications, or set the path to the "
+                      "binary in the server config (`slicer.orca_path`), or put `orca-slicer` on PATH"));
+    text = str_replace(a, text, S("<TMP>/bin/tailscale.exe"), S("<TMP>/bin/tailscale"));
+    text = str_replace(a, text, S("<TMP>/stubs/orca.exe"), S("<GOLDEN>/stubs/orca"));
+    text = str_replace(a, text, S("<TMP>/stubs/cad.py.exe"), S("<GOLDEN>/stubs/cad.py"));
+#endif
     text = str_replace(a, text, str_fmt(a, "127.0.0.1:%u", w->port), S("127.0.0.1:<PORT>"));
     text = str_replace(a, text, S("v" PHYSICAL_VERSION "  /  "), S("v<VERSION>  /  "));
     text = str_replace(a, text, S("physical-server " PHYSICAL_VERSION "\n"), S("physical-server <VERSION>\n"));
@@ -160,10 +190,10 @@ Str world_config(World *w, const char *mode, const char *extra, const char *top,
     Str data = world_path(w, "data"), project = world_path(w, "project");
     Str text = str_fmt(a,
                        "listen = \"127.0.0.1:%u\"\ndata_dir = \"%.*s\"\nroots = [\"%.*s\"]\n%s\n[permissions]\n"
-                       "mode = \"%s\"\nextra = [%s]\n[slicer]\norca_path = \"%.*s/orca\"\n[cad]\nprogram = "
-                       "\"%.*s/cad.py\"\n%s\n[[plugins]]\nid = \"mock\"\ncommand = [\"/usr/bin/false\"]\n"
+                       "mode = \"%s\"\nextra = [%s]\n[slicer]\norca_path = \"%.*s\"\n[cad]\nprogram = "
+                       "\"%.*s\"\n%s\n[[plugins]]\nid = \"mock\"\ncommand = [\"" NO_PROGRAM "\"]\n"
                        "[[devices]]\nid = \"dev_mock\"\nname = \"Mock\"\ndriver = \"mock\"\n[devices.config]\n",
-                       w->port, STR_ARG(data), STR_ARG(project), top, mode, extra, STR_ARG(w->stubs), STR_ARG(w->stubs),
+                       w->port, STR_ARG(data), STR_ARG(project), top, mode, extra, STR_ARG(w->orca), STR_ARG(w->cad),
                        sections);
     return world_write(w, "server.toml", text);
 }
@@ -181,12 +211,15 @@ const Json *transcript_step(Arena *a, const char *name, const char *step) {
     die("%s has no step `%s`", name, step);
 }
 
-// The text of the `cad` check is our own.
+// The text of the `cad` check is our own, and only Linux needs python3.
 static Str without_cad_detail(Arena *a, Str text) {
     Buf b = {};
     Str rest = text, line;
     while (str_next_split(&rest, '\n', &line)) {
         if (str_starts(line, S("  WARN  cad "))) line = S("  WARN  cad");
+#ifndef __linux__
+        if (str_starts(line, S("   OK   python3 "))) continue;
+#endif
         if (b.len) buf_char(&b, '\n');
         buf_str(&b, line);
     }

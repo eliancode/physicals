@@ -2204,7 +2204,7 @@
   },
   {
     "name": "files_scan_rules",
-    "script": "#!/bin/sh\nmkdir -p .git d1/d2/d3/d4/d5/d6/d7\necho x > .git/hidden\necho x > d1/d2/d3/d4/d5/d6/at-depth-6\necho x > d1/d2/d3/d4/d5/d6/d7/at-depth-7\necho x > .dotfile\nln -s input.txt link\nmkfifo pipe\necho x > 'a b'\necho x > Z\necho x > a-b\nmkdir a; echo x > a/b\nrm gone.txt\ntouch -d '2001-01-01' touched.txt\n",
+    "script": "#!/bin/sh\nmkdir -p .git d1/d2/d3/d4/d5/d6/d7\necho x > .git/hidden\necho x > d1/d2/d3/d4/d5/d6/at-depth-6\necho x > d1/d2/d3/d4/d5/d6/d7/at-depth-7\necho x > .dotfile\nln -s input.txt link\nmkfifo pipe\necho x > 'a b'\necho x > Z\necho x > a-b\nmkdir a; echo x > a/b\nrm gone.txt\ntouch -t 200101010000 touched.txt\n",
     "request": {
       "simulator": "fake",
       "program": "tree",

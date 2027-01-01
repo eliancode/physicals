@@ -66,7 +66,7 @@ static const char *short_reason(int kind) {
     case NET_REFUSED:
     case NET_UNREACHABLE:
     case NET_NAME:
-    case NET_TLS: return "Connection refused. Check: systemctl --user status physical-server";
+    case NET_TLS: return "Connection refused. Check: " STATUS_HINT;
     case NET_TIMEOUT: return "No response within 5 seconds.";
     default: return "Health request failed.";
     }

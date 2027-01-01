@@ -6,6 +6,7 @@
 #include <IFSelect_ReturnStatus.hxx>
 #include <Interface_Static.hxx>
 #include <NCollection_DataMap.hxx>
+#include <NCollection_Sequence.hxx>
 #include <Quantity_ColorRGBA.hxx>
 #include <STEPCAFControl_Controller.hxx>
 #include <STEPCAFControl_Reader.hxx>
@@ -16,7 +17,6 @@
 #include <TCollection_ExtendedString.hxx>
 #include <TCollection_HAsciiString.hxx>
 #include <TDF_Label.hxx>
-#include <TDF_LabelSequence.hxx>
 #include <TDataStd_Name.hxx>
 #include <TDocStd_Document.hxx>
 #include <XCAFApp_Application.hxx>
@@ -110,7 +110,7 @@ struct Writing {
 void describe(Writing &to, const Node &node, const TDF_Label &label, const std::string &name) {
     const TDF_Label target = referred(label);
     if (!name.empty()) {
-        TCollection_ExtendedString text(name.c_str(), Standard_True);
+        TCollection_ExtendedString text(name.c_str(), true);
         TDataStd_Name::Set(label, text);
         if (!target.IsEqual(label)) TDataStd_Name::Set(target, text);
     }
@@ -188,7 +188,7 @@ Part read_label(const TDF_Label &label, int depth) {
     const TDF_Label target = referred(label);
     Part part;
     if (XCAFDoc_ShapeTool::IsAssembly(target)) {
-        TDF_LabelSequence components;
+        NCollection_Sequence<TDF_Label> components;
         XCAFDoc_ShapeTool::GetComponents(target, components);
         std::vector<TopoDS_Shape> shapes;
         for (int i = 1; i <= components.Length(); i++) {
@@ -201,7 +201,7 @@ Part read_label(const TDF_Label &label, int depth) {
         if (part.shape.IsNull()) part.shape = empty_compound();
     }
     part.name = name_of(target);
-    part.shape.Move(XCAFDoc_ShapeTool::GetLocation(label), Standard_False);
+    part.shape.Move(XCAFDoc_ShapeTool::GetLocation(label), false);
     return part;
 }
 
@@ -263,7 +263,7 @@ Occ occ_read_step(const char *path) {
         if (reader.ReadFile(path) != IFSelect_RetDone) refuse("%s is not a STEP file the kernel can read", path);
         if (!reader.Transfer(doc)) refuse("nothing could be read from %s", path);
 
-        TDF_LabelSequence free;
+        NCollection_Sequence<TDF_Label> free;
         shapes->GetFreeShapes(free);
         Part root;
         std::vector<TopoDS_Shape> all;

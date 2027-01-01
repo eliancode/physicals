@@ -29,9 +29,9 @@ static void check(const char *before, const char *head, const char *during, cons
         bool wanted = w->fails && str_eq(c->name, str_from(w->fails));
         named |= wanted;
         if (c->ok == wanted)
-            FAILED("%.*s is %s: %.*s", STR_ARG(c->name), c->ok ? "ok" : "not ok", STR_ARG(c->detail));
+            CHECK_FAILED("%.*s is %s: %.*s", STR_ARG(c->name), c->ok ? "ok" : "not ok", STR_ARG(c->detail));
         else if (wanted && !str_has(c->detail, str_from(w->says)))
-            FAILED("%.*s says: %.*s", STR_ARG(c->name), STR_ARG(c->detail));
+            CHECK_FAILED("%.*s says: %.*s", STR_ARG(c->name), STR_ARG(c->detail));
         test_checks++;
     }
     CHECK(named == (w->fails != nullptr));

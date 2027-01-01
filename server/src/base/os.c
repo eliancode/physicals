@@ -2,7 +2,9 @@
 #include "base/os.h"
 
 #include <errno.h>
+#include <fcntl.h>
 #include <stdatomic.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -24,6 +26,9 @@ static int64_t read_clock(clockid_t clock) {
 int64_t now_ms(void) { return atomic_load(&clock_fixed) ? atomic_load(&clock_value) : read_clock(CLOCK_REALTIME); }
 
 int64_t mono_ms(void) { return read_clock(CLOCK_MONOTONIC); }
+#ifdef CLOCK_BOOTTIME
+int64_t boot_ms(void) { return read_clock(CLOCK_BOOTTIME); }
+#endif
 
 void clock_set_for_test(bool fixed, int64_t unix_ms) {
     atomic_store(&clock_value, unix_ms);
@@ -133,13 +138,14 @@ Str time_local(Arena *a, int64_t unix_ms, const char *strftime_format) {
     struct tm tm = {};
     tzset(); // localtime_r need not notice a changed TZ by itself
     localtime_r(&seconds, &tm);
+    struct tm local = tm; // timegm may change it
     // "%:z" (the offset with a colon, as chrono has it) is not in strftime. The leading space tells an empty result
     // from one that did not fit.
     Buf format = {};
     buf_char(&format, ' ');
     for (const char *f = strftime_format; *f; f++) {
         if (f[0] == '%' && f[1] == ':' && f[2] == 'z') {
-            long off = tm.tm_gmtoff, abs_off = off < 0 ? -off : off;
+            long off = (long)(timegm(&local) - seconds), abs_off = off < 0 ? -off : off;
             buf_fmt(&format, "%c%02ld:%02ld", off < 0 ? '-' : '+', abs_off / 3600, abs_off / 60 % 60);
             f += 2;
         } else if (f[0] == '%' && f[1]) {
@@ -166,6 +172,42 @@ Str time_local(Arena *a, int64_t unix_ms, const char *strftime_format) {
 static atomic_int log_level = LOG_INFO;
 static atomic_bool log_json;
 static Mutex log_mutex = MUTEX_INIT; // keeps long lines of different threads apart
+// The file of log_to_file, guarded by log_mutex.
+enum { LOG_FILE_MAX = 10 << 20 };
+static char *log_file;
+static size_t log_file_size;
+
+static bool open_log_file(void) {
+    int fd = open(log_file, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0644);
+    if (fd < 0) return false;
+    struct stat st;
+    log_file_size = fstat(fd, &st) == 0 ? (size_t)st.st_size : 0;
+    bool ok = dup2(fd, STDOUT_FILENO) >= 0 && dup2(fd, STDERR_FILENO) >= 0;
+    if (fd > STDERR_FILENO) close(fd);
+    return ok;
+}
+
+// The full file becomes `<file>.old` in place of the one before it, so the two never take more than twice the limit.
+static void turn_log_file(void) {
+    Arena *a = arena_new();
+    rename(log_file, str_c(a, str_fmt(a, "%s.old", log_file)));
+    arena_free(a);
+    open_log_file();
+}
+
+bool log_to_file(Arena *a, Str path, Err *err) {
+    if (!make_dirs(a, path_dir(path), 0777, err)) return false;
+    lock(&log_mutex);
+    free(log_file);
+    log_file = strdup(str_c(a, path));
+    bool ok = log_file && open_log_file();
+    int errnum = errno;
+    if (ok && log_file_size > LOG_FILE_MAX) turn_log_file();
+    unlock(&log_mutex);
+    if (ok) return true;
+    Str why = os_error(a, errnum);
+    return fail(a, err, errnum, "cannot write the log %.*s: %.*s", STR_ARG(path), STR_ARG(why));
+}
 
 void log_init(void) {
     static const char *const names[] = {"error", "warn", "info", "debug", "trace"};
@@ -248,6 +290,7 @@ void log_at(LogLevel level, const char *component, const char *fmt, ...) {
         if (n <= 0) break; // there is nowhere left to report this
         done += (size_t)n;
     }
+    if (log_file && (log_file_size += done) > LOG_FILE_MAX) turn_log_file();
     unlock(&log_mutex);
     buf_free(&line);
     arena_free(a);

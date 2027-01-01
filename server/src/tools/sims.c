@@ -134,7 +134,7 @@ static bool list_simulators(const ToolContext *ctx, Arena *a, const Json *input,
     Buf table = {};
     table_row(&table, "ID", "VERSION", "STATUS", "SIZE MB", "GPU", "DOMAINS");
     list_for(Simulator, e, &ctx->deps->sim_catalog->entries) {
-        if (str_is_some(in.domain) && !strlist_has(&e->domains, in.domain)) continue;
+        if (!sim_available(e) || (str_is_some(in.domain) && !strlist_has(&e->domains, in.domain))) continue;
         SimStatus st;
         sim_status(a, store, e, &st);
         if (in.installed_only.has && in.installed_only.v && st.status == SIM_STATE_NOT_INSTALLED) continue;
@@ -172,8 +172,11 @@ static bool list_simulators(const ToolContext *ctx, Arena *a, const Json *input,
     json_set(a, out, "simulators", rows);
     json_set(a, out, "table", json_from_str(buf_take(&table, a)));
     json_set(a, out, "store", disk);
+    Str elsewhere = sims_elsewhere(a, ctx->deps->sim_catalog);
+    const char *no_match = "No simulator matches these filters. Call without filters to see the catalog.";
     json_set(a, out, "note",
-             json_lit(none ? "No simulator matches these filters. Call without filters to see the catalog." : ""));
+             json_from_str(
+                 str_fmt(a, "%s%s%.*s", none ? no_match : "", none && elsewhere.len ? " " : "", STR_ARG(elsewhere))));
     return true;
 }
 
