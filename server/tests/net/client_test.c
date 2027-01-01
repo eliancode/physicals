@@ -207,7 +207,9 @@ TEST(calls_our_server) {
     CHECK_INT(r.status, 201);
     CHECK_STR(header_get(&r.headers, "X-Mixed-Case"), S("Kept"));
     CHECK_STR(r.body,
-              str_fmt(a, "GET /show?a=1&b=%%20\nhost=127.0.0.1:%u\nuser-agent=physical-server/0.1.0\naccept=*/*\nbody=",
+              str_fmt(a,
+                      "GET /show?a=1&b=%%20\nhost=127.0.0.1:%u\nuser-agent=physical-server/" PHYSICAL_VERSION
+                      "\naccept=*/*\nbody=",
                       s.port));
     CHECK_STR(r.final_url, url_of(a, s.port, "/show?a=1&b=%20"));
     HttpCall post = {.method = "POST", .url = url_of(a, s.port, "/show"), .body = S("payload")};
