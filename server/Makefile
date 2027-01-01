@@ -21,7 +21,7 @@ include dev/$(SYS).mk
 CC := $(if $(filter default,$(origin CC)),$(CC_$(SYS)),$(CC))
 CXX := $(if $(filter default,$(origin CXX)),$(CXX_$(SYS)),$(CXX))
 
-COMMON := $(SYS_CFLAGS) -Isrc -Ivendor -I. -Itests -D_GNU_SOURCE -DPHYSICAL_VERSION='"0.1.0"' \
+COMMON := $(SYS_CFLAGS) -Isrc -Ivendor -I. -Itests -D_GNU_SOURCE -DPHYSICAL_VERSION='"0.2.0"' \
           -DPHYSICAL_ROOT='"$(ROOT)"' --embed-dir=src/sims/locks/$(LOCKS) -g -pthread -ffp-contract=off -fno-strict-aliasing -fstack-protector-strong
 DEPFLAGS := -MMD -MP
 WARN := -Wall -Wextra -Werror -Wshadow -Wvla -Wpointer-arith -Wwrite-strings -Wundef -Wno-unused-parameter \
@@ -103,10 +103,11 @@ $(O)/try-server$(EXE): dev/try_server.c $(call objs,base codec net) $(SYS_OBJS)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS_ALL) $(SYS_LINK) $(LINK_$(MODE)) -o $@ $(filter %.c %.o,$^) $(LIBS)
 
-$(O)/%.o: src/%.c
+# The flags and the version are in the Makefile: an object older than it is out of date.
+$(O)/%.o: src/%.c Makefile
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS_ALL) -c -o $@ $<
-$(O)/%.o: src/%.cc
+$(O)/%.o: src/%.cc Makefile
 	@mkdir -p $(@D)
 	$(CXX) $(filter-out $(NOT_CXX),$(CXXFLAGS_ALL)) -c -o $@ $<
 $(SQLITE_O): vendor/sqlite3.c
@@ -141,7 +142,7 @@ $$(addsuffix $(EXE),$$(addprefix $(O)/tests/$(1)/,$$(TESTS_$(1)))): $(O)/tests/$
 	  $$(if $$(filter cad,$(1)),$$(OCCT_LIBS)) $(LIBS)
 endef
 $(foreach c,$(COMPONENTS),$(eval $(call component_test,$(c))))
-$(O)/tests/%.o: tests/%.c
+$(O)/tests/%.o: tests/%.c Makefile
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS_ALL) -Wno-unused-function -Wno-missing-prototypes -c -o $@ $<
 
